@@ -9,7 +9,7 @@ for(const [file,fetchStep,kind] of [["guncelle.yml","node scripts/guncelle.mjs",
   assert.ok(pos(s,"node --test test/*.test.mjs")<pos(s,fetchStep),"offline tests must precede network step");
   assert.ok(pos(s,fetchStep)<pos(s,"bash scripts/publish-data.sh "+kind));
   for(const bad of ["git push","git pull","-X theirs","--force","git commit","scripts/dogrula.mjs","ALLOW_LIVE_API"])assert.ok(!s.includes(bad),file+" must not contain "+bad);
-  if(!URETIM.includes(file))assert.ok(!s.includes("AWQAT_"),file+" must not use official API secrets");
+  if(!URETIM.includes(file)&&file!=="gunluk.yml")assert.ok(!s.includes("AWQAT_"),file+" must not use official API secrets");
   assert.match(s,/group: veri-guncelleme\n\s+cancel-in-progress: false/);});
 }
 // Üretim: secret'lar yalnız veri çekme adımında; Environment awqat-uretim; günlük defter her durumda kaydedilir; uç sabit.
@@ -21,7 +21,18 @@ for(const [file,uc] of [["guncelle.yml","DateRange"],["guncelle-aylik.yml","Mont
  const kaydet=adimlar.find(a=>a.includes("defter-dali.sh kaydet"));assert.ok(kaydet&&/if: always\(\)/.test(kaydet),"ledger saved even on failure");
  assert.ok(pos(s,"defter-dali.sh al")<pos(s,"node scripts/guncelle.mjs")&&pos(s,"node scripts/guncelle.mjs")<pos(s,"defter-dali.sh kaydet"));
  assert.ok(!/awqat-test|pull_request|pilot\//.test(s));});
-test("no other workflow sends official API requests or uses its secrets",async()=>{for(const f of await fs.readdir(".github/workflows")){if(URETIM.includes(f)||f==="kota-oku.yml")continue;assert.ok(!/AWQAT_|awqatsalah|ALLOW_LIVE_API/i.test(await wf(f)),f);}});
+// gunluk.yml: kalıcı DailyContent (en çok 3 HTTP: giriş + Quota/My + DailyContent); awqat-uretim; secret'lar yalnız gunluk.mjs adımında; kalıcı defter zorunlu.
+test("gunluk.yml: official DailyContent is isolated, capped at 3 HTTP, and uses durable mandatory ledger",async()=>{const s=await wf("gunluk.yml");
+ assert.match(s,/\n    environment: awqat-uretim\n/);assert.doesNotMatch(s,/actions\/cache/);
+ assert.match(s,/RESMI_TOPLAM_ISTEK_SINIRI: "3"/);assert.match(s,/GUNLUK_ISTEK_TAVANI: "yok"/);
+ assert.match(s,/KOTA_DEFTERI_ZORUNLU: evet/);assert.match(s,/AWQAT_DEFTER: \.defter\/awqat\.json/);assert.match(s,/AWQAT_KOTA_DEFTERI: \.defter\/awqat-kota\.json/);
+ const adimlar=s.split(/\n      - /);const gizli=adimlar.filter(a=>/secrets\./.test(a));
+ assert.equal(gizli.length,1);assert.ok(gizli[0].includes("run: node scripts/gunluk.mjs"),"secrets only in the daily fetch step");
+ const al=s.indexOf("run: bash scripts/defter-dali.sh al"),cek=s.indexOf("run: node scripts/gunluk.mjs"),kaydet=s.indexOf("run: bash scripts/defter-dali.sh kaydet"),yayin=s.indexOf("publish-data.sh daily");
+ assert.ok(al>0&&al<cek&&cek<kaydet&&kaydet<yayin,`${al} ${cek} ${kaydet} ${yayin}`);
+ assert.match(s,/name: Defteri kaydet\n        if: always\(\)/);
+ assert.ok(!/awqat-test|pull_request|pilot\//.test(s));});
+test("no other workflow sends official API requests or uses its secrets",async()=>{for(const f of await fs.readdir(".github/workflows")){if(URETIM.includes(f)||f==="kota-oku.yml"||f==="gunluk.yml")continue;assert.ok(!/AWQAT_|awqatsalah|ALLOW_LIVE_API/i.test(await wf(f)),f);}});
 
 // ---- 8. tur G0: Environment ve secret izolasyonu (genel kural; dosya adına bağlı değil) ----
 // Basit, bağımlılıksız YAML okuması: üst düzey "on:" bloğu ve job blokları metin olarak ayrıştırılır.

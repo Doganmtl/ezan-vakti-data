@@ -18,6 +18,7 @@ jobs:
   gunluk:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    environment: awqat-uretim
     steps:
       - uses: actions/checkout@v5
 
@@ -28,13 +29,31 @@ jobs:
       # Ağ isteğinden önce: testler başarısızsa içerik çekilmez, yayın yapılmaz.
       - name: Offline testler
         run: |
-          for f in scripts/*.mjs; do node --check "$f"; done
+          for f in scripts/*.mjs scripts/resmi/*.mjs; do node --check "$f"; done
           node --test test/*.test.mjs
+          node scripts/eslesme-dogrula.mjs
+
+      # D23: kalıcı defter dalı (operasyonel HTTP + Diyanet kota). Yoksa resmî istek gönderilmez; sayaç sıfırlanmaz.
+      - name: Defter dalını al
+        run: bash scripts/defter-dali.sh al
 
       - name: Günün ayeti/hadisi/duası ve Cuma hutbesi
         id: cek
+        env:
+          RESMI_TOPLAM_ISTEK_SINIRI: "3"
+          GUNLUK_ISTEK_TAVANI: "yok"
+          AWQAT_DEFTER: .defter/awqat.json
+          AWQAT_KOTA_DEFTERI: .defter/awqat-kota.json
+          KOTA_DEFTERI_ZORUNLU: evet
+          AWQAT_EMAIL: ${{ secrets.AWQAT_EMAIL }}
+          AWQAT_PASSWORD: ${{ secrets.AWQAT_PASSWORD }}
         run: node scripts/gunluk.mjs
         continue-on-error: true
+
+      # Başarısız ya da yarım çalışmanın istekleri de deftere yazılır.
+      - name: Defteri kaydet
+        if: always()
+        run: bash scripts/defter-dali.sh kaydet
 
       # Kısmi hata olsa da eski kayıtlar korunarak hazırlanan dosya doğrulanıp yayınlanır.
       - name: Doğrulanmış anlık görüntüyü yayınla
