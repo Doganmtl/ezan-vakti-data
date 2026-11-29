@@ -1,5 +1,18 @@
 # Görev listesi — data
 
+## 29 Kasım 2026 — D24 kurallar ve meta düzeltmesi
+
+- Owner: Codex; dal: `codex/d24-kural-ve-meta-duzeltme`; hedef: `develop`, taslak PR; merge kullanıcı onayı bekler.
+- [x] AGENTS/CLAUDE: kalıcı 10, bağımsız cityId, token süreleri/rotation, includeUnused, pilot yasağı ve mobil Actions bütçe kuralı.
+- [x] Operasyon raporunda ortak tavan/kalan `yok`; sayısal tavan desteği korunur.
+- [x] DateRange sayaçları Monthly diliminden korunur; ayrı Monthly özeti, yayın doğrulayıcısı ve rapor uyumu.
+- Kabul: çevrimdışı 869/0 → Monthly 30/839 regresyonu, art arda Monthly ve DateRange geçişleri, sayısal/yok tavan, gerçek üretici/doğrulayıcı üzerinden küçük Monthly dilimi.
+- Doğrulama: değişen `.mjs` dosyaları için `node --check`, `node --test test/*.test.mjs`, `node scripts/eslesme-dogrula.mjs`; tam yerel sonuçlar PR ve teslim raporunda.
+- Windows test ortamı: Git Bash PATH'te; workflow ve shell betikleri LF; geçici Git depolarında `core.autocrlf=false`. MSYS süreçleri sandbox tarafından engellenirse yalnız yerel testler sandbox dışında çalıştırılır. Test yardımcılarının yol ayıracı ve ani sonlandırma çıktısı Windows/POSIX farkını karşılar.
+- Risk: kök sayaçları son çalışma kabul eden harici araçlar Monthly için `monthlyDogrulama` okumalıdır; mobil vakit dosyası biçimi değişmez, mobil CI yapılmaz. Mevcut yayın JSON'ları bu görevde yeniden üretilmez.
+- Geri dönüş: merge öncesi taslak PR kapatılabilir; merge sonrası bu değişiklikler yeni bir geri alma PR'ı ile kaldırılır, geçmiş yeniden yazılmaz.
+- PR #18 yalnız salt okunur incelendi: §11 Android 8 kapalı, Android 9+ şifreli yedek; açık ve çakışmasız (29.11.2026 kontrolü), merge edilmedi.
+
 Durum: aşağıdaki işler planlandı; tamamlandı olarak işaretlenmemiştir. P0 kritik, P1 özellik, P2 tasarım/kalite. Her işte owner, branch, kabul kriteri, test sonucu ve PR kaydı eklenir.
 
 - [ ] P0: Diyanet resmi API geçişi; izin alınmış (kullanıcı beyanı), sözleşme ve kimlik bilgileri doğrulanacak.

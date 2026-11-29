@@ -1,8 +1,22 @@
 # Ajan çalışma kuralları — data
 
+## Kesin kalıcı kurallar — D24 (29 Kasım 2026)
+
+Bu bölüm eski devir ve karar kayıtlarından önceliklidir.
+
+- `main` ve `develop` dallarına doğrudan yazma/push yok. Güncel `develop` tabanlı `codex/` dalı ve `develop` hedefli taslak PR kullan; merge kullanıcı onayı bekler. Force push ve geçmişi yeniden yazma yasaktır.
+- DateRange: yer (`cityId`) bazında aylık 10 istek.
+- Diğer tüm Awqat hizmetleri: hizmet + parametre (`cityId`) bazında ayrı ayrı 10 istek. Günlük/aylık/yıllık sınırların tek kaynağı `GET /api/Quota/My` yanıtıdır. Sunucu daha yüksek değer bildirse bile sistem kalıcı 10 sınırına göre planlanır; daha düşük bildirilen sınır aşılmaz.
+- Ortak ilçe havuzu yoktur; 869 ilçe bağımsız parametredir. Ortak günlük HTTP tavanı yoktur (`GUNLUK_ISTEK_TAVANI: "yok"`); çalışma başına işlem grubu sınırları ve kalıcı istek defteri korunur.
+- Access Token 45 dakika; Refresh Token 7 gün geçerlidir ve her kullanımda rotation ile yenilenir.
+- Canlı kota yalnız `GET /api/Quota/My?includeUnused=true` ile okunur. `Auth/Login`, token yenileme ve `Quota/My` kotadan düşmez. `includeUnused=false` ile boş liste dönmesi kota bilinmiyor veya bitti demek değildir.
+- Tek seferlik pilot dalı/workflow açmak yasaktır. Son kota için `kota-defteri` dalındaki `kota-durum.md` okunur (`kota-defteri/kota-durum.md`); kayıt zamanı belirtilir, canlı kota gibi sunulmaz.
+- Bu çevrimdışı kod/test/belge görevinde canlı Diyanet API isteği, workflow tetikleme ve secret okuma yasaktır. PR açılışında da CI çalıştırmamak için commit mesajında `[skip ci]` kullan.
+- GitHub `$0.00` Actions bütçesi ve `Usage blocked` aktiftir. `ezan-vakti-android` ve `ezan-vakti-ios` için 1 Aralık 2026'ya kadar mobil CI yok; sonrasında her mobil CI öncesi dakika tahmini ve kullanıcı onayı zorunludur.
+
 - Çalışmaya başlamadan PROJECT.md, ARCHITECTURE.md, TASKS.md, DECISIONS.md ve AUTOMATIONS.md oku.
 - Yerel çalışma kökü C:\EzanVakti\Development; Backups ve OneDrive kopyalarına yazma. git status, fetch ve branch kontrolü yap; kirli çalışma ağacını koru.
-- main üzerinde doğrudan geliştirme, force push, reset --hard, gizli anahtar paylaşımı yok. develop tabanlı küçük feature/fix dalları tercih et; PR ile develop, kullanıcı onayıyla main. Data otomasyonlarının main yazması istisnadır.
+- main ve develop üzerinde doğrudan geliştirme/push, force push, reset --hard ve gizli anahtar paylaşımı yok. Güncel develop tabanlı dal ve develop hedefli taslak PR kullan; merge kullanıcı onayı gerektirir.
 - Önce mevcut davranışı ve ilgili kaynakları incele; kapsam dışı refactor, özellik silme, bağımlılık veya şema kırılması yok. Her görevde kabul kriteri, test, risk ve geri dönüş planı yaz.
 - API anahtarı, imza anahtarı, kişisel veri ve gerçek credential hiçbir commit/log/dokümana girmez. Public repo kabulüyle yaz.
 - Gerçek cihaz testi yapılmadıysa yapılmış gibi raporlama. CI başarısı mağaza onayı değildir. TestFlight manuel dispatch veya yayın kullanıcı onayı gerektirir.

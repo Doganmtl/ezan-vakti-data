@@ -32,6 +32,8 @@ Tarihler Türkiye takvim günüdür (Europe/Istanbul); geçersiz takvim günü (
   - Eşikler (D06 A'+C, onaylı): yalnız bu çalışmada denenen ilçeler üzerinden — kaynak hatası > max(1, %2) veya `tukenmis`+`eksik` > %1 (başka başarı varsa en az 1) ya da başarılı ilçe yoksa hiçbir dosya yazılmaz. `planliBekleyen` yayını engellemez.
   - `kullanilabilirlik` (ek alan): `{kritikUyari, turkiyeKullanilamaz, bekleyenKullanilamaz, sinir}`; Türkiye geneli kullanılamaz > %1 ise uyarı, engel değil.
   - Sınıflar mobil kuralıyla aynıdır: kullanılabilir = bugün+yarın kapsanıyor VE `guncelleme` 14 günden yeni.
+  - D24 sayaç ayrımı (29.11.2026): DateRange çalışması `dateRange` özetini yazar (`guncelleme`, `guncellenenIlce`, `durum`, `dilim`, `sozlesme2`, `resmiIstek`). Sonraki Monthly çalışmaları kökteki `guncellenenIlce` ve `durum` alanlarını bu DateRange özetinden korur; 30 ilçelik doğrulama, yıllık toplama sayacını 30/839 olarak değiştirmez. Bunlar son DateRange çalışmasının sayaçlarıdır; bütün yıllık dosyaların toplamı operasyon raporunda dosyalardan hesaplanır.
+  - `monthlyDogrulama` aynı alanlarla son Monthly çalışmasının bağımsız özetidir. Kök `uc`, `guncelleme`, `dilim`, `resmiIstek`, `sozlesme2`, uyarı ve kullanılabilirlik alanları son çalışmayı gösterir. `uc=Monthly` olduğunda yayın kararı ve operasyon raporunun çalışma sayaçları `monthlyDogrulama.durum` üzerinden hesaplanır. Eski biçimde bu alan yoksa kök `durum` kullanılır. DateRange, son Monthly özetini de korur. Önceki DateRange özeti bulunmayan Monthly çalışması yıllık sayı uydurmaz ve eski kök sayaç davranışını sürdürür.
 - `gunluk.json`, `uzaktan.json`, `dini-gunler.json`: biçim değişmedi.
 
 ## Kaynak ve eşleme
