@@ -23,6 +23,7 @@ import { isoTarih, gunEkle, listeDogrula, gunlerDogrula } from "./v1-dogrulama.m
 import { gecisYukle, onayliEklemeler, ilceBirlestir, resmiAdlariKoru } from "./kimlik.mjs";
 import { siniflandir, yayinKarari, dilimSec, oncelik, aralikAdayi } from "./esik.mjs";
 import { bilinenEksikYukle } from "./bilinen-eksik.mjs";
+import { metaOlustur } from "./resmi/meta.mjs";
 
 const SOURCE = (process.env.SOURCE_URL ?? "https://ezanvakti.emushaf.net").replace(/\/$/, "");
 const OUT = process.env.OUT_DIR ?? "docs/v1";
@@ -465,7 +466,7 @@ async function main() {
   const entries = [[path.join(OUT, "iller.json"), iller]];
   for (const [ilId, ilceler] of ilceListeleri) entries.push([path.join(OUT, "ilceler", `${ilId}.json`), ilceler]);
   for (const [ilceId, veri] of vakitDosyalari) entries.push([path.join(OUT, "vakitler", `${ilceId}.json`), veri]);
-  entries.push([path.join(OUT, "meta.json"), {
+  entries.push([path.join(OUT, "meta.json"), metaOlustur(await okuJson(path.join(OUT, "meta.json")), {
     guncelleme: simdi,
     kaynak: kaynak.kaynakMetni,
     kaynakTuru: kaynak.ad,
@@ -479,7 +480,7 @@ async function main() {
     ...(kaynak.istemci ? { resmiIstek: { calisma: kaynak.istemci.toplamIstek, gunlukOnce: kaynak.defter.toplam, tavan: kaynak.sinir } } : {}),
     ...(mod ? { uc: mod, sozlesme2: { ...sozlesme2Durum, yenidenCek: sozlesme2Durum.duzeltildi, arsiv: "yazılmadı (D11: kalıcı ham arşiv yeri ve yeniden yayın izni kesinleşmedi)" } } : {}),
     uyarilar,
-  }]);
+  })]);
   await yazToplu(entries);
 
   console.log(`\nTamam: ${iller.length} il, ${toplamIlce} ilçe, ${vakitDosyalari.size} güncellendi, ${uyarilar.length} uyarı.`);

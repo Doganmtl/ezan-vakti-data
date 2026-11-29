@@ -1,5 +1,12 @@
 # Değişiklik günlüğü
 
+## 2026-11-29 — D24 kurallar ve meta düzeltmesi (taslak PR)
+- AGENTS/CLAUDE kalıcı kota, token, kota okuma, pilot yasağı ve mobil CI bütçe kurallarıyla eşitlendi.
+- Operasyon raporu günlük ortak tavan olmadığında JSON ve Markdown'da tavan/kalanı `yok` gösterir; HTTP sayımı sürer.
+- Monthly doğrulaması DateRange güncelleme sayaçlarını korur, kendi sonucunu `monthlyDogrulama` altında saklar; yayın doğrulaması ve operasyon raporu ayrı çalışma sayaçlarını kullanır. Yeni birim ve çevrimdışı uçtan uca regresyon testleri eklendi.
+- Mevcut çevrimdışı testlerde Windows dosya yolu ve ani süreç sonlandırma raporlaması uyumlandı; rezervasyon/güvenli durma kontrolleri korunur.
+- Canlı API, secret okuma, workflow tetikleme, mobil CI ve merge yapılmadı; yayın JSON'ları değiştirilmedi.
+
 ## 2026-11-28 — D24 kalıcı kota politikası (PR onayı bekliyor)
 - Planlama normal 10 hakla (artırılmış dönem planlamada yok); `hizmetToplamSiniri: false`; dönemsel parametre kotaları tedbir kapalıyken de uygulanıyor; parametre aşımı yalnız o parametreyi durduruyor, açıklanamayan aşım hizmeti durduruyor.
 - Ortak günlük HTTP tavanı isteğe bağlı (`GUNLUK_ISTEK_TAVANI: yok`); grup tavanı DateRange 100/110, Monthly 30/40. Yenilenecek DateRange yoksa çalışma istek göndermeden biter.

@@ -114,6 +114,25 @@ test("end to end: DateRange yearly publish → Monthly verification → correcti
   assert.deepEqual(await s.anlik(), once2);
 });
 
+test("Monthly slice preserves DateRange counters while validator and report use Monthly counters", async (t) => {
+  const s = await kur(t);
+  await s.guncelle(s.resmi("DateRange")); await s.dogrula(); s.kaydet("daterange");
+  const once = JSON.parse(await fs.readFile(path.join(s.out, "meta.json"), "utf8"));
+  for (let i = 0; i < 2; i++) {
+    await s.guncelle({ ...s.resmi("Monthly"), DILIM_BOYUTU: "2" });
+    const m = JSON.parse(await fs.readFile(path.join(s.out, "meta.json"), "utf8"));
+    assert.equal(m.guncellenenIlce, 81); assert.deepEqual(m.durum, once.durum);
+    assert.equal(m.monthlyDogrulama.guncellenenIlce, 2);
+    assert.equal(m.monthlyDogrulama.durum.basarili, 2);
+    assert.equal(m.monthlyDogrulama.durum.planliBekleyen.length, 79);
+    assert.equal(m.monthlyDogrulama.sozlesme2.dogrulandi.length, 2);
+    const { ozet } = await import("../scripts/resmi/operasyon-raporu.mjs");
+    const r = await ozet({ v1: s.out });
+    assert.equal(r.yillik, 81); assert.equal(r.calisma.basarili, 2); assert.equal(r.calisma.planliBekleyen, 79);
+    await s.dogrula(); s.kaydet("monthly-" + i);
+  }
+});
+
 test("end to end: a schema/continuity failure stops the whole run (no tolerance, D12); endpoint failure does not touch published data", async (t) => {
   const s = await kur(t);
   s.durum.aralikBoz.add(1003);
