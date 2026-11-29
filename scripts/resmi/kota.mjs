@@ -126,10 +126,11 @@ export function kuralSiniri(kural, bugun) {
 
 /**
  * İstemci sayaç anahtarından (hizmet, parametre). Giriş, yenileme ve Quota/My kota sayılmaz (null; kanıt: grup oluşturmadılar).
- *  "GET /api/PrayerTime/Monthly/9541" → {PrayerTime/Monthly, 9541}; 'POST /api/PrayerTime/DateRange {"cityId":9541,…}' → {PrayerTime/DateRange, 9541}
+ *  "GET /api/PrayerTime/Monthly/9541" → {PrayerTime/Monthly, 9541}; 'POST /api/PrayerTime/DateRange {"cityId":9541,…}' → {PrayerTime/DateRange, 9541};
+ *  "GET /api/DailyContent" → {DailyContent, ""}
  */
 export function hizmetParametre(anahtar) {
-  const m = String(anahtar).match(/^[A-Z]+ \/api\/([A-Za-z]+\/[A-Za-z]+)(?:\/([^ ?]+))?(?: (\{.*\}))?$/);
+  const m = String(anahtar).match(/^[A-Z]+ \/api\/([A-Za-z]+(?:\/[A-Za-z]+)?)(?:\/([^ ?]+))?(?: (\{.*\}))?$/);
   if (!m || m[1] === "Quota/My") return null;
   let parametre = m[2] ?? "";
   if (m[3]) { try { const b = JSON.parse(m[3]); parametre = String(b.cityId ?? b.placeId ?? parametre); } catch { parametre = m[3]; } }

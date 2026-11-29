@@ -114,13 +114,14 @@ export function kuranYanitindanArapca(veri, ref) {
 }
 
 /**
- * Günlük ayetin kaynak bilgisinden (ör. "(Şu'arâ, 42/29)") `kuran.diyanet.gov.tr` üzerinden
- * ayetin Arapçasını fail-safe biçimde çeker. Hata hâlinde `null` döner.
+ * Günlük ayetin kaynak bilgisinden (ör. "(Şu'arâ, 42/29)") isteğe bağlı Kuran servisi üzerinden
+ * ayetin Arapçasını fail-safe biçimde çeker. Diyanet WAF engeli nedeniyle `KURAN_BASE_URL`
+ * (veya `kuranBaseUrl`) açıkça verilmedikçe ağ isteği atmadan doğrudan `null` döner.
  */
 export async function ayetArapcaGetir(kaynak, { kuranBaseUrl, fetchImpl = fetch, timeoutMs = 15_000, ua = "ezan-vakti-data" } = {}) {
   const ref = ayetReferansiCoz(kaynak);
   if (!ref) return null;
-  const taban = (kuranBaseUrl ?? process.env.KURAN_BASE_URL ?? "https://kuran.diyanet.gov.tr").trim().replace(/\/+$/, "");
+  const taban = (kuranBaseUrl ?? process.env.KURAN_BASE_URL ?? "").trim().replace(/\/+$/, "");
   if (!taban || taban === "kapali") return null;
 
   const url = `${taban}/mushaf/qurandm/GetAyahs?surahId=${ref.sure}&startAyah=${ref.baslangic}&endAyah=${ref.bitis}`;
@@ -140,15 +141,15 @@ export async function ayetArapcaGetir(kaynak, { kuranBaseUrl, fetchImpl = fetch,
 
 const KOD_ALANLARI = {
   ayet: {
-    duz: ["verseArabic", "ayetArabic", "verseTextAr", "ayetArapca", "ayatArabic"],
+    duz: ["verseArabic", "verseAr", "ayetArabic", "ayetAr", "verseTextAr", "ayetArapca", "ayatArabic", "ayahArabic"],
     nesne: ["verse", "ayet"],
   },
   hadis: {
-    duz: ["hadithArabic", "hadisArabic", "hadithTextAr", "hadisArapca"],
+    duz: ["hadithArabic", "hadithAr", "hadisArabic", "hadisAr", "hadithTextAr", "hadisArapca"],
     nesne: ["hadith", "hadis"],
   },
   dua: {
-    duz: ["duaArabic", "prayerArabic", "duaTextAr", "duaArapca", "prayerTextAr"],
+    duz: ["duaArabic", "duaAr", "prayerArabic", "prayerAr", "prayArabic", "prayAr", "duaTextAr", "duaArapca", "prayerTextAr", "prayTextAr"],
     nesne: ["dua", "prayer", "pray"],
   },
 };
@@ -184,7 +185,7 @@ export function dogrulanmisArapcaCikar(oge, kod, anaYanit = null, ekArapcaYanit 
         if (t) return t;
       }
       for (const alt of kural.nesne) {
-        const t = nesnedenArapca(k[alt]);
+        const t = nesnedenArapca(k[alt]) ?? mushafArapcaTemizle(k[alt]);
         if (t) return t;
       }
     }
