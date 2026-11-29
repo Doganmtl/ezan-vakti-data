@@ -1,7 +1,7 @@
 # Diyanet kota durumu
 
-- Okuma: 2026-11-29T16:18:03.251Z (İstanbul günü 2026-11-29)
-- Kaynak: Vakitleri güncelle (resmi yıllık — DateRange) #46283134856 (DateRange)
+- Okuma: 2026-11-29T18:03:01.335Z (İstanbul günü 2026-11-29)
+- Kaynak: Günlük içerik #46292876351 (DailyContent)
 - API = Quota/My'nin okuma anındaki bildirimi · BELGE = resmî dokümantasyon · DEFTER = çalışma sonrası kendi sayımımız
 
 | Kaynak | Dönem | Hizmet | Parametre | Sınır | Kullanılan | Kalan | Aşım | Yenilenme | Not |
@@ -14,7 +14,7 @@
 | API | daily | Place/GetAllStates (Place/States (parametresiz)) | (grup toplamı) | 100 | 0 |  | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
 | API | daily | Place/State (Place/States) | (grup toplamı) | 100 | 0 |  | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
 | API | daily | PrayerTime/PrayerTimeDaily (PrayerTime/Daily) | (grup toplamı) | 100 | 0 |  | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
-| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | (grup toplamı) | 100 | 100 |  | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} | sınır parametre başına (remainingUse); 100 parametre satırı |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | (grup toplamı) | 100 | 200 |  | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} | sınır parametre başına (remainingUse); 200 parametre satırı |
 | API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9270 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
 | API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9271 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
 | API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9272 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
@@ -115,6 +115,106 @@
 | API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9367 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
 | API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9368 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
 | API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9369 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9397 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9398 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9399 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9400 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9401 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9402 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9403 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9404 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9405 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9406 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9407 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9408 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9409 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9410 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9411 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9412 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9413 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9414 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9415 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9416 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9417 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9418 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9419 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9420 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9421 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9422 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9423 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9424 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9425 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9426 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9427 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9428 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9429 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9430 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9431 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9432 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9433 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9434 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9435 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9436 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9437 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9438 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9439 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9440 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9441 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9442 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9443 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9444 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9445 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9446 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9447 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9448 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9449 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9450 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9451 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9452 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9453 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9454 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9455 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9456 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9457 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9458 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9459 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9460 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9461 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9462 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9463 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9464 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9465 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9466 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9467 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9468 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9469 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9470 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9471 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9472 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9473 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9474 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9475 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9476 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9477 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9478 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9479 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9480 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9481 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9482 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9483 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9484 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9485 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9486 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9487 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9488 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9489 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9490 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9491 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9492 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9493 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9494 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9495 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9496 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
 | API | daily | PrayerTime/PrayerTimeEid (PrayerTime/Eid) | (grup toplamı) | 100 | 0 |  | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
 | API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | (grup toplamı) | 100 | 30 |  | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} | sınır parametre başına (remainingUse); 30 parametre satırı |
 | API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:33292 | 100 | 1 | 99 | 0 | {"bas":"2026-11-29T00:00:00","son":"2026-11-29T23:59:59.999"} |  |
@@ -154,6 +254,8 @@
 | API | yearly |  |  |  |  |  |  |  | liste boş (bu dönemde listelenen hizmet yok) |
 | BELGE | daily | her hizmet | her parametre | 10 |  |  |  |  | R2/R3: normal 10, ilk 15 gün 100 (hesap 2026-11-25; kesin bitiş doğrulanmadı, 1 gün erken bitirilir) |
 | BELGE | monthly | PrayerTime/DateRange | her yer | 10 |  |  |  |  | R1: yer bazında aylık (Quota/My'de görünmüyor; kota defteriyle uygulanır) |
+| DEFTER | daily | DailyContent | (hizmet toplamı) |  | 1 |  |  |  |  |
+| DEFTER | daily | DailyContent |  |  | 1 |  |  |  |  |
 | DEFTER | daily | PrayerTime/DateRange | (hizmet toplamı) |  | 200 |  |  |  |  |
 | DEFTER | daily | PrayerTime/DateRange | 9270 |  | 1 |  |  |  |  |
 | DEFTER | daily | PrayerTime/DateRange | 9271 |  | 1 |  |  |  |  |
@@ -196,12 +298,16 @@
 | DEFTER | daily | PrayerTime/DateRange | 9308 |  | 1 |  |  |  |  |
 | DEFTER | daily | PrayerTime/DateRange | 9309 |  | 1 |  |  |  |  |
 | DEFTER | daily | PrayerTime/Monthly | (hizmet toplamı) |  | 30 |  |  |  |  |
+| DEFTER | monthly | DailyContent | (hizmet toplamı) |  | 1 |  |  |  |  |
+| DEFTER | monthly | DailyContent |  |  | 1 |  |  |  |  |
 | DEFTER | monthly | Place/Cities | (hizmet toplamı) |  | 85 |  |  |  |  |
 | DEFTER | monthly | Place/Countries | (hizmet toplamı) |  | 1 |  |  |  |  |
 | DEFTER | monthly | Place/Countries |  |  | 1 |  |  |  |  |
 | DEFTER | monthly | Place/States | (hizmet toplamı) |  | 2 |  |  |  |  |
 | DEFTER | monthly | PrayerTime/DateRange | (hizmet toplamı) |  | 302 |  |  |  |  |
 | DEFTER | monthly | PrayerTime/Monthly | (hizmet toplamı) |  | 65 |  |  |  |  |
+| DEFTER | yearly | DailyContent | (hizmet toplamı) |  | 1 |  |  |  |  |
+| DEFTER | yearly | DailyContent |  |  | 1 |  |  |  |  |
 | DEFTER | yearly | Place/Cities | (hizmet toplamı) |  | 85 |  |  |  |  |
 | DEFTER | yearly | Place/Countries | (hizmet toplamı) |  | 1 |  |  |  |  |
 | DEFTER | yearly | Place/Countries |  |  | 1 |  |  |  |  |
