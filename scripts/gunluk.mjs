@@ -16,10 +16,12 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { yazToplu } from "./atomik-yaz.mjs";
 import { gunlukBirlestir } from "./v1-dogrulama.mjs";
+import { ayetArapcaGetir, dogrulanmisArapcaCikar } from "./gunluk-arapca.mjs";
 
 const OUT = process.env.OUT_DIR ?? "docs/v1";
 const DOSYA = path.join(OUT, "gunluk.json");
 const GUNLUK_URL = process.env.GUNLUK_URL ?? "https://diyanet.gov.tr/proxy/home/daily-content?lang=tr-TR";
+const GUNLUK_AR_URL = process.env.GUNLUK_AR_URL ?? "";
 const HUTBE_URL = process.env.HUTBE_URL ?? "https://raw.githubusercontent.com/Strekeos/turkce-hutbe-api/main/hutbeler.json";
 const UA = "ezan-vakti-data (github.com/Doganmtl/ezan-vakti-data)";
 
@@ -47,10 +49,26 @@ async function getJson(url) {
   throw new Error(`${url}: ${son?.message ?? son}`);
 }
 
+async function istegeBagliJson(url) {
+  if (!url) return null;
+  try {
+    const r = await fetch(url, {
+      headers: { "User-Agent": UA, Accept: "application/json" },
+      signal: AbortSignal.timeout(Number(process.env.REQUEST_TIMEOUT_MS ?? 15_000)),
+      redirect: "error",
+    });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch {
+    return null;
+  }
+}
+
 async function gununIcerigi(tarih) {
   const j = await getJson(GUNLUK_URL);
+  const arYanit = await istegeBagliJson(GUNLUK_AR_URL);
   const bul = (kod) => j?.items?.find((x) => x?.contentTypeCode === kod);
-  const parca = (kod) => {
+  const parca = async (kod) => {
     const x = bul(kod);
     let m = temiz(x?.title);
     // Diyanet uzun metinleri 255 karakterde kesiyor (kendi sitesinde de öyle görünüyor): yarım kaldığını belli et.
@@ -59,9 +77,20 @@ async function gununIcerigi(tarih) {
       if (/^["“]/.test(m) && !/["”]/.test(m.slice(1))) m = m.slice(1); // kapanmayan tırnak
     }
     if (m.length < 10) throw new Error(`"${kod}" boş ya da eksik geldi`);
-    return { m, k: temiz(x?.source) };
+    const k = temiz(x?.source);
+    let ar = dogrulanmisArapcaCikar(x, kod, j, arYanit);
+    if (!ar && kod === "ayet") {
+      ar = await ayetArapcaGetir(k, { ua: UA });
+    }
+    return ar ? { m, k, ar } : { m, k };
   };
-  const gun = { t: tarih, g: Number(j?.dayOfYear) || null, ayet: parca("ayet"), hadis: parca("hadis"), dua: parca("dua") };
+  const gun = {
+    t: tarih,
+    g: Number(j?.dayOfYear) || null,
+    ayet: await parca("ayet"),
+    hadis: await parca("hadis"),
+    dua: await parca("dua"),
+  };
   // Diyanet günü sunucu saatine göre değiştirir; yılın günü bizim tarihle tutmuyorsa kaydı yanlış güne yazmayalım.
   const [y, a, d] = tarih.split("-").map(Number);
   const beklenen = Math.round((Date.UTC(y, a - 1, d) - Date.UTC(y, 0, 1)) / 86_400_000) + 1;
