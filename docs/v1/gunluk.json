@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-11-28T13:33:01.378Z",
+ "guncelleme": "2026-11-29T07:11:14.375Z",
  "kaynak": {
   "gunluk": "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
   "hutbe": "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü (ayna: github.com/Strekeos/turkce-hutbe-api)"
@@ -349,6 +349,22 @@
    },
    "dua": {
     "m": "Mümin kardeşlerimizin halleriyle hallenebilmeyi, dertleriyle dertlenebilmeyi, acılarını acımız, sevinçlerini sevincimiz bilmeyi nasip eyle Allah’ım.",
+    "k": ""
+   }
+  },
+  {
+   "t": "2026-11-29",
+   "g": 333,
+   "ayet": {
+    "m": "Gökleri, yeri ve bu ikisi içinde yaydığı canlıları yaratması, O'nun varlığının delillerindendir. O, dilediği zaman, onları bir araya getirmeye de gücü yetendir.",
+    "k": "(Şu'arâ, 42/29)"
+   },
+   "hadis": {
+    "m": "Küçüklerimize merhamet etmeyen, büyüklerimize saygı göstermeyen bizden değildir.",
+    "k": "(Tirmizî, “Birr ”, 15)"
+   },
+   "dua": {
+    "m": "Bizleri, insanlığın barış ve huzuru için hayrın anahtarı şerrin kilidi olanlardan eyle Allah’ım.",
     "k": ""
    }
   }
