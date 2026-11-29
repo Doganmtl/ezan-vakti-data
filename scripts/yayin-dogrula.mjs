@@ -42,7 +42,8 @@ if(kind==="daily"){
  let oncelikli=new Set();try{const o=JSON.parse(git("show","HEAD:config/oncelikli-ilceler.json"));if(o?.surum!==1||!Array.isArray(o.ilceler)||!o.ilceler.every(Number.isSafeInteger))throw Error("invalid priority list");oncelikli=new Set(o.ilceler);}catch(e){if(!/does not exist|exists on disk|fatal/.test(String(e.stderr??e.message)))throw e;}
  const onc=(id,head)=>oncelik(head,{mod,bugun:today,oncelikli:!!mod&&oncelikli.has(id)});
  if(mod!==undefined&&(!["Monthly","DateRange"].includes(mod)||m.kaynakTuru!=="resmi"||m.uc!==mod))throw Error("invalid endpoint mode");
- const d=m.durum,LISTS=[...SINIFLAR,"bilinenEksik","planliBekleyen"];
+ // Monthly'nin yayın kararı kendi diliminden hesaplanır; kök durum son DateRange özetini koruyabilir.
+ const d=m.uc==="Monthly"?(m.monthlyDogrulama?.durum??m.durum):m.durum,LISTS=[...SINIFLAR,"bilinenEksik","planliBekleyen"];
  if(!d||!Number.isSafeInteger(d.basarili)||!LISTS.every(k=>Array.isArray(d[k])&&d[k].every(Number.isSafeInteger)))throw Error("missing district status");
  const cls=new Map();for(const k of SINIFLAR)for(const id of d[k]){if(cls.has(id))throw Error("district classified twice");cls.set(id,k);}
  const waiting=new Set(d.planliBekleyen);for(const id of waiting)if(cls.has(id))throw Error("planned district also classified: "+id);

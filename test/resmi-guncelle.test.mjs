@@ -32,7 +32,7 @@ async function setup(t,{kotaKullanim=0,kotaHak=1000,kotaYanit=null}={}){
  const run=(env={})=>exec(process.execPath,["scripts/guncelle.mjs"],{timeout:30000,env:{...base,...env}});
  return {dir,out,hits,run,resmi,writeTable,setMode:x=>mode=x};
 }
-async function snap(dir){const r={};for(const f of await fs.readdir(dir,{recursive:true,withFileTypes:true}))if(f.isFile()){const p=path.join(f.parentPath,f.name);r[path.relative(dir,p)]=await fs.readFile(p,"utf8");}return r;}
+async function snap(dir){const r={};for(const f of await fs.readdir(dir,{recursive:true,withFileTypes:true}))if(f.isFile()){const p=path.join(f.parentPath,f.name);r[path.relative(dir,p).split(path.sep).join("/")]=await fs.readFile(p,"utf8");}return r;}
 test("official source: published IDs kept, mapped districts fetched, no mirror traffic",async t=>{const s=await setup(t);await s.run();const ilce1=await fs.readFile(path.join(s.out,"ilceler/1.json"),"utf8");s.hits.ayna=0;
  await s.writeTable(()=>true);const {stdout}=await s.run(s.resmi);
  assert.equal(s.hits.ayna,0);assert.equal(s.hits.login,1);assert.equal(s.hits.monthly,81);
@@ -89,7 +89,9 @@ test("sudden runner death (SIGKILL after 2 requests; no finally, no always()): w
  const s=await setup(t);await s.run();await s.writeTable(()=>true);
  const kd=path.join(s.dir,"kota.json"),od=path.join(s.dir,"op.json");s.hits.monthly=0;
  const r=await s.run({...s.resmi,AWQAT_KOTA_DEFTERI:kd,AWQAT_DEFTER:od,DILIM_BOYUTU:"5",GITHUB_RUN_ID:"111",GUNLUK_ISTEK_TAVANI:"yok",TEST_ANI_KESINTI_SONRASI:"2"}).then(()=>null,e=>e);
- assert.equal(r?.signal,"SIGKILL");assert.equal(s.hits.monthly,2,"kesintiden önce 2 sayılan istek gitti");
+ // Windows ani sonlandırmayı signal=null/code=1 olarak raporlar; rezervasyon ve finally kontrolleri iki platformda da aynıdır.
+ if(process.platform==="win32"){assert.equal(r?.signal,null);assert.equal(r?.code,1);}else assert.equal(r?.signal,"SIGKILL");
+ assert.equal(s.hits.monthly,2,"kesintiden önce 2 sayılan istek gitti");
  const k1=JSON.parse(await fs.readFile(kd,"utf8"));assert.equal(k1.rezervasyonlar.length,1);assert.equal(k1.rezervasyonlar[0].calisma,"111");
  assert.equal(k1.rezervasyonlar[0].kota["PrayerTime/Monthly"],10);assert.equal(Object.keys(k1.rezervasyonlar[0].kota).filter(k=>k.includes("|")).length,5);
  assert.deepEqual(k1.sayac.gun,{},"gerçek sayaç yazılamadı (finally çalışmadı)");

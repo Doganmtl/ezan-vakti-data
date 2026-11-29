@@ -5,18 +5,20 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { isoTarih } from "../v1-dogrulama.mjs";
+import { tavanOku } from "./defter.mjs";
 
 const okuJson = async (f) => { try { return JSON.parse(await fs.readFile(f, "utf8")); } catch { return null; } };
 
-export async function ozet({ v1 = "docs/v1", defter = null, tablo = "eslesme/ilce-kimlikleri.json", tavan = 100 } = {}) {
+export async function ozet({ v1 = "docs/v1", defter = null, tablo = "eslesme/ilce-kimlikleri.json", tavan = tavanOku(process.env.GUNLUK_ISTEK_TAVANI ?? "yok") } = {}) {
   const meta = await okuJson(path.join(v1, "meta.json")) ?? {};
+  const durum = (meta.uc === "Monthly" ? meta.monthlyDogrulama?.durum : null) ?? meta.durum;
   const iller = await okuJson(path.join(v1, "iller.json")) ?? [];
   const t = await okuJson(tablo);
   const r = { sonYayin: meta.guncelleme ?? null, kaynakTuru: meta.kaynakTuru ?? null, uc: meta.uc ?? null, ilce: 0, dogrulanmisEsleme: 0, yillik: 0, monthlyDogrulanmis: 0, yillikOlmayan: 0, dosyasiz: 0,
-    enYakinBitis: null, enYakinBitisIlce: null, calisma: { basarili: meta.durum?.basarili ?? null, planliBekleyen: meta.durum?.planliBekleyen?.length ?? null,
-      basarisiz: ["yedek", "kisaKapsam", "tukenmis", "eksik"].reduce((a, k) => a + (meta.durum?.[k]?.length ?? 0), 0), kullanilamaz: meta.kullanilabilirlik?.turkiyeKullanilamaz ?? null,
+    enYakinBitis: null, enYakinBitisIlce: null, calisma: { basarili: durum?.basarili ?? null, planliBekleyen: durum?.planliBekleyen?.length ?? null,
+      basarisiz: ["yedek", "kisaKapsam", "tukenmis", "eksik"].reduce((a, k) => a + (durum?.[k]?.length ?? 0), 0), kullanilamaz: meta.kullanilabilirlik?.turkiyeKullanilamaz ?? null,
       kritikUyari: meta.kullanilabilirlik?.kritikUyari ?? null, dogrulandi: meta.sozlesme2?.dogrulandi?.length ?? 0, duzeltildi: meta.sozlesme2?.duzeltildi?.length ?? 0, yenidenCek: meta.sozlesme2?.yenidenCek ?? [] },
-    istek: { calisma: meta.resmiIstek?.calisma ?? null, bugun: null, tavan, kalan: null } };
+    istek: { calisma: meta.resmiIstek?.calisma ?? null, bugun: null, tavan: tavan === Infinity ? "yok" : tavan, kalan: tavan === Infinity ? "yok" : null } };
   if (t?.ilceler) r.dogrulanmisEsleme = Object.values(t.ilceler).filter((x) => x.resmi !== null).length;
   for (const il of iller) for (const x of (await okuJson(path.join(v1, "ilceler", `${il.id}.json`))) ?? []) {
     r.ilce++;
@@ -27,7 +29,7 @@ export async function ozet({ v1 = "docs/v1", defter = null, tablo = "eslesme/ilc
     else { r.yillikOlmayan++; try { son = d.gunler.map((g) => isoTarih(g.t)).sort().at(-1); } catch { son = null; } }
     if (son && (!r.enYakinBitis || son < r.enYakinBitis)) { r.enYakinBitis = son; r.enYakinBitisIlce = x.id; }
   }
-  if (defter) { const d = await okuJson(defter); if (d?.surum === 1) { r.istek.bugun = d.toplam; r.istek.gun = d.gun; r.istek.kalan = Math.max(0, tavan - d.toplam); } }
+  if (defter) { const d = await okuJson(defter); if (d?.surum === 1) { r.istek.bugun = d.toplam; r.istek.gun = d.gun; if (tavan !== Infinity) r.istek.kalan = Math.max(0, tavan - d.toplam); } }
   return r;
 }
 
@@ -55,7 +57,7 @@ export function markdown(r) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const [v1 = "docs/v1", defter = process.env.AWQAT_DEFTER ?? null] = process.argv.slice(2);
-  const r = await ozet({ v1, defter, tavan: Number(process.env.GUNLUK_ISTEK_TAVANI ?? 100) });
+  const r = await ozet({ v1, defter });
   console.log(markdown(r));
   console.log("OPERASYON_OZET " + JSON.stringify(r));
 }
