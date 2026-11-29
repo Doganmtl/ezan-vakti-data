@@ -745,5 +745,45 @@
    "PrayerTime/DateRange|9368": 1,
    "PrayerTime/DateRange|9369": 1
   }
- }
+ },
+ "rezervasyonlar": [
+  {
+   "calisma": "46260538783",
+   "gun": "2026-11-29",
+   "zaman": "2026-11-29T12:07:17.960Z",
+   "kota": {
+    "PrayerTime/Monthly": 60,
+    "PrayerTime/Monthly|9183": 2,
+    "PrayerTime/Monthly|9206": 2,
+    "PrayerTime/Monthly|9541": 2,
+    "PrayerTime/Monthly|33292": 2,
+    "PrayerTime/Monthly|9370": 2,
+    "PrayerTime/Monthly|9371": 2,
+    "PrayerTime/Monthly|9372": 2,
+    "PrayerTime/Monthly|9373": 2,
+    "PrayerTime/Monthly|9374": 2,
+    "PrayerTime/Monthly|9375": 2,
+    "PrayerTime/Monthly|9376": 2,
+    "PrayerTime/Monthly|9377": 2,
+    "PrayerTime/Monthly|9378": 2,
+    "PrayerTime/Monthly|9379": 2,
+    "PrayerTime/Monthly|9380": 2,
+    "PrayerTime/Monthly|9381": 2,
+    "PrayerTime/Monthly|9382": 2,
+    "PrayerTime/Monthly|9383": 2,
+    "PrayerTime/Monthly|9384": 2,
+    "PrayerTime/Monthly|9385": 2,
+    "PrayerTime/Monthly|9386": 2,
+    "PrayerTime/Monthly|9387": 2,
+    "PrayerTime/Monthly|9388": 2,
+    "PrayerTime/Monthly|9389": 2,
+    "PrayerTime/Monthly|9390": 2,
+    "PrayerTime/Monthly|9391": 2,
+    "PrayerTime/Monthly|9392": 2,
+    "PrayerTime/Monthly|9393": 2,
+    "PrayerTime/Monthly|9395": 2,
+    "PrayerTime/Monthly|9396": 2
+   }
+  }
+ ]
 }
