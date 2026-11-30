@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-11-29T18:03:02.779Z",
+ "guncelleme": "2026-11-30T08:00:35.628Z",
  "kaynak": {
   "gunluk": "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
   "hutbe": "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü (ayna: github.com/Strekeos/turkce-hutbe-api)"
@@ -365,6 +365,22 @@
    },
    "dua": {
     "m": "Bizleri, insanlığın barış ve huzuru için hayrın anahtarı şerrin kilidi olanlardan eyle Allah’ım.",
+    "k": ""
+   }
+  },
+  {
+   "t": "2026-11-30",
+   "g": 334,
+   "ayet": {
+    "m": "Kim âhiret kazancını isterse, onun kazancını artırırız. Kim de dünya kazancını isterse, ona da istediğinden veririz, fakat onun ahirette hiçbir payı yoktur.",
+    "k": "(Şûra, 42/20)"
+   },
+   "hadis": {
+    "m": "Lezzetleri yok eden ölümü çokça anın",
+    "k": "(Tirmizî, Zühd, 4)"
+   },
+   "dua": {
+    "m": "Bizleri, dünyanın neresinde olursa olsun açların, yoksulların, mahrumların, mağdurların, zulme uğramışların haklarına dikkat kesilenlerden, onların dertleriyle dertlenenlerden, acılarına ortak olanlardan eyle Allah’ım.",
     "k": ""
    }
   }
