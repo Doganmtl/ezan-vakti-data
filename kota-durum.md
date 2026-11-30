@@ -1,12 +1,12 @@
 # Diyanet kota durumu
 
-- Okuma: 2026-11-30T08:00:33.909Z (İstanbul günü 2026-11-30)
-- Kaynak: Günlük içerik #46377947572 (DailyContent)
+- Okuma: 2026-11-30T13:55:25.831Z (İstanbul günü 2026-11-30)
+- Kaynak: Vakitleri doğrula (resmi — Monthly) #46433135466 (Monthly)
 - API = Quota/My'nin okuma anındaki bildirimi · BELGE = resmî dokümantasyon · DEFTER = çalışma sonrası kendi sayımımız
 
 | Kaynak | Dönem | Hizmet | Parametre | Sınır | Kullanılan | Kalan | Aşım | Yenilenme | Not |
 |---|---|---|---|---|---|---|---|---|---|
-| API | daily | DailyContent/Get (DailyContent) | (grup toplamı) | 100 | 0 |  | 0 | {"bas":"2026-11-30T00:00:00","son":"2026-11-30T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
+| API | daily | DailyContent/Get (DailyContent) | (grup toplamı) | 100 | 1 |  | 0 | {"bas":"2026-11-30T00:00:00","son":"2026-11-30T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
 | API | daily | Place/City (Place/Cities) | (grup toplamı) | 100 | 0 |  | 0 | {"bas":"2026-11-30T00:00:00","son":"2026-11-30T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
 | API | daily | Place/CityDetail (Place/CityDetail) | (grup toplamı) | 100 | 0 |  | 0 | {"bas":"2026-11-30T00:00:00","son":"2026-11-30T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
 | API | daily | Place/Country (Place/Countries) | (grup toplamı) | 100 | 0 |  | 0 | {"bas":"2026-11-30T00:00:00","son":"2026-11-30T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
@@ -267,6 +267,7 @@
 | DEFTER | daily | PrayerTime/DateRange | 9534 |  | 1 |  |  |  |  |
 | DEFTER | daily | PrayerTime/DateRange | 9535 |  | 1 |  |  |  |  |
 | DEFTER | daily | PrayerTime/DateRange | 9536 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | (hizmet toplamı) |  | 30 |  |  |  |  |
 | DEFTER | monthly | DailyContent | (hizmet toplamı) |  | 2 |  |  |  |  |
 | DEFTER | monthly | DailyContent |  |  | 2 |  |  |  |  |
 | DEFTER | monthly | Place/Cities | (hizmet toplamı) |  | 85 |  |  |  |  |
@@ -274,7 +275,7 @@
 | DEFTER | monthly | Place/Countries |  |  | 1 |  |  |  |  |
 | DEFTER | monthly | Place/States | (hizmet toplamı) |  | 2 |  |  |  |  |
 | DEFTER | monthly | PrayerTime/DateRange | (hizmet toplamı) |  | 502 |  |  |  |  |
-| DEFTER | monthly | PrayerTime/Monthly | (hizmet toplamı) |  | 65 |  |  |  |  |
+| DEFTER | monthly | PrayerTime/Monthly | (hizmet toplamı) |  | 95 |  |  |  |  |
 | DEFTER | yearly | DailyContent | (hizmet toplamı) |  | 2 |  |  |  |  |
 | DEFTER | yearly | DailyContent |  |  | 2 |  |  |  |  |
 | DEFTER | yearly | Place/Cities | (hizmet toplamı) |  | 85 |  |  |  |  |
@@ -282,5 +283,5 @@
 | DEFTER | yearly | Place/Countries |  |  | 1 |  |  |  |  |
 | DEFTER | yearly | Place/States | (hizmet toplamı) |  | 2 |  |  |  |  |
 | DEFTER | yearly | PrayerTime/DateRange | (hizmet toplamı) |  | 502 |  |  |  |  |
-| DEFTER | yearly | PrayerTime/Monthly | (hizmet toplamı) |  | 65 |  |  |  |  |
-| DEFTER | | | +1436 parametre satırı daha | | | | | | özet kısaltıldı |
+| DEFTER | yearly | PrayerTime/Monthly | (hizmet toplamı) |  | 95 |  |  |  |  |
+| DEFTER | | | +1518 parametre satırı daha | | | | | | özet kısaltıldı |
