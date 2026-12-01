@@ -78,10 +78,10 @@ test("known exceptions come only from the reviewed config",async t=>{const s=awa
  await fs.writeFile(path.join(s.a,"config/bilinen-eksik.json"),JSON.stringify({surum:1,kaynaklar:{ayna:[{id:1002,sebep:"onaylı test"}],resmi:[]}}));git(s.a,"add",".");git(s.a,"commit","-m","approve exception");git(s.a,"push","origin","main");
  const base=git(s.remote,"rev-parse","main");await s.writeFresh([1001]);
  await s.write(s.a,"meta.json",s.meta([1001],{yedek:[1002],bilinenEksik:[1002]}));s.publish(s.a);assert.equal(git(s.remote,"rev-parse","main^"),base);
- const base2=git(s.remote,"rev-parse","main");const others=s.ALL.filter(id=>id!==1002);
- for(const id of others)await s.write(s.a,"vakitler/"+id+".json",{guncelleme:T(1),gunler:s.dayRows});
+ const base2=git(s.remote,"rev-parse","main");const others=s.ALL.filter(id=>id!==1002);const ts=T(1);
+ for(const id of others)await s.write(s.a,"vakitler/"+id+".json",{guncelleme:ts,gunler:s.dayRows});
  // resmi kaynakta 1002 istisna değildir: yenilenmediyse sınıflanmalı (yedek) ve bilinenEksik listesinde olmamalı.
- await s.write(s.a,"meta.json",{...s.meta(others,{yedek:[1002]}),guncelleme:T(1),kaynakTuru:"resmi"});
+ await s.write(s.a,"meta.json",{...s.meta(others,{yedek:[1002]}),guncelleme:ts,kaynakTuru:"resmi"});
  s.publish(s.a);assert.equal(git(s.remote,"rev-parse","main^"),base2);});
 test("district removal and unapproved addition rejected; approved addition publishes",async t=>{const s=await setup(t,true);const before=git(s.remote,"rev-parse","main");
  const fresh={guncelleme:s.RUN,gunler:s.dayRows};
