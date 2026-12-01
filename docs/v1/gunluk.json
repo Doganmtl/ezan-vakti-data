@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-11-30T16:06:32.042Z",
+ "guncelleme": "2026-12-01T10:34:22.427Z",
  "kaynak": {
   "gunluk": "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
   "hutbe": "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü (ayna: github.com/Strekeos/turkce-hutbe-api)"
@@ -381,6 +381,22 @@
    },
    "dua": {
     "m": "Bizleri, dünyanın neresinde olursa olsun açların, yoksulların, mahrumların, mağdurların, zulme uğramışların haklarına dikkat kesilenlerden, onların dertleriyle dertlenenlerden, acılarına ortak olanlardan eyle Allah’ım.",
+    "k": ""
+   }
+  },
+  {
+   "t": "2026-12-01",
+   "g": 335,
+   "ayet": {
+    "m": "Başınıza her ne musibet gelirse kendi yaptıklarınız yüzündendir. O, yine de çoğunu affeder.",
+    "k": "(Şûra, 42/30)"
+   },
+   "hadis": {
+    "m": "Muhakkak ki Allah nezaketle muamele eder, nezaket ve ağırbaşlılığı sever, şiddet ve kabalık karşılığında vermediğini nezaket ve ağırbaşlılık karşılığında verir.",
+    "k": "(Ebu Davud, “Edeb”, 10)"
+   },
+   "dua": {
+    "m": "Bizleri hakka, hakikate, adalete, ahlak ve fazilete çağıranlardan, hakkı anlatanlardan, hakikati duyuranlardan, adaleti yüceltenlerden, sevgiyi yayanlardan eyle Allah’ım.",
     "k": ""
    }
   }
