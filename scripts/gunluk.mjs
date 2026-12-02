@@ -186,38 +186,112 @@ export async function resmiGunlukIcerikGetir(tarih, env = process.env) {
   }
 }
 
-async function gununIcerigi(tarih) {
-  const j = await getJson(GUNLUK_URL);
-  const gunNo = Number(j?.dayOfYear) || null;
-  // Diyanet günü sunucu saatine göre değiştirir; yılın günü bizim tarihle tutmuyorsa kota harcamadan ve yanlış güne yazmadan çıkalım.
+const RESMI_TURKCE_ALANLARI = {
+  ayet: { metin: ["verse", "ayet"], kaynak: ["verseSource", "ayetSource"] },
+  hadis: { metin: ["hadith", "hadis"], kaynak: ["hadithSource", "hadisSource"] },
+  dua: { metin: ["pray", "prayer", "dua"], kaynak: ["praySource", "prayerSource", "duaSource"] },
+};
+
+function metinBicimle(ham, kod) {
+  let m = temiz(ham);
+  // Diyanet uzun metinleri 255 karakterde kesiyor (kendi sitesinde de öyle görünüyor): yarım kaldığını belli et.
+  if (m.length >= 250 && !/[.!?…"”'’)]$/.test(m)) {
+    m = m.replace(/["“]$/, "") + "…";
+    if (/^["“]/.test(m) && !/["”]/.test(m.slice(1))) m = m.slice(1); // kapanmayan tırnak
+  }
+  if (m.length < 10) throw new Error(`"${kod}" boş ya da eksik geldi`);
+  return m;
+}
+
+function ilkDoluMetin(nesne, alanlar) {
+  if (!nesne || typeof nesne !== "object") return "";
+  for (const a of alanlar) {
+    const t = temiz(nesne[a]);
+    if (t) return t;
+  }
+  return "";
+}
+
+/**
+ * Günün içeriği. Web proxy (diyanet.gov.tr) ve resmî DailyContent aynı çalışmada okunur (ek HTTP isteği yok).
+ * Yılın günü bizim tarihle birebir tutmalı (±1 toleransı yok) ve başka bir tarihte kayıtlı `g` yeniden kabul edilmez;
+ * proxy bayat/hatalıysa Türkçe metin ve `g` güncel resmî yanıttan üretilir. İkisi de geçersizse hata verilir.
+ */
+export async function gununIcerigi(tarih, eskiGunler = []) {
   const [y, a, d] = tarih.split("-").map(Number);
   const beklenen = Math.round((Date.UTC(y, a - 1, d) - Date.UTC(y, 0, 1)) / 86_400_000) + 1;
-  // (Artık yıl sayımı farkı için 1 günlük sapmaya izin verilir.)
-  if (gunNo && Math.abs(gunNo - beklenen) > 1) throw new Error(`Diyanet yılın ${gunNo}. gününü verdi, bugün ${beklenen}. gün; atlandı`);
+  const eskiGunNolar = new Set(
+    (Array.isArray(eskiGunler) ? eskiGunler : [])
+      .filter((x) => x?.t && x.t !== tarih && Number.isInteger(x?.g))
+      .map((x) => x.g)
+  );
+
+  let j = null;
+  let proxyHata = null;
+  try {
+    j = await getJson(GUNLUK_URL);
+  } catch (e) {
+    proxyHata = e;
+  }
+  const proxyGunNo = Number(j?.dayOfYear) || null;
+  let proxyGecerli = false;
+  if (j && !proxyHata) {
+    if (proxyGunNo !== null && proxyGunNo !== beklenen) {
+      proxyHata = new Error(`Diyanet yılın ${proxyGunNo}. gününü verdi, bugün ${beklenen}. gün; atlandı`);
+    } else if (proxyGunNo !== null && eskiGunNolar.has(proxyGunNo)) {
+      proxyHata = new Error(`Diyanet yılın ${proxyGunNo}. günü zaten önceki tarihte kayıtlı; atlandı`);
+    } else {
+      proxyGecerli = true;
+    }
+  }
 
   const resmiYanit = await resmiGunlukIcerikGetir(tarih);
+  const rVeri = resmiYanit?.data && typeof resmiYanit.data === "object" ? resmiYanit.data : resmiYanit;
+  const resmiGunNo = Number(rVeri?.dayOfYear) || null;
+  const resmiTrTam = Boolean(
+    ilkDoluMetin(rVeri, RESMI_TURKCE_ALANLARI.ayet.metin) &&
+    ilkDoluMetin(rVeri, RESMI_TURKCE_ALANLARI.hadis.metin) &&
+    ilkDoluMetin(rVeri, RESMI_TURKCE_ALANLARI.dua.metin)
+  );
+  let resmiHata = null;
+  let resmiTrGecerli = false;
+  if (rVeri) {
+    if (resmiGunNo !== null && resmiGunNo !== beklenen) {
+      resmiHata = new Error(`Resmî DailyContent yılın ${resmiGunNo}. gününü verdi, bugün ${beklenen}. gün; atlandı`);
+    } else if (resmiGunNo !== null && eskiGunNolar.has(resmiGunNo)) {
+      resmiHata = new Error(`Resmî DailyContent yılın ${resmiGunNo}. günü zaten önceki tarihte kayıtlı; atlandı`);
+    } else if (resmiTrTam && (resmiGunNo === beklenen || (!proxyGecerli && resmiGunNo === null))) {
+      resmiTrGecerli = true;
+    }
+  }
+
+  if (!resmiTrGecerli && !proxyGecerli) {
+    throw proxyHata ?? resmiHata ?? new Error("Günlük içerik alınamadı");
+  }
+
   const arYanit = await istegeBagliJson(GUNLUK_AR_URL);
-  const bul = (kod) => j?.items?.find((x) => x?.contentTypeCode === kod);
+  const resmiArUygun = resmiYanit && (resmiGunNo === null || resmiGunNo === beklenen) ? resmiYanit : null;
+  const bul = (kod) => (proxyGecerli ? j?.items?.find((x) => x?.contentTypeCode === kod) : null);
+
   const parca = async (kod) => {
     const x = bul(kod);
-    let m = temiz(x?.title);
-    // Diyanet uzun metinleri 255 karakterde kesiyor (kendi sitesinde de öyle görünüyor): yarım kaldığını belli et.
-    if (m.length >= 250 && !/[.!?…"”'’)]$/.test(m)) {
-      m = m.replace(/["“]$/, "") + "…";
-      if (/^["“]/.test(m) && !/["”]/.test(m.slice(1))) m = m.slice(1); // kapanmayan tırnak
-    }
-    if (m.length < 10) throw new Error(`"${kod}" boş ya da eksik geldi`);
-    const k = temiz(x?.source);
-    let ar = dogrulanmisArapcaCikar(x, kod, j, resmiYanit)
-      ?? (arYanit ? dogrulanmisArapcaCikar(x, kod, j, arYanit) : null);
+    const alan = RESMI_TURKCE_ALANLARI[kod];
+    const hamMetin = resmiTrGecerli ? ilkDoluMetin(rVeri, alan.metin) : x?.title;
+    const m = metinBicimle(hamMetin, kod);
+    const k = resmiTrGecerli
+      ? (ilkDoluMetin(rVeri, alan.kaynak) || temiz(x?.source))
+      : temiz(x?.source);
+    let ar = dogrulanmisArapcaCikar(x, kod, proxyGecerli ? j : null, resmiArUygun)
+      ?? (arYanit ? dogrulanmisArapcaCikar(x, kod, proxyGecerli ? j : null, arYanit) : null);
     if (!ar && kod === "ayet") {
       ar = await ayetArapcaGetir(k, { ua: UA });
     }
     return ar ? { m, k, ar } : { m, k };
   };
+
   return {
     t: tarih,
-    g: gunNo,
+    g: resmiTrGecerli ? (resmiGunNo ?? beklenen) : proxyGunNo,
     ayet: await parca("ayet"),
     hadis: await parca("hadis"),
     dua: await parca("dua"),
@@ -262,7 +336,7 @@ export async function main() {
   let hutbe = eski.hutbe ?? null;
   let hutbeler = Array.isArray(eski.hutbeler) ? eski.hutbeler : (hutbe ? [hutbe] : []);
   try {
-    gun = await gununIcerigi(tarih);
+    gun = await gununIcerigi(tarih, eski.gunler ?? []);
     console.log(`✓ ${tarih} günün ayeti/hadisi/duası alındı (yılın ${gun.g}. günü)`);
   } catch (e) {
     hatalar.push(`Günlük içerik: ${e.message}`);
