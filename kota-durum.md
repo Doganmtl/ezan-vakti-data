@@ -1,12 +1,12 @@
 # Diyanet kota durumu
 
-- Okuma: 2026-12-01T23:05:59.160Z (İstanbul günü 2026-12-02)
-- Kaynak: Günlük içerik #46766283680 (DailyContent)
+- Okuma: 2026-12-02T04:31:25.385Z (İstanbul günü 2026-12-02)
+- Kaynak: Vakitleri güncelle (resmi yıllık — DateRange) #46810326401 (DateRange)
 - API = Quota/My'nin okuma anındaki bildirimi · BELGE = resmî dokümantasyon · DEFTER = çalışma sonrası kendi sayımımız
 
 | Kaynak | Dönem | Hizmet | Parametre | Sınır | Kullanılan | Kalan | Aşım | Yenilenme | Not |
 |---|---|---|---|---|---|---|---|---|---|
-| API | daily | DailyContent/Get (DailyContent) | (grup toplamı) | 100 | 0 |  | 0 | {"bas":"2026-12-02T00:00:00","son":"2026-12-02T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
+| API | daily | DailyContent/Get (DailyContent) | (grup toplamı) | 100 | 1 |  | 0 | {"bas":"2026-12-02T00:00:00","son":"2026-12-02T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
 | API | daily | Place/City (Place/Cities) | (grup toplamı) | 100 | 0 |  | 0 | {"bas":"2026-12-02T00:00:00","son":"2026-12-02T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
 | API | daily | Place/CityDetail (Place/CityDetail) | (grup toplamı) | 100 | 0 |  | 0 | {"bas":"2026-12-02T00:00:00","son":"2026-12-02T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
 | API | daily | Place/Country (Place/Countries) | (grup toplamı) | 100 | 0 |  | 0 | {"bas":"2026-12-02T00:00:00","son":"2026-12-02T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
@@ -56,50 +56,51 @@
 | BELGE | monthly | PrayerTime/DateRange | her yer | 10 |  |  |  |  | R1: yer bazında aylık (Quota/My'de görünmüyor; kota defteriyle uygulanır) |
 | DEFTER | daily | DailyContent | (hizmet toplamı) |  | 1 |  |  |  |  |
 | DEFTER | daily | DailyContent |  |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | (hizmet toplamı) |  | 69 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9253 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9254 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9255 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9256 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9257 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9258 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9259 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9260 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9261 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9262 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9263 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9264 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9265 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9266 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9267 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9268 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9269 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9370 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9371 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9372 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9373 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9374 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9375 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9376 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9377 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9378 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9379 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9380 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9381 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9382 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9383 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9384 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9385 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9386 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9387 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9388 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9389 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9390 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9391 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/DateRange | 9392 |  | 1 |  |  |  |  |
 | DEFTER | daily | PrayerTime/Monthly | (hizmet toplamı) |  | 30 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 33292 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9183 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9206 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9253 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9254 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9255 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9256 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9257 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9258 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9259 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9260 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9261 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9262 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9263 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9264 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9265 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9266 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9267 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9268 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9269 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9370 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9371 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9372 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9373 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9374 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9375 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9376 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9377 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9378 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9541 |  | 1 |  |  |  |  |
 | DEFTER | monthly | DailyContent | (hizmet toplamı) |  | 2 |  |  |  |  |
 | DEFTER | monthly | DailyContent |  |  | 2 |  |  |  |  |
-| DEFTER | monthly | PrayerTime/DateRange | (hizmet toplamı) |  | 200 |  |  |  |  |
-| DEFTER | monthly | PrayerTime/DateRange | 16704 |  | 1 |  |  |  |  |
-| DEFTER | monthly | PrayerTime/DateRange | 16706 |  | 1 |  |  |  |  |
-| DEFTER | monthly | PrayerTime/DateRange | 16730 |  | 1 |  |  |  |  |
-| DEFTER | monthly | PrayerTime/DateRange | 16746 |  | 1 |  |  |  |  |
-| DEFTER | monthly | PrayerTime/DateRange | 17810 |  | 1 |  |  |  |  |
-| DEFTER | monthly | PrayerTime/DateRange | 17816 |  | 1 |  |  |  |  |
-| DEFTER | monthly | PrayerTime/DateRange | 17865 |  | 1 |  |  |  |  |
-| DEFTER | monthly | PrayerTime/DateRange | 17866 |  | 1 |  |  |  |  |
-| DEFTER | monthly | PrayerTime/DateRange | 17868 |  | 1 |  |  |  |  |
-| DEFTER | monthly | PrayerTime/DateRange | 17869 |  | 1 |  |  |  |  |
+| DEFTER | monthly | PrayerTime/DateRange | (hizmet toplamı) |  | 269 |  |  |  |  |
 | DEFTER | monthly | PrayerTime/Monthly | (hizmet toplamı) |  | 30 |  |  |  |  |
 | DEFTER | yearly | DailyContent | (hizmet toplamı) |  | 5 |  |  |  |  |
 | DEFTER | yearly | DailyContent |  |  | 5 |  |  |  |  |
@@ -107,6 +108,6 @@
 | DEFTER | yearly | Place/Countries | (hizmet toplamı) |  | 1 |  |  |  |  |
 | DEFTER | yearly | Place/Countries |  |  | 1 |  |  |  |  |
 | DEFTER | yearly | Place/States | (hizmet toplamı) |  | 2 |  |  |  |  |
-| DEFTER | yearly | PrayerTime/DateRange | (hizmet toplamı) |  | 802 |  |  |  |  |
+| DEFTER | yearly | PrayerTime/DateRange | (hizmet toplamı) |  | 871 |  |  |  |  |
 | DEFTER | yearly | PrayerTime/Monthly | (hizmet toplamı) |  | 125 |  |  |  |  |
-| DEFTER | | | +1184 parametre satırı daha | | | | | | özet kısaltıldı |
+| DEFTER | | | +1391 parametre satırı daha | | | | | | özet kısaltıldı |
