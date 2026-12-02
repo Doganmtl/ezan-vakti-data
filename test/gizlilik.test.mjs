@@ -14,10 +14,9 @@ function validatePage(page, ids, version) {
   assert.match(page, /<html lang="tr">/);
   assert.match(page, /<meta charset="utf-8">/);
   assert.ok(page.includes(`Sürüm ${version}`));
-  assert.match(page, /Yürürlük tarihi: Henüz belirlenmedi/);
-  assert.match(page, /henüz yürürlüğe alınmamıştır/);
-  assert.match(page, /name="robots" content="noindex, nofollow"/);
-  assert.doesNotMatch(page, /<span id="yururluk">\d/);
+  assert.match(page, /Yürürlük tarihi: <span id="yururluk">2 Aralık 2026<\/span>/);
+  assert.doesNotMatch(page, /henüz yürürlüğe alınmamıştır|İnceleme taslağıdır|Henüz belirlenmedi/);
+  assert.doesNotMatch(page, /name="robots" content="noindex, nofollow"/);
   assert.deepEqual([...page.matchAll(/<h2 id="([^"]+)"/g)].map(m => m[1]), ids);
   const allIds = [...page.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   assert.equal(allIds.length, new Set(allIds).size);
@@ -45,8 +44,8 @@ function validateLicenses(page) {
   assert.deepEqual(blocks.map(sha), licenseHashes);
 }
 
-test("gizlilik 2.1.0 taslağı: önceki 30 bölüm, üç yeni bölüm, özet ve sıkı metadata", () => validatePage(privacy, privacyIds, "2.1.0"));
-test("koşullar 1.0.0 taslağı: 20 bölüm ve beş tam lisans eki", () => { validatePage(terms, termsIds, "1.0.0"); validateLicenses(terms); });
+test("gizlilik 2.1.0: önceki 30 bölüm, üç yeni bölüm, özet ve sıkı metadata", () => validatePage(privacy, privacyIds, "2.1.0"));
+test("koşullar 1.0.0: 20 bölüm ve beş tam lisans eki", () => { validatePage(terms, termsIds, "1.0.0"); validateLicenses(terms); });
 test("v1 ve v2 arşivleri içerik hash'leriyle korunur", () => { validateArchives(v1, v2); assert.match(privacy, /href="gizlilik-v1\.html"/); assert.match(privacy, /href="gizlilik-v2\.html"/); });
 test("iki belge arasındaki yerel çapraz bağlantılar ve bölüm hedefleri çözülür", () => {
   const pages = new Map([["gizlilik.html", privacy], ["kullanim-kosullari.html", terms], ["gizlilik-v1.html", v1], ["gizlilik-v2.html", v2]]);
@@ -61,8 +60,8 @@ test("veri eşleştirmesi, rıza ayrımı ve yedek/silme sınırları korunur", 
   for (const label of ["Amaç:", "Toplama/işleme yöntemi:", "Hukuki şart:", "Alıcı kategorileri:"]) assert.equal(match.split(label).length - 1, 11, label);
   for (const s of ["KVKK m.6/3", "GDPR m.9/2", "işletim sistemi", "otomatik olarak silmez", "12 ay", "30 gün", "üç ayda bir"]) assert.ok(privacy.includes(s), s);
 });
-test("negatif: kayıp bölüm, bozuk anchor, takip kodu ve erken yürürlük reddedilir", () => {
-  for (const bad of [privacy.replace('id="silme"', 'id="silme-eksik"'), privacy.replace('href="#konum"', 'href="#yok"'), privacy+'<script>tracking()</script>', privacy.replaceAll('Yürürlük tarihi: Henüz belirlenmedi', 'Yürürlük tarihi: 2 Aralık 2026')]) assert.throws(() => validatePage(bad, privacyIds, "2.1.0"));
+test("negatif: kayıp bölüm, bozuk anchor, takip kodu ve eksik yürürlük reddedilir", () => {
+  for (const bad of [privacy.replace('id="silme"', 'id="silme-eksik"'), privacy.replace('href="#konum"', 'href="#yok"'), privacy+'<script>tracking()</script>', privacy.replace('<span id="yururluk">2 Aralık 2026</span>', 'Henüz belirlenmedi')]) assert.throws(() => validatePage(bad, privacyIds, "2.1.0"));
 });
 test("negatif: lisans metninden tek kelime veya arşivden tek karakter kaybı yakalanır", () => {
   assert.throws(() => validateLicenses(terms.replace("TERMS AND CONDITIONS", "TERMS CONDITIONS")));
