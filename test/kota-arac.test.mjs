@@ -54,6 +54,7 @@ test("real schema → decision: Monthly mapped and per-parameter usage read; Dat
   assert.equal(parametreIzni({ durum: d, hizmet: ML, parametre: "9541", kotaDefteri: kd, kural: SOZ.kota }).izin, true);
   const dr = hizmetDurumu(V.adim2_includeUnused, { hizmet: DR, kotaDefteri: kd, kural: SOZ.kota, bugun: "2026-11-28" });
   assert.equal(dr.izin, true); assert.equal(dr.donemler.daily.sinir, 10, "D24: API 100 gösterse de planlama 10"); assert.equal(dr.donemler.daily.kullanim, 0); // Monthly kullanımı DateRange'i etkilemez
+  assert.equal(dr.sebep, "PrayerTime/DateRange: parametre başına sınır daily 10, monthly 10 (defter)"); // R1 aylık yer sınırı özette görünür (uygulama parametreIzni'nde)
   const y = hizmetDurumu(V.adim6_includeUnused_Monthly9206_sonrasi, { hizmet: ML, kotaDefteri: { sayac: { gun: {}, ay: {}, yil: {} } }, kural: SOZ.kota, bugun: "2026-11-28" });
   assert.equal(y.yabanci, true); assert.match(y.sebep, /PrayerTime\/Monthly: Quota\/My bugün 2/);
   assert.equal(hizmetDurumu(V.adim6_includeUnused_Monthly9206_sonrasi, { hizmet: DR, kotaDefteri: { sayac: { gun: {}, ay: {}, yil: {} } }, kural: SOZ.kota, bugun: "2026-11-28" }).izin, true, "başka hizmetin yabancı kullanımı bu hizmeti durdurmaz");
@@ -65,7 +66,7 @@ test("real schema → decision: Monthly mapped and per-parameter usage read; Dat
   assert.equal(parametreIzni({ durum: da, hizmet: ML, parametre: "1", kotaDefteri: kd, kural: SOZ.kota }).izin, true);
   // Hizmet toplamı tedbiri kapatılırsa (parametre başına yorum) kalan hizmet toplamıyla sınırlanmaz.
   const ac = hizmetDurumu(V.adim6_includeUnused_Monthly9206_sonrasi, { hizmet: ML, kotaDefteri: kd, kural: { ...SOZ.kota, hizmetToplamSiniri: false }, bugun: "2026-12-20" });
-  assert.equal(ac.hizmetToplami, false); assert.equal(ac.kalan, Infinity);
+  assert.equal(ac.hizmetToplami, false); assert.equal(ac.kalan, Infinity); assert.equal(ac.sebep, "PrayerTime/Monthly: parametre başına sınır daily 10");
   const kd9 = { sayac: { gun: { [ML]: 50, [`${ML}|1`]: 7 }, ay: {}, yil: {} } };
   assert.equal(parametreIzni({ durum: { ...ac, donemler: { daily: { sinir: 10, pay: 1, kullanim: 50, kalan: -41 } } }, hizmet: ML, parametre: "2", kotaDefteri: kd9, kural: SOZ.kota }).izin, true);
   assert.equal(parametreIzni({ durum: { ...ac, donemler: { daily: { sinir: 10, pay: 1, kullanim: 50, kalan: -41 } } }, hizmet: ML, parametre: "1", kotaDefteri: kd9, kural: SOZ.kota }).izin, true);
@@ -181,7 +182,7 @@ test("D24: lower server limit wins (5 < 10) for every parameter; DateRange month
   const k = { date: "d", daily: [grup({ resultName: "PrayerTimeDateRange", benefit: 5, totalUsed: 0 })], weekly: [], monthly: [], yearly: [] };
   const kd = { sayac: { gun: { [`${DR}|1`]: 3 }, ay: { [`${DR}|2`]: 8 }, yil: {} } };
   const d = hizmetDurumu(k, { hizmet: DR, kotaDefteri: kd, kural: D24, bugun: "2026-11-28" });
-  assert.equal(d.donemler.daily.sinir, 5);
+  assert.equal(d.donemler.daily.sinir, 5); assert.equal(d.sebep, "PrayerTime/DateRange: parametre başına sınır daily 5, monthly 10 (defter)");
   assert.equal(parametreIzni({ durum: d, hizmet: DR, parametre: "1", kotaDefteri: kd, kural: D24 }).izin, false); // 3 + 2 > 5 − 1
   assert.match(parametreIzni({ durum: d, hizmet: DR, parametre: "2", kotaDefteri: kd, kural: D24 }).sebep, /bu ay: 8\/10/);
   assert.equal(parametreIzni({ durum: d, hizmet: DR, parametre: "3", kotaDefteri: kd, kural: D24 }).izin, true);

@@ -383,3 +383,131 @@ test("gunluk.mjs official DailyContent loopback: Arabic fields, Turkish-only, se
   assert.equal(r4.gunluk.gunler[0].ayet.m, "Gökleri, yeri ve bu ikisi içinde yaydığı canlıları yaratması...");
   assert.equal("ar" in r4.gunluk.gunler[0].ayet, false);
 });
+
+test("gunluk.mjs strict dayOfYear: stale web proxy (335) falls back to fresh official DailyContent (336); both stale keeps the old record", async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "gunluk-336-test-"));
+  const hits = [];
+  const eskiKayit = {
+    t: "2026-12-01",
+    g: 335,
+    ayet: { m: "Başınıza her ne musibet gelirse kendi yaptıklarınız yüzündendir. O, yine de çoğunu affeder.", k: "(Şûra, 42/30)" },
+    hadis: { m: "Muhakkak ki Allah nezaketle muamele eder, nezaket ve ağırbaşlılığı sever.", k: "(Ebu Davud, “Edeb”, 10)" },
+    dua: { m: "Bizleri hakka, hakikate, adalete çağıranlardan eyle Allah’ım.", k: "" },
+  };
+  const bayatProxy = {
+    dayOfYear: 335,
+    items: [
+      { contentTypeCode: "ayet", title: eskiKayit.ayet.m, source: eskiKayit.ayet.k },
+      { contentTypeCode: "hadis", title: eskiKayit.hadis.m, source: eskiKayit.hadis.k },
+      { contentTypeCode: "dua", title: eskiKayit.dua.m, source: "" },
+    ],
+  };
+  const resmi336 = {
+    id: 0,
+    dayOfYear: 336,
+    verse: "\"Ailene namazı emret ve kendin de ona devam et. Senden rızık istemiyoruz.\"",
+    verseSource: "(Tâ-Hâ, 20/132)",
+    hadith: "“Mü’min ülfet eden (insanlarla iyi geçinen) kişidir. İnsanlarla ülfet etmeyen kimsede hayır yoktur.”",
+    hadithSource: "(Ahmed b. Hanbel, II, 4, 5, 335)",
+    pray: "\"Kirlerimizden arındır, günahlarımızdan temizle bizi Allah’ım.\"",
+    praySource: null,
+  };
+  let proxyModu = "bayat"; // bayat | 503
+  let resmiPayload = resmi336;
+
+  const server = http.createServer((req, res) => {
+    const u = new URL(req.url, "http://127.0.0.1");
+    res.setHeader("Content-Type", "application/json");
+    if (u.pathname === "/daily") {
+      if (proxyModu === "503") { res.writeHead(503); return res.end("{}"); }
+      return res.end(JSON.stringify(bayatProxy));
+    }
+    if (u.pathname === "/hutbe") {
+      return res.end(JSON.stringify([{ language: "tr", date: "2026-11-27", title: "Örnek Hutbe" }]));
+    }
+    hits.push(req.url);
+    const ok = (data) => res.end(JSON.stringify({ success: true, data }));
+    if (req.url === "/Auth/Login") return ok({ accessToken: "AT-gizli-token-123", refreshToken: "RT-gizli-token-456" });
+    if (req.url === "/api/Quota/My?includeUnused=true") {
+      return ok({
+        date: "2026-12-02T03:07:00+03:00",
+        role: "Developer",
+        daily: [{ controllerName: "DailyContent", resultName: "Get", period: "Daily", benefit: 100, totalUsed: 0, totalExceeded: 0, lines: [] }],
+        weekly: [], monthly: [], yearly: [],
+      });
+    }
+    if (req.url === "/api/DailyContent") return ok(resmiPayload);
+    res.writeHead(404);
+    res.end();
+  });
+  await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
+  t.after(async () => {
+    server.closeAllConnections();
+    await new Promise((ok) => server.close(ok));
+    await fs.rm(dir, { recursive: true, force: true });
+  });
+
+  const base = "http://127.0.0.1:" + server.address().port;
+  const calistir = async (alt) => {
+    const outDir = path.join(dir, alt);
+    await fs.mkdir(outDir, { recursive: true });
+    await fs.writeFile(path.join(outDir, "gunluk.json"), JSON.stringify({ guncelleme: "2026-12-01T10:00:00.000Z", gunler: [eskiKayit] }));
+    const env = {
+      ...process.env,
+      OUT_DIR: outDir,
+      TODAY: "2026-12-02",
+      GUNLUK_URL: base + "/daily",
+      HUTBE_URL: base + "/hutbe",
+      AWQAT_BASE_URL: base,
+      AWQAT_EMAIL: "gizli@ornek.invalid",
+      AWQAT_PASSWORD: "pw-gizli-sifre",
+      RESMI_TOPLAM_ISTEK_SINIRI: "3",
+      GUNLUK_ISTEK_TAVANI: "yok",
+      AWQAT_DEFTER: path.join(outDir, "defter", "awqat.json"),
+      AWQAT_KOTA_DEFTERI: path.join(outDir, "defter", "awqat-kota.json"),
+      RETRY_BASE_MS: "1",
+      REQUEST_TIMEOUT_MS: "2000",
+    };
+    delete env.KURAN_BASE_URL;
+    delete env.GUNLUK_AR_URL;
+    const sonuc = await exec(process.execPath, ["scripts/gunluk.mjs"], { env }).then((r) => ({ kod: 0, ...r }), (e) => ({ kod: e.code, stdout: e.stdout ?? "", stderr: e.stderr ?? "" }));
+    const gunluk = JSON.parse(await fs.readFile(path.join(outDir, "gunluk.json"), "utf8"));
+    return { ...sonuc, gunluk };
+  };
+
+  // 1) Bayat web proxy (335) + güncel resmî yanıt (336): g 336 ve yeni Türkçe metinler; yalnız 3 HTTP isteği.
+  hits.length = 0;
+  const r1 = await calistir("proxy-bayat");
+  assert.equal(r1.kod, 0, r1.stderr);
+  assert.deepEqual(hits, ["/Auth/Login", "/api/Quota/My?includeUnused=true", "/api/DailyContent"]);
+  assert.equal(r1.gunluk.gunler.length, 2);
+  assert.deepEqual(r1.gunluk.gunler[0], eskiKayit);
+  const bugun1 = r1.gunluk.gunler[1];
+  assert.equal(bugun1.t, "2026-12-02");
+  assert.equal(bugun1.g, 336);
+  assert.equal(bugun1.ayet.k, "(Tâ-Hâ, 20/132)");
+  assert.match(bugun1.ayet.m, /Ailene namazı emret/);
+  assert.equal(bugun1.hadis.k, "(Ahmed b. Hanbel, II, 4, 5, 335)");
+  assert.match(bugun1.hadis.m, /Mü’min ülfet eden/);
+  assert.match(bugun1.dua.m, /Kirlerimizden arındır/);
+  assert.equal(bugun1.dua.k, "");
+  assert.notEqual(bugun1.ayet.m, eskiKayit.ayet.m);
+
+  // 2) Web proxy tamamen hata verirse (HTTP 503) güncel resmî yanıt yine g 336 yazar.
+  hits.length = 0;
+  proxyModu = "503";
+  const r2 = await calistir("proxy-503");
+  assert.equal(r2.kod, 0, r2.stderr);
+  assert.equal(r2.gunluk.gunler.at(-1).g, 336);
+  assert.equal(r2.gunluk.gunler.at(-1).ayet.k, "(Tâ-Hâ, 20/132)");
+  assert.equal(hits.length, 3);
+
+  // 3) İkisi de bayat (335): hata ile çıkar, 2026-12-02 yazılmaz, mevcut kayıt korunur.
+  hits.length = 0;
+  proxyModu = "bayat";
+  resmiPayload = { ...resmi336, dayOfYear: 335 };
+  const r3 = await calistir("ikisi-bayat");
+  assert.notEqual(r3.kod, 0);
+  assert.match(r3.stderr, /335\. gününü verdi, bugün 336\. gün/);
+  assert.deepEqual(r3.gunluk.gunler, [eskiKayit]);
+});

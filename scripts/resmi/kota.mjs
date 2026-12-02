@@ -184,8 +184,10 @@ export function hizmetDurumu(kota, { hizmet, kotaDefteri, kural, bugun }) {
   const dar = Object.entries(donemler).sort((a, b) => a[1].kalan - b[1].kalan)[0];
   // Hizmet toplamı kapalıysa (parametre başına; D24) çalışma kalanını Diyanet bağlamaz: her yeni parametre kendi sınırına sahip.
   const kalan = hizmetToplami ? (dar ? Math.max(0, dar[1].kalan) : 0) : (donemler.daily ? Infinity : 0);
+  // R1 (DateRange yer bazında aylık) Quota/My'de görünmez; kota defterimizle uygulanır (parametreIzni). Özet yalnız bunu da gösterir.
+  const ekAylik = hizmet === DATERANGE && !donemler.monthly && Number.isFinite(kural?.dateRangeYerAylik) ? `, monthly ${kural.dateRangeYerAylik} (defter)` : "";
   return { izin: true, donemler, parametreler: donemParametreleri.daily ?? {}, donemParametreleri, engelli: [...engelli], kalan, hizmetToplami,
-    sebep: `${hizmet}: ${hizmetToplami ? `en dar dönem ${dar[0]} (sınır ${dar[1].sinir}, kullanım ${dar[1].kullanim}, kalan ${dar[1].kalan}; hizmet toplamı geçici tedbir)` : `parametre başına sınır ${Object.entries(donemler).map(([d, v]) => `${d} ${v.sinir}`).join(", ")}`}${engelli.size ? `; aşımdaki parametreler: ${[...engelli].join(", ")}` : ""}` };
+    sebep: `${hizmet}: ${hizmetToplami ? `en dar dönem ${dar[0]} (sınır ${dar[1].sinir}, kullanım ${dar[1].kullanim}, kalan ${dar[1].kalan}; hizmet toplamı geçici tedbir)` : `parametre başına sınır ${Object.entries(donemler).map(([d, v]) => `${d} ${v.sinir}`).join(", ")}`}${ekAylik}${engelli.size ? `; aşımdaki parametreler: ${[...engelli].join(", ")}` : ""}` };
 }
 
 /**
