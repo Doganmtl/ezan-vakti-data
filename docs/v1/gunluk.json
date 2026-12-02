@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-02T09:14:21.632Z",
+ "guncelleme": "2026-12-02T21:25:53.786Z",
  "kaynak": {
   "gunluk": "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
   "hutbe": "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü (ayna: github.com/Strekeos/turkce-hutbe-api)"
@@ -413,6 +413,22 @@
    },
    "dua": {
     "m": "\"Kirlerimizden arındır, günahlarımızdan temizle bizi Allah’ım.\"",
+    "k": ""
+   }
+  },
+  {
+   "t": "2026-12-03",
+   "g": 337,
+   "ayet": {
+    "m": "\"Ey iman edenler! Kendinizi ve ailenizi, yakıtı insanlar ve taşlar olan ateşten koruyun…\"",
+    "k": "(Tahrim, 66/6)"
+   },
+   "hadis": {
+    "m": "“Müminin işi tuhaftır, her işi hayırdır. Bu, yalnız mümine özgü bir şeydir. Sevindirici bir işle karşılaşsa şükreder, o iş kendisi hakkında hayırlı olur. Üzücü bir işle karşılaşsa sabreder, kendisi için hayırlı olur.”",
+    "k": "(Müslim, “Zühd”, 64)"
+   },
+   "dua": {
+    "m": "\"Kur’an’ı; kalplerimizin gıdası, ruhlarımızın şifası, kabirlerimizin ziyası, maddî ve manevî dertlerimizin devası eyle Allah’ım.",
     "k": ""
    }
   }
