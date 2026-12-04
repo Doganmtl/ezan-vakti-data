@@ -5,6 +5,9 @@ on:
     # Her gün 03:07 ve 07:37 (Türkiye saati). İkinci çalışma, ilki başarısız olursa diye.
     - cron: "7 0 * * *"
     - cron: "37 4 * * *"
+    # Yalnız Cuma 13:15 (Türkiye saati): hutbe kaynağı öğlen güncellendikten hemen sonra. Günün kaydı zaten
+    # geçerliyse gunluk.mjs DailyContent'i çağırmaz (0 Diyanet API kotası), yalnız hutbeyi yeniler.
+    - cron: "15 10 * * 5"
   workflow_dispatch: {}
 
 permissions:

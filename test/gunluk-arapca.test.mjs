@@ -176,7 +176,7 @@ test("gunluk.mjs loopback: fills verified Ayet/Hadis/Dua Arabic and fails safe w
   assert.equal(okJson.gunler[0].hadis.ar, "لَيْسَ مِنَّا مَنْ لَمْ يَرْحَمْ صَغِيرَنَا");
   assert.equal(okJson.gunler[0].dua.ar, "اللَّهُمَّ إِنِّى أَسْأَلُكَ عِلْمًا نَافِعًا");
 
-  // 2) Kuran ve AR uçları hata verirse fail-safe: Türkçe metin korunur, `ar` alanı yazılmaz
+  // 2) Kuran ve AR uçları hata verirse fail-safe: Türkçe metin korunur, `ar` alanı yazılmaz (aynı günün kaydı geçerli olduğundan zorla yeniden çekilir)
   kuranHata = true;
   arHata = true;
   await exec(process.execPath, ["scripts/gunluk.mjs"], {
@@ -190,6 +190,7 @@ test("gunluk.mjs loopback: fills verified Ayet/Hadis/Dua Arabic and fails safe w
       HUTBE_URL: base + "/hutbe",
       RETRY_BASE_MS: "1",
       REQUEST_TIMEOUT_MS: "1000",
+      GUNLUK_ZORLA: "1", // aynı gün yeniden çekim (0 kota koruması varsayılan olarak atlar)
     },
   });
   const failSafeJson = JSON.parse(await fs.readFile(path.join(dir, "gunluk.json"), "utf8"));
