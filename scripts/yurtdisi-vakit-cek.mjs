@@ -11,7 +11,10 @@
 //   aday sayısı 0      : kota kapısından (Quota/My) ÖNCE erken çıkış; giriş, Quota/My ve DateRange isteği yok.
 //   kota kapısı dolu   : (Quota/My aşımı, parametre/ay sınırı, 429, çalışma istek tavanı) güvenli duruş; o ana kadar doğrulanmış
 //                        dosyalar ve vakit-meta.json atomik yazılır, defterler her durumda kaydedilir.
-//   doğrulama hatası   : (ofset yok/bozuk, vakit sırası, eksik gün) o hedefin dosyası yazılmaz (fail-closed), hata sayılır.
+//   doğrulama hatası   : (ISO alanı yok/bozuk, vakit sırası, eksik gün, güneş öğlesi sapması, tz ile uyumsuz taban ofset,
+//                        gece yarısı taşması) o hedefin dosyası yazılmaz (fail-closed), hata sayılır.
+//   hedef kapsamı      : yalnız resmi/meta.json çapalarında lat/lon/IANA tz'si olan vakitIlceId (Faz 1C.2).
+//   eski tz veritabanı : (process.versions.tz < 2026c) kota kapısından önce durur; istek yok, çıkış 1.
 // Çıkış kodu: 0 = tamam ya da kota nedeniyle güvenli duruş; 2 = en az bir yanıt reddedildi (geçerliler yine yazıldı);
 //             1 = kimlik/ağ/yetki ya da ön koşul hatası.
 import fs from "node:fs/promises";
@@ -19,6 +22,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { yazToplu } from "./atomik-yaz.mjs";
 import * as M from "./resmi/yurtdisi-vakit-motor.mjs";
+import { tzVerisiDogrula } from "./resmi/yurtdisi-ofset.mjs";
 
 export const VARSAYILAN_LIMIT = 50;
 export const AZAMI_LIMIT = 500;
@@ -129,7 +133,7 @@ export async function vakitCekCalistir({ secenekler, sozlesme, bugun = bugunIsta
   const adaylar = M.adaylariSec(hedefler, durumlar);
   const sayim = { yok: 0, eski: 0, gecersiz: 0, taze: 0 };
   for (const d of durumlar.values()) sayim[d.durum]++;
-  const rapor = { toplamHedef: hedefler.length, katalogHedef: tumHedefler.length, aday: adaylar.length, durumlar: sayim, http: 0,
+  const rapor = { toplamHedef: hedefler.length, katalogHedef: tumHedefler.length, kapsamDisi: tumHedefler.kapsamDisi ?? 0, aday: adaylar.length, durumlar: sayim, http: 0,
     ilk10: adaylar.slice(0, 10).map((h) => ({ vakitIlceId: h.vakitIlceId, ad: h.ad, iso2: h.iso2, countryId: h.countryId, aktif: h.aktif, yerlesim: h.yerlesim })) };
 
   if (kuruCalis) {
@@ -138,6 +142,8 @@ export async function vakitCekCalistir({ secenekler, sozlesme, bugun = bugunIsta
   }
   // 0 aday: kota kapısından ÖNCE erken çıkış (0 giriş / 0 Quota/My / 0 DateRange). Dosyaya dokunulmaz.
   if (adaylar.length === 0) { rapor.erkenCikis = true; return rapor; }
+  // Eski tz veritabanı (IANA ofsetleri yanlış) → kota kapısından ÖNCE dur; istek yok, dosyaya dokunulmaz.
+  tzVerisiDogrula();
 
   const kapi = await kapiKur();
   const yeni = new Map(), reddedilen = [], kotaAtlanan = [];
@@ -166,12 +172,12 @@ export async function vakitCekCalistir({ secenekler, sozlesme, bugun = bugunIsta
         continue;
       }
       try {
-        const gunler = M.aralikAyristir(ham, sozlesme, { ilk: g.ilk, son: g.son, resmiId: id });
+        const gunler = M.aralikAyristir(ham, sozlesme, { ilk: g.ilk, son: g.son, resmiId: id, konum: { lat: h.lat, lon: h.lon, tz: h.tz } });
         const eski = durumlar.get(id)?.dosya ?? null;
         const alindi = simdi();
         const { dosya, tur } = M.yayinDosyasiUret({ resmiId: id, gunler, alindi, calisma, eski, bugun });
         yeni.set(id, dosya);
-        durumlar.set(id, M.dosyaDurumu(dosya, { bugun, simdi: alindi }));
+        durumlar.set(id, M.dosyaDurumu(dosya, { bugun, simdi: alindi, tz: h.tz }));
         log(`  ✓ ${id} ${h.iso2 ?? h.countryId} ${h.ad}: ${tur} (${dosya.gecerlilik.ilk}..${dosya.gecerlilik.son})`);
       } catch (e) {
         reddedilen.push({ vakitIlceId: id, sebep: `doğrulama: ${e.message}` });
@@ -218,6 +224,7 @@ async function ana() {
     kapiKur: () => resmiKapiKur({ env, sozlesme, bugun }) });
   if (rapor.kuruCalis) {
     console.log(`KURU_CALIS toplam hedef ${rapor.toplamHedef}, aday ${rapor.aday}, bu çalışmada seçilecek ${rapor.secilecek} (limit ${secenekler.limit}); HTTP isteği: ${rapor.http}`);
+    console.log(`Kapsam dışı (lat/lon/tz çapası yok, çekilmez): ${rapor.kapsamDisi}`);
     console.log("Öncelikli ilk 10:");
     for (const [i, h] of rapor.ilk10.entries()) console.log(`  ${i + 1}. ${h.vakitIlceId} ${h.iso2 ?? h.countryId} ${h.ad}${h.aktif ? ` (çapa, ${h.yerlesim} yerleşim)` : ""}`);
   } else if (rapor.erkenCikis) {

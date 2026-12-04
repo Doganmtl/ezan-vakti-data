@@ -31,19 +31,21 @@ if(kind==="daily"){
  for(const g of d.gunler)for(const tur of ["ayet","hadis","dua"]){if(g[tur]===undefined)continue;const h=tirnakHatasi(g[tur]?.m);if(h)throw Error("daily quote rule: "+g.t+" "+tur+": "+h);}
 }else if(kind==="yurtdisi-vakit"){
  // Faz 1C: yalnız ofsetli sözleşme 2 yıllık dosyalar ve vakit-meta.json. Hedef kümesi gözden geçirilmiş commit'teki (HEAD) katalogdan.
- const {vakitMetaDogrula}=await import("./resmi/yurtdisi-vakit-motor.mjs");
+ // Faz 1C.2: hedef = katalog ∩ resmi/meta.json çapaları (lat/lon/IANA tz); her günün o'su o tz'nin ofsetine eşit olmalı.
+ const {vakitMetaDogrula,capaKonumlari,dosyaOfsetDogrula}=await import("./resmi/yurtdisi-vakit-motor.mjs");
  if(!files.includes("docs/v1/yurtdisi/vakit-meta.json"))throw Error("vakit-meta.json must be staged with yurtdisi prayer files");
  const m=vakitMetaDogrula(json("yurtdisi/vakit-meta.json"));stamp(m.guncelleme);
  if(git("ls-tree","HEAD","--","docs/v1/yurtdisi/vakit-meta.json").trim())notOlder(m.guncelleme,json("yurtdisi/vakit-meta.json",true).guncelleme);
- const hedef=new Set();
+ const konum=capaKonumlari(json("yurtdisi/resmi/meta.json",true)),hedef=new Map();
  for(const u of json("yurtdisi/ulkeler.json",true)){let e=[];try{e=json("yurtdisi/eyaletler/"+u.id+".json",true);}catch{continue;}
-  for(const x of e){let c=[];try{c=json("yurtdisi/sehirler/"+x.id+".json",true);}catch{continue;}for(const s of c)hedef.add(s.vakitIlceId);}}
+  for(const x of e){let c=[];try{c=json("yurtdisi/sehirler/"+x.id+".json",true);}catch{continue;}for(const s of c)if(konum.has(s.vakitIlceId))hedef.set(s.vakitIlceId,konum.get(s.vakitIlceId).tz);}}
  if(m.toplamHedef!==hedef.size)throw Error("vakit-meta toplamHedef differs from reviewed catalog");
  for(const p of files){const mm=p.match(/^docs\/v1\/yurtdisi\/vakitler\/([0-9]+)\.json$/);if(!mm)continue;const id=Number(mm[1]);
   if(!hedef.has(id))throw Error("yurtdisi prayer file outside catalog: "+id);
   const cur=json(p.slice(8)),head=git("ls-tree","HEAD","--",p).trim()?json(p.slice(8),true):null;
   sozlesme2Dogrula(cur,{simdi:new Date(Date.now()).toISOString(),ofsetZorunlu:true});
   if(cur.kaynak.tur!=="resmi-yillik"||cur.kaynak.resmiId!==id)throw Error("yurtdisi prayer source/id mismatch: "+id);
+  try{dosyaOfsetDogrula(cur,hedef.get(id));}catch(e){throw Error("yurtdisi prayer offset != IANA tz offset: "+id+" ("+e.message+")");}
   const tur=gecisTuru(head,cur),z=tur==="dogrulandi"?cur.dogrulama.zaman:cur.guncelleme;
   if(stamp(z)>Date.parse(m.guncelleme))throw Error("yurtdisi prayer file newer than vakit-meta: "+id);
   gunlerDogrula(cur.gunler,today,14);}

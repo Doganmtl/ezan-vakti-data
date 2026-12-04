@@ -54,7 +54,7 @@ Mevcut Türkiye `sozlesme: 2` dosyaları (`{ t, v, h? }`) bayt düzeyinde aynı 
 ```
 
 ### Doğrulama Kuralları (`scripts/resmi/sozlesme2.mjs`)
-- **`o` Türü ve Aralığı:** Dakika cinsinden tam sayı, **`-720` ile `+840`** aralığında (`UTC-12:00` .. `UTC+14:00`) ve **15 dakikanın katı** (`o % 15 === 0`). Diyanet yanıtındaki `gregorianDateLongIso8601` alanından (`isoOfsetDk`) ayrıştırılır.
+- **`o` Türü ve Aralığı:** Dakika cinsinden tam sayı, **`-720` ile `+840`** aralığında (`UTC-12:00` .. `UTC+14:00`) ve **15 dakikanın katı** (`o % 15 === 0`). **Faz 1C.2:** Diyanet alanından alınmaz (Awqat `gregorianDateLongIso8601` İstanbul +03:00 taşır). Şehrin IANA `tz` saat diliminin o günün yerel öğlesindeki ofsetidir; vakitler buna göre kaydırılır (`scripts/resmi/yurtdisi-ofset.mjs`: güneş öğlesi tabanlı ham ofset, sapma/taban/gece yarısı kapıları). Yayın doğrulaması her günde `o === ianaOfset(tz, gün)` arar.
 - **Dosya İçi Tutarlılık:** Bir vakit dosyasında ya hiçbir günde `o` yoktur (Türkiye `v1`/`v2`), ya da **tüm günlerde** `o` vardır (yurt dışı). Karışık (bazı günler var, bazı günler yok) dosya reddedilir.
 - **DST Geçiş Tutarlılığı:** Tarih sırasına göre ardışık iki gün arasındaki `|o[i] - o[i-1]|` farkı yalnızca `0`, `30` veya `60` dakika olabilir; 366 günlük aralıkta en fazla `2` DST geçişine (ilkbahar ileri / sonbahar geri) izin verilir.
 - **Kanonik Metin (`surum` SHA-256):**
