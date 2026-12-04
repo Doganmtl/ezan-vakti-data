@@ -8,7 +8,10 @@
 //
 // Güvenceler:
 //   --kuru-calis       : kimlik bilgisi istemez, istemci kurmaz; 0 HTTP isteğiyle hedef/aday sayısını ve ilk 10 hedefi raporlar.
-//   aday sayısı 0      : kota kapısından (Quota/My) ÖNCE erken çıkış; giriş, Quota/My ve DateRange isteği yok.
+//   aday sayısı 0      : kota kapısından (Quota/My) ÖNCE erken çıkış; giriş, Quota/My ve DateRange isteği yok. Tüm hedefler
+//                        taze ya da aktif karantinadaysa (bakım modu) da böyledir; hiçbir dosya yazılmaz.
+//   karantina          : reddedilen hedef vakit-meta.json karantina listesine girer, sonrakiDeneme gününe kadar istenmez
+//                        (doğrulama 30/90/180 gün, geçici HTTP 7 gün); başarılı çekim kaydı siler. Bozuk liste → istek yok, çıkış 1.
 //   kota kapısı dolu   : (Quota/My aşımı, parametre/ay sınırı, 429, çalışma istek tavanı) güvenli duruş; o ana kadar doğrulanmış
 //                        dosyalar ve vakit-meta.json atomik yazılır, defterler her durumda kaydedilir.
 //   doğrulama hatası   : (ISO alanı yok/bozuk, vakit sırası, eksik gün, güneş öğlesi sapması, tz ile uyumsuz taban ofset,
@@ -25,6 +28,8 @@ import * as M from "./resmi/yurtdisi-vakit-motor.mjs";
 import { tzVerisiDogrula } from "./resmi/yurtdisi-ofset.mjs";
 
 export const VARSAYILAN_LIMIT = 50;
+/** Zamanlanmış (cron) çalışmanın yer sayısı: 100 DateRange + giriş + Quota/My = 102 HTTP ≤ 110 (D24). */
+export const ZAMANLANMIS_LIMIT = 100;
 export const AZAMI_LIMIT = 500;
 const VARSAYILAN_DIZIN = "docs/v1/yurtdisi";
 const SOZLESME_DOSYA = "config/awqat-sozlesme.json";
@@ -33,6 +38,17 @@ const KOTA_DURUS = new Set(["KOTA", "KOTA_HIZMET", "KOTA_KORUMA"]);
 const DIGER_DURUS = new Set(["YETKI", "GIRIS", "YENILE", "TOKEN", "AG", "SOZLESME", "KIMLIK"]);
 
 export const bugunIstanbul = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(new Date());
+
+/** Önceki vakit-meta.json karantina listesi. Dosya yoksa ya da karantina öncesi biçimdeyse boş; bozuksa hata (fail-closed). */
+export async function karantinaOku(ciktiDizini) {
+  let ham;
+  try { ham = await fs.readFile(path.join(ciktiDizini, "vakit-meta.json"), "utf8"); }
+  catch (e) { if (e.code === "ENOENT") return new Map(); throw e; }
+  let m;
+  try { m = JSON.parse(ham); } catch { throw Object.assign(Error("vakit-meta.json okunamadı; karantina bilinmiyor, istek gönderilmedi"), { kod: "KARANTINA" }); }
+  try { return M.karantinaHaritasi(m?.karantina ?? []); }
+  catch (e) { throw Object.assign(Error(`${e.message}; istek gönderilmedi`), { kod: "KARANTINA" }); }
+}
 
 /** Argümanlar (+ ortam yedekleri). Hatalı değer → hata (istek yok). */
 export function argumanlariCoz(argv = [], env = {}) {
@@ -130,17 +146,22 @@ export async function vakitCekCalistir({ secenekler, sozlesme, bugun = bugunIsta
   const hedefler = M.ulkeSuz(tumHedefler, ulke);
   const baslangic = simdi();
   const durumlar = await M.durumlariOku(ciktiDizini, hedefler, { bugun, simdi: baslangic });
-  const adaylar = M.adaylariSec(hedefler, durumlar);
+  // Önceki karantina; katalogdan çıkmış id'lerin kayıtları atılır (yayın kapısı karantina ⊂ hedef kümesi ister).
+  const tumIdler = new Set(tumHedefler.map((h) => h.vakitIlceId));
+  const karantina = new Map([...(await karantinaOku(ciktiDizini))].filter(([id]) => tumIdler.has(id)));
+  const adaylar = M.adaylariSec(hedefler, durumlar, karantina, bugun);
+  const karantinadaki = hedefler.filter((h) => durumlar.get(h.vakitIlceId)?.durum !== "taze" && M.karantinaAktif(karantina.get(h.vakitIlceId), bugun)).length;
   const sayim = { yok: 0, eski: 0, gecersiz: 0, taze: 0 };
   for (const d of durumlar.values()) sayim[d.durum]++;
-  const rapor = { toplamHedef: hedefler.length, katalogHedef: tumHedefler.length, kapsamDisi: tumHedefler.kapsamDisi ?? 0, aday: adaylar.length, durumlar: sayim, http: 0,
+  const rapor = { toplamHedef: hedefler.length, katalogHedef: tumHedefler.length, kapsamDisi: tumHedefler.kapsamDisi ?? 0, aday: adaylar.length, karantina: karantinadaki, durumlar: sayim, http: 0,
     ilk10: adaylar.slice(0, 10).map((h) => ({ vakitIlceId: h.vakitIlceId, ad: h.ad, iso2: h.iso2, countryId: h.countryId, aktif: h.aktif, yerlesim: h.yerlesim })) };
 
   if (kuruCalis) {
     rapor.kuruCalis = true; rapor.secilecek = Math.min(limit, adaylar.length);
     return rapor;
   }
-  // 0 aday: kota kapısından ÖNCE erken çıkış (0 giriş / 0 Quota/My / 0 DateRange). Dosyaya dokunulmaz.
+  // 0 aday (hepsi taze ya da aktif karantinada): kota kapısından ÖNCE erken çıkış (0 giriş / 0 Quota/My / 0 DateRange).
+  // Dosyaya dokunulmaz.
   if (adaylar.length === 0) { rapor.erkenCikis = true; return rapor; }
   // Eski tz veritabanı (IANA ofsetleri yanlış) → kota kapısından ÖNCE dur; istek yok, dosyaya dokunulmaz.
   tzVerisiDogrula();
@@ -169,6 +190,7 @@ export async function vakitCekCalistir({ secenekler, sozlesme, bugun = bugunIsta
       catch (e) {
         if (KOTA_DURUS.has(e.kod) || DIGER_DURUS.has(e.kod)) throw e;
         reddedilen.push({ vakitIlceId: id, sebep: `${e.kod ?? "HATA"}: ${e.message}` });
+        karantina.set(id, M.karantinayaAl(karantina.get(id), { id, kod: M.redKodu(e, "http"), bugun }));
         continue;
       }
       try {
@@ -177,10 +199,12 @@ export async function vakitCekCalistir({ secenekler, sozlesme, bugun = bugunIsta
         const alindi = simdi();
         const { dosya, tur } = M.yayinDosyasiUret({ resmiId: id, gunler, alindi, calisma, eski, bugun });
         yeni.set(id, dosya);
+        karantina.delete(id);
         durumlar.set(id, M.dosyaDurumu(dosya, { bugun, simdi: alindi, tz: h.tz }));
         log(`  ✓ ${id} ${h.iso2 ?? h.countryId} ${h.ad}: ${tur} (${dosya.gecerlilik.ilk}..${dosya.gecerlilik.son})`);
       } catch (e) {
         reddedilen.push({ vakitIlceId: id, sebep: `doğrulama: ${e.message}` });
+        karantina.set(id, M.karantinayaAl(karantina.get(id), { id, kod: M.redKodu(e, "dogrulama"), bugun }));
         log(`  ✗ ${id} ${h.ad}: reddedildi (${e.message}); dosya yazılmadı`);
       }
     }
@@ -192,7 +216,7 @@ export async function vakitCekCalistir({ secenekler, sozlesme, bugun = bugunIsta
     const bitis = simdi();
     const meta = M.vakitMetaUret({ hedefler: tumHedefler === hedefler ? hedefler : tumHedefler,
       durumlar: tumHedefler === hedefler ? durumlar : new Map([...(await M.durumlariOku(ciktiDizini, tumHedefler, { bugun, simdi: bitis })), ...durumlar]),
-      simdi: bitis, hataSayisi: reddedilen.length,
+      simdi: bitis, gun: bugun, karantina, hataSayisi: reddedilen.length,
       sonCalisma: { runId: calisma.runId, ulke: ulke ?? null, secilen: secilen.length, yazilan: yeni.size, reddedilen: reddedilen.length,
         kotaAtlanan: kotaAtlanan.length, durdu: durdu ? durdu.kod : null } });
     M.vakitMetaDogrula(meta);
@@ -225,10 +249,11 @@ async function ana() {
   if (rapor.kuruCalis) {
     console.log(`KURU_CALIS toplam hedef ${rapor.toplamHedef}, aday ${rapor.aday}, bu çalışmada seçilecek ${rapor.secilecek} (limit ${secenekler.limit}); HTTP isteği: ${rapor.http}`);
     console.log(`Kapsam dışı (lat/lon/tz çapası yok, çekilmez): ${rapor.kapsamDisi}`);
+    console.log(`Aktif karantinada (bu çalışmada istenmez): ${rapor.karantina}`);
     console.log("Öncelikli ilk 10:");
     for (const [i, h] of rapor.ilk10.entries()) console.log(`  ${i + 1}. ${h.vakitIlceId} ${h.iso2 ?? h.countryId} ${h.ad}${h.aktif ? ` (çapa, ${h.yerlesim} yerleşim)` : ""}`);
   } else if (rapor.erkenCikis) {
-    console.log(`Tüm ${rapor.toplamHedef} hedef taze; istek gönderilmedi (0 giriş / 0 Quota / 0 DateRange), hiçbir dosya değiştirilmedi.`);
+    console.log(`Aday yok (${rapor.toplamHedef} hedefin ${rapor.durumlar.taze}'i taze, ${rapor.karantina}'i aktif karantinada); istek gönderilmedi (0 giriş / 0 Quota / 0 DateRange), hiçbir dosya değiştirilmedi.`);
   } else {
     console.log(`Tamam: seçilen ${rapor.secilen}, yazılan ${rapor.yazilan}, reddedilen ${rapor.reddedilen.length}, kota nedeniyle atlanan ${rapor.kotaAtlanan.length}; HTTP ${rapor.http}.`);
     for (const r of rapor.reddedilen) console.log(`::warning title=Yurt dışı vakit reddedildi::${r.vakitIlceId}: ${r.sebep}`);

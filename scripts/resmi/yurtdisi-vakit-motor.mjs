@@ -14,6 +14,10 @@
 //    öğlesinden çıkarılır, vakitler şehrin IANA tz ofsetine kaydırılır ve `o` = IANA ofseti yazılır (DST sıçraması yalnız 30/60 dk).
 //    Sapma/taban/gece yarısı kapılarından biri ihlal edilirse → dosya üretilmez. kaynak.ofset düzeltme izini taşır.
 //  - Yayın dosyası sözleşme 2, kaynak.tur "resmi-yillik", uc "DateRange"; surum = sha256(kanonik metin, o dahil).
+//  - Karantina/geri çekilme (D24 kademeli çekim): reddedilen hedef vakit-meta.json `karantina` listesine yazılır ve
+//    sonrakiDeneme gününe kadar aday olmaz (doğrulama redleri 30/90/180 gün, geçici HTTP redleri 7 gün). Başarılı çekim kaydı
+//    siler. Böylece kalıcı red, aylık 10'luk DateRange hakkını ve çalışma başı 100'lük dilimi tüketmez; her şey taze ya da
+//    karantinadaysa aday 0 → giriş/Quota/DateRange isteği yok.
 import fs from "node:fs/promises";
 import path from "node:path";
 import { gunEkle, isoTarih, gunlerDogrula } from "../v1-dogrulama.mjs";
@@ -148,8 +152,67 @@ export async function durumlariOku(ciktiDizini, hedefler, { bugun, simdi }) {
   return m;
 }
 
-/** Aday listesi (öncelik sırası korunur): taze olmayan her hedef. */
-export const adaylariSec = (hedefler, durumlar) => hedefler.filter((h) => durumlar.get(h.vakitIlceId)?.durum !== "taze");
+/** Karantina: doğrulama redlerinin geri çekilme basamakları (gün; deneme 1, 2, 3+) ve geçici HTTP redinin süresi. */
+export const KARANTINA_DOGRULAMA_GUN = Object.freeze([30, 90, 180]);
+export const KARANTINA_HTTP_GUN = 7;
+/** Karantina kayıt kodları: ofset kapıları (yurtdisi-ofset.mjs), genel doğrulama (sıra, gün sayısı, ISO) ve geçici HTTP. */
+export const KARANTINA_KODLARI = Object.freeze(["GECE_YARISI", "SAPMA", "TABAN", "IANA", "KONUM", "TARIH", "SAAT", "TZ", "DOGRULAMA", "HTTP"]);
+const GUN_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Red hatası → karantina kodu. tur "http": DateRange isteği başarısız (durdurmayan); "dogrulama": yanıt reddedildi. */
+export function redKodu(hata, tur) {
+  if (tur === "http") return "HTTP";
+  const k = hata?.kod;
+  return KARANTINA_KODLARI.includes(k) && k !== "HTTP" ? k : "DOGRULAMA";
+}
+
+/** Bir sonraki denemeye kadar beklenecek gün: HTTP → 7; doğrulama → deneme 1: 30, 2: 90, 3+: 180. */
+export function geriCekilmeGun(kod, deneme) {
+  if (kod === "HTTP") return KARANTINA_HTTP_GUN;
+  return KARANTINA_DOGRULAMA_GUN[Math.min(Math.max(deneme, 1), KARANTINA_DOGRULAMA_GUN.length) - 1];
+}
+
+/** Yeni red sonrası karantina kaydı (önceki kayıt varsa deneme artar, ilkRed korunur). Saf. */
+export function karantinayaAl(onceki, { id, kod, bugun }) {
+  if (!GUN_RE.test(bugun)) throw Error(`karantina: geçersiz gün ${bugun}`);
+  const deneme = (onceki?.deneme ?? 0) + 1;
+  return { id, kod, ilkRed: onceki?.ilkRed ?? bugun, sonRed: bugun, deneme, sonrakiDeneme: gunEkle(bugun, geriCekilmeGun(kod, deneme)) };
+}
+
+/** Kayıt bugün hâlâ geçerli mi (bugun < sonrakiDeneme). */
+export const karantinaAktif = (k, bugun) => !!k && bugun < k.sonrakiDeneme;
+
+/** Karantina listesi → Map(id → kayıt). Biçim fail-closed doğrulanır (bozuk liste → hata; istek gönderilmez). */
+export function karantinaHaritasi(liste = []) {
+  karantinaDogrula(liste);
+  return new Map(liste.map((k) => [k.id, k]));
+}
+
+/** Karantina listesi doğrulayıcısı: tekil id, bilinen kod, YYYY-MM-DD günler, ilkRed ≤ sonRed < sonrakiDeneme, deneme ≥ 1. */
+export function karantinaDogrula(liste) {
+  if (!Array.isArray(liste)) throw Error("vakit-meta.karantina liste değil");
+  const gorulen = new Set();
+  for (const k of liste) {
+    if (!Number.isSafeInteger(k?.id) || k.id <= 0) throw Error("vakit-meta.karantina: geçersiz id");
+    if (gorulen.has(k.id)) throw Error(`vakit-meta.karantina: tekrarlanan id ${k.id}`);
+    gorulen.add(k.id);
+    if (!KARANTINA_KODLARI.includes(k.kod)) throw Error(`vakit-meta.karantina: bilinmeyen kod ${k.kod} (${k.id})`);
+    for (const a of ["ilkRed", "sonRed", "sonrakiDeneme"]) if (!GUN_RE.test(k[a] ?? "")) throw Error(`vakit-meta.karantina.${a} (${k.id})`);
+    if (!Number.isSafeInteger(k.deneme) || k.deneme < 1) throw Error(`vakit-meta.karantina.deneme (${k.id})`);
+    if (!(k.ilkRed <= k.sonRed && k.sonRed < k.sonrakiDeneme)) throw Error(`vakit-meta.karantina günleri tutarsız (${k.id})`);
+  }
+  return liste;
+}
+
+/**
+ * Aday listesi (öncelik sırası korunur): taze olmayan ve aktif karantinada (bugun < sonrakiDeneme) olmayan her hedef.
+ * karantina: Map(id → kayıt) ya da kayıt dizisi; verilmezse karantina yok sayılır.
+ */
+export function adaylariSec(hedefler, durumlar, karantina = new Map(), bugun = null) {
+  const km = karantina instanceof Map ? karantina : karantinaHaritasi(karantina);
+  if (km.size && !GUN_RE.test(bugun ?? "")) throw Error("adaylariSec: karantina için bugun zorunlu");
+  return hedefler.filter((h) => durumlar.get(h.vakitIlceId)?.durum !== "taze" && !karantinaAktif(km.get(h.vakitIlceId), bugun));
+}
 
 /** DateRange gövdesi (365 gün; başlangıç İstanbul günü + BASLANGIC_KAYMASI_GUN). */
 export function aralikIstegi(resmiId, bugun, gun = YIL_GUN) {
@@ -205,30 +268,52 @@ export function yayinDosyasiUret({ resmiId, gunler, alindi, calisma, eski = null
 
 /**
  * vakit-meta.json (özet). durumlar: çalışma SONRASI durum haritası.
- * { surum, sozlesme, guncelleme, toplamHedef, hazir, taze, bekleyen, enErkenBitis, sonVakitGuncelleme, hataSayisi, sonCalisma }
- *   hazir: geçerli dosyası olan hedef; taze: yenilemesi gelmemiş; bekleyen: dosyası yok/eski/geçersiz (yeniden çekilecek);
+ * { surum, sozlesme, guncelleme, gun, toplamHedef, hazir, taze, karantinaSayisi, bekleyen, enErkenBitis, sonVakitGuncelleme,
+ *   hataSayisi, sonCalisma, karantina }
+ *   Kesişimsiz bölüm (gun'e göre): toplamHedef = taze + karantinaSayisi + bekleyen.
+ *     taze: yenilemesi gelmemiş geçerli dosya; karantinaSayisi: taze OLMAYAN ve aktif karantinadaki hedef (eski dosyası yayında
+ *     kalabilir); bekleyen: taze olmayan, karantinada olmayan (sonraki çalışmada aday) hedef.
+ *   hazir (bölümden bağımsız): geçerli dosyası olan hedef (taze + eski); hazir ≥ taze.
+ *   karantina: kayıt listesi (id ↑; süresi dolmuş kayıtlar deneme sayısı için korunur, başarılı çekimde silinir).
  *   enErkenBitis: hazır dosyaların en erken gecerlilik.son değeri; sonVakitGuncelleme: hazır dosyaların en yeni guncelleme damgası.
  */
-export function vakitMetaUret({ hedefler, durumlar, simdi, hataSayisi = 0, sonCalisma = null }) {
-  let hazir = 0, taze = 0, enErkenBitis = null, sonVakit = null;
+export function vakitMetaUret({ hedefler, durumlar, simdi, gun, karantina = [], hataSayisi = 0, sonCalisma = null }) {
+  if (!GUN_RE.test(gun ?? "")) throw Error("vakitMetaUret: gun zorunlu (YYYY-MM-DD)");
+  const liste = [...(karantina instanceof Map ? karantina.values() : karantina)].sort((a, b) => a.id - b.id);
+  const km = karantinaHaritasi(liste);
+  let hazir = 0, taze = 0, karantinaSayisi = 0, enErkenBitis = null, sonVakit = null;
   for (const h of hedefler) {
     const d = durumlar.get(h.vakitIlceId);
+    if (d?.durum !== "taze" && karantinaAktif(km.get(h.vakitIlceId), gun)) karantinaSayisi++;
     if (!d || !d.dosya) continue;
     hazir++;
     if (d.durum === "taze") taze++;
     if (enErkenBitis === null || d.son < enErkenBitis) enErkenBitis = d.son;
     if (sonVakit === null || Date.parse(d.dosya.guncelleme) > Date.parse(sonVakit)) sonVakit = d.dosya.guncelleme;
   }
-  return { surum: VAKIT_META_SURUM, sozlesme: SOZLESME, guncelleme: simdi, toplamHedef: hedefler.length, hazir, taze,
-    bekleyen: hedefler.length - taze, enErkenBitis, sonVakitGuncelleme: sonVakit, hataSayisi, sonCalisma };
+  return { surum: VAKIT_META_SURUM, sozlesme: SOZLESME, guncelleme: simdi, gun, toplamHedef: hedefler.length, hazir, taze,
+    karantinaSayisi, bekleyen: hedefler.length - taze - karantinaSayisi, enErkenBitis, sonVakitGuncelleme: sonVakit, hataSayisi,
+    sonCalisma, karantina: liste };
 }
 
-/** vakit-meta.json doğrulayıcısı (yayın ve test için). */
+/**
+ * vakit-meta.json doğrulayıcısı (yayın ve test için). karantina/karantinaSayisi/gun eklemeli alanlardır: karantina öncesi
+ * biçimde (alanlar yok) karantinaSayisi 0 sayılır. Bölüm kesişimsizdir: toplamHedef = taze + karantinaSayisi + bekleyen.
+ */
 export function vakitMetaDogrula(m) {
   if (m?.surum !== VAKIT_META_SURUM || m.sozlesme !== SOZLESME) throw Error("vakit-meta sürümü");
   zamanDogrula(m.guncelleme, null, "vakit-meta.guncelleme");
   for (const k of ["toplamHedef", "hazir", "taze", "bekleyen", "hataSayisi"]) if (!Number.isSafeInteger(m[k]) || m[k] < 0) throw Error(`vakit-meta.${k}`);
-  if (m.taze > m.hazir || m.hazir > m.toplamHedef || m.bekleyen !== m.toplamHedef - m.taze) throw Error("vakit-meta sayıları tutarsız");
+  const yeniBicim = m.karantina !== undefined || m.karantinaSayisi !== undefined || m.gun !== undefined;
+  if (yeniBicim) {
+    if (!GUN_RE.test(m.gun ?? "")) throw Error("vakit-meta.gun");
+    karantinaDogrula(m.karantina);
+    if (!Number.isSafeInteger(m.karantinaSayisi) || m.karantinaSayisi < 0) throw Error("vakit-meta.karantinaSayisi");
+    if (m.karantinaSayisi > m.karantina.filter((k) => karantinaAktif(k, m.gun)).length) throw Error("vakit-meta.karantinaSayisi aktif kayıt sayısını aşıyor");
+    for (let i = 1; i < m.karantina.length; i++) if (m.karantina[i].id <= m.karantina[i - 1].id) throw Error("vakit-meta.karantina sırası");
+  }
+  const ks = m.karantinaSayisi ?? 0;
+  if (m.taze > m.hazir || m.hazir > m.toplamHedef || m.taze + ks + m.bekleyen !== m.toplamHedef) throw Error("vakit-meta sayıları tutarsız");
   if (m.enErkenBitis !== null && !/^\d{4}-\d{2}-\d{2}$/.test(m.enErkenBitis)) throw Error("vakit-meta.enErkenBitis");
   if ((m.hazir === 0) !== (m.enErkenBitis === null)) throw Error("vakit-meta.enErkenBitis hazır sayısıyla tutarsız");
   return m;

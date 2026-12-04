@@ -377,6 +377,7 @@ test("CLI --kuru-calis gerçek yerel katalogda 0 HTTP isteğiyle 3.691 çapalı 
   assert.match(stdout, /toplam hedef 3691, aday 3691, bu çalışmada seçilecek 50/);
   assert.match(stdout, /HTTP isteği: 0/);
   assert.match(stdout, /Kapsam dışı \(lat\/lon\/tz çapası yok, çekilmez\): 473/);
+  assert.match(stdout, /Aktif karantinada \(bu çalışmada istenmez\): 0/);
   assert.equal((stdout.match(/^\s+\d+\. \d+ /gm) ?? []).length, 10);
   await assert.rejects(fs.access(path.join(dir, "bos")));
   // 0 aday: küçük katalog, önce sahte kapıyla doldurulur; sonra CLI kimlik bilgisi olmadan bile istek göndermeden çıkar.
@@ -394,12 +395,32 @@ test("vakit-meta doğrulayıcısı tutarsız sayıları reddeder", () => {
   assert.throws(() => M.vakitMetaDogrula({ ...iyi, hazir: 5 }), /tutarsız/);
   assert.throws(() => M.vakitMetaDogrula({ ...iyi, enErkenBitis: null }), /enErkenBitis/);
   assert.throws(() => M.vakitMetaDogrula({ ...iyi, guncelleme: "2026-12-04 10:00" }), /UTC/);
+  // Karantinalı (yeni) biçim: kesişimsiz bölüm taze + karantinaSayisi + bekleyen = toplamHedef.
+  const kr = { id: 8574, kod: "GECE_YARISI", ilkRed: "2026-12-04", sonRed: "2026-12-04", deneme: 1, sonrakiDeneme: "2027-01-03" };
+  const yeni = { ...iyi, gun: "2026-12-04", karantinaSayisi: 1, bekleyen: 2, karantina: [kr] };
+  M.vakitMetaDogrula(yeni);
+  assert.throws(() => M.vakitMetaDogrula({ ...yeni, bekleyen: 3 }), /tutarsız/); // çift sayım
+  assert.throws(() => M.vakitMetaDogrula({ ...yeni, karantinaSayisi: 2, bekleyen: 1 }), /aktif kayıt/);
+  assert.throws(() => M.vakitMetaDogrula({ ...yeni, gun: "2027-01-03" }), /aktif kayıt/); // süresi dolmuş kayıt sayılmaz
+  assert.throws(() => M.vakitMetaDogrula({ ...yeni, gun: undefined }), /vakit-meta\.gun/);
+  assert.throws(() => M.vakitMetaDogrula({ ...yeni, karantina: [kr, kr] }), /tekrarlanan/);
+  assert.throws(() => M.vakitMetaDogrula({ ...yeni, karantina: [{ ...kr, kod: "BILINMEZ" }] }), /bilinmeyen kod/);
+  assert.throws(() => M.vakitMetaDogrula({ ...yeni, karantina: [{ ...kr, sonrakiDeneme: "2026-12-04" }] }), /tutarsız/);
+  assert.throws(() => M.vakitMetaDogrula({ ...yeni, karantina: [{ ...kr, deneme: 0 }] }), /deneme/);
+  assert.throws(() => M.vakitMetaDogrula({ ...yeni, karantina: "yok" }), /liste değil/);
 });
 
-test("yurtdisi-vakitler.yml: yalnız elle tetikleme (cron yok), awqat-uretim, ortak concurrency, kuru çalışmada defter/yayın yok", async () => {
+test("yurtdisi-vakitler.yml: 4/gün D24 cron (canlı, 100 yer), elle varsayılan kuru, timeout 30, awqat-uretim, ortak concurrency", async () => {
   const s = await fs.readFile(".github/workflows/yurtdisi-vakitler.yml", "utf8");
-  assert.match(s, /on:\n  workflow_dispatch:\n    inputs:\n      limit:/);
-  assert.doesNotMatch(s, /\n  (push|schedule|pull_request):|cron:/);
+  assert.match(s, /on:\n  schedule:\n(    - cron: "[^"]+".*\n){4}  workflow_dispatch:\n    inputs:\n      limit:/);
+  assert.deepEqual([...s.matchAll(/- cron: "([^"]+)"/g)].map((m) => m[1]), ["47 1 * * *", "7 12 * * *", "53 14 * * *", "29 20 * * *"]);
+  assert.doesNotMatch(s, /\n  (push|pull_request):/);
+  assert.match(s, /\n    timeout-minutes: 30\n/);
+  assert.match(s, /kuru_calis:\n        description: [^\n]+\n        required: true\n        type: boolean\n        default: true/);
+  assert.match(s, /LIMIT: \$\{\{ github\.event_name == 'schedule' && '100' \|\| inputs\.limit \|\| '50' \}\}/);
+  assert.match(s, /KURU_CALIS: \$\{\{ github\.event_name == 'schedule' && 'false' \|\| inputs\.kuru_calis \}\}/);
+  assert.match(s, /ULKE: \$\{\{ github\.event_name != 'schedule' && inputs\.ulke \|\| '' \}\}/);
+  assert.match(s, /RESMI_TOPLAM_ISTEK_SINIRI: "110"/);
   for (const g of ["limit:", "ulke:", "kuru_calis:"]) assert.ok(s.includes("      " + g), g);
   assert.match(s, /\n    environment: awqat-uretim\n/); assert.doesNotMatch(s, /actions\/cache/);
   assert.match(s, /group: veri-guncelleme\n\s+cancel-in-progress: false/);
@@ -415,7 +436,6 @@ test("yurtdisi-vakitler.yml: yalnız elle tetikleme (cron yok), awqat-uretim, or
   const al = adimlar.find((a) => a.includes("defter-dali.sh al")), yayin = adimlar.find((a) => a.includes("publish-data.sh yurtdisi-vakit"));
   assert.match(al, /if: \$\{\{ inputs\.kuru_calis != true \}\}/);
   assert.match(yayin, /inputs\.kuru_calis != true/);
-  assert.match(s, /KURU_CALIS: \$\{\{ inputs\.kuru_calis \}\}/);
   const pub = await fs.readFile("scripts/publish-data.sh", "utf8");
   assert.match(pub, /yurtdisi-vakit\) scope=\(docs\/v1\/yurtdisi\/vakitler docs\/v1\/yurtdisi\/vakit-meta\.json\);;/);
 });
@@ -460,4 +480,197 @@ test("yayin-dogrula.mjs yurtdisi-vakit: geçerli kısmi yayını kabul eder; kat
   // Katalog dışı kimlik reddedilir.
   await fs.copyFile(f, path.join(yd, "vakitler", "99999.json")); g("add", "-A", "docs/v1/yurtdisi/vakitler");
   assert.throws(dogrula, /outside catalog/);
+});
+
+// ---- D24 kademeli çekim: karantina / geri çekilme, bakım modu, zamanlama ----
+
+/** Zamanlanmış veri iş akışlarının cron dakikaları (gün içi, UTC). */
+const cronDakikalari = (s) => [...s.matchAll(/- cron: "(\d+) (\d+) /g)].map((m) => Number(m[2]) * 60 + Number(m[1]));
+
+test("zamanlama: yurt dışı slotları Türkiye iş akışlarından ≥75 dk uzak; tüm veri iş akışları tek veri-guncelleme grubunda", async () => {
+  const oku2 = async (f) => (await fs.readFile(path.join(".github/workflows", f), "utf8")).replace(/\r\n/g, "\n");
+  const yd = cronDakikalari(await oku2("yurtdisi-vakitler.yml"));
+  assert.equal(yd.length, 4);
+  const tr = [];
+  for (const f of ["guncelle.yml", "guncelle-aylik.yml", "gunluk.yml"]) tr.push(...cronDakikalari(await oku2(f)));
+  assert.ok(tr.length >= 6, "Türkiye cron satırları okunamadı");
+  for (const a of yd) for (const b of tr) {
+    const fark = Math.min(Math.abs(a - b), 1440 - Math.abs(a - b));
+    assert.ok(fark >= 75, `yurt dışı ${a} dk ile Türkiye ${b} dk arası ${fark} dk`);
+  }
+  for (const f of ["guncelle.yml", "guncelle-aylik.yml", "gunluk.yml", "kota-oku.yml", "yurtdisi-katalog.yml", "yurtdisi-vakitler.yml"])
+    assert.match(await oku2(f), /concurrency:\n  group: veri-guncelleme\n  cancel-in-progress: false/, f);
+});
+
+test("karantina birimleri: red kodu, 30/90/180 ve HTTP 7 gün geri çekilme, aktiflik ve aday süzgeci", () => {
+  assert.equal(M.redKodu(new O.OfsetHatasi("GECE_YARISI", "x"), "dogrulama"), "GECE_YARISI");
+  assert.equal(M.redKodu(new O.OfsetHatasi("SAPMA", "x"), "dogrulama"), "SAPMA");
+  assert.equal(M.redKodu(new O.OfsetHatasi("TABAN", "x"), "dogrulama"), "TABAN");
+  assert.equal(M.redKodu(Error("vakitler sıralı değil"), "dogrulama"), "DOGRULAMA");
+  assert.equal(M.redKodu(Object.assign(Error("x"), { kod: "HTTP" }), "dogrulama"), "DOGRULAMA");
+  assert.equal(M.redKodu(Error("500"), "http"), "HTTP");
+  let k = M.karantinayaAl(undefined, { id: 5, kod: "GECE_YARISI", bugun: "2027-01-10" });
+  assert.deepEqual(k, { id: 5, kod: "GECE_YARISI", ilkRed: "2027-01-10", sonRed: "2027-01-10", deneme: 1, sonrakiDeneme: "2027-02-09" });
+  k = M.karantinayaAl(k, { id: 5, kod: "GECE_YARISI", bugun: "2027-02-09" });
+  assert.deepEqual([k.ilkRed, k.deneme, k.sonrakiDeneme], ["2027-01-10", 2, gunEkle("2027-02-09", 90)]);
+  k = M.karantinayaAl(k, { id: 5, kod: "SAPMA", bugun: "2027-05-10" });
+  assert.deepEqual([k.kod, k.deneme, k.sonrakiDeneme], ["SAPMA", 3, gunEkle("2027-05-10", 180)]);
+  k = M.karantinayaAl(k, { id: 5, kod: "TABAN", bugun: "2027-11-06" });
+  assert.deepEqual([k.deneme, k.sonrakiDeneme], [4, gunEkle("2027-11-06", 180)]);
+  assert.equal(M.karantinayaAl(k, { id: 5, kod: "HTTP", bugun: "2028-06-01" }).sonrakiDeneme, "2028-06-08");
+  assert.deepEqual([M.geriCekilmeGun("HTTP", 9), M.geriCekilmeGun("DOGRULAMA", 1), M.geriCekilmeGun("DOGRULAMA", 2), M.geriCekilmeGun("DOGRULAMA", 3)], [7, 30, 90, 180]);
+  const kr = { id: 2, kod: "TABAN", ilkRed: "2027-01-01", sonRed: "2027-01-01", deneme: 1, sonrakiDeneme: "2027-01-31" };
+  assert.equal(M.karantinaAktif(kr, "2027-01-30"), true); assert.equal(M.karantinaAktif(kr, "2027-01-31"), false);
+  const h = [1, 2, 3].map((vakitIlceId) => ({ vakitIlceId })), d = new Map([[1, { durum: "taze" }], [2, { durum: "eski" }], [3, { durum: "yok" }]]);
+  assert.deepEqual(M.adaylariSec(h, d).map((x) => x.vakitIlceId), [2, 3]);
+  assert.deepEqual(M.adaylariSec(h, d, [kr], "2027-01-30").map((x) => x.vakitIlceId), [3]);
+  assert.deepEqual(M.adaylariSec(h, d, [kr], "2027-01-31").map((x) => x.vakitIlceId), [2, 3]);
+  assert.throws(() => M.adaylariSec(h, d, [kr]), /bugun zorunlu/);
+  assert.throws(() => M.karantinayaAl(undefined, { id: 1, kod: "HTTP", bugun: "10.01.2027" }), /geçersiz gün/);
+});
+
+/** Yaz ortasında yatsıyı 23:30'a çeken ham veri: +60 DST kaydırmasıyla gece yarısını aşar → GECE_YARISI. */
+const geceYarisiUret = (redId) => (g) => hamYanit(g, KONUM[g.cityId], g.cityId === redId ? { yatsi: { iso: "2027-07-01", saat: "23:30" } } : {});
+
+test("kalıcı red karantinaya girer, sonraki çalışmalarda istenmez (0 HTTP bakım); süre dolunca yeniden denenir, başarı kaydı siler", async (t) => {
+  const dir = await geciciDizin(t, "yd-vakit-karantina-");
+  const k = await katalogKur(dir), c = path.join(dir, "cikti"), simdi = zamanSayaci();
+  const calis = async (bugun, uret, kayit = yeniKayit()) => ({ kayit,
+    r: await vakitCekCalistir({ secenekler: secenek(k, c), sozlesme: SOZ, bugun, simdi, kapiKur: sahteKapi(kayit, uret), log: () => {} }) });
+  // 1) 11002 gece yarısı kuralıyla reddedilir → karantina (30 gün); diğer 3 yer yazılır.
+  let { r, kayit } = await calis(BUGUN, geceYarisiUret(11002));
+  assert.deepEqual(kayit.aralik, [8574, 11002, 8573, 11003]); assert.equal(r.reddedilen.length, 1); assert.equal(cikisKodu(r), 2);
+  let meta = M.vakitMetaDogrula(await oku(path.join(c, "vakit-meta.json")));
+  assert.deepEqual(meta.karantina, [{ id: 11002, kod: "GECE_YARISI", ilkRed: BUGUN, sonRed: BUGUN, deneme: 1, sonrakiDeneme: gunEkle(BUGUN, 30) }]);
+  assert.deepEqual([meta.toplamHedef, meta.hazir, meta.taze, meta.karantinaSayisi, meta.bekleyen, meta.gun], [4, 3, 3, 1, 0, BUGUN]);
+  await assert.rejects(fs.access(path.join(c, "vakitler", "11002.json")));
+  // 2) Aynı gün ve 29 gün sonra: aday 0 → kapı kurulmaz, 0 giriş / 0 Quota / 0 DateRange; meta değişmez.
+  const metaMetin = await fs.readFile(path.join(c, "vakit-meta.json"), "utf8");
+  for (const gun of [BUGUN, gunEkle(BUGUN, 29)]) {
+    ({ r, kayit } = await calis(gun, geceYarisiUret(11002)));
+    assert.equal(r.erkenCikis, true, gun); assert.equal(r.aday, 0); assert.equal(r.karantina, 1); assert.equal(r.http, 0);
+    assert.deepEqual([kayit.kur, kayit.kota, kayit.aralik.length, kayit.rezerv.length], [0, 0, 0, 0]);
+    assert.equal(await fs.readFile(path.join(c, "vakit-meta.json"), "utf8"), metaMetin);
+  }
+  // 3) 30. gün: süre doldu → yalnız 11002 yeniden istenir; yine red → deneme 2, 90 gün, ilkRed korunur.
+  const g30 = gunEkle(BUGUN, 30);
+  ({ r, kayit } = await calis(g30, geceYarisiUret(11002)));
+  assert.deepEqual(kayit.aralik, [11002]);
+  meta = M.vakitMetaDogrula(await oku(path.join(c, "vakit-meta.json")));
+  assert.deepEqual(meta.karantina, [{ id: 11002, kod: "GECE_YARISI", ilkRed: BUGUN, sonRed: g30, deneme: 2, sonrakiDeneme: gunEkle(g30, 90) }]);
+  // 4) 120. gün: süre doldu, kaynak artık geçerli → yazılır, karantina kaydı silinir.
+  const g120 = gunEkle(g30, 90);
+  ({ r, kayit } = await calis(g120, (g) => hamYanit(g, KONUM[g.cityId])));
+  assert.deepEqual(kayit.aralik, [11002]); assert.equal(r.yazilan, 1); assert.equal(cikisKodu(r), 0);
+  meta = M.vakitMetaDogrula(await oku(path.join(c, "vakit-meta.json")));
+  assert.deepEqual([meta.karantina, meta.karantinaSayisi, meta.hazir, meta.taze, meta.bekleyen], [[], 0, 4, 4, 0]);
+});
+
+test("geçici HTTP redi 7 gün karantinada kalır; durduran (kota/yetki) hatalar karantinaya yazılmaz; bozuk karantina → istek yok", async (t) => {
+  const dir = await geciciDizin(t, "yd-vakit-http-");
+  const k = await katalogKur(dir), c = path.join(dir, "cikti"), simdi = zamanSayaci();
+  const uret = (g) => { if (g.cityId === 8573) throw Object.assign(Error("HTTP 500"), { kod: "HTTP" }); return hamYanit(g, KONUM[g.cityId]); };
+  let kayit = yeniKayit();
+  let r = await vakitCekCalistir({ secenekler: secenek(k, c), sozlesme: SOZ, bugun: BUGUN, simdi, kapiKur: sahteKapi(kayit, uret), log: () => {} });
+  assert.equal(r.yazilan, 3);
+  let meta = M.vakitMetaDogrula(await oku(path.join(c, "vakit-meta.json")));
+  assert.deepEqual(meta.karantina.map((x) => [x.id, x.kod, x.sonrakiDeneme]), [[8573, "HTTP", gunEkle(BUGUN, 7)]]);
+  kayit = yeniKayit();
+  r = await vakitCekCalistir({ secenekler: secenek(k, c), sozlesme: SOZ, bugun: gunEkle(BUGUN, 7), simdi, kapiKur: sahteKapi(kayit), log: () => {} });
+  assert.deepEqual(kayit.aralik, [8573]); assert.equal(r.yazilan, 1);
+  meta = M.vakitMetaDogrula(await oku(path.join(c, "vakit-meta.json")));
+  assert.deepEqual(meta.karantina, []);
+  // Durduran hata (yetki) karantinaya girmez: çalışma durur, yer bir sonraki çalışmada yine adaydır.
+  const dir2 = await geciciDizin(t, "yd-vakit-dur-"), k2 = await katalogKur(dir2), c2 = path.join(dir2, "cikti");
+  const yetki = (g) => { throw Object.assign(Error("401"), { kod: "YETKI" }); };
+  r = await vakitCekCalistir({ secenekler: secenek(k2, c2), sozlesme: SOZ, bugun: BUGUN, simdi, kapiKur: sahteKapi(yeniKayit(), yetki), log: () => {} });
+  assert.equal(r.durdu.kod, "YETKI");
+  assert.deepEqual(M.vakitMetaDogrula(await oku(path.join(c2, "vakit-meta.json"))).karantina, []);
+  // Bozuk karantina listesi: kapı kurulmadan hata (fail-closed; istek yok, dosya yazılmaz).
+  const bozuk = { ...meta, karantina: [{ id: 8573, kod: "BILINMEZ" }] };
+  await fs.writeFile(path.join(c, "vakit-meta.json"), JSON.stringify(bozuk));
+  kayit = yeniKayit();
+  await assert.rejects(vakitCekCalistir({ secenekler: secenek(k, c), sozlesme: SOZ, bugun: gunEkle(BUGUN, 240), simdi, kapiKur: sahteKapi(kayit), log: () => {} }), /bilinmeyen kod.*istek gönderilmedi/);
+  assert.equal(kayit.kur, 0);
+  // Karantina öncesi (eski biçim) meta: karantina boş sayılır.
+  const { karantina: _k, karantinaSayisi: _s, gun: _g, ...eskiBicim } = meta;
+  await fs.writeFile(path.join(c, "vakit-meta.json"), JSON.stringify(eskiBicim));
+  M.vakitMetaDogrula(eskiBicim);
+  kayit = yeniKayit();
+  r = await vakitCekCalistir({ secenekler: secenek(k, c), sozlesme: SOZ, bugun: BUGUN, simdi, kapiKur: sahteKapi(kayit), log: () => {} });
+  assert.equal(r.erkenCikis, true); assert.equal(kayit.kur, 0);
+});
+
+test("sayaçlar kesişimsiz: taze dosyası eskiyip yenilemede reddedilen yer hazır kalır, karantinada sayılır, bekleyende çift sayılmaz", async (t) => {
+  const dir = await geciciDizin(t, "yd-vakit-sayac-");
+  const k = await katalogKur(dir), c = path.join(dir, "cikti"), simdi = zamanSayaci();
+  await vakitCekCalistir({ secenekler: secenek(k, c), sozlesme: SOZ, bugun: BUGUN, simdi, kapiKur: sahteKapi(yeniKayit()), log: () => {} });
+  const ileri = gunEkle(BUGUN, 240), once = await fs.readFile(path.join(c, "vakitler", "8574.json"), "utf8");
+  const uret = (g) => hamYanit(g, KONUM[g.cityId], g.cityId === 8574 ? { ogleKaydir: { iso: gunEkle(ileri, 50), dk: 40 } } : {});
+  const r = await vakitCekCalistir({ secenekler: secenek(k, c), sozlesme: SOZ, bugun: ileri, simdi, kapiKur: sahteKapi(yeniKayit(), uret), log: () => {} });
+  assert.equal(r.yazilan, 3); assert.equal(r.reddedilen.length, 1);
+  assert.equal(await fs.readFile(path.join(c, "vakitler", "8574.json"), "utf8"), once); // eski dosya yayında kalır
+  const meta = M.vakitMetaDogrula(await oku(path.join(c, "vakit-meta.json")));
+  assert.deepEqual([meta.toplamHedef, meta.hazir, meta.taze, meta.karantinaSayisi, meta.bekleyen], [4, 4, 3, 1, 0]);
+  assert.equal(meta.taze + meta.karantinaSayisi + meta.bekleyen, meta.toplamHedef);
+  assert.ok(["SAPMA", "TABAN"].includes(meta.karantina[0].kod));
+  // Tümü taze + karantina → bakım modu: 0 HTTP.
+  const kayit = yeniKayit();
+  const r2 = await vakitCekCalistir({ secenekler: secenek(k, c), sozlesme: SOZ, bugun: ileri, simdi, kapiKur: sahteKapi(kayit), log: () => {} });
+  assert.equal(r2.erkenCikis, true); assert.deepEqual([kayit.kur, kayit.kota, kayit.aralik.length], [0, 0, 0]);
+});
+
+test("güney yarımküre DST (Sidney +600↔+660, Adelaide +570↔+630) ve DST'siz yarım saat (Darwin +570); Adelaide'de 600 taban reddedilir", () => {
+  const AU = {
+    "Australia/Sydney": { lat: -33.86785, lon: 151.20732, std: 600, dst: 660 },
+    "Australia/Adelaide": { lat: -34.92866, lon: 138.59863, std: 570, dst: 630 },
+    "Australia/Darwin": { lat: -12.46113, lon: 130.84185, std: 570, dst: 570 },
+  };
+  for (const [tz, a] of Object.entries(AU)) {
+    const konum = { lat: a.lat, lon: a.lon, tz }, g = M.aralikIstegi(77, BUGUN);
+    // Diyanet DST uygulamaz: taban yıl boyu standart ofset.
+    const gunler = M.aralikAyristir(hamYanit(g, konum, { taban: () => a.std }), SOZ, { ilk: g.ilk, son: g.son, resmiId: 77, konum });
+    assert.equal(gunler.length, 365);
+    const o = (t) => gunler.find((x) => x.t === t).o;
+    assert.deepEqual([o("10.01.2027"), o("01.07.2027"), o("01.12.2027")], [a.dst, a.std, a.dst], tz);
+    const gecis = gunler.filter((x, i) => i && x.o !== gunler[i - 1].o).map((x) => x.t);
+    assert.deepEqual(gecis, a.std === a.dst ? [] : ["04.04.2027", "03.10.2027"], tz);
+    for (const x of gunler) assert.equal(x.o, O.ianaOfsetDk(tz, isoTarih(x.t)));
+    // Yaz (Ocak) öğlesi yerel güneş öğlesine +5 dk oturur.
+    const oc = gunler.find((x) => x.t === "10.01.2027");
+    assert.ok(Math.abs(O.dkSaat(oc.v[2]) - (O.gunesOglesiUtcDk("2027-01-10", a.lon) + oc.o + 5)) <= 1, tz);
+    assert.deepEqual(Object.keys(gunler.ofsetIzi.hamOfset), [String(a.std)]);
+  }
+  // Broken Hill tipi uyumsuzluk: tz Adelaide (+570) iken veri +600 tabanlı → fark −30 dk izinli değil → TABAN.
+  const ad = AU["Australia/Adelaide"], konum = { lat: ad.lat, lon: ad.lon, tz: "Australia/Adelaide" }, g = M.aralikIstegi(78, BUGUN);
+  assert.throws(() => M.aralikAyristir(hamYanit(g, konum, { taban: () => 600 }), SOZ, { ilk: g.ilk, son: g.son, resmiId: 78, konum }),
+    (e) => e.kod === "TABAN" && /−?-?30 dk izinli değil/.test(e.message));
+});
+
+test("yayin-dogrula.mjs yurtdisi-vakit: karantina katalog içinde olmalı, sayaçlar yayınlanan dosyalarla birebir tutmalı", async (t) => {
+  const dir = await geciciDizin(t, "yd-vakit-yayin-k-");
+  const g = (...a) => execFileSync("git", a, { cwd: dir, stdio: "pipe", encoding: "utf8" });
+  g("init", "-q", "--initial-branch=main"); g("config", "user.name", "Test"); g("config", "user.email", "test@example.invalid"); g("config", "core.autocrlf", "false");
+  await fs.cp("scripts", path.join(dir, "scripts"), { recursive: true });
+  const yd = path.join(dir, "docs/v1/yurtdisi");
+  await fs.cp(await katalogKur(dir), yd, { recursive: true });
+  await fs.rm(path.join(dir, "katalog"), { recursive: true });
+  g("add", "-A"); g("commit", "-q", "-m", "taban");
+  const bugun = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(new Date());
+  const uret = (x) => hamYanit(x, KONUM[x.cityId], x.cityId === 11002 ? { ogleKaydir: { iso: gunEkle(bugun, 60), dk: 40 } } : {});
+  const r = await vakitCekCalistir({ secenekler: secenek(yd, yd), sozlesme: SOZ, bugun, kapiKur: sahteKapi(yeniKayit(), uret), log: () => {} });
+  assert.deepEqual([r.yazilan, r.reddedilen.length], [3, 1]);
+  const dogrula = () => execFileSync(process.execPath, ["scripts/yayin-dogrula.mjs", "yurtdisi-vakit"], { cwd: dir, stdio: "pipe", encoding: "utf8" });
+  const mf = path.join(yd, "vakit-meta.json"), asil = await fs.readFile(mf, "utf8"), m = JSON.parse(asil);
+  assert.deepEqual([m.taze, m.karantinaSayisi, m.bekleyen], [3, 1, 0]);
+  g("add", "docs/v1/yurtdisi/vakitler", "docs/v1/yurtdisi/vakit-meta.json");
+  assert.match(dogrula(), /staged snapshot validated/);
+  const boz = async (fn, beklenen) => { const b = JSON.parse(asil); fn(b); await fs.writeFile(mf, JSON.stringify(b)); g("add", mf); assert.throws(dogrula, beklenen); };
+  await boz((b) => { b.karantina[0].id = 99999; }, /karantina id outside catalog: 99999/);
+  await boz((b) => { b.karantina[0].id = 11004; }, /karantina id outside catalog: 11004/); // çapasız: hedef değil
+  await boz((b) => { b.karantinaSayisi = 0; b.bekleyen = 1; }, /karantinaSayisi differs/); // çift sayım / bölüm hatası
+  await boz((b) => { b.taze = 2; b.bekleyen = 1; }, /taze differs/);
+  await boz((b) => { delete b.gun; delete b.karantina; delete b.karantinaSayisi; b.bekleyen = 1; }, /vakit-meta\.gun required/);
+  await fs.writeFile(mf, asil); g("add", mf);
+  assert.match(dogrula(), /staged snapshot validated/);
 });
