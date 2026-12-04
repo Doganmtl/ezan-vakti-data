@@ -136,12 +136,21 @@ export async function katalogCek(istemci, { ulkeIdleri = null, maxUlke = 25 } = 
     const hamSehirler = await cagir("tumSehirler", {});
     const ulkeSet = new Set(ulkeler.map((u) => u.id));
     const eyaletler = (Array.isArray(hamEyaletler) ? hamEyaletler : [])
-      .filter((e) => !hedefSet || ulkeSet.has(Number(e.countryId ?? e.ulkeId)))
+      .filter((e) => {
+        const cid = Number(e?.countryId ?? e?.ulkeId);
+        return Number.isSafeInteger(cid) && cid > 0 && (!hedefSet || ulkeSet.has(cid));
+      })
       .map((e) => ({ ...yerNormalize(e), countryId: Number(e.countryId ?? e.ulkeId) }));
     const eyaletSet = new Set(eyaletler.map((e) => e.id));
     const sehirler = (Array.isArray(hamSehirler) ? hamSehirler : [])
-      .filter((c) => !hedefSet || eyaletSet.has(Number(c.stateId ?? c.eyaletId)))
+      .filter((c) => {
+        const sid = Number(c?.stateId ?? c?.eyaletId);
+        return Number.isSafeInteger(sid) && sid > 0 && eyaletSet.has(sid);
+      })
       .map((c) => ({ ...yerNormalize(c), stateId: Number(c.stateId ?? c.eyaletId), vakitIlceId: Number(c.id) }));
+    if (ulkeler.length > 0 && (eyaletler.length === 0 || sehirler.length === 0)) {
+      throw Error("toplu yanıt üst kimlik (countryId/stateId) içermiyor");
+    }
     return { yontem: "toplu", istekSayisi, ulkeler, eyaletler, sehirler };
   } catch {
     // Parametresiz toplu uçlar desteklenmezse D24 kotalı kademeli yedek yol.

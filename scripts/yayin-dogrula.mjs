@@ -32,6 +32,8 @@ if(kind==="daily"){
  stamp(m.guncelleme);
  if(git("ls-tree","HEAD","--","docs/v1/yurtdisi/meta.json").trim()){notOlder(m.guncelleme,json("yurtdisi/meta.json",true).guncelleme);}
  if(m.turkiyeHaric!==true)throw Error("yurtdisi meta must exclude Turkey");
+ if(!(Number.isSafeInteger(m.eyaletSayisi)&&m.eyaletSayisi>0))throw Error("yurtdisi meta eyaletSayisi must be > 0");
+ if(!(Number.isSafeInteger(m.sehirSayisi)&&m.sehirSayisi>0))throw Error("yurtdisi meta sehirSayisi must be > 0");
  const ulkeler=json("yurtdisi/ulkeler.json");
  if(!Array.isArray(ulkeler)||!ulkeler.length||ulkeler.some(u=>u.id===2))throw Error("invalid yurtdisi countries or Turkey included");
  const eyaletler=[],sehirler=[];

@@ -12,6 +12,10 @@ on:
         options:
           - faz1
           - tumu
+      en_fazla_istek:
+        description: "Bu çalışmada atılacak en fazla Place API isteği (kaldığı yerden devam destekli)"
+        required: false
+        default: "250"
 
 permissions:
   contents: write
@@ -46,7 +50,8 @@ jobs:
       - name: Yurt dışı kataloğunu çek ve doğrula
         env:
           KAPSAM: ${{ inputs.kapsam || 'faz1' }}
-          RESMI_TOPLAM_ISTEK_SINIRI: "110"
+          EN_FAZLA_ISTEK: ${{ inputs.en_fazla_istek || '250' }}
+          RESMI_TOPLAM_ISTEK_SINIRI: "270"
           GUNLUK_ISTEK_TAVANI: "yok"
           AWQAT_DEFTER: .defter/awqat.json
           AWQAT_KOTA_DEFTERI: .defter/awqat-kota.json
