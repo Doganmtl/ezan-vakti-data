@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-03T04:15:30.901Z",
+ "guncelleme": "2026-12-04T00:59:12.635Z",
  "kaynak": {
   "gunluk": "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
   "hutbe": "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü (ayna: github.com/Strekeos/turkce-hutbe-api)"
@@ -429,6 +429,22 @@
    },
    "dua": {
     "m": "\"Kur’an’ı; kalplerimizin gıdası, ruhlarımızın şifası, kabirlerimizin ziyası, maddî ve manevî dertlerimizin devası eyle Allah’ım.",
+    "k": ""
+   }
+  },
+  {
+   "t": "2026-12-04",
+   "g": 338,
+   "ayet": {
+    "m": "\"Ebû Leheb’in elleri kurusun! Kurudu zaten.Ona ne malı fayda verdi ne de kazandığı başka şeyler. O, alev alev yanan ateşe atılacak! Dedikodu yapıp söz taşıyan karısı da. Boynunda da ipten bükülmüş bir halat bulunacak.\"",
+    "k": "(Tebbet, 111/1-5)"
+   },
+   "hadis": {
+    "m": "“Münafığın alâmeti üçtür: Konuşunca yalan söyler, söz verince sözünde durmaz, kendisine bir şey emanet edilince hıyanet eder.”",
+    "k": "(Buhârî,\" İman\", 24; Müslim, \"İman\", 25.)"
+   },
+   "dua": {
+    "m": "\"İçimizdeki bencilliği, öfkeyi, kibri, gururu, nefreti, ihtirası, hasedi, fitne ve fesadı gönül dünyamızdan atmayı bizlere lütfeyle Allah’ım.\"",
     "k": ""
    }
   }
