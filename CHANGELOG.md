@@ -1,5 +1,11 @@
 # Değişiklik günlüğü
 
+## 2026-12-04 — Yurt dışı Faz 1B.2 veri kalitesi (yerel commit)
+- cities500 ikincil çapa havuzu ve temkinli Diyanet ad varyantları: çapalanan Diyanet 3210 → 3691 / 4164; eşleşmeyen yerleşim 211 → 203.
+- alternateNamesV2 akışla süzülür; adYerel bölgenin resmî dilinde tercihli ad (NFC).
+- KKTC (countryId=1) güney yerleşimleri fail-closed dışlanır; doğrulama kapısına kktcGuneyIhlali eklendi.
+- Yeni birim testleri; 44 JSON deterministik. Canlı API, push, PR, merge, CI yok.
+
 ## 2026-11-29 — D24 kurallar ve meta düzeltmesi (taslak PR)
 - AGENTS/CLAUDE kalıcı kota, token, kota okuma, pilot yasağı ve mobil CI bütçe kurallarıyla eşitlendi.
 - Operasyon raporu günlük ortak tavan olmadığında JSON ve Markdown'da tavan/kalanı `yok` gösterir; HTTP sayımı sürer.

@@ -94,3 +94,23 @@ Kaynak SHA-256: admin1 2e4867f5397acb056ea26377601b57af37cb4c81399770225018e9e43
 Bu rapor, iki yeni script, bir test, üretilen 44 JSON ve TASKS/CHANGELOG/DECISIONS kayıtları aynı yerel commit'te tutulur. Kesin SHA teslim mesajında ve geçici kanıt dizinindeki commit.json içinde verilir; rapor kendi commit SHA'sını içermediği için döngüsel hash oluşmaz. Push, PR, merge, CI, workflow, mağaza veya canlı Diyanet isteği yapılmadı.
 
 Geri dönüş: yayınlanmamış bu feature dalı korunabilir veya yalnız bu yerel commit ayrı kararla revert edilir. Mevcut ana kataloglara ve Türkiye üretim dosyalarına geri alma işlemi gerekmez; hiçbirine müdahale edilmedi. Bu görev mobil tüketici entegrasyonu veya yakın-konum doğruluğu için yayın onayı değildir.
+
+
+## Faz 1B.2 — Veri kalitesi iyileştirmesi (4 Aralık 2026)
+
+Taban: 31d9a13. Yalnız GeoNames indirmesi; canlı Diyanet/Awqat isteği, push, PR, merge, CI yok. Ham GeoNames dosyaları (cities500.zip, alternateNamesV2.zip) os.tmpdir()/ezan-vakti-geonames altında; repoda yok.
+
+| Ölçüt | Önce (31d9a13) | Sonra |
+|---|---|---|
+| Çapalanan Diyanet | 3210 / 4164 | 3691 / 4164 (369'u cities500 ikincil havuzundan) |
+| Eşleşmeyen yerleşim (kullanıcı listesi) | 211 | 203 |
+| Yakın-konum mesafesi ort. / medyan | 25,23 km / 11,79 km | 24,95 km / 11,41 km |
+| Maks. mesafe | 249,729 km | 249,729 km (ABD seyrek bölge; 250 km sınırı korunur) |
+| Toplam JSON (44 dosya) | 6.592.664 bayt | 6.781.737 bayt |
+| Çapraz tz/DST / kırık kimlik / KKTC güney ihlali | 0 / 0 / – | 0 / 0 / 0 |
+
+1. **cities500 yalnız çapa havuzu.** Kullanıcı listesi cities5000 olarak kalır (KKTC hariç). cities5000'de ad eşleşmesi bulunmayan Diyanet kayıtları ikinci geçişte cities500'de aranır; eyalet doğrulaması olmayan ülke düzeyi eşleşme yalnız tekil adayla kabul edilir (45 belirsiz kayıt reddedildi). Ad hiç eşleşmezse Diyanet adının yalnız "X (Bölge)", "X/EK" ve "ST." gürültüsü temizlenmiş varyantı denenir; aynı ülkede birden çok Diyanet kaydına düşen varyant ve parantez içi şehir adı (ör. UERDING (KREFELD) → Krefeld) bilinçli olarak kullanılmaz. Mevcut 3210 çapanın seçim kuralı değişmedi; KKTC güney kayıtları dışlandığı için 4'ü düştü.
+2. **Yerel resmî adlar (alternateNamesV2).** Akışla açılır (diske çıkarılmaz; boyut ve CRC32 doğrulanır), 21 ülkenin admin1 ve gösterilen şehir kimlikleriyle süzülür (77.747 aday ad). Dil: ülkenin resmî dili; CH kantona (TI it, GE/VD/NE/JU/FR/VS fr, diğerleri de), BE bölgeye (VLG nl, WAL fr, BRU fr/nl), CA-QC fr. Seçim: isPreferredName=1 (tarihi/argo/süresi bitmiş hariç) → birincil dilde tekil tercihsiz ad → KKTC'de Diyanet adıyla doğrulanan ad → GeoNames name. Dağılım: tercihli 4280, yerel-dil 611, Diyanet-doğrulanmış 6, GeoNames adı 16196. Örnekler: Munich → München, Bavaria → Bayern, Vienna → Wien, North Rhine-Westphalia → Nordrhein-Westfalen, Köln → Köln, Zürich → Zürich, Geneva → Genève. Bilinen sınır: dil sınırındaki bazı CH yerleşimleri kanton diline göre adlanır (Düdingen → Guin) ve GeoNames'in bazı tercihli adları tartışmalıdır (Val-des-Sources → Asbestos).
+3. **KKTC sınır koruması (fail-closed).** CY havuzları çapa ve kullanıcı listesinden önce süzülür: temkinli Yeşil Hat kuzeyi çokgeni + açık güney ad listesi (Limassol, Larnaca, Paphos, Paralimni, Ayia Napa, Protaras, Deryneia, Pyla, Strovolos vb.) + CY.05/CY.06 reddi. Bölünmüş başkent için yalnız GeoNames 146268 (Lefkoşa) açık izinlidir. Diyanet countryId=1 içindeki LARNAKA, PILE, LIMASOL, BAF çapalanmaz (sebep kktc-guney-dislandi). cities5000 İskele/Geçitkale gibi ilçe merkezlerini içermediği için yalnız KKTC listesi kuzey-süzülmüş cities500'dür (14 yerleşim). Eyaletler GeoNames admin1'den Gazimağusa/Girne/Lefkoşa ile sınırlıdır (KKTC'nin 6 ilçesi GeoNames'te yok); CY.03 içindeki Pérgamos/Beyarmudu KKTC idaresine göre CY.01'e bağlanır (admin1Kaynak alanında saklı). Doğrulama kapısı kktcGuneyIhlali > 0 ise üretimi durdurur.
+
+Doğrulama: ikinci çalıştırmada 44/44 JSON bayt-bayt eşit; katalog ağacı SHA-256 eb3bc23ae25d5c1ed4c5248ab9e9ea9849d850ade9e4cab09b06dbe10812ac37. Kaynak SHA-256: cities500.txt 8aa6856479ce89b57c2290dec2d2dadb2757e2f2ab4ddeccfff7846227e4bacc; alternateNamesV2.zip 24c77d890e8221d8e87c6e85713601ef0c0089bb9509768f0b5afc37862b1d97. Faz 1B motor testi 20/20; 36 script node --check temiz; eslesme-dogrula 869 ilçe. Tam LF paketi sonucu teslim mesajındadır. Korunan Türkiye ve mevcut yurt dışı katalog dosyaları ile scripts/resmi/kota.mjs değişmedi.

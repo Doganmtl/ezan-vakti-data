@@ -123,3 +123,11 @@ Mevcut gelişmiş ezan/bildirim, namaz takibi ve kapalı Ramazan modu kullanıc�
 - Kanıt/lisans/sınırlar/geri dönüş: docs/yurtdisi-faz1b-RAPOR.md. Ham dosyalar tmp altında; canlı API/push/PR/merge/CI yok.
 
 - [ ] Geçici LF worktree temizliği: Codex primary-checkout koruması kaldırmayı engelledi; docs/yurtdisi-faz1b-RAPOR.md içindeki yol korunuyor.
+
+
+## 4 Aralık 2026 — Yurt dışı Faz 1B.2 (veri kalitesi)
+
+- [x] cities500 yalnız çapa havuzu + temkinli Diyanet ad varyantları: çapa 3210 → 3691 / 4164; eşleşmeyen yerleşim 211 → 203.
+- [x] alternateNamesV2 akış süzgeci ile adYerel (NFC): München, Bayern, Wien, Nordrhein-Westfalen, Köln, Zürich.
+- [x] KKTC countryId=1 fail-closed güney filtresi ve doğrulama kapısı (kktcGuneyIhlali 0).
+- [ ] KKTC'nin 6 resmî ilçesi GeoNames admin1'de yok; ilçe düzeyi eyalet ataması ayrı karar ister. 473 Diyanet kaydı hâlâ çapasız (meta.eslesmeyenDiyanet).
