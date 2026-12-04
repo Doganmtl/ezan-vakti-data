@@ -1,5 +1,11 @@
 # Değişiklik günlüğü
 
+## 2026-12-04 — Yurt dışı Faz 1B.2 veri kalitesi (yerel commit)
+- cities500 ikincil çapa havuzu ve temkinli Diyanet ad varyantları: çapalanan Diyanet 3210 → 3691 / 4164; eşleşmeyen yerleşim 211 → 203.
+- alternateNamesV2 akışla süzülür; adYerel bölgenin resmî dilinde tercihli ad (NFC).
+- KKTC (countryId=1) güney yerleşimleri fail-closed dışlanır; doğrulama kapısına kktcGuneyIhlali eklendi.
+- Yeni birim testleri; 44 JSON deterministik. Canlı API, push, PR, merge, CI yok.
+
 ## 2026-11-29 — D24 kurallar ve meta düzeltmesi (taslak PR)
 - AGENTS/CLAUDE kalıcı kota, token, kota okuma, pilot yasağı ve mobil CI bütçe kurallarıyla eşitlendi.
 - Operasyon raporu günlük ortak tavan olmadığında JSON ve Markdown'da tavan/kalanı `yok` gösterir; HTTP sayımı sürer.
@@ -56,3 +62,10 @@
 - Bu dokümantasyon yalnızca develop için; uygulama kodu ve yayın sürümü değişmez.
 
 Önceki sürüm: v1 JSON sözleşmesi. Tarihsel değişiklikler için mevcut README ve Git geçmişine bak; bu belge eksiksiz geçmiş iddiasında bulunmaz.
+
+
+## 4 Aralık 2026 — Yurt dışı Faz 1B
+
+- GeoNames CC-BY 4.0 admin1/cities5000 tabanlı NFC katalog ve mevcut 4164 Diyanet kimliğini coğrafi çapaya bağlayan çevrimdışı motor eklendi. Yeni çıktılar yalnız docs/v1/yurtdisi/resmi altında; mevcut üretim verisi değişmedi.
+- 21 ülke, 402 bölge, 20715 yerleşim; strict IANA/DST/ülke/250 km kapısı, kaynak atfı/hash ve eşleşmeyen kayıtlar.
+- Yeni 13 test; tam LF paket 235/235; yerel üretim/koruma doğrulaması. Resmî sicil tamlığı veya yakın-konum vakit doğruluğu iddiası yok; mobil bağlantı/yayın yok.

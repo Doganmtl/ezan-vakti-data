@@ -31,3 +31,13 @@
 - Açık: içerik kaynak/izinleri, logo, crash reporting/sync sağlayıcısı, private repo geçişi, sürüm numarası. Karar verilmeden uygulama varsayımı yapma.
 - D19 (kullanıcı, kesin kapsam kararı 27.11.2026): alternatif namaz vakti hesaplama yöntemleri bu sürüme eklenmez (iOS ve Android). Adhan, PrayTimes veya başka hesaplama kütüphanesi; MWL, ISNA, Umm al-Qura, Mısır, Karaçi; alternatif Hanefi/Şafii ikindi; yöntem seçim ekranı; cihazda matematiksel hesaplama veya otomatik hesaplama fallback'i; yeni test vektörü veya bağımlılık yok. Diyanet varsayılan ve tek resmî vakit kaynağıdır; mevcut eMushaf yedek veri mekanizması korunur. Data PR #11 (vektörler) ileride değerlendirilmek üzere taslak bırakıldı, merge edilmez.
 - D22 (28.11.2026): Gizlilik politikası v2.0.0 yalnız Türkçe; URL değişmez; v1 arşivlenir. Dini ibadet kayıtları potansiyel özel nitelikli veri (KVKK m.6, GDPR m.9) kabul edilir ve yalnız cihazda tutulur. Android bulut yedeği yalnız uçtan uca şifreleme varsa (claude/gizlilik-veri); iOS iCloud yedeğinden hariç tutma kullanıcı kararı. Yürürlük tarihi yayın günü yazılır.
+
+
+## 4 Aralık 2026 — Yurt dışı Faz 1B
+
+Kullanıcı bu görevde origin/main tabanlı feat/yurtdisi-faz1b-resmi-esleme yerel dalını ve yerel commit’i açıkça yetkilendirdi. GeoNames cities5000/admin1 kaynak adları yalnız NFC normalleştirilir; gösterimde ASCII/kaynak dışı yerel ad üretilmez. Çapalar eyalet/ad önceliğinden sonra aynı ülke nüfus kuralıyla seçilir; belirsizlik metadatada saklanır. Yakın eşleme ancak aynı ülke, aynı IANA kimliği, aynı 2026 DST imzası ve 250 km içinde; eşleşmeyene kimlik uydurulmaz. CY ada/KKTC kapsam farkı ve yakın-konumun vakit eşitliği sağlamaması açık sınırlardır. Üretim/mobil bağlama, canlı API, push/PR/merge/CI bu görevin kapsamında değildir. Geçici LF test kopyasının satır sonu uyarlaması ana repo dosyalarını değiştirmez.
+
+
+## 4 Aralık 2026 — Yurt dışı Faz 1B.2
+
+Kullanıcı talimatıyla: cities500 yalnız Diyanet çapa koordinatı havuzudur, kullanıcı listesi cities5000 kalır; tek istisna KKTC (kuzey-süzülmüş cities500). adYerel alternateNamesV2'den bölgenin resmî dilinde isPreferredName=1 ad (NFC); yoksa kurallı yedekler, son çare GeoNames adı. countryId=1 çıktısına güney Kıbrıs yerleşimi giremez (çokgen + açık ad listesi + doğrulama kapısı); bölünmüş Lefkoşa için yalnız GeoNames 146268 izinli. Parantez içi Diyanet adları yanlış konum riski nedeniyle çapa üretmez.
