@@ -1,7 +1,7 @@
 {
  "surum": 1,
  "gun": "2026-12-04",
- "toplam": 38,
+ "toplam": 43,
  "calismalar": [
   {
    "calisma": "47213603640",
@@ -32,6 +32,12 @@
    "uc": "DateRange",
    "istek": 0,
    "zaman": "2026-12-04T11:32:16.013Z"
+  },
+  {
+   "calisma": "47333644734",
+   "uc": "YurtdisiKatalog",
+   "istek": 5,
+   "zaman": "2026-12-04T12:23:31.250Z"
   }
  ]
 }

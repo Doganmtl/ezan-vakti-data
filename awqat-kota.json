@@ -35,7 +35,13 @@
    "PrayerTime/Monthly|9198": 1,
    "PrayerTime/Monthly|9206": 1,
    "PrayerTime/Monthly|33292": 1,
-   "PrayerTime/Monthly|9541": 1
+   "PrayerTime/Monthly|9541": 1,
+   "Place/Countries": 1,
+   "Place/Countries|": 1,
+   "Place/States": 1,
+   "Place/States|": 1,
+   "Place/Cities": 1,
+   "Place/Cities|": 1
   },
   "ay": {
    "PrayerTime/DateRange": 269,
@@ -392,14 +398,20 @@
    "PrayerTime/Monthly|9195": 1,
    "PrayerTime/Monthly|9196": 1,
    "PrayerTime/Monthly|9197": 1,
-   "PrayerTime/Monthly|9198": 1
-  },
-  "yil": {
+   "PrayerTime/Monthly|9198": 1,
    "Place/Countries": 1,
    "Place/Countries|": 1,
-   "Place/States": 2,
+   "Place/States": 1,
+   "Place/States|": 1,
+   "Place/Cities": 1,
+   "Place/Cities|": 1
+  },
+  "yil": {
+   "Place/Countries": 2,
+   "Place/Countries|": 2,
+   "Place/States": 3,
    "Place/States|2": 2,
-   "Place/Cities": 85,
+   "Place/Cities": 86,
    "Place/Cities|539": 2,
    "Place/Cities|506": 2,
    "Place/Cities|526": 2,
@@ -1487,7 +1499,9 @@
    "PrayerTime/Monthly|9195": 1,
    "PrayerTime/Monthly|9196": 1,
    "PrayerTime/Monthly|9197": 1,
-   "PrayerTime/Monthly|9198": 1
+   "PrayerTime/Monthly|9198": 1,
+   "Place/States|": 1,
+   "Place/Cities|": 1
   }
  }
 }
