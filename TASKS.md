@@ -138,3 +138,13 @@ Mevcut gelişmiş ezan/bildirim, namaz takibi ve kapalı Ramazan modu kullanıc�
 - [x] `scripts/yurtdisi-vakit-cek.mjs`: `--limit/--ulke/--kuru-calis/--cikti-dizini`; 0 adayda Quota/My öncesi çıkış; D24 kota kapısı ve defterler; kotada güvenli duruş.
 - [x] `.github/workflows/yurtdisi-vakitler.yml` yalnız `workflow_dispatch`; `publish-data.sh yurtdisi-vakit` + `yayin-dogrula.mjs` doğrulaması.
 - [ ] Canlı ilk çalışma (önce `kuru_calis=true`), otomatik zamanlama ve mobil istemci tüketimi ayrı kullanıcı onayı ister.
+
+## 4 Aralık 2026 — Yurt dışı Faz 1C.2 (ofset/DST düzeltmesi, yerel)
+
+- [x] Pilot teşhisi: Awqat DateRange 365 günü şehir başına sabit taban ofsette verir (DST yok), gregorianDateLongIso8601 İstanbul +03:00; pilot dosyalarında o=180.
+- [x] `scripts/resmi/yurtdisi-ofset.mjs`: gün bazlı güneş öğlesi → hamOfset (round15), IANA tz → o; kapılar: sapma >10 dk, tz ile fark ∉ {−60,0,+60}, gece yarısı taşması → dosya reddedilir; tzdata < 2026c → üretim/doğrulama durur.
+- [x] Hedef kapsamı: yalnız resmi/meta.json çapalarında lat/lon/tz olan 3.691 vakitIlceId (473 kapsam dışı).
+- [x] `yayin-dogrula.mjs`: her gün o === IANA ofseti; hedef kümesi çapalı katalog.
+- [x] Hatalı 3 pilot dosyası (14096, 8856, 9060) silindi; vakit-meta sıfırlandı (hazır 0 / bekleyen 3.691).
+- [ ] Yüksek enlem: yaz kaydırması yatsıyı 24:00 sonrasına taşıyan şehirler reddedilir; canlı çalışmada etkilenen şehir sayısı izlenmeli, gerekirse ayrı karar.
+- [ ] GitHub Actions Node 24 tzdata sürümü 2026c+ olmalı; değilse çalışma fail-closed durur.
