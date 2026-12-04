@@ -1,0 +1,30 @@
+{
+ "surum": 1,
+ "aciklama": "Ortak tırnak kuralı test vektörleri (veri hattı, Android, iOS aynı dosyayı kullanır). dis = disTirnakSoy(girdi), kart = kartTirnagi(girdi).",
+ "vakalar": [
+  {"ad": "hadis kıvrık sarılı", "girdi": "“Dua ibadetin özüdür.”", "dis": "Dua ibadetin özüdür.", "kart": "“Dua ibadetin özüdür.”"},
+  {"ad": "dua düz sarılı, kesme korunur", "girdi": "\"Kirlerimizden arındır, günahlarımızdan temizle bizi Allah’ım.\"", "dis": "Kirlerimizden arındır, günahlarımızdan temizle bizi Allah’ım.", "kart": "“Kirlerimizden arındır, günahlarımızdan temizle bizi Allah’ım.”"},
+  {"ad": "iç içe karışık sarma", "girdi": "“\"X\"”", "dis": "X", "kart": "“X”"},
+  {"ad": "yalnız açılış (2026-12-03 dua)", "girdi": "\"Kur’an’ı; kalplerimizin gıdası, ruhlarımızın şifası eyle Allah’ım.", "dis": "Kur’an’ı; kalplerimizin gıdası, ruhlarımızın şifası eyle Allah’ım.", "kart": "“Kur’an’ı; kalplerimizin gıdası, ruhlarımızın şifası eyle Allah’ım.”"},
+  {"ad": "yalnız kapanış (2026-11-25 ayet), düz ' korunur", "girdi": "Hiç Mü'min (İman etmiş kimse) fasık (günaha batmış kimse) gibi olur mu? Bunlar elbette eşit değildirler.\"", "dis": "Hiç Mü'min (İman etmiş kimse) fasık (günaha batmış kimse) gibi olur mu? Bunlar elbette eşit değildirler.", "kart": "“Hiç Mü'min (İman etmiş kimse) fasık (günaha batmış kimse) gibi olur mu? Bunlar elbette eşit değildirler.”"},
+  {"ad": "Yûsuf 12/92 iç diyalog sonda", "girdi": "Yûsuf şöyle dedi: “Bugün yaptıklarınız yüzünüze vurulmayacak, Allah sizi affetsin! O, merhametlilerin en merhametlisidir.”", "dis": "Yûsuf şöyle dedi: “Bugün yaptıklarınız yüzünüze vurulmayacak, Allah sizi affetsin! O, merhametlilerin en merhametlisidir.”", "kart": "Yûsuf şöyle dedi: “Bugün yaptıklarınız yüzünüze vurulmayacak, Allah sizi affetsin! O, merhametlilerin en merhametlisidir.”"},
+  {"ad": "diyalog başta ve ortada (#27)", "girdi": "“Allah katında amellerin en sevimlisi hangisidir?” (diye soruldu.) Resûlullah, “Az da olsa devamlı olanıdır.” buyurdu.", "dis": "“Allah katında amellerin en sevimlisi hangisidir?” (diye soruldu.) Resûlullah, “Az da olsa devamlı olanıdır.” buyurdu.", "kart": "“Allah katında amellerin en sevimlisi hangisidir?” (diye soruldu.) Resûlullah, “Az da olsa devamlı olanıdır.” buyurdu."},
+  {"ad": "diyalog sonda kapanışla biter (#36)", "girdi": "Bir adam, “Amellerin en üstünü hangisidir?” diye sorunca şöyle cevap verdi: “Vaktinde kılınan namazdır.”", "dis": "Bir adam, “Amellerin en üstünü hangisidir?” diye sorunca şöyle cevap verdi: “Vaktinde kılınan namazdır.”", "kart": "Bir adam, “Amellerin en üstünü hangisidir?” diye sorunca şöyle cevap verdi: “Vaktinde kılınan namazdır.”"},
+  {"ad": "iki ayrı düz alıntı bozulmaz", "girdi": "\"Sübhanallah\" ve \"Elhamdülillah\" denir.", "dis": "\"Sübhanallah\" ve \"Elhamdülillah\" denir.", "kart": "\"Sübhanallah\" ve \"Elhamdülillah\" denir."},
+  {"ad": "iki ayrı kıvrık alıntı uçlarda", "girdi": "“Sübhanallah” ve “Elhamdülillah”", "dis": "“Sübhanallah” ve “Elhamdülillah”", "kart": "“Sübhanallah” ve “Elhamdülillah”"},
+  {"ad": "#56 çift açılış, tek kapanış", "girdi": "“De ki: “Rabbim ancak açık ve gizli çirkin işleri haram kılmıştır.”", "dis": "De ki: “Rabbim ancak açık ve gizli çirkin işleri haram kılmıştır.”", "kart": "De ki: “Rabbim ancak açık ve gizli çirkin işleri haram kılmıştır.”"},
+  {"ad": "sarılı metin içinde dengeli iç alıntı", "girdi": "“Rabbim “Kulum!” dedi.”", "dis": "Rabbim “Kulum!” dedi.", "kart": "“Rabbim “Kulum!” dedi.”"},
+  {"ad": "kesik metin, düz sarılı", "girdi": "\"Ey iman edenler! Kendinizi ve ailenizi, yakıtı insanlar ve taşlar olan ateşten koruyun…\"", "dis": "Ey iman edenler! Kendinizi ve ailenizi, yakıtı insanlar ve taşlar olan ateşten koruyun…", "kart": "“Ey iman edenler! Kendinizi ve ailenizi, yakıtı insanlar ve taşlar olan ateşten koruyun…”"},
+  {"ad": "kesik metin, kapanmayan açılış", "girdi": "“Ya Rabbi! Sen ümit vermezsen ümit yo…", "dis": "Ya Rabbi! Sen ümit vermezsen ümit yo…", "kart": "“Ya Rabbi! Sen ümit vermezsen ümit yo…”"},
+  {"ad": "kesme Allah’ın ellenmez", "girdi": "Rahmân ve rahîm olan Allah’ın adıyla", "dis": "Rahmân ve rahîm olan Allah’ın adıyla", "kart": "“Rahmân ve rahîm olan Allah’ın adıyla”"},
+  {"ad": "boşluklu çift sarma (Android GununOzetiTest)", "girdi": "  “\"Ulu\"”  ", "dis": "Ulu", "kart": "“Ulu”"},
+  {"ad": "tek kıvrık + düz sarma (Android KartSunumu testi)", "girdi": "  ‘\"Ulu tanrı\"’  ", "dis": "Ulu tanrı", "kart": "“Ulu tanrı”"},
+  {"ad": "tek kıvrık iç alıntı ve kesme korunur", "girdi": "‘Ya Rab’ diyen kul ile ‘Lebbeyk’ cevabı", "dis": "‘Ya Rab’ diyen kul ile ‘Lebbeyk’ cevabı", "kart": "‘Ya Rab’ diyen kul ile ‘Lebbeyk’ cevabı"},
+  {"ad": "köşeli tırnak sarma", "girdi": "«Allah’ım, bizi bağışla.»", "dis": "Allah’ım, bizi bağışla.", "kart": "“Allah’ım, bizi bağışla.”"},
+  {"ad": "tek ' ile biten metne dokunulmaz", "girdi": "Seni şüphelendireni bırak. Yalan ise şüpheden ibarettir.’", "dis": "Seni şüphelendireni bırak. Yalan ise şüpheden ibarettir.’", "kart": "“Seni şüphelendireni bırak. Yalan ise şüpheden ibarettir.’”"},
+  {"ad": "#15 kıvrık açılış, tek ’ kapanış", "girdi": "“Seni şüphelendireni bırak. Yalan ise şüpheden ibarettir.’", "dis": "Seni şüphelendireni bırak. Yalan ise şüpheden ibarettir.’", "kart": "“Seni şüphelendireni bırak. Yalan ise şüpheden ibarettir.’”"},
+  {"ad": "yalnız tırnak", "girdi": "\"\"", "dis": "", "kart": ""},
+  {"ad": "boş", "girdi": "", "dis": "", "kart": ""},
+  {"ad": "dengesiz iç tırnak sarılmaz", "girdi": "Ona “Gel dedi ve gitti.", "dis": "Ona “Gel dedi ve gitti.", "kart": "Ona “Gel dedi ve gitti."}
+ ]
+}

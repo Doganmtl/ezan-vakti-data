@@ -28,6 +28,7 @@ import { kotaDefteriOku, kotaDefterineEkle, kotaDefteriYaz, rezervasyonEkle } fr
 import { hizmetDurumu, parametreIzni, kotaLogOzeti } from "./resmi/kota.mjs";
 import { kotaDurumuYaz } from "./resmi/kota-tablo.mjs";
 import { yapi as dailyContentYapi, arapcaAlanlari as dailyContentArapcaAlanlari } from "./resmi/gunluk-icerik-deneme.mjs";
+import { disTirnakSoy, tirnakHatasi } from "./resmi/tirnak-duzenle.mjs";
 
 const OUT = process.env.OUT_DIR ?? "docs/v1";
 const DOSYA = path.join(OUT, "gunluk.json");
@@ -197,15 +198,30 @@ const RESMI_TURKCE_ALANLARI = {
   dua: { metin: ["pray", "prayer", "dua"], kaynak: ["praySource", "prayerSource", "duaSource"] },
 };
 
-function metinBicimle(ham, kod) {
-  let m = temiz(ham);
+export function metinBicimle(ham, kod) {
+  // Kaynak (resmî DailyContent / web proxy) metni kimi gün "…" ya da “…” ile sarılı, kimi gün tek tarafı açık gönderiyor;
+  // uygulamalar kartta kendi tırnağını eklediği için dış/yetim tırnaklar burada soyulur (bkz. scripts/resmi/tirnak-duzenle.mjs).
+  let m = disTirnakSoy(temiz(ham));
   // Diyanet uzun metinleri 255 karakterde kesiyor (kendi sitesinde de öyle görünüyor): yarım kaldığını belli et.
   if (m.length >= 250 && !/[.!?…"”'’)]$/.test(m)) {
-    m = m.replace(/["“]$/, "") + "…";
-    if (/^["“]/.test(m) && !/["”]/.test(m.slice(1))) m = m.slice(1); // kapanmayan tırnak
+    m = disTirnakSoy(m.replace(/["“]$/, "") + "…");
   }
   if (m.length < 10) throw new Error(`"${kod}" boş ya da eksik geldi`);
+  const tirnak = tirnakHatasi(m);
+  if (tirnak) throw new Error(`"${kod}" metninde ${tirnak}: ${m.slice(0, 80)}`);
   return m;
+}
+
+/** Arşivdeki günlerin ayet/hadis/dua metinlerini aynı kuralla soyar (kelimelere ve kaynak alanına dokunmaz). */
+export function gunlukTirnaklariniSoy(gunler) {
+  return (Array.isArray(gunler) ? gunler : []).map((g) => {
+    if (!g || typeof g !== "object") return g;
+    const yeni = { ...g };
+    for (const tur of ["ayet", "hadis", "dua"]) {
+      if (g[tur] && typeof g[tur].m === "string") yeni[tur] = { ...g[tur], m: disTirnakSoy(g[tur].m) };
+    }
+    return yeni;
+  });
 }
 
 function ilkDoluMetin(nesne, alanlar) {
@@ -386,7 +402,7 @@ export async function main() {
     console.warn(`Uyarı — hutbe alınamadı, eskisi korunuyor: ${e.message}`);
   }
 
-  const gunler = gunlukBirlestir(eski.gunler ?? [], gun);
+  const gunler = gunlukBirlestir(gunlukTirnaklariniSoy(eski.gunler ?? []), gun);
 
   const icerik = {
     kaynak: {
