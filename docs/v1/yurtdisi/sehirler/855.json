@@ -1,0 +1,32 @@
+[
+  {
+    "ad": "FINKENWERDER",
+    "adYerel": "FINKENWERDER",
+    "vakitIlceId": 10031
+  },
+  {
+    "ad": "HARBURG",
+    "adYerel": "HARBURG",
+    "vakitIlceId": 10032
+  },
+  {
+    "ad": "WILHELMSBURG",
+    "adYerel": "WILHELMSBURG",
+    "vakitIlceId": 10034
+  },
+  {
+    "ad": "BERGEDORF",
+    "adYerel": "BERGEDORF",
+    "vakitIlceId": 10115
+  },
+  {
+    "ad": "BILLSTEDT",
+    "adYerel": "BILLSTEDT",
+    "vakitIlceId": 10116
+  },
+  {
+    "ad": "HAMBURG",
+    "adYerel": "HAMBURG",
+    "vakitIlceId": 11012
+  }
+]

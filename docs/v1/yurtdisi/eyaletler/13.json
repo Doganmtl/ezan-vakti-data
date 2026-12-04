@@ -1,0 +1,82 @@
+[
+  {
+    "id": 850,
+    "ad": "BADEN WURTTEMBERG",
+    "adYerel": "BADEN WURTTEMBERG"
+  },
+  {
+    "id": 851,
+    "ad": "BAYERN",
+    "adYerel": "BAYERN"
+  },
+  {
+    "id": 852,
+    "ad": "BERLIN",
+    "adYerel": "BERLIN"
+  },
+  {
+    "id": 853,
+    "ad": "BRANDENBURG",
+    "adYerel": "BRANDENBURG"
+  },
+  {
+    "id": 854,
+    "ad": "BREMEN",
+    "adYerel": "BREMEN"
+  },
+  {
+    "id": 855,
+    "ad": "HAMBURG",
+    "adYerel": "HAMBURG"
+  },
+  {
+    "id": 856,
+    "ad": "HESSEN",
+    "adYerel": "HESSEN"
+  },
+  {
+    "id": 857,
+    "ad": "NIEDERSACHSEN",
+    "adYerel": "NIEDERSACHSEN"
+  },
+  {
+    "id": 858,
+    "ad": "MECKLENBURG-VORPOMMERN",
+    "adYerel": "MECKLENBURG-VORPOMMERN"
+  },
+  {
+    "id": 859,
+    "ad": "NORDRHEIN-WESTFALEN",
+    "adYerel": "NORDRHEIN-WESTFALEN"
+  },
+  {
+    "id": 860,
+    "ad": "RHEINLAND-PFALZ",
+    "adYerel": "RHEINLAND-PFALZ"
+  },
+  {
+    "id": 861,
+    "ad": "SAARLAND",
+    "adYerel": "SAARLAND"
+  },
+  {
+    "id": 862,
+    "ad": "THURINGEN",
+    "adYerel": "THURINGEN"
+  },
+  {
+    "id": 863,
+    "ad": "SACHSEN",
+    "adYerel": "SACHSEN"
+  },
+  {
+    "id": 864,
+    "ad": "SACHSEN ANHALT",
+    "adYerel": "SACHSEN ANHALT"
+  },
+  {
+    "id": 865,
+    "ad": "SCHLESWIG HOLSTEIN",
+    "adYerel": "SCHLESWIG HOLSTEIN"
+  }
+]

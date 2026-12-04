@@ -1,0 +1,247 @@
+[
+  {
+    "ad": "BLAGOEVGRAD",
+    "adYerel": "BLAGOEVGRAD",
+    "vakitIlceId": 12205
+  },
+  {
+    "ad": "LUKOVIT",
+    "adYerel": "LUKOVIT",
+    "vakitIlceId": 12206
+  },
+  {
+    "ad": "VRATSA",
+    "adYerel": "VRATSA",
+    "vakitIlceId": 12207
+  },
+  {
+    "ad": "PETRICH",
+    "adYerel": "PETRICH",
+    "vakitIlceId": 12209
+  },
+  {
+    "ad": "SAMOKOV",
+    "adYerel": "SAMOKOV",
+    "vakitIlceId": 12210
+  },
+  {
+    "ad": "DIMITROVORAD",
+    "adYerel": "DIMITROVORAD",
+    "vakitIlceId": 12211
+  },
+  {
+    "ad": "LOVECH",
+    "adYerel": "LOVECH",
+    "vakitIlceId": 12212
+  },
+  {
+    "ad": "NESSEBAR",
+    "adYerel": "NESSEBAR",
+    "vakitIlceId": 12214
+  },
+  {
+    "ad": "VARNA",
+    "adYerel": "VARNA",
+    "vakitIlceId": 12215
+  },
+  {
+    "ad": "PERNIK",
+    "adYerel": "PERNIK",
+    "vakitIlceId": 12216
+  },
+  {
+    "ad": "RADOMIR",
+    "adYerel": "RADOMIR",
+    "vakitIlceId": 12217
+  },
+  {
+    "ad": "AYTOS",
+    "adYerel": "AYTOS",
+    "vakitIlceId": 12218
+  },
+  {
+    "ad": "NOVIPAZAR (Sumnu)",
+    "adYerel": "NOVIPAZAR (Sumnu)",
+    "vakitIlceId": 12219
+  },
+  {
+    "ad": "TUTRAKAN",
+    "adYerel": "TUTRAKAN",
+    "vakitIlceId": 12220
+  },
+  {
+    "ad": "ASENOVGRAD",
+    "adYerel": "ASENOVGRAD",
+    "vakitIlceId": 12221
+  },
+  {
+    "ad": "BELOZEM",
+    "adYerel": "BELOZEM",
+    "vakitIlceId": 12222
+  },
+  {
+    "ad": "BANSKO",
+    "adYerel": "BANSKO",
+    "vakitIlceId": 12223
+  },
+  {
+    "ad": "ARDINO",
+    "adYerel": "ARDINO",
+    "vakitIlceId": 12224
+  },
+  {
+    "ad": "IVAYLOVGRAD",
+    "adYerel": "IVAYLOVGRAD",
+    "vakitIlceId": 12225
+  },
+  {
+    "ad": "KUSHLA",
+    "adYerel": "KUSHLA",
+    "vakitIlceId": 12226
+  },
+  {
+    "ad": "KRUMOVGRAD",
+    "adYerel": "KRUMOVGRAD",
+    "vakitIlceId": 12227
+  },
+  {
+    "ad": "NEDELINO",
+    "adYerel": "NEDELINO",
+    "vakitIlceId": 12228
+  },
+  {
+    "ad": "ZLATOGRAD",
+    "adYerel": "ZLATOGRAD",
+    "vakitIlceId": 12229
+  },
+  {
+    "ad": "CHEPELARE",
+    "adYerel": "CHEPELARE",
+    "vakitIlceId": 12230
+  },
+  {
+    "ad": "DEVIN",
+    "adYerel": "DEVIN",
+    "vakitIlceId": 12231
+  },
+  {
+    "ad": "MADAN",
+    "adYerel": "MADAN",
+    "vakitIlceId": 12232
+  },
+  {
+    "ad": "BREZNIK",
+    "adYerel": "BREZNIK",
+    "vakitIlceId": 12233
+  },
+  {
+    "ad": "RUSCUK (Ruse)",
+    "adYerel": "RUSCUK (Ruse)",
+    "vakitIlceId": 12234
+  },
+  {
+    "ad": "SUMNU (shumen)",
+    "adYerel": "SUMNU (shumen)",
+    "vakitIlceId": 12235
+  },
+  {
+    "ad": "VELIKO TURNOVO",
+    "adYerel": "VELIKO TURNOVO",
+    "vakitIlceId": 12236
+  },
+  {
+    "ad": "SOFYA",
+    "adYerel": "SOFYA",
+    "vakitIlceId": 12237
+  },
+  {
+    "ad": "BURGAS",
+    "adYerel": "BURGAS",
+    "vakitIlceId": 12238
+  },
+  {
+    "ad": "DOBRUCA (Tolbukhin)",
+    "adYerel": "DOBRUCA (Tolbukhin)",
+    "vakitIlceId": 12239
+  },
+  {
+    "ad": "SILISTRA",
+    "adYerel": "SILISTRA",
+    "vakitIlceId": 12240
+  },
+  {
+    "ad": "ESKICUMA",
+    "adYerel": "ESKICUMA",
+    "vakitIlceId": 12241
+  },
+  {
+    "ad": "ESKIZAGRA",
+    "adYerel": "ESKIZAGRA",
+    "vakitIlceId": 12242
+  },
+  {
+    "ad": "FILIBE(Plovdiv)",
+    "adYerel": "FILIBE(Plovdiv)",
+    "vakitIlceId": 12243
+  },
+  {
+    "ad": "HASKOY (Khaskovo)",
+    "adYerel": "HASKOY (Khaskovo)",
+    "vakitIlceId": 12244
+  },
+  {
+    "ad": "KIRCAALI",
+    "adYerel": "KIRCAALI",
+    "vakitIlceId": 12245
+  },
+  {
+    "ad": "ISLIMYELI(Sliven)",
+    "adYerel": "ISLIMYELI(Sliven)",
+    "vakitIlceId": 12246
+  },
+  {
+    "ad": "PAZARCIK (pazardzhik)",
+    "adYerel": "PAZARCIK (pazardzhik)",
+    "vakitIlceId": 12247
+  },
+  {
+    "ad": "PLEVNE (Pleven)",
+    "adYerel": "PLEVNE (Pleven)",
+    "vakitIlceId": 12248
+  },
+  {
+    "ad": "RAZGRAD",
+    "adYerel": "RAZGRAD",
+    "vakitIlceId": 12249
+  },
+  {
+    "ad": "KAZANLUK",
+    "adYerel": "KAZANLUK",
+    "vakitIlceId": 12250
+  },
+  {
+    "ad": "SMOLYAN",
+    "adYerel": "SMOLYAN",
+    "vakitIlceId": 12252
+  },
+  {
+    "ad": "MESTANLI (Montana)",
+    "adYerel": "MESTANLI (Montana)",
+    "vakitIlceId": 12253
+  },
+  {
+    "ad": "SELVI",
+    "adYerel": "SELVI",
+    "vakitIlceId": 33342
+  },
+  {
+    "ad": "VIDIN",
+    "adYerel": "VIDIN",
+    "vakitIlceId": 33343
+  },
+  {
+    "ad": "TIRGOVISTE",
+    "adYerel": "TIRGOVISTE",
+    "vakitIlceId": 33344
+  }
+]

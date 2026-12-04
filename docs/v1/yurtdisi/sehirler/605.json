@@ -1,0 +1,27 @@
+[
+  {
+    "ad": "BRAINERD",
+    "adYerel": "BRAINERD",
+    "vakitIlceId": 8837
+  },
+  {
+    "ad": "DULUTH",
+    "adYerel": "DULUTH",
+    "vakitIlceId": 8838
+  },
+  {
+    "ad": "MINNEAPOLIS",
+    "adYerel": "MINNEAPOLIS",
+    "vakitIlceId": 8839
+  },
+  {
+    "ad": "ROCHESTER",
+    "adYerel": "ROCHESTER",
+    "vakitIlceId": 8840
+  },
+  {
+    "ad": "SAINT PAUL",
+    "adYerel": "SAINT PAUL",
+    "vakitIlceId": 8841
+  }
+]

@@ -1,0 +1,1177 @@
+[
+  {
+    "ad": "ETTLINGEN",
+    "adYerel": "ETTLINGEN",
+    "vakitIlceId": 9980
+  },
+  {
+    "ad": "FREUDENSTADT",
+    "adYerel": "FREUDENSTADT",
+    "vakitIlceId": 9985
+  },
+  {
+    "ad": "FURTWANGEN",
+    "adYerel": "FURTWANGEN",
+    "vakitIlceId": 9993
+  },
+  {
+    "ad": "GAGGENAU",
+    "adYerel": "GAGGENAU",
+    "vakitIlceId": 9994
+  },
+  {
+    "ad": "GENGENBACH",
+    "adYerel": "GENGENBACH",
+    "vakitIlceId": 10005
+  },
+  {
+    "ad": "GRABEN-NEUDORF",
+    "adYerel": "GRABEN-NEUDORF",
+    "vakitIlceId": 10018
+  },
+  {
+    "ad": "GUGLINGEN -EIBENSBAC",
+    "adYerel": "GUGLINGEN -EIBENSBAC",
+    "vakitIlceId": 10024
+  },
+  {
+    "ad": "HASLACH",
+    "adYerel": "HASLACH",
+    "vakitIlceId": 10042
+  },
+  {
+    "ad": "ALLENSBACH",
+    "adYerel": "ALLENSBACH",
+    "vakitIlceId": 10045
+  },
+  {
+    "ad": "BACKNANG",
+    "adYerel": "BACKNANG",
+    "vakitIlceId": 10050
+  },
+  {
+    "ad": "BAD URACH",
+    "adYerel": "BAD URACH",
+    "vakitIlceId": 10053
+  },
+  {
+    "ad": "BAD WALDSEE",
+    "adYerel": "BAD WALDSEE",
+    "vakitIlceId": 10054
+  },
+  {
+    "ad": "BAD WURZACH",
+    "adYerel": "BAD WURZACH",
+    "vakitIlceId": 10055
+  },
+  {
+    "ad": "BAD-SCHUSSENRIED",
+    "adYerel": "BAD-SCHUSSENRIED",
+    "vakitIlceId": 10056
+  },
+  {
+    "ad": "BIBERACH AN DER RISS",
+    "adYerel": "BIBERACH AN DER RISS",
+    "vakitIlceId": 10060
+  },
+  {
+    "ad": "BISSINGEN AN DER ENZ",
+    "adYerel": "BISSINGEN AN DER ENZ",
+    "vakitIlceId": 10061
+  },
+  {
+    "ad": "BLAUBEUREN",
+    "adYerel": "BLAUBEUREN",
+    "vakitIlceId": 10062
+  },
+  {
+    "ad": "BOPFINGEN",
+    "adYerel": "BOPFINGEN",
+    "vakitIlceId": 10063
+  },
+  {
+    "ad": "BUCHEN",
+    "adYerel": "BUCHEN",
+    "vakitIlceId": 10066
+  },
+  {
+    "ad": "BURLADINGEN",
+    "adYerel": "BURLADINGEN",
+    "vakitIlceId": 10073
+  },
+  {
+    "ad": "CRAILSHEIM",
+    "adYerel": "CRAILSHEIM",
+    "vakitIlceId": 10076
+  },
+  {
+    "ad": "DETTINGEN AN DER ERMS",
+    "adYerel": "DETTINGEN AN DER ERMS",
+    "vakitIlceId": 10078
+  },
+  {
+    "ad": "DIETENHEIM",
+    "adYerel": "DIETENHEIM",
+    "vakitIlceId": 10079
+  },
+  {
+    "ad": "DITZINGEN",
+    "adYerel": "DITZINGEN",
+    "vakitIlceId": 10081
+  },
+  {
+    "ad": "EBERBACH",
+    "adYerel": "EBERBACH",
+    "vakitIlceId": 10082
+  },
+  {
+    "ad": "EBINGEN",
+    "adYerel": "EBINGEN",
+    "vakitIlceId": 10084
+  },
+  {
+    "ad": "EHINGEN (DONAU)",
+    "adYerel": "EHINGEN (DONAU)",
+    "vakitIlceId": 10085
+  },
+  {
+    "ad": "ELLWANGEN",
+    "adYerel": "ELLWANGEN",
+    "vakitIlceId": 10087
+  },
+  {
+    "ad": "EPPINGEN",
+    "adYerel": "EPPINGEN",
+    "vakitIlceId": 10088
+  },
+  {
+    "ad": "FILDERSTADT",
+    "adYerel": "FILDERSTADT",
+    "vakitIlceId": 10093
+  },
+  {
+    "ad": "GAILDORF",
+    "adYerel": "GAILDORF",
+    "vakitIlceId": 10099
+  },
+  {
+    "ad": "GAMMERTINGEN",
+    "adYerel": "GAMMERTINGEN",
+    "vakitIlceId": 10100
+  },
+  {
+    "ad": "GEISLINGEN AN DER STEIGE",
+    "adYerel": "GEISLINGEN AN DER STEIGE",
+    "vakitIlceId": 10103
+  },
+  {
+    "ad": "GIENGEN AN DER BRENZ",
+    "adYerel": "GIENGEN AN DER BRENZ",
+    "vakitIlceId": 10106
+  },
+  {
+    "ad": "GOTTMADINGEN",
+    "adYerel": "GOTTMADINGEN",
+    "vakitIlceId": 10109
+  },
+  {
+    "ad": "GUNDELSHEIM",
+    "adYerel": "GUNDELSHEIM",
+    "vakitIlceId": 10111
+  },
+  {
+    "ad": "HAIGERLOCH",
+    "adYerel": "HAIGERLOCH",
+    "vakitIlceId": 10114
+  },
+  {
+    "ad": "HOCKENHEIM",
+    "adYerel": "HOCKENHEIM",
+    "vakitIlceId": 10132
+  },
+  {
+    "ad": "HORB-NECKAR",
+    "adYerel": "HORB-NECKAR",
+    "vakitIlceId": 10138
+  },
+  {
+    "ad": "DURLACH",
+    "adYerel": "DURLACH",
+    "vakitIlceId": 10157
+  },
+  {
+    "ad": "LADENBURG",
+    "adYerel": "LADENBURG",
+    "vakitIlceId": 10171
+  },
+  {
+    "ad": "LAHR",
+    "adYerel": "LAHR",
+    "vakitIlceId": 10173
+  },
+  {
+    "ad": "LEIMEN",
+    "adYerel": "LEIMEN",
+    "vakitIlceId": 10184
+  },
+  {
+    "ad": "LORRACH",
+    "adYerel": "LORRACH",
+    "vakitIlceId": 10191
+  },
+  {
+    "ad": "OBERDERDINGEN",
+    "adYerel": "OBERDERDINGEN",
+    "vakitIlceId": 10235
+  },
+  {
+    "ad": "PHILIPPSBURG",
+    "adYerel": "PHILIPPSBURG",
+    "vakitIlceId": 10249
+  },
+  {
+    "ad": "RASTATT",
+    "adYerel": "RASTATT",
+    "vakitIlceId": 10255
+  },
+  {
+    "ad": "RHEINFELDEN-KARSAU",
+    "adYerel": "RHEINFELDEN-KARSAU",
+    "vakitIlceId": 10264
+  },
+  {
+    "ad": "SCHOPFHEIM",
+    "adYerel": "SCHOPFHEIM",
+    "vakitIlceId": 10277
+  },
+  {
+    "ad": "SCHWANINGEN",
+    "adYerel": "SCHWANINGEN",
+    "vakitIlceId": 10280
+  },
+  {
+    "ad": "SCHWETZINGEN",
+    "adYerel": "SCHWETZINGEN",
+    "vakitIlceId": 10283
+  },
+  {
+    "ad": "TROSSINGEN",
+    "adYerel": "TROSSINGEN",
+    "vakitIlceId": 10313
+  },
+  {
+    "ad": "VILLINGEN-SCHWEN.",
+    "adYerel": "VILLINGEN-SCHWEN.",
+    "vakitIlceId": 10327
+  },
+  {
+    "ad": "WAGHAUSEL (WIESS.)",
+    "adYerel": "WAGHAUSEL (WIESS.)",
+    "vakitIlceId": 10331
+  },
+  {
+    "ad": "WALLDORF",
+    "adYerel": "WALLDORF",
+    "vakitIlceId": 10333
+  },
+  {
+    "ad": "WEIL AM RHEIN",
+    "adYerel": "WEIL AM RHEIN",
+    "vakitIlceId": 10341
+  },
+  {
+    "ad": "WIESLOCH",
+    "adYerel": "WIESLOCH",
+    "vakitIlceId": 10354
+  },
+  {
+    "ad": "HECHINGEN",
+    "adYerel": "HECHINGEN",
+    "vakitIlceId": 10371
+  },
+  {
+    "ad": "HEUBACH",
+    "adYerel": "HEUBACH",
+    "vakitIlceId": 10377
+  },
+  {
+    "ad": "HOHENSTEIN",
+    "adYerel": "HOHENSTEIN",
+    "vakitIlceId": 10379
+  },
+  {
+    "ad": "HUFINGEN",
+    "adYerel": "HUFINGEN",
+    "vakitIlceId": 10383
+  },
+  {
+    "ad": "ISNY",
+    "adYerel": "ISNY",
+    "vakitIlceId": 10388
+  },
+  {
+    "ad": "KIRCHDORF -ILLER",
+    "adYerel": "KIRCHDORF -ILLER",
+    "vakitIlceId": 10393
+  },
+  {
+    "ad": "KIRHHEIM AM NECKAR",
+    "adYerel": "KIRHHEIM AM NECKAR",
+    "vakitIlceId": 10394
+  },
+  {
+    "ad": "KIRCHHEIM UNTER TECK",
+    "adYerel": "KIRCHHEIM UNTER TECK",
+    "vakitIlceId": 10395
+  },
+  {
+    "ad": "KONGEN",
+    "adYerel": "KONGEN",
+    "vakitIlceId": 10398
+  },
+  {
+    "ad": "KORNWESTHEIM",
+    "adYerel": "KORNWESTHEIM",
+    "vakitIlceId": 10402
+  },
+  {
+    "ad": "LAICHINGEN",
+    "adYerel": "LAICHINGEN",
+    "vakitIlceId": 10405
+  },
+  {
+    "ad": "LANGENARGEN",
+    "adYerel": "LANGENARGEN",
+    "vakitIlceId": 10408
+  },
+  {
+    "ad": "LANGENAU (ULM YAKINI)",
+    "adYerel": "LANGENAU (ULM YAKINI)",
+    "vakitIlceId": 10409
+  },
+  {
+    "ad": "LAUDA",
+    "adYerel": "LAUDA",
+    "vakitIlceId": 10413
+  },
+  {
+    "ad": "LAUPHEIM",
+    "adYerel": "LAUPHEIM",
+    "vakitIlceId": 10419
+  },
+  {
+    "ad": "LEONBERG",
+    "adYerel": "LEONBERG",
+    "vakitIlceId": 10422
+  },
+  {
+    "ad": "LEUTKIRCH",
+    "adYerel": "LEUTKIRCH",
+    "vakitIlceId": 10423
+  },
+  {
+    "ad": "LIPBACH",
+    "adYerel": "LIPBACH",
+    "vakitIlceId": 10427
+  },
+  {
+    "ad": "LONSEE",
+    "adYerel": "LONSEE",
+    "vakitIlceId": 10429
+  },
+  {
+    "ad": "LORCH",
+    "adYerel": "LORCH",
+    "vakitIlceId": 10430
+  },
+  {
+    "ad": "MAGSTADT",
+    "adYerel": "MAGSTADT",
+    "vakitIlceId": 10433
+  },
+  {
+    "ad": "MARKDORF",
+    "adYerel": "MARKDORF",
+    "vakitIlceId": 10434
+  },
+  {
+    "ad": "ENNETACH",
+    "adYerel": "ENNETACH",
+    "vakitIlceId": 10443
+  },
+  {
+    "ad": "MESSKIRCH",
+    "adYerel": "MESSKIRCH",
+    "vakitIlceId": 10444
+  },
+  {
+    "ad": "METZINGEN",
+    "adYerel": "METZINGEN",
+    "vakitIlceId": 10445
+  },
+  {
+    "ad": "MOSBACH",
+    "adYerel": "MOSBACH",
+    "vakitIlceId": 10452
+  },
+  {
+    "ad": "MUHLHOFEN",
+    "adYerel": "MUHLHOFEN",
+    "vakitIlceId": 10453
+  },
+  {
+    "ad": "MUNDERKINGEN",
+    "adYerel": "MUNDERKINGEN",
+    "vakitIlceId": 10454
+  },
+  {
+    "ad": "MUNSINGEN",
+    "adYerel": "MUNSINGEN",
+    "vakitIlceId": 10455
+  },
+  {
+    "ad": "MURRHARDT",
+    "adYerel": "MURRHARDT",
+    "vakitIlceId": 10457
+  },
+  {
+    "ad": "NAGOLD",
+    "adYerel": "NAGOLD",
+    "vakitIlceId": 10458
+  },
+  {
+    "ad": "NERESHEIM",
+    "adYerel": "NERESHEIM",
+    "vakitIlceId": 10460
+  },
+  {
+    "ad": "OBERNDORF A.N.",
+    "adYerel": "OBERNDORF A.N.",
+    "vakitIlceId": 10469
+  },
+  {
+    "ad": "OBERSTENFELD / WURTT",
+    "adYerel": "OBERSTENFELD / WURTT",
+    "vakitIlceId": 10471
+  },
+  {
+    "ad": "OHRINGEN",
+    "adYerel": "OHRINGEN",
+    "vakitIlceId": 10472
+  },
+  {
+    "ad": "NELLINGEN A.D.FILDER",
+    "adYerel": "NELLINGEN A.D.FILDER",
+    "vakitIlceId": 10475
+  },
+  {
+    "ad": "PFULLENDORF",
+    "adYerel": "PFULLENDORF",
+    "vakitIlceId": 10477
+  },
+  {
+    "ad": "RADOLFZELL",
+    "adYerel": "RADOLFZELL",
+    "vakitIlceId": 10480
+  },
+  {
+    "ad": "SACHSENHEIM",
+    "adYerel": "SACHSENHEIM",
+    "vakitIlceId": 10488
+  },
+  {
+    "ad": "SAULGAU",
+    "adYerel": "SAULGAU",
+    "vakitIlceId": 10491
+  },
+  {
+    "ad": "SCHORNDORF",
+    "adYerel": "SCHORNDORF",
+    "vakitIlceId": 10495
+  },
+  {
+    "ad": "SINSHEIM",
+    "adYerel": "SINSHEIM",
+    "vakitIlceId": 10503
+  },
+  {
+    "ad": "SONTHEIM AN DER BRENZ",
+    "adYerel": "SONTHEIM AN DER BRENZ",
+    "vakitIlceId": 10504
+  },
+  {
+    "ad": "SPAICHINGEN",
+    "adYerel": "SPAICHINGEN",
+    "vakitIlceId": 10505
+  },
+  {
+    "ad": "SUSSEN",
+    "adYerel": "SUSSEN",
+    "vakitIlceId": 10510
+  },
+  {
+    "ad": "UHINGEN",
+    "adYerel": "UHINGEN",
+    "vakitIlceId": 10515
+  },
+  {
+    "ad": "URBACH",
+    "adYerel": "URBACH",
+    "vakitIlceId": 10516
+  },
+  {
+    "ad": "VAIHINGEN AN DER ENZ",
+    "adYerel": "VAIHINGEN AN DER ENZ",
+    "vakitIlceId": 10517
+  },
+  {
+    "ad": "WALDENBUCH",
+    "adYerel": "WALDENBUCH",
+    "vakitIlceId": 10522
+  },
+  {
+    "ad": "WEHINGEN",
+    "adYerel": "WEHINGEN",
+    "vakitIlceId": 10528
+  },
+  {
+    "ad": "WEINHEIM",
+    "adYerel": "WEINHEIM",
+    "vakitIlceId": 10532
+  },
+  {
+    "ad": "WELZHEIM",
+    "adYerel": "WELZHEIM",
+    "vakitIlceId": 10534
+  },
+  {
+    "ad": "WERNAU",
+    "adYerel": "WERNAU",
+    "vakitIlceId": 10535
+  },
+  {
+    "ad": "WERTHEIM",
+    "adYerel": "WERTHEIM",
+    "vakitIlceId": 10536
+  },
+  {
+    "ad": "WILDBAD I. SCHW.",
+    "adYerel": "WILDBAD I. SCHW.",
+    "vakitIlceId": 10538
+  },
+  {
+    "ad": "WINNENDEN",
+    "adYerel": "WINNENDEN",
+    "vakitIlceId": 10539
+  },
+  {
+    "ad": "NURTINGEN",
+    "adYerel": "NURTINGEN",
+    "vakitIlceId": 10550
+  },
+  {
+    "ad": "OFFENBURG",
+    "adYerel": "OFFENBURG",
+    "vakitIlceId": 10557
+  },
+  {
+    "ad": "SINDELFINGEN",
+    "adYerel": "SINDELFINGEN",
+    "vakitIlceId": 10558
+  },
+  {
+    "ad": "UBERLINGEN",
+    "adYerel": "UBERLINGEN",
+    "vakitIlceId": 10563
+  },
+  {
+    "ad": "MOGLINGEN",
+    "adYerel": "MOGLINGEN",
+    "vakitIlceId": 10568
+  },
+  {
+    "ad": "WINTERLINGEN",
+    "adYerel": "WINTERLINGEN",
+    "vakitIlceId": 10570
+  },
+  {
+    "ad": "BOBLINGEN",
+    "adYerel": "BOBLINGEN",
+    "vakitIlceId": 10572
+  },
+  {
+    "ad": "SCHOMBERG",
+    "adYerel": "SCHOMBERG",
+    "vakitIlceId": 10579
+  },
+  {
+    "ad": "WANGEN IM ALLGAU",
+    "adYerel": "WANGEN IM ALLGAU",
+    "vakitIlceId": 10580
+  },
+  {
+    "ad": "NEUDORF (Germersheim)",
+    "adYerel": "NEUDORF (Germersheim)",
+    "vakitIlceId": 10739
+  },
+  {
+    "ad": "BAD DURRHEIM",
+    "adYerel": "BAD DURRHEIM",
+    "vakitIlceId": 10790
+  },
+  {
+    "ad": "BAD KROZINGEN",
+    "adYerel": "BAD KROZINGEN",
+    "vakitIlceId": 10791
+  },
+  {
+    "ad": "DONAUESCHINGEN",
+    "adYerel": "DONAUESCHINGEN",
+    "vakitIlceId": 10792
+  },
+  {
+    "ad": "TITISEE-NEUSTADT",
+    "adYerel": "TITISEE-NEUSTADT",
+    "vakitIlceId": 10793
+  },
+  {
+    "ad": "WALDKIRCH (Freiburg)",
+    "adYerel": "WALDKIRCH (Freiburg)",
+    "vakitIlceId": 10794
+  },
+  {
+    "ad": "FORBACH",
+    "adYerel": "FORBACH",
+    "vakitIlceId": 10802
+  },
+  {
+    "ad": "MUHLACKER",
+    "adYerel": "MUHLACKER",
+    "vakitIlceId": 10803
+  },
+  {
+    "ad": "OSTRINGEN",
+    "adYerel": "OSTRINGEN",
+    "vakitIlceId": 10804
+  },
+  {
+    "ad": "IMMENSTAAD",
+    "adYerel": "IMMENSTAAD",
+    "vakitIlceId": 10806
+  },
+  {
+    "ad": "KRESSBRONN",
+    "adYerel": "KRESSBRONN",
+    "vakitIlceId": 10807
+  },
+  {
+    "ad": "MECKENBEUREN",
+    "adYerel": "MECKENBEUREN",
+    "vakitIlceId": 10808
+  },
+  {
+    "ad": "MENGEN",
+    "adYerel": "MENGEN",
+    "vakitIlceId": 10809
+  },
+  {
+    "ad": "SALEM",
+    "adYerel": "SALEM",
+    "vakitIlceId": 10810
+  },
+  {
+    "ad": "STOCKACH (Konstanz)",
+    "adYerel": "STOCKACH (Konstanz)",
+    "vakitIlceId": 10811
+  },
+  {
+    "ad": "TETTNANG",
+    "adYerel": "TETTNANG",
+    "vakitIlceId": 10812
+  },
+  {
+    "ad": "SCHRIESHEIM",
+    "adYerel": "SCHRIESHEIM",
+    "vakitIlceId": 10816
+  },
+  {
+    "ad": "BAIERSBRONN",
+    "adYerel": "BAIERSBRONN",
+    "vakitIlceId": 10828
+  },
+  {
+    "ad": "LOSSBURG",
+    "adYerel": "LOSSBURG",
+    "vakitIlceId": 10829
+  },
+  {
+    "ad": "OBERKIRCH (BW)",
+    "adYerel": "OBERKIRCH (BW)",
+    "vakitIlceId": 10830
+  },
+  {
+    "ad": "RENCHEN",
+    "adYerel": "RENCHEN",
+    "vakitIlceId": 10831
+  },
+  {
+    "ad": "SCHUTTERWALD",
+    "adYerel": "SCHUTTERWALD",
+    "vakitIlceId": 10832
+  },
+  {
+    "ad": "WILLSTATT",
+    "adYerel": "WILLSTATT",
+    "vakitIlceId": 10833
+  },
+  {
+    "ad": "ALPIRSBACH",
+    "adYerel": "ALPIRSBACH",
+    "vakitIlceId": 10840
+  },
+  {
+    "ad": "GOMARINGEN",
+    "adYerel": "GOMARINGEN",
+    "vakitIlceId": 10841
+  },
+  {
+    "ad": "KUSTERDINGEN",
+    "adYerel": "KUSTERDINGEN",
+    "vakitIlceId": 10842
+  },
+  {
+    "ad": "PFULLINGEN",
+    "adYerel": "PFULLINGEN",
+    "vakitIlceId": 10843
+  },
+  {
+    "ad": "UNTERHAUSEN (BW)",
+    "adYerel": "UNTERHAUSEN (BW)",
+    "vakitIlceId": 10844
+  },
+  {
+    "ad": "URACH",
+    "adYerel": "URACH",
+    "vakitIlceId": 10845
+  },
+  {
+    "ad": "AIDLINGEN",
+    "adYerel": "AIDLINGEN",
+    "vakitIlceId": 10846
+  },
+  {
+    "ad": "ALTHENGSTETT",
+    "adYerel": "ALTHENGSTETT",
+    "vakitIlceId": 10847
+  },
+  {
+    "ad": "LEINFELDEN-ECHTERDINGEN",
+    "adYerel": "LEINFELDEN-ECHTERDINGEN",
+    "vakitIlceId": 10848
+  },
+  {
+    "ad": "EHNINGEN",
+    "adYerel": "EHNINGEN",
+    "vakitIlceId": 10849
+  },
+  {
+    "ad": "MAICHINGEN",
+    "adYerel": "MAICHINGEN",
+    "vakitIlceId": 10850
+  },
+  {
+    "ad": "WILDBERG",
+    "adYerel": "WILDBERG",
+    "vakitIlceId": 10851
+  },
+  {
+    "ad": "BIETIGHEIM-BISSINGEN",
+    "adYerel": "BIETIGHEIM-BISSINGEN",
+    "vakitIlceId": 10852
+  },
+  {
+    "ad": "DETTINGEN UNTER TECK",
+    "adYerel": "DETTINGEN UNTER TECK",
+    "vakitIlceId": 10853
+  },
+  {
+    "ad": "EBERSBACH AN DER FILS",
+    "adYerel": "EBERSBACH AN DER FILS",
+    "vakitIlceId": 10854
+  },
+  {
+    "ad": "EISLINGEN",
+    "adYerel": "EISLINGEN",
+    "vakitIlceId": 10855
+  },
+  {
+    "ad": "OSTFILDERN",
+    "adYerel": "OSTFILDERN",
+    "vakitIlceId": 10856
+  },
+  {
+    "ad": "PLOCHINGEN",
+    "adYerel": "PLOCHINGEN",
+    "vakitIlceId": 10857
+  },
+  {
+    "ad": "TAUBERBISCHOFSHEIM",
+    "adYerel": "TAUBERBISCHOFSHEIM",
+    "vakitIlceId": 10864
+  },
+  {
+    "ad": "WALLDURN",
+    "adYerel": "WALLDURN",
+    "vakitIlceId": 10865
+  },
+  {
+    "ad": "SINGEN",
+    "adYerel": "SINGEN",
+    "vakitIlceId": 10868
+  },
+  {
+    "ad": "ACHERN",
+    "adYerel": "ACHERN",
+    "vakitIlceId": 10870
+  },
+  {
+    "ad": "BAD SACKINGEN",
+    "adYerel": "BAD SACKINGEN",
+    "vakitIlceId": 10908
+  },
+  {
+    "ad": "BADEN-BADEN",
+    "adYerel": "BADEN-BADEN",
+    "vakitIlceId": 10913
+  },
+  {
+    "ad": "LAUFENBURG",
+    "adYerel": "LAUFENBURG",
+    "vakitIlceId": 10933
+  },
+  {
+    "ad": "BONNDORF",
+    "adYerel": "BONNDORF",
+    "vakitIlceId": 10939
+  },
+  {
+    "ad": "BOTZINGEN",
+    "adYerel": "BOTZINGEN",
+    "vakitIlceId": 10943
+  },
+  {
+    "ad": "BRETTEN",
+    "adYerel": "BRETTEN",
+    "vakitIlceId": 10950
+  },
+  {
+    "ad": "BRUCHSAL",
+    "adYerel": "BRUCHSAL",
+    "vakitIlceId": 10953
+  },
+  {
+    "ad": "BUGGINGEN",
+    "adYerel": "BUGGINGEN",
+    "vakitIlceId": 10959
+  },
+  {
+    "ad": "DENZLINGEN",
+    "adYerel": "DENZLINGEN",
+    "vakitIlceId": 10971
+  },
+  {
+    "ad": "EMMENDINGEN",
+    "adYerel": "EMMENDINGEN",
+    "vakitIlceId": 10993
+  },
+  {
+    "ad": "FREIBURG",
+    "adYerel": "FREIBURG",
+    "vakitIlceId": 11011
+  },
+  {
+    "ad": "KARLSRUHE",
+    "adYerel": "KARLSRUHE",
+    "vakitIlceId": 11014
+  },
+  {
+    "ad": "KONSTANZ",
+    "adYerel": "KONSTANZ",
+    "vakitIlceId": 11018
+  },
+  {
+    "ad": "MANNHEIM",
+    "adYerel": "MANNHEIM",
+    "vakitIlceId": 11021
+  },
+  {
+    "ad": "STUTTGART",
+    "adYerel": "STUTTGART",
+    "vakitIlceId": 11027
+  },
+  {
+    "ad": "ULM",
+    "adYerel": "ULM",
+    "vakitIlceId": 11028
+  },
+  {
+    "ad": "HEIDELBERG",
+    "adYerel": "HEIDELBERG",
+    "vakitIlceId": 11033
+  },
+  {
+    "ad": "MUTLANGEN",
+    "adYerel": "MUTLANGEN",
+    "vakitIlceId": 11038
+  },
+  {
+    "ad": "WAIBLINGEN",
+    "adYerel": "WAIBLINGEN",
+    "vakitIlceId": 11041
+  },
+  {
+    "ad": "REUTLINGEN",
+    "adYerel": "REUTLINGEN",
+    "vakitIlceId": 11042
+  },
+  {
+    "ad": "TUBINGEN",
+    "adYerel": "TUBINGEN",
+    "vakitIlceId": 11043
+  },
+  {
+    "ad": "GOPPINGEN",
+    "adYerel": "GOPPINGEN",
+    "vakitIlceId": 11044
+  },
+  {
+    "ad": "RAVENSBURG",
+    "adYerel": "RAVENSBURG",
+    "vakitIlceId": 11045
+  },
+  {
+    "ad": "FRIEDRICHSHAFEN",
+    "adYerel": "FRIEDRICHSHAFEN",
+    "vakitIlceId": 11046
+  },
+  {
+    "ad": "SIGMARINGEN",
+    "adYerel": "SIGMARINGEN",
+    "vakitIlceId": 11047
+  },
+  {
+    "ad": "LUDWIGSBURG",
+    "adYerel": "LUDWIGSBURG",
+    "vakitIlceId": 11048
+  },
+  {
+    "ad": "SCHWABISCH GMUND",
+    "adYerel": "SCHWABISCH GMUND",
+    "vakitIlceId": 11049
+  },
+  {
+    "ad": "SCHWABISCH HALL",
+    "adYerel": "SCHWABISCH HALL",
+    "vakitIlceId": 11050
+  },
+  {
+    "ad": "HEILBRONN",
+    "adYerel": "HEILBRONN",
+    "vakitIlceId": 11051
+  },
+  {
+    "ad": "ROTTWEIL",
+    "adYerel": "ROTTWEIL",
+    "vakitIlceId": 11053
+  },
+  {
+    "ad": "MULLHEIM",
+    "adYerel": "MULLHEIM",
+    "vakitIlceId": 11063
+  },
+  {
+    "ad": "ROTTENBURG",
+    "adYerel": "ROTTENBURG",
+    "vakitIlceId": 11072
+  },
+  {
+    "ad": "PFALZGRAFENWEILER",
+    "adYerel": "PFALZGRAFENWEILER",
+    "vakitIlceId": 11073
+  },
+  {
+    "ad": "HERRENBERG",
+    "adYerel": "HERRENBERG",
+    "vakitIlceId": 11080
+  },
+  {
+    "ad": "WALDSHUT-TIENGEN",
+    "adYerel": "WALDSHUT-TIENGEN",
+    "vakitIlceId": 11082
+  },
+  {
+    "ad": "TUTTLINGEN",
+    "adYerel": "TUTTLINGEN",
+    "vakitIlceId": 11083
+  },
+  {
+    "ad": "ALBSTADT",
+    "adYerel": "ALBSTADT",
+    "vakitIlceId": 11086
+  },
+  {
+    "ad": "MAULBRONN",
+    "adYerel": "MAULBRONN",
+    "vakitIlceId": 11093
+  },
+  {
+    "ad": "HEMMINGEN",
+    "adYerel": "HEMMINGEN",
+    "vakitIlceId": 11103
+  },
+  {
+    "ad": "CALW",
+    "adYerel": "CALW",
+    "vakitIlceId": 11111
+  },
+  {
+    "ad": "PFORZHEIM",
+    "adYerel": "PFORZHEIM",
+    "vakitIlceId": 11119
+  },
+  {
+    "ad": "BALINGEN",
+    "adYerel": "BALINGEN",
+    "vakitIlceId": 11120
+  },
+  {
+    "ad": "ESSLINGEN AM NECKAR",
+    "adYerel": "ESSLINGEN AM NECKAR",
+    "vakitIlceId": 11121
+  },
+  {
+    "ad": "KEHL",
+    "adYerel": "KEHL",
+    "vakitIlceId": 11123
+  },
+  {
+    "ad": "GREFFERN",
+    "adYerel": "GREFFERN",
+    "vakitIlceId": 16755
+  },
+  {
+    "ad": "SCHRAMBERG",
+    "adYerel": "SCHRAMBERG",
+    "vakitIlceId": 16759
+  },
+  {
+    "ad": "WEIL DER STADT",
+    "adYerel": "WEIL DER STADT",
+    "vakitIlceId": 16760
+  },
+  {
+    "ad": "WEINGARTEN",
+    "adYerel": "WEINGARTEN",
+    "vakitIlceId": 16761
+  },
+  {
+    "ad": "WENDLINGEN AM NECKAR",
+    "adYerel": "WENDLINGEN AM NECKAR",
+    "vakitIlceId": 16762
+  },
+  {
+    "ad": "HIRSAU",
+    "adYerel": "HIRSAU",
+    "vakitIlceId": 17937
+  },
+  {
+    "ad": "RENNINGEN",
+    "adYerel": "RENNINGEN",
+    "vakitIlceId": 18950
+  },
+  {
+    "ad": "HEIDENHEIM",
+    "adYerel": "HEIDENHEIM",
+    "vakitIlceId": 18951
+  },
+  {
+    "ad": "TRIBERG",
+    "adYerel": "TRIBERG",
+    "vakitIlceId": 18954
+  },
+  {
+    "ad": "NECKARSULM",
+    "adYerel": "NECKARSULM",
+    "vakitIlceId": 18959
+  },
+  {
+    "ad": "BUHL(BADEN-BADEN)",
+    "adYerel": "BUHL(BADEN-BADEN)",
+    "vakitIlceId": 18961
+  },
+  {
+    "ad": "SULZ AM NECKAR",
+    "adYerel": "SULZ AM NECKAR",
+    "vakitIlceId": 18962
+  },
+  {
+    "ad": "MARBACH AM NECKAR",
+    "adYerel": "MARBACH AM NECKAR",
+    "vakitIlceId": 18966
+  },
+  {
+    "ad": "GARTRINGEN",
+    "adYerel": "GARTRINGEN",
+    "vakitIlceId": 18989
+  },
+  {
+    "ad": "SONTHEIM",
+    "adYerel": "SONTHEIM",
+    "vakitIlceId": 19015
+  },
+  {
+    "ad": "ERDMANNHAUSEN",
+    "adYerel": "ERDMANNHAUSEN",
+    "vakitIlceId": 20103
+  },
+  {
+    "ad": "LAUFFEN AM NECKAR",
+    "adYerel": "LAUFFEN AM NECKAR",
+    "vakitIlceId": 21154
+  },
+  {
+    "ad": "MARKGRÖNINGEN",
+    "adYerel": "MARKGRÖNINGEN",
+    "vakitIlceId": 21155
+  },
+  {
+    "ad": "SCHWAIKHEIM",
+    "adYerel": "SCHWAIKHEIM",
+    "vakitIlceId": 21156
+  },
+  {
+    "ad": "MÖSSINGEN",
+    "adYerel": "MÖSSINGEN",
+    "vakitIlceId": 21157
+  },
+  {
+    "ad": "AALEN",
+    "adYerel": "AALEN",
+    "vakitIlceId": 21169
+  },
+  {
+    "ad": "BLUMBERG",
+    "adYerel": "BLUMBERG",
+    "vakitIlceId": 22183
+  },
+  {
+    "ad": "SALACH",
+    "adYerel": "SALACH",
+    "vakitIlceId": 33307
+  },
+  {
+    "ad": "WEIL IM SCHONBUCH",
+    "adYerel": "WEIL IM SCHONBUCH",
+    "vakitIlceId": 33365
+  }
+]

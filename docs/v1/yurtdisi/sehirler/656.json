@@ -1,0 +1,1082 @@
+[
+  {
+    "ad": "BOWEN",
+    "adYerel": "BOWEN",
+    "vakitIlceId": 11223
+  },
+  {
+    "ad": "TOWNSVILLE",
+    "adYerel": "TOWNSVILLE",
+    "vakitIlceId": 11224
+  },
+  {
+    "ad": "CAIRNS",
+    "adYerel": "CAIRNS",
+    "vakitIlceId": 11225
+  },
+  {
+    "ad": "EMERALD (Q)",
+    "adYerel": "EMERALD (Q)",
+    "vakitIlceId": 11226
+  },
+  {
+    "ad": "FRANKSTON",
+    "adYerel": "FRANKSTON",
+    "vakitIlceId": 11227
+  },
+  {
+    "ad": "FREMANTLE",
+    "adYerel": "FREMANTLE",
+    "vakitIlceId": 11228
+  },
+  {
+    "ad": "GEORGE TOWN ( T )",
+    "adYerel": "GEORGE TOWN ( T )",
+    "vakitIlceId": 11229
+  },
+  {
+    "ad": "GERALDTON",
+    "adYerel": "GERALDTON",
+    "vakitIlceId": 11230
+  },
+  {
+    "ad": "GLADSTONE",
+    "adYerel": "GLADSTONE",
+    "vakitIlceId": 11231
+  },
+  {
+    "ad": "GLENORCHY",
+    "adYerel": "GLENORCHY",
+    "vakitIlceId": 11232
+  },
+  {
+    "ad": "GOSFORD",
+    "adYerel": "GOSFORD",
+    "vakitIlceId": 11233
+  },
+  {
+    "ad": "GOULBURN",
+    "adYerel": "GOULBURN",
+    "vakitIlceId": 11234
+  },
+  {
+    "ad": "GRAFTON",
+    "adYerel": "GRAFTON",
+    "vakitIlceId": 11235
+  },
+  {
+    "ad": "GYMPIE",
+    "adYerel": "GYMPIE",
+    "vakitIlceId": 11236
+  },
+  {
+    "ad": "HAMILTON (Tasmania)",
+    "adYerel": "HAMILTON (Tasmania)",
+    "vakitIlceId": 11237
+  },
+  {
+    "ad": "HORSHAM",
+    "adYerel": "HORSHAM",
+    "vakitIlceId": 11238
+  },
+  {
+    "ad": "HURSTVILLE",
+    "adYerel": "HURSTVILLE",
+    "vakitIlceId": 11239
+  },
+  {
+    "ad": "INGHAM",
+    "adYerel": "INGHAM",
+    "vakitIlceId": 11240
+  },
+  {
+    "ad": "INVERELL",
+    "adYerel": "INVERELL",
+    "vakitIlceId": 11241
+  },
+  {
+    "ad": "IPSWICH",
+    "adYerel": "IPSWICH",
+    "vakitIlceId": 11242
+  },
+  {
+    "ad": "KATOOMBA",
+    "adYerel": "KATOOMBA",
+    "vakitIlceId": 11243
+  },
+  {
+    "ad": "KEMPSEY",
+    "adYerel": "KEMPSEY",
+    "vakitIlceId": 11244
+  },
+  {
+    "ad": "KINGAROY",
+    "adYerel": "KINGAROY",
+    "vakitIlceId": 11245
+  },
+  {
+    "ad": "LAUNCESTON",
+    "adYerel": "LAUNCESTON",
+    "vakitIlceId": 11246
+  },
+  {
+    "ad": "LIDCOMBE",
+    "adYerel": "LIDCOMBE",
+    "vakitIlceId": 11247
+  },
+  {
+    "ad": "LITHGOW",
+    "adYerel": "LITHGOW",
+    "vakitIlceId": 11248
+  },
+  {
+    "ad": "LISMORE",
+    "adYerel": "LISMORE",
+    "vakitIlceId": 11249
+  },
+  {
+    "ad": "LIVERPOOL",
+    "adYerel": "LIVERPOOL",
+    "vakitIlceId": 11250
+  },
+  {
+    "ad": "MACKAY",
+    "adYerel": "MACKAY",
+    "vakitIlceId": 11251
+  },
+  {
+    "ad": "MAITLAND",
+    "adYerel": "MAITLAND",
+    "vakitIlceId": 11252
+  },
+  {
+    "ad": "MOSMAN",
+    "adYerel": "MOSMAN",
+    "vakitIlceId": 11253
+  },
+  {
+    "ad": "MARYBOROUGH (V)",
+    "adYerel": "MARYBOROUGH (V)",
+    "vakitIlceId": 11254
+  },
+  {
+    "ad": "MANLY",
+    "adYerel": "MANLY",
+    "vakitIlceId": 11255
+  },
+  {
+    "ad": "MARYBOROUGH (Q)",
+    "adYerel": "MARYBOROUGH (Q)",
+    "vakitIlceId": 11256
+  },
+  {
+    "ad": "MILLECENT",
+    "adYerel": "MILLECENT",
+    "vakitIlceId": 11257
+  },
+  {
+    "ad": "MOE",
+    "adYerel": "MOE",
+    "vakitIlceId": 11258
+  },
+  {
+    "ad": "MONA VALE",
+    "adYerel": "MONA VALE",
+    "vakitIlceId": 11259
+  },
+  {
+    "ad": "MOOROOLBARK",
+    "adYerel": "MOOROOLBARK",
+    "vakitIlceId": 11260
+  },
+  {
+    "ad": "MORNINGTON (Q)",
+    "adYerel": "MORNINGTON (Q)",
+    "vakitIlceId": 11261
+  },
+  {
+    "ad": "MORWELL",
+    "adYerel": "MORWELL",
+    "vakitIlceId": 11262
+  },
+  {
+    "ad": "MOUNT GAMBIER",
+    "adYerel": "MOUNT GAMBIER",
+    "vakitIlceId": 11263
+  },
+  {
+    "ad": "MOUNT ISA",
+    "adYerel": "MOUNT ISA",
+    "vakitIlceId": 11264
+  },
+  {
+    "ad": "MUNDIWINDI",
+    "adYerel": "MUNDIWINDI",
+    "vakitIlceId": 11265
+  },
+  {
+    "ad": "MURRAY BRIDGE",
+    "adYerel": "MURRAY BRIDGE",
+    "vakitIlceId": 11266
+  },
+  {
+    "ad": "MURWILLUMBAH",
+    "adYerel": "MURWILLUMBAH",
+    "vakitIlceId": 11267
+  },
+  {
+    "ad": "NAMBOUR",
+    "adYerel": "NAMBOUR",
+    "vakitIlceId": 11268
+  },
+  {
+    "ad": "NARRABRI",
+    "adYerel": "NARRABRI",
+    "vakitIlceId": 11269
+  },
+  {
+    "ad": "NELSON BAY",
+    "adYerel": "NELSON BAY",
+    "vakitIlceId": 11270
+  },
+  {
+    "ad": "NOWRA",
+    "adYerel": "NOWRA",
+    "vakitIlceId": 11271
+  },
+  {
+    "ad": "NUNAWADING",
+    "adYerel": "NUNAWADING",
+    "vakitIlceId": 11272
+  },
+  {
+    "ad": "OODNADATTA",
+    "adYerel": "OODNADATTA",
+    "vakitIlceId": 11273
+  },
+  {
+    "ad": "ORANGE",
+    "adYerel": "ORANGE",
+    "vakitIlceId": 11274
+  },
+  {
+    "ad": "PARRAMATTA",
+    "adYerel": "PARRAMATTA",
+    "vakitIlceId": 11275
+  },
+  {
+    "ad": "PENRITH",
+    "adYerel": "PENRITH",
+    "vakitIlceId": 11276
+  },
+  {
+    "ad": "PORT HEDLAND",
+    "adYerel": "PORT HEDLAND",
+    "vakitIlceId": 11277
+  },
+  {
+    "ad": "PORTLAND",
+    "adYerel": "PORTLAND",
+    "vakitIlceId": 11278
+  },
+  {
+    "ad": "PORT MACQUARIE",
+    "adYerel": "PORT MACQUARIE",
+    "vakitIlceId": 11279
+  },
+  {
+    "ad": "PRAHRAN",
+    "adYerel": "PRAHRAN",
+    "vakitIlceId": 11280
+  },
+  {
+    "ad": "PRESTON",
+    "adYerel": "PRESTON",
+    "vakitIlceId": 11281
+  },
+  {
+    "ad": "QUEANBEYAN",
+    "adYerel": "QUEANBEYAN",
+    "vakitIlceId": 11282
+  },
+  {
+    "ad": "REDCLIFFE",
+    "adYerel": "REDCLIFFE",
+    "vakitIlceId": 11283
+  },
+  {
+    "ad": "RICHMOND (Q)",
+    "adYerel": "RICHMOND (Q)",
+    "vakitIlceId": 11284
+  },
+  {
+    "ad": "ROCKHAMPTON",
+    "adYerel": "ROCKHAMPTON",
+    "vakitIlceId": 11285
+  },
+  {
+    "ad": "ROCKINGHAM",
+    "adYerel": "ROCKINGHAM",
+    "vakitIlceId": 11286
+  },
+  {
+    "ad": "ROMA",
+    "adYerel": "ROMA",
+    "vakitIlceId": 11287
+  },
+  {
+    "ad": "SALE",
+    "adYerel": "SALE",
+    "vakitIlceId": 11288
+  },
+  {
+    "ad": "SOUTHPORT(Q)",
+    "adYerel": "SOUTHPORT(Q)",
+    "vakitIlceId": 11289
+  },
+  {
+    "ad": "SPRINGWOOD (Q)",
+    "adYerel": "SPRINGWOOD (Q)",
+    "vakitIlceId": 11290
+  },
+  {
+    "ad": "SUNBURY",
+    "adYerel": "SUNBURY",
+    "vakitIlceId": 11291
+  },
+  {
+    "ad": "SUNSHINE",
+    "adYerel": "SUNSHINE",
+    "vakitIlceId": 11292
+  },
+  {
+    "ad": "SUTHERLAND",
+    "adYerel": "SUTHERLAND",
+    "vakitIlceId": 11293
+  },
+  {
+    "ad": "SWAN HILL",
+    "adYerel": "SWAN HILL",
+    "vakitIlceId": 11294
+  },
+  {
+    "ad": "TAMWORTH",
+    "adYerel": "TAMWORTH",
+    "vakitIlceId": 11295
+  },
+  {
+    "ad": "TOOWOOMBA",
+    "adYerel": "TOOWOOMBA",
+    "vakitIlceId": 11296
+  },
+  {
+    "ad": "TORQUAY (Q)",
+    "adYerel": "TORQUAY (Q)",
+    "vakitIlceId": 11297
+  },
+  {
+    "ad": "ULLADULLA",
+    "adYerel": "ULLADULLA",
+    "vakitIlceId": 11298
+  },
+  {
+    "ad": "WAGGA WAGGA",
+    "adYerel": "WAGGA WAGGA",
+    "vakitIlceId": 11299
+  },
+  {
+    "ad": "WANGARATTA",
+    "adYerel": "WANGARATTA",
+    "vakitIlceId": 11300
+  },
+  {
+    "ad": "WARRNAMBOOL",
+    "adYerel": "WARRNAMBOOL",
+    "vakitIlceId": 11301
+  },
+  {
+    "ad": "WHYALLA",
+    "adYerel": "WHYALLA",
+    "vakitIlceId": 11302
+  },
+  {
+    "ad": "WINDORAH",
+    "adYerel": "WINDORAH",
+    "vakitIlceId": 11303
+  },
+  {
+    "ad": "WINDSOR",
+    "adYerel": "WINDSOR",
+    "vakitIlceId": 11304
+  },
+  {
+    "ad": "WODONGA",
+    "adYerel": "WODONGA",
+    "vakitIlceId": 11305
+  },
+  {
+    "ad": "YOUNG",
+    "adYerel": "YOUNG",
+    "vakitIlceId": 11306
+  },
+  {
+    "ad": "BURNSIDE(SA)",
+    "adYerel": "BURNSIDE(SA)",
+    "vakitIlceId": 11307
+  },
+  {
+    "ad": "ENFIELD(SA)",
+    "adYerel": "ENFIELD(SA)",
+    "vakitIlceId": 11308
+  },
+  {
+    "ad": "NOARLUNGA",
+    "adYerel": "NOARLUNGA",
+    "vakitIlceId": 11309
+  },
+  {
+    "ad": "PAYNEHAM",
+    "adYerel": "PAYNEHAM",
+    "vakitIlceId": 11310
+  },
+  {
+    "ad": "PORT ADELAIDE",
+    "adYerel": "PORT ADELAIDE",
+    "vakitIlceId": 11311
+  },
+  {
+    "ad": "WOODVILLE",
+    "adYerel": "WOODVILLE",
+    "vakitIlceId": 11312
+  },
+  {
+    "ad": "BARROV CREEK",
+    "adYerel": "BARROV CREEK",
+    "vakitIlceId": 11313
+  },
+  {
+    "ad": "FINKE",
+    "adYerel": "FINKE",
+    "vakitIlceId": 11314
+  },
+  {
+    "ad": "HATCHES CREEK",
+    "adYerel": "HATCHES CREEK",
+    "vakitIlceId": 11315
+  },
+  {
+    "ad": "SANTA TERESA",
+    "adYerel": "SANTA TERESA",
+    "vakitIlceId": 11316
+  },
+  {
+    "ad": "AYR",
+    "adYerel": "AYR",
+    "vakitIlceId": 11317
+  },
+  {
+    "ad": "ASHGROVE",
+    "adYerel": "ASHGROVE",
+    "vakitIlceId": 11318
+  },
+  {
+    "ad": "INDOOROOPILLY",
+    "adYerel": "INDOOROOPILLY",
+    "vakitIlceId": 11319
+  },
+  {
+    "ad": "MOUNT GRAVATT",
+    "adYerel": "MOUNT GRAVATT",
+    "vakitIlceId": 11320
+  },
+  {
+    "ad": "ROCKLEA",
+    "adYerel": "ROCKLEA",
+    "vakitIlceId": 11321
+  },
+  {
+    "ad": "SUTTON",
+    "adYerel": "SUTTON",
+    "vakitIlceId": 11322
+  },
+  {
+    "ad": "BERRIMAH",
+    "adYerel": "BERRIMAH",
+    "vakitIlceId": 11323
+  },
+  {
+    "ad": "MONDORAH",
+    "adYerel": "MONDORAH",
+    "vakitIlceId": 11324
+  },
+  {
+    "ad": "NOONAMBAH",
+    "adYerel": "NOONAMBAH",
+    "vakitIlceId": 11325
+  },
+  {
+    "ad": "LEETON",
+    "adYerel": "LEETON",
+    "vakitIlceId": 11326
+  },
+  {
+    "ad": "DRYSDALE",
+    "adYerel": "DRYSDALE",
+    "vakitIlceId": 11327
+  },
+  {
+    "ad": "KINGSTON (Hobart)",
+    "adYerel": "KINGSTON (Hobart)",
+    "vakitIlceId": 11328
+  },
+  {
+    "ad": "NEW NORFOLK",
+    "adYerel": "NEW NORFOLK",
+    "vakitIlceId": 11329
+  },
+  {
+    "ad": "OPOSSUM BAY",
+    "adYerel": "OPOSSUM BAY",
+    "vakitIlceId": 11330
+  },
+  {
+    "ad": "BROADMEADOWS",
+    "adYerel": "BROADMEADOWS",
+    "vakitIlceId": 11331
+  },
+  {
+    "ad": "CRAIGIEBURN",
+    "adYerel": "CRAIGIEBURN",
+    "vakitIlceId": 11332
+  },
+  {
+    "ad": "DONCASTER",
+    "adYerel": "DONCASTER",
+    "vakitIlceId": 11333
+  },
+  {
+    "ad": "ESSENDON",
+    "adYerel": "ESSENDON",
+    "vakitIlceId": 11334
+  },
+  {
+    "ad": "KEILOR",
+    "adYerel": "KEILOR",
+    "vakitIlceId": 11335
+  },
+  {
+    "ad": "KNOX",
+    "adYerel": "KNOX",
+    "vakitIlceId": 11336
+  },
+  {
+    "ad": "KURRI KURRI",
+    "adYerel": "KURRI KURRI",
+    "vakitIlceId": 11337
+  },
+  {
+    "ad": "RAYMOND TERRACE",
+    "adYerel": "RAYMOND TERRACE",
+    "vakitIlceId": 11338
+  },
+  {
+    "ad": "SINGLETON",
+    "adYerel": "SINGLETON",
+    "vakitIlceId": 11339
+  },
+  {
+    "ad": "BASSENDEAN",
+    "adYerel": "BASSENDEAN",
+    "vakitIlceId": 11340
+  },
+  {
+    "ad": "BAYSWATER (Perth)",
+    "adYerel": "BAYSWATER (Perth)",
+    "vakitIlceId": 11341
+  },
+  {
+    "ad": "CANNINGTON",
+    "adYerel": "CANNINGTON",
+    "vakitIlceId": 11342
+  },
+  {
+    "ad": "GOSNELLS",
+    "adYerel": "GOSNELLS",
+    "vakitIlceId": 11343
+  },
+  {
+    "ad": "MELVILLE",
+    "adYerel": "MELVILLE",
+    "vakitIlceId": 11344
+  },
+  {
+    "ad": "NEDLANDS",
+    "adYerel": "NEDLANDS",
+    "vakitIlceId": 11345
+  },
+  {
+    "ad": "O CONNOR",
+    "adYerel": "O CONNOR",
+    "vakitIlceId": 11346
+  },
+  {
+    "ad": "SOUTH PERTH",
+    "adYerel": "SOUTH PERTH",
+    "vakitIlceId": 11347
+  },
+  {
+    "ad": "STIRLING (Perth)",
+    "adYerel": "STIRLING (Perth)",
+    "vakitIlceId": 11348
+  },
+  {
+    "ad": "WANNEROO",
+    "adYerel": "WANNEROO",
+    "vakitIlceId": 11349
+  },
+  {
+    "ad": "WELSHPOOL(WA)",
+    "adYerel": "WELSHPOOL(WA)",
+    "vakitIlceId": 11350
+  },
+  {
+    "ad": "CANTERBURY",
+    "adYerel": "CANTERBURY",
+    "vakitIlceId": 11351
+  },
+  {
+    "ad": "RANDWICK",
+    "adYerel": "RANDWICK",
+    "vakitIlceId": 11352
+  },
+  {
+    "ad": "ECHUCA",
+    "adYerel": "ECHUCA",
+    "vakitIlceId": 11353
+  },
+  {
+    "ad": "KYABRAM",
+    "adYerel": "KYABRAM",
+    "vakitIlceId": 11354
+  },
+  {
+    "ad": "MOOROOPNA",
+    "adYerel": "MOOROOPNA",
+    "vakitIlceId": 11355
+  },
+  {
+    "ad": "MITTAGONG",
+    "adYerel": "MITTAGONG",
+    "vakitIlceId": 11356
+  },
+  {
+    "ad": "MOSS VALE",
+    "adYerel": "MOSS VALE",
+    "vakitIlceId": 11357
+  },
+  {
+    "ad": "PORTKEMBLA",
+    "adYerel": "PORTKEMBLA",
+    "vakitIlceId": 11358
+  },
+  {
+    "ad": "SHELLHARBOUR",
+    "adYerel": "SHELLHARBOUR",
+    "vakitIlceId": 11359
+  },
+  {
+    "ad": "ARMIDALE",
+    "adYerel": "ARMIDALE",
+    "vakitIlceId": 11360
+  },
+  {
+    "ad": "ALBANY",
+    "adYerel": "ALBANY",
+    "vakitIlceId": 11361
+  },
+  {
+    "ad": "ALBURY",
+    "adYerel": "ALBURY",
+    "vakitIlceId": 11362
+  },
+  {
+    "ad": "MELTON",
+    "adYerel": "MELTON",
+    "vakitIlceId": 11363
+  },
+  {
+    "ad": "ROCKDALE",
+    "adYerel": "ROCKDALE",
+    "vakitIlceId": 11364
+  },
+  {
+    "ad": "FAIRFIELD",
+    "adYerel": "FAIRFIELD",
+    "vakitIlceId": 11365
+  },
+  {
+    "ad": "RYDE",
+    "adYerel": "RYDE",
+    "vakitIlceId": 11366
+  },
+  {
+    "ad": "BALLARAT",
+    "adYerel": "BALLARAT",
+    "vakitIlceId": 11367
+  },
+  {
+    "ad": "HORNSBY",
+    "adYerel": "HORNSBY",
+    "vakitIlceId": 11368
+  },
+  {
+    "ad": "BANKSTOWN",
+    "adYerel": "BANKSTOWN",
+    "vakitIlceId": 11369
+  },
+  {
+    "ad": "BATHURST",
+    "adYerel": "BATHURST",
+    "vakitIlceId": 11370
+  },
+  {
+    "ad": "MOORABBIN",
+    "adYerel": "MOORABBIN",
+    "vakitIlceId": 11371
+  },
+  {
+    "ad": "SPRINGVALE",
+    "adYerel": "SPRINGVALE",
+    "vakitIlceId": 11372
+  },
+  {
+    "ad": "BENDIGO",
+    "adYerel": "BENDIGO",
+    "vakitIlceId": 11373
+  },
+  {
+    "ad": "BERWICK",
+    "adYerel": "BERWICK",
+    "vakitIlceId": 11374
+  },
+  {
+    "ad": "GLEN WAVERLEY",
+    "adYerel": "GLEN WAVERLEY",
+    "vakitIlceId": 11375
+  },
+  {
+    "ad": "BLACKTOWN",
+    "adYerel": "BLACKTOWN",
+    "vakitIlceId": 11376
+  },
+  {
+    "ad": "MARION",
+    "adYerel": "MARION",
+    "vakitIlceId": 11377
+  },
+  {
+    "ad": "SALISBURY(SA)",
+    "adYerel": "SALISBURY(SA)",
+    "vakitIlceId": 11378
+  },
+  {
+    "ad": "TEATREE GULLY",
+    "adYerel": "TEATREE GULLY",
+    "vakitIlceId": 11379
+  },
+  {
+    "ad": "SANDGATE(Q)",
+    "adYerel": "SANDGATE(Q)",
+    "vakitIlceId": 11380
+  },
+  {
+    "ad": "CHERMSIDE",
+    "adYerel": "CHERMSIDE",
+    "vakitIlceId": 11381
+  },
+  {
+    "ad": "CLEVELAND",
+    "adYerel": "CLEVELAND",
+    "vakitIlceId": 11382
+  },
+  {
+    "ad": "BOWRAL",
+    "adYerel": "BOWRAL",
+    "vakitIlceId": 11383
+  },
+  {
+    "ad": "CLARENCE",
+    "adYerel": "CLARENCE",
+    "vakitIlceId": 11384
+  },
+  {
+    "ad": "BRIGHTON",
+    "adYerel": "BRIGHTON",
+    "vakitIlceId": 11385
+  },
+  {
+    "ad": "BROKEN HILL",
+    "adYerel": "BROKEN HILL",
+    "vakitIlceId": 11386
+  },
+  {
+    "ad": "BROOME",
+    "adYerel": "BROOME",
+    "vakitIlceId": 11387
+  },
+  {
+    "ad": "BUNBURY",
+    "adYerel": "BUNBURY",
+    "vakitIlceId": 11388
+  },
+  {
+    "ad": "BURNIE",
+    "adYerel": "BURNIE",
+    "vakitIlceId": 11389
+  },
+  {
+    "ad": "BURPENGARY",
+    "adYerel": "BURPENGARY",
+    "vakitIlceId": 11390
+  },
+  {
+    "ad": "HAMILTON ( V )",
+    "adYerel": "HAMILTON ( V )",
+    "vakitIlceId": 11391
+  },
+  {
+    "ad": "TRARALGON",
+    "adYerel": "TRARALGON",
+    "vakitIlceId": 11392
+  },
+  {
+    "ad": "CABOOLTURE",
+    "adYerel": "CABOOLTURE",
+    "vakitIlceId": 11393
+  },
+  {
+    "ad": "WARRAGUL",
+    "adYerel": "WARRAGUL",
+    "vakitIlceId": 11394
+  },
+  {
+    "ad": "CALOUNDRA",
+    "adYerel": "CALOUNDRA",
+    "vakitIlceId": 11395
+  },
+  {
+    "ad": "CAMDEN",
+    "adYerel": "CAMDEN",
+    "vakitIlceId": 11396
+  },
+  {
+    "ad": "CAMPBELLTOWN",
+    "adYerel": "CAMPBELLTOWN",
+    "vakitIlceId": 11397
+  },
+  {
+    "ad": "CRANBOURNE",
+    "adYerel": "CRANBOURNE",
+    "vakitIlceId": 11398
+  },
+  {
+    "ad": "CARNARVON",
+    "adYerel": "CARNARVON",
+    "vakitIlceId": 11399
+  },
+  {
+    "ad": "CASTLEMAINE",
+    "adYerel": "CASTLEMAINE",
+    "vakitIlceId": 11400
+  },
+  {
+    "ad": "CESSNOCK",
+    "adYerel": "CESSNOCK",
+    "vakitIlceId": 11401
+  },
+  {
+    "ad": "NORTH CANBERRA",
+    "adYerel": "NORTH CANBERRA",
+    "vakitIlceId": 11402
+  },
+  {
+    "ad": "CHELSEA",
+    "adYerel": "CHELSEA",
+    "vakitIlceId": 11403
+  },
+  {
+    "ad": "GINNINDERRA",
+    "adYerel": "GINNINDERRA",
+    "vakitIlceId": 11404
+  },
+  {
+    "ad": "BELCONNEN",
+    "adYerel": "BELCONNEN",
+    "vakitIlceId": 11405
+  },
+  {
+    "ad": "WODEN VALLEY",
+    "adYerel": "WODEN VALLEY",
+    "vakitIlceId": 11406
+  },
+  {
+    "ad": "WESTON CREEK",
+    "adYerel": "WESTON CREEK",
+    "vakitIlceId": 11407
+  },
+  {
+    "ad": "COFFS HARBOUR",
+    "adYerel": "COFFS HARBOUR",
+    "vakitIlceId": 11408
+  },
+  {
+    "ad": "TUGGERANONG",
+    "adYerel": "TUGGERANONG",
+    "vakitIlceId": 11409
+  },
+  {
+    "ad": "COOMA (NSW)",
+    "adYerel": "COOMA (NSW)",
+    "vakitIlceId": 11410
+  },
+  {
+    "ad": "COOTAMUNDRA",
+    "adYerel": "COOTAMUNDRA",
+    "vakitIlceId": 11411
+  },
+  {
+    "ad": "CROYDON (Q)",
+    "adYerel": "CROYDON (Q)",
+    "vakitIlceId": 11412
+  },
+  {
+    "ad": "DANDENONG",
+    "adYerel": "DANDENONG",
+    "vakitIlceId": 11413
+  },
+  {
+    "ad": "DEER PARK",
+    "adYerel": "DEER PARK",
+    "vakitIlceId": 11414
+  },
+  {
+    "ad": "DEVONPORT",
+    "adYerel": "DEVONPORT",
+    "vakitIlceId": 11415
+  },
+  {
+    "ad": "DUBBO",
+    "adYerel": "DUBBO",
+    "vakitIlceId": 11416
+  },
+  {
+    "ad": "ALICE WELL",
+    "adYerel": "ALICE WELL",
+    "vakitIlceId": 11417
+  },
+  {
+    "ad": "GEELONG",
+    "adYerel": "GEELONG",
+    "vakitIlceId": 11419
+  },
+  {
+    "ad": "HOBART",
+    "adYerel": "HOBART",
+    "vakitIlceId": 11420
+  },
+  {
+    "ad": "MELBOURNE",
+    "adYerel": "MELBOURNE",
+    "vakitIlceId": 11421
+  },
+  {
+    "ad": "WOLLONGONG",
+    "adYerel": "WOLLONGONG",
+    "vakitIlceId": 11422
+  },
+  {
+    "ad": "SHEPPARTON",
+    "adYerel": "SHEPPARTON",
+    "vakitIlceId": 11423
+  },
+  {
+    "ad": "RENMARK",
+    "adYerel": "RENMARK",
+    "vakitIlceId": 11424
+  },
+  {
+    "ad": "BUNDABERG",
+    "adYerel": "BUNDABERG",
+    "vakitIlceId": 11425
+  },
+  {
+    "ad": "ADELAIDE",
+    "adYerel": "ADELAIDE",
+    "vakitIlceId": 11426
+  },
+  {
+    "ad": "PERTH",
+    "adYerel": "PERTH",
+    "vakitIlceId": 11427
+  },
+  {
+    "ad": "BRISBANE",
+    "adYerel": "BRISBANE",
+    "vakitIlceId": 11428
+  },
+  {
+    "ad": "DARWIN",
+    "adYerel": "DARWIN",
+    "vakitIlceId": 11429
+  },
+  {
+    "ad": "CANBERRA",
+    "adYerel": "CANBERRA",
+    "vakitIlceId": 11430
+  },
+  {
+    "ad": "MILDURA",
+    "adYerel": "MILDURA",
+    "vakitIlceId": 11431
+  },
+  {
+    "ad": "AUBURN",
+    "adYerel": "AUBURN",
+    "vakitIlceId": 11432
+  },
+  {
+    "ad": "ELIZABETH",
+    "adYerel": "ELIZABETH",
+    "vakitIlceId": 11433
+  },
+  {
+    "ad": "NEWCASTLE",
+    "adYerel": "NEWCASTLE",
+    "vakitIlceId": 11434
+  },
+  {
+    "ad": "GOLD COAST",
+    "adYerel": "GOLD COAST",
+    "vakitIlceId": 11435
+  },
+  {
+    "ad": "GRIFFITH",
+    "adYerel": "GRIFFITH",
+    "vakitIlceId": 11436
+  },
+  {
+    "ad": "KALGOORLIE",
+    "adYerel": "KALGOORLIE",
+    "vakitIlceId": 11437
+  },
+  {
+    "ad": "SYDNEY",
+    "adYerel": "SYDNEY",
+    "vakitIlceId": 22182
+  },
+  {
+    "ad": "ALICE SPRING",
+    "adYerel": "ALICE SPRING",
+    "vakitIlceId": 22185
+  }
+]

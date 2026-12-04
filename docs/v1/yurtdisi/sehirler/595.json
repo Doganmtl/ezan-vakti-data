@@ -1,0 +1,52 @@
+[
+  {
+    "ad": "AURORA",
+    "adYerel": "AURORA",
+    "vakitIlceId": 8758
+  },
+  {
+    "ad": "CHAMPAIGN",
+    "adYerel": "CHAMPAIGN",
+    "vakitIlceId": 8759
+  },
+  {
+    "ad": "CHICAGO",
+    "adYerel": "CHICAGO",
+    "vakitIlceId": 8760
+  },
+  {
+    "ad": "ELGIN",
+    "adYerel": "ELGIN",
+    "vakitIlceId": 8761
+  },
+  {
+    "ad": "GALESBURG",
+    "adYerel": "GALESBURG",
+    "vakitIlceId": 8762
+  },
+  {
+    "ad": "JOLIET",
+    "adYerel": "JOLIET",
+    "vakitIlceId": 8763
+  },
+  {
+    "ad": "KANKAKEE",
+    "adYerel": "KANKAKEE",
+    "vakitIlceId": 8764
+  },
+  {
+    "ad": "NAPERVILLE",
+    "adYerel": "NAPERVILLE",
+    "vakitIlceId": 8765
+  },
+  {
+    "ad": "URBANA",
+    "adYerel": "URBANA",
+    "vakitIlceId": 8766
+  },
+  {
+    "ad": "WAUKEGAN",
+    "adYerel": "WAUKEGAN",
+    "vakitIlceId": 8767
+  }
+]

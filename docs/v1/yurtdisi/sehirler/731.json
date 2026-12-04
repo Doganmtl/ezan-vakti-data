@@ -1,0 +1,827 @@
+[
+  {
+    "ad": "LANDSKRONA",
+    "adYerel": "LANDSKRONA",
+    "vakitIlceId": 14272
+  },
+  {
+    "ad": "LUND",
+    "adYerel": "LUND",
+    "vakitIlceId": 14273
+  },
+  {
+    "ad": "SKOVDE",
+    "adYerel": "SKOVDE",
+    "vakitIlceId": 14274
+  },
+  {
+    "ad": "HELSINGBORG",
+    "adYerel": "HELSINGBORG",
+    "vakitIlceId": 14275
+  },
+  {
+    "ad": "SALA",
+    "adYerel": "SALA",
+    "vakitIlceId": 14276
+  },
+  {
+    "ad": "NORRKOPING",
+    "adYerel": "NORRKOPING",
+    "vakitIlceId": 14277
+  },
+  {
+    "ad": "RONNEBY",
+    "adYerel": "RONNEBY",
+    "vakitIlceId": 14278
+  },
+  {
+    "ad": "ESKILSTUNA",
+    "adYerel": "ESKILSTUNA",
+    "vakitIlceId": 14279
+  },
+  {
+    "ad": "ASA (Halland)",
+    "adYerel": "ASA (Halland)",
+    "vakitIlceId": 14280
+  },
+  {
+    "ad": "BILLDAL",
+    "adYerel": "BILLDAL",
+    "vakitIlceId": 14281
+  },
+  {
+    "ad": "BOLLEBYGD",
+    "adYerel": "BOLLEBYGD",
+    "vakitIlceId": 14282
+  },
+  {
+    "ad": "HONO",
+    "adYerel": "HONO",
+    "vakitIlceId": 14283
+  },
+  {
+    "ad": "KINNA (VG)",
+    "adYerel": "KINNA (VG)",
+    "vakitIlceId": 14284
+  },
+  {
+    "ad": "LANDVETTER",
+    "adYerel": "LANDVETTER",
+    "vakitIlceId": 14285
+  },
+  {
+    "ad": "LERUM",
+    "adYerel": "LERUM",
+    "vakitIlceId": 14286
+  },
+  {
+    "ad": "LINDOME",
+    "adYerel": "LINDOME",
+    "vakitIlceId": 14287
+  },
+  {
+    "ad": "PARTILLE",
+    "adYerel": "PARTILLE",
+    "vakitIlceId": 14288
+  },
+  {
+    "ad": "MOLNDAL",
+    "adYerel": "MOLNDAL",
+    "vakitIlceId": 14289
+  },
+  {
+    "ad": "STENUNGSUND",
+    "adYerel": "STENUNGSUND",
+    "vakitIlceId": 14290
+  },
+  {
+    "ad": "STENKULLEN",
+    "adYerel": "STENKULLEN",
+    "vakitIlceId": 14291
+  },
+  {
+    "ad": "BARA",
+    "adYerel": "BARA",
+    "vakitIlceId": 14292
+  },
+  {
+    "ad": "BJARRED (Malmo)",
+    "adYerel": "BJARRED (Malmo)",
+    "vakitIlceId": 14293
+  },
+  {
+    "ad": "DALBY (Malmo)",
+    "adYerel": "DALBY (Malmo)",
+    "vakitIlceId": 14294
+  },
+  {
+    "ad": "FURULUND (Malmo)",
+    "adYerel": "FURULUND (Malmo)",
+    "vakitIlceId": 14295
+  },
+  {
+    "ad": "HOOR",
+    "adYerel": "HOOR",
+    "vakitIlceId": 14296
+  },
+  {
+    "ad": "HOLLVIKSNAS",
+    "adYerel": "HOLLVIKSNAS",
+    "vakitIlceId": 14297
+  },
+  {
+    "ad": "HORBY (S)",
+    "adYerel": "HORBY (S)",
+    "vakitIlceId": 14298
+  },
+  {
+    "ad": "LOMMA",
+    "adYerel": "LOMMA",
+    "vakitIlceId": 14299
+  },
+  {
+    "ad": "SIMRISHAMN",
+    "adYerel": "SIMRISHAMN",
+    "vakitIlceId": 14300
+  },
+  {
+    "ad": "SJOBO",
+    "adYerel": "SJOBO",
+    "vakitIlceId": 14301
+  },
+  {
+    "ad": "SKANOR",
+    "adYerel": "SKANOR",
+    "vakitIlceId": 14302
+  },
+  {
+    "ad": "SKURUP",
+    "adYerel": "SKURUP",
+    "vakitIlceId": 14303
+  },
+  {
+    "ad": "STAFFANSTROP",
+    "adYerel": "STAFFANSTROP",
+    "vakitIlceId": 14304
+  },
+  {
+    "ad": "SVEDALA",
+    "adYerel": "SVEDALA",
+    "vakitIlceId": 14305
+  },
+  {
+    "ad": "TOMELILLA",
+    "adYerel": "TOMELILLA",
+    "vakitIlceId": 14306
+  },
+  {
+    "ad": "VELLINGE",
+    "adYerel": "VELLINGE",
+    "vakitIlceId": 14307
+  },
+  {
+    "ad": "SKELLEFTEA",
+    "adYerel": "SKELLEFTEA",
+    "vakitIlceId": 14309
+  },
+  {
+    "ad": "ALTA",
+    "adYerel": "ALTA",
+    "vakitIlceId": 14310
+  },
+  {
+    "ad": "BALSTA (U)",
+    "adYerel": "BALSTA (U)",
+    "vakitIlceId": 14311
+  },
+  {
+    "ad": "BJORKNAS",
+    "adYerel": "BJORKNAS",
+    "vakitIlceId": 14312
+  },
+  {
+    "ad": "JAKOBSERG (S)",
+    "adYerel": "JAKOBSERG (S)",
+    "vakitIlceId": 14313
+  },
+  {
+    "ad": "JARNA (S)",
+    "adYerel": "JARNA (S)",
+    "vakitIlceId": 14314
+  },
+  {
+    "ad": "MORTNAS",
+    "adYerel": "MORTNAS",
+    "vakitIlceId": 14315
+  },
+  {
+    "ad": "RIMBO",
+    "adYerel": "RIMBO",
+    "vakitIlceId": 14316
+  },
+  {
+    "ad": "SUNDBYBERG",
+    "adYerel": "SUNDBYBERG",
+    "vakitIlceId": 14317
+  },
+  {
+    "ad": "VALLENTUNA",
+    "adYerel": "VALLENTUNA",
+    "vakitIlceId": 14318
+  },
+  {
+    "ad": "VENDELSO",
+    "adYerel": "VENDELSO",
+    "vakitIlceId": 14319
+  },
+  {
+    "ad": "GOTEBORG",
+    "adYerel": "GOTEBORG",
+    "vakitIlceId": 14320
+  },
+  {
+    "ad": "LIDKOPING",
+    "adYerel": "LIDKOPING",
+    "vakitIlceId": 14322
+  },
+  {
+    "ad": "SIMRIS",
+    "adYerel": "SIMRIS",
+    "vakitIlceId": 14323
+  },
+  {
+    "ad": "ALINGSAS",
+    "adYerel": "ALINGSAS",
+    "vakitIlceId": 14324
+  },
+  {
+    "ad": "MJOLBY",
+    "adYerel": "MJOLBY",
+    "vakitIlceId": 14325
+  },
+  {
+    "ad": "ANGELHOLM",
+    "adYerel": "ANGELHOLM",
+    "vakitIlceId": 14326
+  },
+  {
+    "ad": "ARVIKA",
+    "adYerel": "ARVIKA",
+    "vakitIlceId": 14327
+  },
+  {
+    "ad": "AVESTA",
+    "adYerel": "AVESTA",
+    "vakitIlceId": 14328
+  },
+  {
+    "ad": "BODEN",
+    "adYerel": "BODEN",
+    "vakitIlceId": 14329
+  },
+  {
+    "ad": "BORAS",
+    "adYerel": "BORAS",
+    "vakitIlceId": 14330
+  },
+  {
+    "ad": "BORLANGE",
+    "adYerel": "BORLANGE",
+    "vakitIlceId": 14331
+  },
+  {
+    "ad": "BOTKYRKA",
+    "adYerel": "BOTKYRKA",
+    "vakitIlceId": 14332
+  },
+  {
+    "ad": "ENKOPING",
+    "adYerel": "ENKOPING",
+    "vakitIlceId": 14333
+  },
+  {
+    "ad": "ESLOV",
+    "adYerel": "ESLOV",
+    "vakitIlceId": 14334
+  },
+  {
+    "ad": "FALKENBERG",
+    "adYerel": "FALKENBERG",
+    "vakitIlceId": 14335
+  },
+  {
+    "ad": "FALUN",
+    "adYerel": "FALUN",
+    "vakitIlceId": 14336
+  },
+  {
+    "ad": "FINSPANG",
+    "adYerel": "FINSPANG",
+    "vakitIlceId": 14337
+  },
+  {
+    "ad": "GALLIVARE",
+    "adYerel": "GALLIVARE",
+    "vakitIlceId": 14338
+  },
+  {
+    "ad": "GAVLE",
+    "adYerel": "GAVLE",
+    "vakitIlceId": 14339
+  },
+  {
+    "ad": "GISLAVED",
+    "adYerel": "GISLAVED",
+    "vakitIlceId": 14340
+  },
+  {
+    "ad": "HALMSTAD",
+    "adYerel": "HALMSTAD",
+    "vakitIlceId": 14341
+  },
+  {
+    "ad": "HARNOSAND",
+    "adYerel": "HARNOSAND",
+    "vakitIlceId": 14342
+  },
+  {
+    "ad": "HUDIKSVALL",
+    "adYerel": "HUDIKSVALL",
+    "vakitIlceId": 14343
+  },
+  {
+    "ad": "HASSLEHOLM",
+    "adYerel": "HASSLEHOLM",
+    "vakitIlceId": 14344
+  },
+  {
+    "ad": "HOGANAS",
+    "adYerel": "HOGANAS",
+    "vakitIlceId": 14345
+  },
+  {
+    "ad": "JONKOPING",
+    "adYerel": "JONKOPING",
+    "vakitIlceId": 14346
+  },
+  {
+    "ad": "KALMAR",
+    "adYerel": "KALMAR",
+    "vakitIlceId": 14347
+  },
+  {
+    "ad": "KARLSHAMM",
+    "adYerel": "KARLSHAMM",
+    "vakitIlceId": 14348
+  },
+  {
+    "ad": "KARLSKOGA",
+    "adYerel": "KARLSKOGA",
+    "vakitIlceId": 14349
+  },
+  {
+    "ad": "MALMO",
+    "adYerel": "MALMO",
+    "vakitIlceId": 14350
+  },
+  {
+    "ad": "STOCKHOLM",
+    "adYerel": "STOCKHOLM",
+    "vakitIlceId": 14351
+  },
+  {
+    "ad": "KARLSKRONA",
+    "adYerel": "KARLSKRONA",
+    "vakitIlceId": 14352
+  },
+  {
+    "ad": "KARLSTAD",
+    "adYerel": "KARLSTAD",
+    "vakitIlceId": 14353
+  },
+  {
+    "ad": "KATRINEHOLM",
+    "adYerel": "KATRINEHOLM",
+    "vakitIlceId": 14354
+  },
+  {
+    "ad": "KRAMFORS",
+    "adYerel": "KRAMFORS",
+    "vakitIlceId": 14355
+  },
+  {
+    "ad": "KRISTIANSTAD",
+    "adYerel": "KRISTIANSTAD",
+    "vakitIlceId": 14356
+  },
+  {
+    "ad": "KRISTINEHAMN",
+    "adYerel": "KRISTINEHAMN",
+    "vakitIlceId": 14357
+  },
+  {
+    "ad": "KUNGSBACKA",
+    "adYerel": "KUNGSBACKA",
+    "vakitIlceId": 14358
+  },
+  {
+    "ad": "KUNGALV",
+    "adYerel": "KUNGALV",
+    "vakitIlceId": 14359
+  },
+  {
+    "ad": "LINDESBERG",
+    "adYerel": "LINDESBERG",
+    "vakitIlceId": 14360
+  },
+  {
+    "ad": "LINKOPING",
+    "adYerel": "LINKOPING",
+    "vakitIlceId": 14361
+  },
+  {
+    "ad": "LJUNGBY",
+    "adYerel": "LJUNGBY",
+    "vakitIlceId": 14362
+  },
+  {
+    "ad": "LJUSDAL",
+    "adYerel": "LJUSDAL",
+    "vakitIlceId": 14363
+  },
+  {
+    "ad": "LUDVIKA",
+    "adYerel": "LUDVIKA",
+    "vakitIlceId": 14364
+  },
+  {
+    "ad": "LULEA",
+    "adYerel": "LULEA",
+    "vakitIlceId": 14365
+  },
+  {
+    "ad": "LYSEKIL",
+    "adYerel": "LYSEKIL",
+    "vakitIlceId": 14366
+  },
+  {
+    "ad": "MARIESTAD",
+    "adYerel": "MARIESTAD",
+    "vakitIlceId": 14367
+  },
+  {
+    "ad": "MORA",
+    "adYerel": "MORA",
+    "vakitIlceId": 14368
+  },
+  {
+    "ad": "MOTALA",
+    "adYerel": "MOTALA",
+    "vakitIlceId": 14369
+  },
+  {
+    "ad": "MARSTA",
+    "adYerel": "MARSTA",
+    "vakitIlceId": 14370
+  },
+  {
+    "ad": "NORRTALJE",
+    "adYerel": "NORRTALJE",
+    "vakitIlceId": 14371
+  },
+  {
+    "ad": "NYKOPING",
+    "adYerel": "NYKOPING",
+    "vakitIlceId": 14372
+  },
+  {
+    "ad": "NYNASHAMN",
+    "adYerel": "NYNASHAMN",
+    "vakitIlceId": 14373
+  },
+  {
+    "ad": "NASSJO",
+    "adYerel": "NASSJO",
+    "vakitIlceId": 14374
+  },
+  {
+    "ad": "OSKARSHAMN",
+    "adYerel": "OSKARSHAMN",
+    "vakitIlceId": 14375
+  },
+  {
+    "ad": "OSTERSUND",
+    "adYerel": "OSTERSUND",
+    "vakitIlceId": 14376
+  },
+  {
+    "ad": "PITEA",
+    "adYerel": "PITEA",
+    "vakitIlceId": 14377
+  },
+  {
+    "ad": "SANDVIKEN",
+    "adYerel": "SANDVIKEN",
+    "vakitIlceId": 14378
+  },
+  {
+    "ad": "SIGTUNA",
+    "adYerel": "SIGTUNA",
+    "vakitIlceId": 14379
+  },
+  {
+    "ad": "SKARA",
+    "adYerel": "SKARA",
+    "vakitIlceId": 14380
+  },
+  {
+    "ad": "SOLLEFTEA",
+    "adYerel": "SOLLEFTEA",
+    "vakitIlceId": 14381
+  },
+  {
+    "ad": "STRANGNAS",
+    "adYerel": "STRANGNAS",
+    "vakitIlceId": 14382
+  },
+  {
+    "ad": "SUNDSVALL",
+    "adYerel": "SUNDSVALL",
+    "vakitIlceId": 14383
+  },
+  {
+    "ad": "SODERHAMN",
+    "adYerel": "SODERHAMN",
+    "vakitIlceId": 14384
+  },
+  {
+    "ad": "SODERTALJE",
+    "adYerel": "SODERTALJE",
+    "vakitIlceId": 14385
+  },
+  {
+    "ad": "SOLVESBORG",
+    "adYerel": "SOLVESBORG",
+    "vakitIlceId": 14386
+  },
+  {
+    "ad": "TIERP",
+    "adYerel": "TIERP",
+    "vakitIlceId": 14387
+  },
+  {
+    "ad": "TRELLEBORG",
+    "adYerel": "TRELLEBORG",
+    "vakitIlceId": 14388
+  },
+  {
+    "ad": "TROLLHATTAN",
+    "adYerel": "TROLLHATTAN",
+    "vakitIlceId": 14389
+  },
+  {
+    "ad": "UDDEVALLA",
+    "adYerel": "UDDEVALLA",
+    "vakitIlceId": 14390
+  },
+  {
+    "ad": "ULRICEHAMN",
+    "adYerel": "ULRICEHAMN",
+    "vakitIlceId": 14391
+  },
+  {
+    "ad": "VANERSBORG",
+    "adYerel": "VANERSBORG",
+    "vakitIlceId": 14392
+  },
+  {
+    "ad": "VARBERG",
+    "adYerel": "VARBERG",
+    "vakitIlceId": 14393
+  },
+  {
+    "ad": "VARNAMO",
+    "adYerel": "VARNAMO",
+    "vakitIlceId": 14394
+  },
+  {
+    "ad": "VASTERAS",
+    "adYerel": "VASTERAS",
+    "vakitIlceId": 14395
+  },
+  {
+    "ad": "VASTERVIK",
+    "adYerel": "VASTERVIK",
+    "vakitIlceId": 14396
+  },
+  {
+    "ad": "VETLANDA",
+    "adYerel": "VETLANDA",
+    "vakitIlceId": 14397
+  },
+  {
+    "ad": "VISBY",
+    "adYerel": "VISBY",
+    "vakitIlceId": 14398
+  },
+  {
+    "ad": "YSTAD",
+    "adYerel": "YSTAD",
+    "vakitIlceId": 14399
+  },
+  {
+    "ad": "KIRUNA",
+    "adYerel": "KIRUNA",
+    "vakitIlceId": 14400
+  },
+  {
+    "ad": "UMEA",
+    "adYerel": "UMEA",
+    "vakitIlceId": 14401
+  },
+  {
+    "ad": "UPPSALA",
+    "adYerel": "UPPSALA",
+    "vakitIlceId": 14402
+  },
+  {
+    "ad": "VAXJO",
+    "adYerel": "VAXJO",
+    "vakitIlceId": 14403
+  },
+  {
+    "ad": "OREBRO",
+    "adYerel": "OREBRO",
+    "vakitIlceId": 14404
+  },
+  {
+    "ad": "LAHOLM",
+    "adYerel": "LAHOLM",
+    "vakitIlceId": 14405
+  },
+  {
+    "ad": "SVEG",
+    "adYerel": "SVEG",
+    "vakitIlceId": 16731
+  },
+  {
+    "ad": "FALKOPİNG",
+    "adYerel": "FALKOPİNG",
+    "vakitIlceId": 16742
+  },
+  {
+    "ad": "OXELOSUND",
+    "adYerel": "OXELOSUND",
+    "vakitIlceId": 20084
+  },
+  {
+    "ad": "SAFFLE",
+    "adYerel": "SAFFLE",
+    "vakitIlceId": 20087
+  },
+  {
+    "ad": "SAVSJO",
+    "adYerel": "SAVSJO",
+    "vakitIlceId": 21131
+  },
+  {
+    "ad": "PAJALA",
+    "adYerel": "PAJALA",
+    "vakitIlceId": 21133
+  },
+  {
+    "ad": "TRANEMO",
+    "adYerel": "TRANEMO",
+    "vakitIlceId": 21134
+  },
+  {
+    "ad": "BENGTSFORS",
+    "adYerel": "BENGTSFORS",
+    "vakitIlceId": 21136
+  },
+  {
+    "ad": "BOLLNAS",
+    "adYerel": "BOLLNAS",
+    "vakitIlceId": 21137
+  },
+  {
+    "ad": "FLEN",
+    "adYerel": "FLEN",
+    "vakitIlceId": 21138
+  },
+  {
+    "ad": "FLIPSTAD",
+    "adYerel": "FLIPSTAD",
+    "vakitIlceId": 21139
+  },
+  {
+    "ad": "GNOSJO",
+    "adYerel": "GNOSJO",
+    "vakitIlceId": 21140
+  },
+  {
+    "ad": "HAPARANDA",
+    "adYerel": "HAPARANDA",
+    "vakitIlceId": 21141
+  },
+  {
+    "ad": "HULTSFRED",
+    "adYerel": "HULTSFRED",
+    "vakitIlceId": 21142
+  },
+  {
+    "ad": "JOKKMOKK",
+    "adYerel": "JOKKMOKK",
+    "vakitIlceId": 21143
+  },
+  {
+    "ad": "KOPING",
+    "adYerel": "KOPING",
+    "vakitIlceId": 21144
+  },
+  {
+    "ad": "LESSEBO",
+    "adYerel": "LESSEBO",
+    "vakitIlceId": 21145
+  },
+  {
+    "ad": "MELLERUD",
+    "adYerel": "MELLERUD",
+    "vakitIlceId": 21146
+  },
+  {
+    "ad": "STROMSTAD",
+    "adYerel": "STROMSTAD",
+    "vakitIlceId": 21147
+  },
+  {
+    "ad": "TRANAS",
+    "adYerel": "TRANAS",
+    "vakitIlceId": 23211
+  },
+  {
+    "ad": "NYBRO",
+    "adYerel": "NYBRO",
+    "vakitIlceId": 33266
+  },
+  {
+    "ad": "EKSJO",
+    "adYerel": "EKSJO",
+    "vakitIlceId": 33267
+  },
+  {
+    "ad": "HOGSBY",
+    "adYerel": "HOGSBY",
+    "vakitIlceId": 33268
+  },
+  {
+    "ad": "AMAL",
+    "adYerel": "AMAL",
+    "vakitIlceId": 33269
+  },
+  {
+    "ad": "ORNSKOLDSVIK",
+    "adYerel": "ORNSKOLDSVIK",
+    "vakitIlceId": 33270
+  },
+  {
+    "ad": "MONSTERAS",
+    "adYerel": "MONSTERAS",
+    "vakitIlceId": 33271
+  },
+  {
+    "ad": "VIMMERBY",
+    "adYerel": "VIMMERBY",
+    "vakitIlceId": 33272
+  },
+  {
+    "ad": "FAGERSTA",
+    "adYerel": "FAGERSTA",
+    "vakitIlceId": 33280
+  },
+  {
+    "ad": "MUNKEDAL",
+    "adYerel": "MUNKEDAL",
+    "vakitIlceId": 33358
+  },
+  {
+    "ad": "AKERSBERGA",
+    "adYerel": "AKERSBERGA",
+    "vakitIlceId": 33359
+  },
+  {
+    "ad": "TORSBY",
+    "adYerel": "TORSBY",
+    "vakitIlceId": 33376
+  },
+  {
+    "ad": "HEDEMORA",
+    "adYerel": "HEDEMORA",
+    "vakitIlceId": 33433
+  },
+  {
+    "ad": "PERSTORP",
+    "adYerel": "PERSTORP",
+    "vakitIlceId": 33434
+  }
+]

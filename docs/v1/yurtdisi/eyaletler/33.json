@@ -1,0 +1,257 @@
+[
+  {
+    "id": 581,
+    "ad": "ALABAMA",
+    "adYerel": "ALABAMA"
+  },
+  {
+    "id": 582,
+    "ad": "ALASKA",
+    "adYerel": "ALASKA"
+  },
+  {
+    "id": 583,
+    "ad": "ARIZONA",
+    "adYerel": "ARIZONA"
+  },
+  {
+    "id": 584,
+    "ad": "ARKANSAS",
+    "adYerel": "ARKANSAS"
+  },
+  {
+    "id": 585,
+    "ad": "CALIFORNIA",
+    "adYerel": "CALIFORNIA"
+  },
+  {
+    "id": 587,
+    "ad": "COLORADO",
+    "adYerel": "COLORADO"
+  },
+  {
+    "id": 588,
+    "ad": "CONNECTICUT",
+    "adYerel": "CONNECTICUT"
+  },
+  {
+    "id": 589,
+    "ad": "D.C",
+    "adYerel": "D.C"
+  },
+  {
+    "id": 590,
+    "ad": "DELAWARE",
+    "adYerel": "DELAWARE"
+  },
+  {
+    "id": 591,
+    "ad": "FLORIDA",
+    "adYerel": "FLORIDA"
+  },
+  {
+    "id": 592,
+    "ad": "GEORGIA",
+    "adYerel": "GEORGIA"
+  },
+  {
+    "id": 593,
+    "ad": "HAVAI ADALARI",
+    "adYerel": "HAVAI ADALARI"
+  },
+  {
+    "id": 594,
+    "ad": "IDAHO",
+    "adYerel": "IDAHO"
+  },
+  {
+    "id": 595,
+    "ad": "ILLINOIS",
+    "adYerel": "ILLINOIS"
+  },
+  {
+    "id": 596,
+    "ad": "INDIANA",
+    "adYerel": "INDIANA"
+  },
+  {
+    "id": 597,
+    "ad": "IOWA",
+    "adYerel": "IOWA"
+  },
+  {
+    "id": 598,
+    "ad": "KANSAS",
+    "adYerel": "KANSAS"
+  },
+  {
+    "id": 599,
+    "ad": "KENTUCKY",
+    "adYerel": "KENTUCKY"
+  },
+  {
+    "id": 600,
+    "ad": "LOUISIANA",
+    "adYerel": "LOUISIANA"
+  },
+  {
+    "id": 601,
+    "ad": "MAINE",
+    "adYerel": "MAINE"
+  },
+  {
+    "id": 602,
+    "ad": "MARYLAND",
+    "adYerel": "MARYLAND"
+  },
+  {
+    "id": 603,
+    "ad": "MASSACHUSETTS",
+    "adYerel": "MASSACHUSETTS"
+  },
+  {
+    "id": 604,
+    "ad": "MICHIGAN",
+    "adYerel": "MICHIGAN"
+  },
+  {
+    "id": 605,
+    "ad": "MINNESOTA",
+    "adYerel": "MINNESOTA"
+  },
+  {
+    "id": 606,
+    "ad": "MISSISSIPPI",
+    "adYerel": "MISSISSIPPI"
+  },
+  {
+    "id": 607,
+    "ad": "MISSOURI",
+    "adYerel": "MISSOURI"
+  },
+  {
+    "id": 608,
+    "ad": "MONTANA",
+    "adYerel": "MONTANA"
+  },
+  {
+    "id": 609,
+    "ad": "NEBRASKA",
+    "adYerel": "NEBRASKA"
+  },
+  {
+    "id": 610,
+    "ad": "NEVADA",
+    "adYerel": "NEVADA"
+  },
+  {
+    "id": 611,
+    "ad": "NEW HAMPSHIRE",
+    "adYerel": "NEW HAMPSHIRE"
+  },
+  {
+    "id": 612,
+    "ad": "NEW JERSEY",
+    "adYerel": "NEW JERSEY"
+  },
+  {
+    "id": 613,
+    "ad": "NEW MEXICO",
+    "adYerel": "NEW MEXICO"
+  },
+  {
+    "id": 614,
+    "ad": "NEW YORK",
+    "adYerel": "NEW YORK"
+  },
+  {
+    "id": 615,
+    "ad": "NORTH CAROLINA",
+    "adYerel": "NORTH CAROLINA"
+  },
+  {
+    "id": 616,
+    "ad": "NORTH DAKOTA",
+    "adYerel": "NORTH DAKOTA"
+  },
+  {
+    "id": 617,
+    "ad": "OHIO",
+    "adYerel": "OHIO"
+  },
+  {
+    "id": 618,
+    "ad": "OKLAHOMA",
+    "adYerel": "OKLAHOMA"
+  },
+  {
+    "id": 619,
+    "ad": "OREGON",
+    "adYerel": "OREGON"
+  },
+  {
+    "id": 620,
+    "ad": "PENNSYLVANIA",
+    "adYerel": "PENNSYLVANIA"
+  },
+  {
+    "id": 621,
+    "ad": "RHODE ISLAND",
+    "adYerel": "RHODE ISLAND"
+  },
+  {
+    "id": 622,
+    "ad": "SOUTH CAROLINA",
+    "adYerel": "SOUTH CAROLINA"
+  },
+  {
+    "id": 623,
+    "ad": "SOUTH DAKOTA",
+    "adYerel": "SOUTH DAKOTA"
+  },
+  {
+    "id": 624,
+    "ad": "TENNESSEE",
+    "adYerel": "TENNESSEE"
+  },
+  {
+    "id": 625,
+    "ad": "TEXAS",
+    "adYerel": "TEXAS"
+  },
+  {
+    "id": 626,
+    "ad": "UTAH",
+    "adYerel": "UTAH"
+  },
+  {
+    "id": 627,
+    "ad": "VERMONT",
+    "adYerel": "VERMONT"
+  },
+  {
+    "id": 628,
+    "ad": "VIRGINIA",
+    "adYerel": "VIRGINIA"
+  },
+  {
+    "id": 629,
+    "ad": "WASHINGTON",
+    "adYerel": "WASHINGTON"
+  },
+  {
+    "id": 630,
+    "ad": "WEST VIRGINIA",
+    "adYerel": "WEST VIRGINIA"
+  },
+  {
+    "id": 631,
+    "ad": "WISCONSIN",
+    "adYerel": "WISCONSIN"
+  },
+  {
+    "id": 632,
+    "ad": "WYOMING",
+    "adYerel": "WYOMING"
+  }
+]

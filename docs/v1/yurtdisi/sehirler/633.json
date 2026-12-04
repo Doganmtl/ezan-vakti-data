@@ -1,0 +1,27 @@
+[
+  {
+    "ad": "BANFF",
+    "adYerel": "BANFF",
+    "vakitIlceId": 9059
+  },
+  {
+    "ad": "CALGARY",
+    "adYerel": "CALGARY",
+    "vakitIlceId": 9060
+  },
+  {
+    "ad": "EDMONTON",
+    "adYerel": "EDMONTON",
+    "vakitIlceId": 9061
+  },
+  {
+    "ad": "JASPER",
+    "adYerel": "JASPER",
+    "vakitIlceId": 9062
+  },
+  {
+    "ad": "INUVIK",
+    "adYerel": "INUVIK",
+    "vakitIlceId": 33273
+  }
+]

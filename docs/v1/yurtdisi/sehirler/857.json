@@ -1,0 +1,632 @@
+[
+  {
+    "ad": "GARBSEN",
+    "adYerel": "GARBSEN",
+    "vakitIlceId": 9995
+  },
+  {
+    "ad": "GEORGSMARIENHUTTE",
+    "adYerel": "GEORGSMARIENHUTTE",
+    "vakitIlceId": 10007
+  },
+  {
+    "ad": "KIRCHDORF",
+    "adYerel": "KIRCHDORF",
+    "vakitIlceId": 10033
+  },
+  {
+    "ad": "HAMELN",
+    "adYerel": "HAMELN",
+    "vakitIlceId": 10035
+  },
+  {
+    "ad": "BURGDORF",
+    "adYerel": "BURGDORF",
+    "vakitIlceId": 10069
+  },
+  {
+    "ad": "CELLE",
+    "adYerel": "CELLE",
+    "vakitIlceId": 10074
+  },
+  {
+    "ad": "GIFHORN",
+    "adYerel": "GIFHORN",
+    "vakitIlceId": 10101
+  },
+  {
+    "ad": "GOSLAR",
+    "adYerel": "GOSLAR",
+    "vakitIlceId": 10108
+  },
+  {
+    "ad": "HESSISCH OLDENDORF",
+    "adYerel": "HESSISCH OLDENDORF",
+    "vakitIlceId": 10128
+  },
+  {
+    "ad": "HUNTEBURG",
+    "adYerel": "HUNTEBURG",
+    "vakitIlceId": 10143
+  },
+  {
+    "ad": "LEMWERDER",
+    "adYerel": "LEMWERDER",
+    "vakitIlceId": 10180
+  },
+  {
+    "ad": "LOHNE",
+    "adYerel": "LOHNE",
+    "vakitIlceId": 10190
+  },
+  {
+    "ad": "MELLE",
+    "adYerel": "MELLE",
+    "vakitIlceId": 10204
+  },
+  {
+    "ad": "NIENBURG (WESER)",
+    "adYerel": "NIENBURG (WESER)",
+    "vakitIlceId": 10232
+  },
+  {
+    "ad": "NORDENHAM",
+    "adYerel": "NORDENHAM",
+    "vakitIlceId": 10234
+  },
+  {
+    "ad": "OSTERHOLZ-SCHARMBECK",
+    "adYerel": "OSTERHOLZ-SCHARMBECK",
+    "vakitIlceId": 10243
+  },
+  {
+    "ad": "OTTERSBERG",
+    "adYerel": "OTTERSBERG",
+    "vakitIlceId": 10244
+  },
+  {
+    "ad": "REHBURG-LOCCUM",
+    "adYerel": "REHBURG-LOCCUM",
+    "vakitIlceId": 10257
+  },
+  {
+    "ad": "RINTELN",
+    "adYerel": "RINTELN",
+    "vakitIlceId": 10266
+  },
+  {
+    "ad": "ROTENBURG",
+    "adYerel": "ROTENBURG",
+    "vakitIlceId": 10269
+  },
+  {
+    "ad": "SARSTEDT",
+    "adYerel": "SARSTEDT",
+    "vakitIlceId": 10273
+  },
+  {
+    "ad": "SCHUTTORF",
+    "adYerel": "SCHUTTORF",
+    "vakitIlceId": 10279
+  },
+  {
+    "ad": "SOLTAU",
+    "adYerel": "SOLTAU",
+    "vakitIlceId": 10292
+  },
+  {
+    "ad": "STADE-BUTZFLETH",
+    "adYerel": "STADE-BUTZFLETH",
+    "vakitIlceId": 10299
+  },
+  {
+    "ad": "STADTHAGEN",
+    "adYerel": "STADTHAGEN",
+    "vakitIlceId": 10301
+  },
+  {
+    "ad": "SULINGEN",
+    "adYerel": "SULINGEN",
+    "vakitIlceId": 10309
+  },
+  {
+    "ad": "UCHTE",
+    "adYerel": "UCHTE",
+    "vakitIlceId": 10315
+  },
+  {
+    "ad": "WAGENFELD",
+    "adYerel": "WAGENFELD",
+    "vakitIlceId": 10321
+  },
+  {
+    "ad": "VECHTA",
+    "adYerel": "VECHTA",
+    "vakitIlceId": 10322
+  },
+  {
+    "ad": "VERDEN",
+    "adYerel": "VERDEN",
+    "vakitIlceId": 10324
+  },
+  {
+    "ad": "WARDENBURG",
+    "adYerel": "WARDENBURG",
+    "vakitIlceId": 10335
+  },
+  {
+    "ad": "WESTERSTEDE",
+    "adYerel": "WESTERSTEDE",
+    "vakitIlceId": 10351
+  },
+  {
+    "ad": "WILDESHAUSEN",
+    "adYerel": "WILDESHAUSEN",
+    "vakitIlceId": 10355
+  },
+  {
+    "ad": "WILHELMSHAVEN",
+    "adYerel": "WILHELMSHAVEN",
+    "vakitIlceId": 10356
+  },
+  {
+    "ad": "WUNSTORF",
+    "adYerel": "WUNSTORF",
+    "vakitIlceId": 10364
+  },
+  {
+    "ad": "HELMSTEDT",
+    "adYerel": "HELMSTEDT",
+    "vakitIlceId": 10372
+  },
+  {
+    "ad": "HERZBERG AM HARZ",
+    "adYerel": "HERZBERG AM HARZ",
+    "vakitIlceId": 10374
+  },
+  {
+    "ad": "HOLZMINDEN",
+    "adYerel": "HOLZMINDEN",
+    "vakitIlceId": 10380
+  },
+  {
+    "ad": "KONIGSLUTTER",
+    "adYerel": "KONIGSLUTTER",
+    "vakitIlceId": 10400
+  },
+  {
+    "ad": "LAATZEN",
+    "adYerel": "LAATZEN",
+    "vakitIlceId": 10401
+  },
+  {
+    "ad": "LANGENHAGEN",
+    "adYerel": "LANGENHAGEN",
+    "vakitIlceId": 10410
+  },
+  {
+    "ad": "LAUENFORDE",
+    "adYerel": "LAUENFORDE",
+    "vakitIlceId": 10415
+  },
+  {
+    "ad": "LEHRTE",
+    "adYerel": "LEHRTE",
+    "vakitIlceId": 10421
+  },
+  {
+    "ad": "NORTHEIM",
+    "adYerel": "NORTHEIM",
+    "vakitIlceId": 10468
+  },
+  {
+    "ad": "OSTERODE AM HARZ",
+    "adYerel": "OSTERODE AM HARZ",
+    "vakitIlceId": 10474
+  },
+  {
+    "ad": "PEINE",
+    "adYerel": "PEINE",
+    "vakitIlceId": 10476
+  },
+  {
+    "ad": "SALZGITTER BAD",
+    "adYerel": "SALZGITTER BAD",
+    "vakitIlceId": 10489
+  },
+  {
+    "ad": "SEESEN",
+    "adYerel": "SEESEN",
+    "vakitIlceId": 10500
+  },
+  {
+    "ad": "STADTOLDENDORF",
+    "adYerel": "STADTOLDENDORF",
+    "vakitIlceId": 10506
+  },
+  {
+    "ad": "UELZEN",
+    "adYerel": "UELZEN",
+    "vakitIlceId": 10514
+  },
+  {
+    "ad": "WALSRODE",
+    "adYerel": "WALSRODE",
+    "vakitIlceId": 10525
+  },
+  {
+    "ad": "WINSEN-LUHE",
+    "adYerel": "WINSEN-LUHE",
+    "vakitIlceId": 10540
+  },
+  {
+    "ad": "WOLFSBURG",
+    "adYerel": "WOLFSBURG",
+    "vakitIlceId": 10543
+  },
+  {
+    "ad": "OLDENBURG",
+    "adYerel": "OLDENBURG",
+    "vakitIlceId": 10555
+  },
+  {
+    "ad": "PAPENBURG",
+    "adYerel": "PAPENBURG",
+    "vakitIlceId": 10566
+  },
+  {
+    "ad": "BAD LAUTERBERG",
+    "adYerel": "BAD LAUTERBERG",
+    "vakitIlceId": 10567
+  },
+  {
+    "ad": "NORDHORN",
+    "adYerel": "NORDHORN",
+    "vakitIlceId": 10577
+  },
+  {
+    "ad": "STEDERDORF (PEINE)",
+    "adYerel": "STEDERDORF (PEINE)",
+    "vakitIlceId": 10587
+  },
+  {
+    "ad": "WATENSTEDT",
+    "adYerel": "WATENSTEDT",
+    "vakitIlceId": 10588
+  },
+  {
+    "ad": "BASSUM",
+    "adYerel": "BASSUM",
+    "vakitIlceId": 10589
+  },
+  {
+    "ad": "ELSFETH",
+    "adYerel": "ELSFETH",
+    "vakitIlceId": 10590
+  },
+  {
+    "ad": "GANDERKESEE",
+    "adYerel": "GANDERKESEE",
+    "vakitIlceId": 10591
+  },
+  {
+    "ad": "GARREL",
+    "adYerel": "GARREL",
+    "vakitIlceId": 10592
+  },
+  {
+    "ad": "OYTEN",
+    "adYerel": "OYTEN",
+    "vakitIlceId": 10593
+  },
+  {
+    "ad": "RASTEDE",
+    "adYerel": "RASTEDE",
+    "vakitIlceId": 10594
+  },
+  {
+    "ad": "STUHR",
+    "adYerel": "STUHR",
+    "vakitIlceId": 10595
+  },
+  {
+    "ad": "SYKE",
+    "adYerel": "SYKE",
+    "vakitIlceId": 10596
+  },
+  {
+    "ad": "ZEVEN",
+    "adYerel": "ZEVEN",
+    "vakitIlceId": 10597
+  },
+  {
+    "ad": "ADELEBSEN",
+    "adYerel": "ADELEBSEN",
+    "vakitIlceId": 10643
+  },
+  {
+    "ad": "BOVENDEN",
+    "adYerel": "BOVENDEN",
+    "vakitIlceId": 10644
+  },
+  {
+    "ad": "DUDERSTADT",
+    "adYerel": "DUDERSTADT",
+    "vakitIlceId": 10645
+  },
+  {
+    "ad": "HARDEGSEN",
+    "adYerel": "HARDEGSEN",
+    "vakitIlceId": 10646
+  },
+  {
+    "ad": "LINDAU (LS)",
+    "adYerel": "LINDAU (LS)",
+    "vakitIlceId": 10649
+  },
+  {
+    "ad": "MORINGEN",
+    "adYerel": "MORINGEN",
+    "vakitIlceId": 10650
+  },
+  {
+    "ad": "ROSDORF",
+    "adYerel": "ROSDORF",
+    "vakitIlceId": 10651
+  },
+  {
+    "ad": "BUXTEHUDE",
+    "adYerel": "BUXTEHUDE",
+    "vakitIlceId": 10653
+  },
+  {
+    "ad": "SEEVETAL",
+    "adYerel": "SEEVETAL",
+    "vakitIlceId": 10655
+  },
+  {
+    "ad": "STADE (LS)",
+    "adYerel": "STADE (LS)",
+    "vakitIlceId": 10658
+  },
+  {
+    "ad": "BARSINGHAUSEN",
+    "adYerel": "BARSINGHAUSEN",
+    "vakitIlceId": 10659
+  },
+  {
+    "ad": "BENNEMUHLEN",
+    "adYerel": "BENNEMUHLEN",
+    "vakitIlceId": 10660
+  },
+  {
+    "ad": "BRUNSWICK (BRAUNSCHWEIG)",
+    "adYerel": "BRUNSWICK (BRAUNSCHWEIG)",
+    "vakitIlceId": 10661
+  },
+  {
+    "ad": "BUTZFLETH",
+    "adYerel": "BUTZFLETH",
+    "vakitIlceId": 10662
+  },
+  {
+    "ad": "ISERNHAGEN F.B.",
+    "adYerel": "ISERNHAGEN F.B.",
+    "vakitIlceId": 10663
+  },
+  {
+    "ad": "RONNENBERG (LS)",
+    "adYerel": "RONNENBERG (LS)",
+    "vakitIlceId": 10664
+  },
+  {
+    "ad": "SEHNDE",
+    "adYerel": "SEHNDE",
+    "vakitIlceId": 10665
+  },
+  {
+    "ad": "SEELZE",
+    "adYerel": "SEELZE",
+    "vakitIlceId": 10666
+  },
+  {
+    "ad": "SPRINGE",
+    "adYerel": "SPRINGE",
+    "vakitIlceId": 10667
+  },
+  {
+    "ad": "BAD ZWISCHENAHN",
+    "adYerel": "BAD ZWISCHENAHN",
+    "vakitIlceId": 10701
+  },
+  {
+    "ad": "BAD BENTHEIM",
+    "adYerel": "BAD BENTHEIM",
+    "vakitIlceId": 10702
+  },
+  {
+    "ad": "DAMME",
+    "adYerel": "DAMME",
+    "vakitIlceId": 10703
+  },
+  {
+    "ad": "BAD PYRMONT",
+    "adYerel": "BAD PYRMONT",
+    "vakitIlceId": 10711
+  },
+  {
+    "ad": "ANKUM",
+    "adYerel": "ANKUM",
+    "vakitIlceId": 10871
+  },
+  {
+    "ad": "ALFELD-LEINE",
+    "adYerel": "ALFELD-LEINE",
+    "vakitIlceId": 10882
+  },
+  {
+    "ad": "BAD ESSEN",
+    "adYerel": "BAD ESSEN",
+    "vakitIlceId": 10903
+  },
+  {
+    "ad": "BOFFZEN",
+    "adYerel": "BOFFZEN",
+    "vakitIlceId": 10936
+  },
+  {
+    "ad": "BOHMTE",
+    "adYerel": "BOHMTE",
+    "vakitIlceId": 10937
+  },
+  {
+    "ad": "BRAKE",
+    "adYerel": "BRAKE",
+    "vakitIlceId": 10944
+  },
+  {
+    "ad": "BRAMSCHE",
+    "adYerel": "BRAMSCHE",
+    "vakitIlceId": 10946
+  },
+  {
+    "ad": "BLUMENTHAL",
+    "adYerel": "BLUMENTHAL",
+    "vakitIlceId": 10948
+  },
+  {
+    "ad": "BUCHOLZ IN DER N.",
+    "adYerel": "BUCHOLZ IN DER N.",
+    "vakitIlceId": 10955
+  },
+  {
+    "ad": "BUCKEBURG",
+    "adYerel": "BUCKEBURG",
+    "vakitIlceId": 10956
+  },
+  {
+    "ad": "CLOPENBURG",
+    "adYerel": "CLOPENBURG",
+    "vakitIlceId": 10965
+  },
+  {
+    "ad": "DELMENHORST",
+    "adYerel": "DELMENHORST",
+    "vakitIlceId": 10970
+  },
+  {
+    "ad": "DISSEN",
+    "adYerel": "DISSEN",
+    "vakitIlceId": 10976
+  },
+  {
+    "ad": "EMDEN",
+    "adYerel": "EMDEN",
+    "vakitIlceId": 10991
+  },
+  {
+    "ad": "EMMERTHAL",
+    "adYerel": "EMMERTHAL",
+    "vakitIlceId": 10994
+  },
+  {
+    "ad": "HANNOVER",
+    "adYerel": "HANNOVER",
+    "vakitIlceId": 11013
+  },
+  {
+    "ad": "HILDESHEIM",
+    "adYerel": "HILDESHEIM",
+    "vakitIlceId": 11054
+  },
+  {
+    "ad": "OSNABRUCK",
+    "adYerel": "OSNABRUCK",
+    "vakitIlceId": 11055
+  },
+  {
+    "ad": "WOLFENBUTTEL",
+    "adYerel": "WOLFENBUTTEL",
+    "vakitIlceId": 11059
+  },
+  {
+    "ad": "SALZGITTER",
+    "adYerel": "SALZGITTER",
+    "vakitIlceId": 11078
+  },
+  {
+    "ad": "LUNEBURG",
+    "adYerel": "LUNEBURG",
+    "vakitIlceId": 11101
+  },
+  {
+    "ad": "GOTTINGEN",
+    "adYerel": "GOTTINGEN",
+    "vakitIlceId": 11105
+  },
+  {
+    "ad": "CUXHAVEN",
+    "adYerel": "CUXHAVEN",
+    "vakitIlceId": 11129
+  },
+  {
+    "ad": "BRAUNSCHWEIG",
+    "adYerel": "BRAUNSCHWEIG",
+    "vakitIlceId": 16754
+  },
+  {
+    "ad": "NORDEN",
+    "adYerel": "NORDEN",
+    "vakitIlceId": 17802
+  },
+  {
+    "ad": "HANNOVERSCH MUNDEN",
+    "adYerel": "HANNOVERSCH MUNDEN",
+    "vakitIlceId": 17843
+  },
+  {
+    "ad": "RETHEM",
+    "adYerel": "RETHEM",
+    "vakitIlceId": 17930
+  },
+  {
+    "ad": "CLAUSTHAL-ZELLERFELD",
+    "adYerel": "CLAUSTHAL-ZELLERFELD",
+    "vakitIlceId": 17931
+  },
+  {
+    "ad": "ACHIM",
+    "adYerel": "ACHIM",
+    "vakitIlceId": 18957
+  },
+  {
+    "ad": "MEPPEN",
+    "adYerel": "MEPPEN",
+    "vakitIlceId": 20090
+  },
+  {
+    "ad": "WALDBROL",
+    "adYerel": "WALDBROL",
+    "vakitIlceId": 33306
+  },
+  {
+    "ad": "NEUSTADT AM RUBENBERGE",
+    "adYerel": "NEUSTADT AM RUBENBERGE",
+    "vakitIlceId": 33308
+  },
+  {
+    "ad": "QUAKENBRUCK",
+    "adYerel": "QUAKENBRUCK",
+    "vakitIlceId": 33368
+  },
+  {
+    "ad": "ESTERWEGEN",
+    "adYerel": "ESTERWEGEN",
+    "vakitIlceId": 33369
+  },
+  {
+    "ad": "SATERLAND",
+    "adYerel": "SATERLAND",
+    "vakitIlceId": 33370
+  }
+]

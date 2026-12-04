@@ -1,0 +1,2937 @@
+[
+  {
+    "ad": "TANINGES",
+    "adYerel": "TANINGES",
+    "vakitIlceId": 12944
+  },
+  {
+    "ad": "AMIENS",
+    "adYerel": "AMIENS",
+    "vakitIlceId": 12945
+  },
+  {
+    "ad": "EPINAL",
+    "adYerel": "EPINAL",
+    "vakitIlceId": 12946
+  },
+  {
+    "ad": "FONTAINEBLEAU",
+    "adYerel": "FONTAINEBLEAU",
+    "vakitIlceId": 12947
+  },
+  {
+    "ad": "LUNEVILLE",
+    "adYerel": "LUNEVILLE",
+    "vakitIlceId": 12948
+  },
+  {
+    "ad": "LE HAVRE",
+    "adYerel": "LE HAVRE",
+    "vakitIlceId": 12949
+  },
+  {
+    "ad": "NIMES",
+    "adYerel": "NIMES",
+    "vakitIlceId": 12950
+  },
+  {
+    "ad": "ESPALION",
+    "adYerel": "ESPALION",
+    "vakitIlceId": 12951
+  },
+  {
+    "ad": "SAINT-DIZIER",
+    "adYerel": "SAINT-DIZIER",
+    "vakitIlceId": 12952
+  },
+  {
+    "ad": "CASTRES (TARN)",
+    "adYerel": "CASTRES (TARN)",
+    "vakitIlceId": 12953
+  },
+  {
+    "ad": "CLUSES",
+    "adYerel": "CLUSES",
+    "vakitIlceId": 12954
+  },
+  {
+    "ad": "ALENCON",
+    "adYerel": "ALENCON",
+    "vakitIlceId": 12955
+  },
+  {
+    "ad": "LA VERPILLIERE",
+    "adYerel": "LA VERPILLIERE",
+    "vakitIlceId": 12956
+  },
+  {
+    "ad": "EVIAN LES BAINS",
+    "adYerel": "EVIAN LES BAINS",
+    "vakitIlceId": 12958
+  },
+  {
+    "ad": "MORZINE",
+    "adYerel": "MORZINE",
+    "vakitIlceId": 12959
+  },
+  {
+    "ad": "ARBOIS",
+    "adYerel": "ARBOIS",
+    "vakitIlceId": 12960
+  },
+  {
+    "ad": "BAUME LES DAMES",
+    "adYerel": "BAUME LES DAMES",
+    "vakitIlceId": 12961
+  },
+  {
+    "ad": "BONNETAGE",
+    "adYerel": "BONNETAGE",
+    "vakitIlceId": 12962
+  },
+  {
+    "ad": "MAICHE",
+    "adYerel": "MAICHE",
+    "vakitIlceId": 12963
+  },
+  {
+    "ad": "LE MEMONT",
+    "adYerel": "LE MEMONT",
+    "vakitIlceId": 12964
+  },
+  {
+    "ad": "ORNANS",
+    "adYerel": "ORNANS",
+    "vakitIlceId": 12965
+  },
+  {
+    "ad": "POLIGNY (J)",
+    "adYerel": "POLIGNY (J)",
+    "vakitIlceId": 12966
+  },
+  {
+    "ad": "VESOUL",
+    "adYerel": "VESOUL",
+    "vakitIlceId": 12967
+  },
+  {
+    "ad": "AMBOISE",
+    "adYerel": "AMBOISE",
+    "vakitIlceId": 12968
+  },
+  {
+    "ad": "BLERE",
+    "adYerel": "BLERE",
+    "vakitIlceId": 12969
+  },
+  {
+    "ad": "CONTRES ( C)",
+    "adYerel": "CONTRES ( C)",
+    "vakitIlceId": 12970
+  },
+  {
+    "ad": "C.RENAULT",
+    "adYerel": "C.RENAULT",
+    "vakitIlceId": 12971
+  },
+  {
+    "ad": "LANGEAIS",
+    "adYerel": "LANGEAIS",
+    "vakitIlceId": 12972
+  },
+  {
+    "ad": "MER",
+    "adYerel": "MER",
+    "vakitIlceId": 12973
+  },
+  {
+    "ad": "MONTBOZAN",
+    "adYerel": "MONTBOZAN",
+    "vakitIlceId": 12974
+  },
+  {
+    "ad": "MONTRICHARD",
+    "adYerel": "MONTRICHARD",
+    "vakitIlceId": 12975
+  },
+  {
+    "ad": "PONTLEVOY",
+    "adYerel": "PONTLEVOY",
+    "vakitIlceId": 12976
+  },
+  {
+    "ad": "VENDOME",
+    "adYerel": "VENDOME",
+    "vakitIlceId": 12977
+  },
+  {
+    "ad": "CHAROST",
+    "adYerel": "CHAROST",
+    "vakitIlceId": 12978
+  },
+  {
+    "ad": "ISSOUDUN",
+    "adYerel": "ISSOUDUN",
+    "vakitIlceId": 12979
+  },
+  {
+    "ad": "LES AIX-D ANGILLON",
+    "adYerel": "LES AIX-D ANGILLON",
+    "vakitIlceId": 12980
+  },
+  {
+    "ad": "MEHUN-SUR-YEVRE",
+    "adYerel": "MEHUN-SUR-YEVRE",
+    "vakitIlceId": 12981
+  },
+  {
+    "ad": "SAINT-FLORENT-SUR-CHER",
+    "adYerel": "SAINT-FLORENT-SUR-CHER",
+    "vakitIlceId": 12982
+  },
+  {
+    "ad": "AGNEAUX",
+    "adYerel": "AGNEAUX",
+    "vakitIlceId": 12983
+  },
+  {
+    "ad": "BAYEUX",
+    "adYerel": "BAYEUX",
+    "vakitIlceId": 12984
+  },
+  {
+    "ad": "BEUZEVILLE ( E)",
+    "adYerel": "BEUZEVILLE ( E)",
+    "vakitIlceId": 12985
+  },
+  {
+    "ad": "CARENTAN",
+    "adYerel": "CARENTAN",
+    "vakitIlceId": 12986
+  },
+  {
+    "ad": "COUTANCES",
+    "adYerel": "COUTANCES",
+    "vakitIlceId": 12987
+  },
+  {
+    "ad": "DEAUVILLE",
+    "adYerel": "DEAUVILLE",
+    "vakitIlceId": 12988
+  },
+  {
+    "ad": "FALAISE ( C)",
+    "adYerel": "FALAISE ( C)",
+    "vakitIlceId": 12989
+  },
+  {
+    "ad": "FLERS (O)",
+    "adYerel": "FLERS (O)",
+    "vakitIlceId": 12990
+  },
+  {
+    "ad": "LISIEUX",
+    "adYerel": "LISIEUX",
+    "vakitIlceId": 12991
+  },
+  {
+    "ad": "MONDEVILLE ( C)",
+    "adYerel": "MONDEVILLE ( C)",
+    "vakitIlceId": 12992
+  },
+  {
+    "ad": "OUISTREHAM",
+    "adYerel": "OUISTREHAM",
+    "vakitIlceId": 12993
+  },
+  {
+    "ad": "SAINT-AUBIN-SUR-MER ( C)",
+    "adYerel": "SAINT-AUBIN-SUR-MER ( C)",
+    "vakitIlceId": 12994
+  },
+  {
+    "ad": "TROUVILLE (H-N)",
+    "adYerel": "TROUVILLE (H-N)",
+    "vakitIlceId": 12995
+  },
+  {
+    "ad": "VIRE",
+    "adYerel": "VIRE",
+    "vakitIlceId": 12996
+  },
+  {
+    "ad": "MOUZON (A)",
+    "adYerel": "MOUZON (A)",
+    "vakitIlceId": 12997
+  },
+  {
+    "ad": "REVIN",
+    "adYerel": "REVIN",
+    "vakitIlceId": 12999
+  },
+  {
+    "ad": "SEDAN",
+    "adYerel": "SEDAN",
+    "vakitIlceId": 13000
+  },
+  {
+    "ad": "CREUTZWALD",
+    "adYerel": "CREUTZWALD",
+    "vakitIlceId": 13001
+  },
+  {
+    "ad": "L HOPITAL",
+    "adYerel": "L HOPITAL",
+    "vakitIlceId": 13002
+  },
+  {
+    "ad": "MORHANGE",
+    "adYerel": "MORHANGE",
+    "vakitIlceId": 13003
+  },
+  {
+    "ad": "SAINT-AVOLD",
+    "adYerel": "SAINT-AVOLD",
+    "vakitIlceId": 13004
+  },
+  {
+    "ad": "BONNETABLE",
+    "adYerel": "BONNETABLE",
+    "vakitIlceId": 13006
+  },
+  {
+    "ad": "CONNERE",
+    "adYerel": "CONNERE",
+    "vakitIlceId": 13007
+  },
+  {
+    "ad": "ECOMMOY",
+    "adYerel": "ECOMMOY",
+    "vakitIlceId": 13008
+  },
+  {
+    "ad": "LA FLECHE (S)",
+    "adYerel": "LA FLECHE (S)",
+    "vakitIlceId": 13009
+  },
+  {
+    "ad": "LA FERTE BERNARD",
+    "adYerel": "LA FERTE BERNARD",
+    "vakitIlceId": 13010
+  },
+  {
+    "ad": "LE GRAND LUCE",
+    "adYerel": "LE GRAND LUCE",
+    "vakitIlceId": 13011
+  },
+  {
+    "ad": "LE LUDE",
+    "adYerel": "LE LUDE",
+    "vakitIlceId": 13012
+  },
+  {
+    "ad": "SABLE-SUR-SARTHE",
+    "adYerel": "SABLE-SUR-SARTHE",
+    "vakitIlceId": 13013
+  },
+  {
+    "ad": "SILLE-LE GUILLAUME",
+    "adYerel": "SILLE-LE GUILLAUME",
+    "vakitIlceId": 13014
+  },
+  {
+    "ad": "VIBRAYE",
+    "adYerel": "VIBRAYE",
+    "vakitIlceId": 13015
+  },
+  {
+    "ad": "BOHAIN",
+    "adYerel": "BOHAIN",
+    "vakitIlceId": 13016
+  },
+  {
+    "ad": "DUNKERQUE",
+    "adYerel": "DUNKERQUE",
+    "vakitIlceId": 13017
+  },
+  {
+    "ad": "ROUBAIX",
+    "adYerel": "ROUBAIX",
+    "vakitIlceId": 13018
+  },
+  {
+    "ad": "ARS-SUR-MOSELLE",
+    "adYerel": "ARS-SUR-MOSELLE",
+    "vakitIlceId": 13019
+  },
+  {
+    "ad": "AUBOUE",
+    "adYerel": "AUBOUE",
+    "vakitIlceId": 13020
+  },
+  {
+    "ad": "BRIEY",
+    "adYerel": "BRIEY",
+    "vakitIlceId": 13021
+  },
+  {
+    "ad": "CARLING",
+    "adYerel": "CARLING",
+    "vakitIlceId": 13022
+  },
+  {
+    "ad": "DIEUZE",
+    "adYerel": "DIEUZE",
+    "vakitIlceId": 13023
+  },
+  {
+    "ad": "ETAIN",
+    "adYerel": "ETAIN",
+    "vakitIlceId": 13024
+  },
+  {
+    "ad": "FLORANGE",
+    "adYerel": "FLORANGE",
+    "vakitIlceId": 13025
+  },
+  {
+    "ad": "FREYMING-MERLEBACH",
+    "adYerel": "FREYMING-MERLEBACH",
+    "vakitIlceId": 13026
+  },
+  {
+    "ad": "FAULQUEMONT",
+    "adYerel": "FAULQUEMONT",
+    "vakitIlceId": 13027
+  },
+  {
+    "ad": "JARNY",
+    "adYerel": "JARNY",
+    "vakitIlceId": 13028
+  },
+  {
+    "ad": "JOEUF",
+    "adYerel": "JOEUF",
+    "vakitIlceId": 13029
+  },
+  {
+    "ad": "HAYANGE",
+    "adYerel": "HAYANGE",
+    "vakitIlceId": 13030
+  },
+  {
+    "ad": "HAUTE-YUTZ",
+    "adYerel": "HAUTE-YUTZ",
+    "vakitIlceId": 13031
+  },
+  {
+    "ad": "HOMECOURT",
+    "adYerel": "HOMECOURT",
+    "vakitIlceId": 13032
+  },
+  {
+    "ad": "MAIZIERES-LES-METZ",
+    "adYerel": "MAIZIERES-LES-METZ",
+    "vakitIlceId": 13033
+  },
+  {
+    "ad": "METZERVISSE",
+    "adYerel": "METZERVISSE",
+    "vakitIlceId": 13034
+  },
+  {
+    "ad": "RICHEMONT (M)",
+    "adYerel": "RICHEMONT (M)",
+    "vakitIlceId": 13035
+  },
+  {
+    "ad": "ROMBAS",
+    "adYerel": "ROMBAS",
+    "vakitIlceId": 13036
+  },
+  {
+    "ad": "SAINT AVOLD",
+    "adYerel": "SAINT AVOLD",
+    "vakitIlceId": 13037
+  },
+  {
+    "ad": "THIONVILLE (L)",
+    "adYerel": "THIONVILLE (L)",
+    "vakitIlceId": 13038
+  },
+  {
+    "ad": "UCKANGE",
+    "adYerel": "UCKANGE",
+    "vakitIlceId": 13039
+  },
+  {
+    "ad": "WOIPPY",
+    "adYerel": "WOIPPY",
+    "vakitIlceId": 13040
+  },
+  {
+    "ad": "BELLEGARDE (L)",
+    "adYerel": "BELLEGARDE (L)",
+    "vakitIlceId": 13041
+  },
+  {
+    "ad": "BRIARE (L)",
+    "adYerel": "BRIARE (L)",
+    "vakitIlceId": 13042
+  },
+  {
+    "ad": "COURTENAY",
+    "adYerel": "COURTENAY",
+    "vakitIlceId": 13043
+  },
+  {
+    "ad": "DORDIVES",
+    "adYerel": "DORDIVES",
+    "vakitIlceId": 13044
+  },
+  {
+    "ad": "NEMOURS",
+    "adYerel": "NEMOURS",
+    "vakitIlceId": 13045
+  },
+  {
+    "ad": "ALTKIRCH",
+    "adYerel": "ALTKIRCH",
+    "vakitIlceId": 13046
+  },
+  {
+    "ad": "CERNAY",
+    "adYerel": "CERNAY",
+    "vakitIlceId": 13047
+  },
+  {
+    "ad": "DELLE",
+    "adYerel": "DELLE",
+    "vakitIlceId": 13048
+  },
+  {
+    "ad": "ENSISHEIM",
+    "adYerel": "ENSISHEIM",
+    "vakitIlceId": 13049
+  },
+  {
+    "ad": "GIROMAGNY",
+    "adYerel": "GIROMAGNY",
+    "vakitIlceId": 13050
+  },
+  {
+    "ad": "PFASTATT",
+    "adYerel": "PFASTATT",
+    "vakitIlceId": 13051
+  },
+  {
+    "ad": "ROUFFACH",
+    "adYerel": "ROUFFACH",
+    "vakitIlceId": 13052
+  },
+  {
+    "ad": "THANN",
+    "adYerel": "THANN",
+    "vakitIlceId": 13053
+  },
+  {
+    "ad": "WITTENHEIM",
+    "adYerel": "WITTENHEIM",
+    "vakitIlceId": 13054
+  },
+  {
+    "ad": "WITTELSHEIM",
+    "adYerel": "WITTELSHEIM",
+    "vakitIlceId": 13055
+  },
+  {
+    "ad": "BLAIN",
+    "adYerel": "BLAIN",
+    "vakitIlceId": 13056
+  },
+  {
+    "ad": "BRIVE (L-A)",
+    "adYerel": "BRIVE (L-A)",
+    "vakitIlceId": 13057
+  },
+  {
+    "ad": "CHOLET",
+    "adYerel": "CHOLET",
+    "vakitIlceId": 13058
+  },
+  {
+    "ad": "LAVAL (P)",
+    "adYerel": "LAVAL (P)",
+    "vakitIlceId": 13059
+  },
+  {
+    "ad": "NOZAY (L-A)",
+    "adYerel": "NOZAY (L-A)",
+    "vakitIlceId": 13060
+  },
+  {
+    "ad": "CHALETTE SUR LOING",
+    "adYerel": "CHALETTE SUR LOING",
+    "vakitIlceId": 13061
+  },
+  {
+    "ad": "CHATEAUDUN",
+    "adYerel": "CHATEAUDUN",
+    "vakitIlceId": 13062
+  },
+  {
+    "ad": "CHATEAUNEUF-SUR-LOIRE",
+    "adYerel": "CHATEAUNEUF-SUR-LOIRE",
+    "vakitIlceId": 13063
+  },
+  {
+    "ad": "PITHIIVIERS",
+    "adYerel": "PITHIIVIERS",
+    "vakitIlceId": 13064
+  },
+  {
+    "ad": "ROMORANTIN",
+    "adYerel": "ROMORANTIN",
+    "vakitIlceId": 13065
+  },
+  {
+    "ad": "SALBRIS",
+    "adYerel": "SALBRIS",
+    "vakitIlceId": 13066
+  },
+  {
+    "ad": "SULLY-SUR-LOIRE",
+    "adYerel": "SULLY-SUR-LOIRE",
+    "vakitIlceId": 13067
+  },
+  {
+    "ad": "ARRAS",
+    "adYerel": "ARRAS",
+    "vakitIlceId": 13068
+  },
+  {
+    "ad": "BEZONS",
+    "adYerel": "BEZONS",
+    "vakitIlceId": 13069
+  },
+  {
+    "ad": "CLERMONT",
+    "adYerel": "CLERMONT",
+    "vakitIlceId": 13070
+  },
+  {
+    "ad": "CARRIERES SUR POISSY",
+    "adYerel": "CARRIERES SUR POISSY",
+    "vakitIlceId": 13071
+  },
+  {
+    "ad": "GARGES LES GONESSE",
+    "adYerel": "GARGES LES GONESSE",
+    "vakitIlceId": 13072
+  },
+  {
+    "ad": "HAZERBROUCK",
+    "adYerel": "HAZERBROUCK",
+    "vakitIlceId": 13073
+  },
+  {
+    "ad": "MALESHERBES",
+    "adYerel": "MALESHERBES",
+    "vakitIlceId": 13074
+  },
+  {
+    "ad": "MELUN",
+    "adYerel": "MELUN",
+    "vakitIlceId": 13075
+  },
+  {
+    "ad": "RAUBAIX",
+    "adYerel": "RAUBAIX",
+    "vakitIlceId": 13076
+  },
+  {
+    "ad": "ST. OMAR (P)",
+    "adYerel": "ST. OMAR (P)",
+    "vakitIlceId": 13077
+  },
+  {
+    "ad": "TRAPPES",
+    "adYerel": "TRAPPES",
+    "vakitIlceId": 13078
+  },
+  {
+    "ad": "TOURCOING",
+    "adYerel": "TOURCOING",
+    "vakitIlceId": 13079
+  },
+  {
+    "ad": "MONETEAU",
+    "adYerel": "MONETEAU",
+    "vakitIlceId": 13081
+  },
+  {
+    "ad": "SALINS-LES-BAINS",
+    "adYerel": "SALINS-LES-BAINS",
+    "vakitIlceId": 13082
+  },
+  {
+    "ad": "AUDIERNE",
+    "adYerel": "AUDIERNE",
+    "vakitIlceId": 13083
+  },
+  {
+    "ad": "BANNALEC",
+    "adYerel": "BANNALEC",
+    "vakitIlceId": 13084
+  },
+  {
+    "ad": "BENODET",
+    "adYerel": "BENODET",
+    "vakitIlceId": 13085
+  },
+  {
+    "ad": "CHATEAULIN",
+    "adYerel": "CHATEAULIN",
+    "vakitIlceId": 13086
+  },
+  {
+    "ad": "CONCARNEAU",
+    "adYerel": "CONCARNEAU",
+    "vakitIlceId": 13087
+  },
+  {
+    "ad": "DOUARNENEZ",
+    "adYerel": "DOUARNENEZ",
+    "vakitIlceId": 13088
+  },
+  {
+    "ad": "FOUESNANT",
+    "adYerel": "FOUESNANT",
+    "vakitIlceId": 13089
+  },
+  {
+    "ad": "GOURIN",
+    "adYerel": "GOURIN",
+    "vakitIlceId": 13090
+  },
+  {
+    "ad": "GUIDEL",
+    "adYerel": "GUIDEL",
+    "vakitIlceId": 13091
+  },
+  {
+    "ad": "GUILVINEC",
+    "adYerel": "GUILVINEC",
+    "vakitIlceId": 13092
+  },
+  {
+    "ad": "LANESTER",
+    "adYerel": "LANESTER",
+    "vakitIlceId": 13093
+  },
+  {
+    "ad": "LE POULDU",
+    "adYerel": "LE POULDU",
+    "vakitIlceId": 13094
+  },
+  {
+    "ad": "LESCONIL",
+    "adYerel": "LESCONIL",
+    "vakitIlceId": 13095
+  },
+  {
+    "ad": "PENMARCH",
+    "adYerel": "PENMARCH",
+    "vakitIlceId": 13096
+  },
+  {
+    "ad": "PLOUAY",
+    "adYerel": "PLOUAY",
+    "vakitIlceId": 13097
+  },
+  {
+    "ad": "PONT-L ABBE (F)",
+    "adYerel": "PONT-L ABBE (F)",
+    "vakitIlceId": 13098
+  },
+  {
+    "ad": "POULDREUZIC",
+    "adYerel": "POULDREUZIC",
+    "vakitIlceId": 13099
+  },
+  {
+    "ad": "QUEVEN",
+    "adYerel": "QUEVEN",
+    "vakitIlceId": 13100
+  },
+  {
+    "ad": "QUIMPERLE",
+    "adYerel": "QUIMPERLE",
+    "vakitIlceId": 13101
+  },
+  {
+    "ad": "ROSPORDEN",
+    "adYerel": "ROSPORDEN",
+    "vakitIlceId": 13102
+  },
+  {
+    "ad": "SCAER",
+    "adYerel": "SCAER",
+    "vakitIlceId": 13103
+  },
+  {
+    "ad": "TREGUNC",
+    "adYerel": "TREGUNC",
+    "vakitIlceId": 13104
+  },
+  {
+    "ad": "BOURGOGNE (M)",
+    "adYerel": "BOURGOGNE (M)",
+    "vakitIlceId": 13105
+  },
+  {
+    "ad": "BRAINE",
+    "adYerel": "BRAINE",
+    "vakitIlceId": 13106
+  },
+  {
+    "ad": "FISMES (M)",
+    "adYerel": "FISMES (M)",
+    "vakitIlceId": 13107
+  },
+  {
+    "ad": "LAON",
+    "adYerel": "LAON",
+    "vakitIlceId": 13108
+  },
+  {
+    "ad": "NOUZONVILLE",
+    "adYerel": "NOUZONVILLE",
+    "vakitIlceId": 13109
+  },
+  {
+    "ad": "RETHEL",
+    "adYerel": "RETHEL",
+    "vakitIlceId": 13110
+  },
+  {
+    "ad": "SOISSONS",
+    "adYerel": "SOISSONS",
+    "vakitIlceId": 13111
+  },
+  {
+    "ad": "SUIPPES",
+    "adYerel": "SUIPPES",
+    "vakitIlceId": 13112
+  },
+  {
+    "ad": "TINQUEUX",
+    "adYerel": "TINQUEUX",
+    "vakitIlceId": 13113
+  },
+  {
+    "ad": "VERTUS",
+    "adYerel": "VERTUS",
+    "vakitIlceId": 13114
+  },
+  {
+    "ad": "VERZENAY",
+    "adYerel": "VERZENAY",
+    "vakitIlceId": 13115
+  },
+  {
+    "ad": "VOUZIERS",
+    "adYerel": "VOUZIERS",
+    "vakitIlceId": 13116
+  },
+  {
+    "ad": "WARCQ (A)",
+    "adYerel": "WARCQ (A)",
+    "vakitIlceId": 13117
+  },
+  {
+    "ad": "ANTRAIN",
+    "adYerel": "ANTRAIN",
+    "vakitIlceId": 13118
+  },
+  {
+    "ad": "BROONS (C )",
+    "adYerel": "BROONS (C )",
+    "vakitIlceId": 13119
+  },
+  {
+    "ad": "BRUZ",
+    "adYerel": "BRUZ",
+    "vakitIlceId": 13120
+  },
+  {
+    "ad": "DINARD",
+    "adYerel": "DINARD",
+    "vakitIlceId": 13121
+  },
+  {
+    "ad": "ERNEE",
+    "adYerel": "ERNEE",
+    "vakitIlceId": 13122
+  },
+  {
+    "ad": "FOUGERES",
+    "adYerel": "FOUGERES",
+    "vakitIlceId": 13123
+  },
+  {
+    "ad": "GUER",
+    "adYerel": "GUER",
+    "vakitIlceId": 13124
+  },
+  {
+    "ad": "LAMBALLE",
+    "adYerel": "LAMBALLE",
+    "vakitIlceId": 13125
+  },
+  {
+    "ad": "MAURON",
+    "adYerel": "MAURON",
+    "vakitIlceId": 13126
+  },
+  {
+    "ad": "MONTFORT SUR MEU",
+    "adYerel": "MONTFORT SUR MEU",
+    "vakitIlceId": 13127
+  },
+  {
+    "ad": "PLOERMEL",
+    "adYerel": "PLOERMEL",
+    "vakitIlceId": 13128
+  },
+  {
+    "ad": "QUINTIN",
+    "adYerel": "QUINTIN",
+    "vakitIlceId": 13129
+  },
+  {
+    "ad": "REDON",
+    "adYerel": "REDON",
+    "vakitIlceId": 13130
+  },
+  {
+    "ad": "SAINT BRIEUC",
+    "adYerel": "SAINT BRIEUC",
+    "vakitIlceId": 13131
+  },
+  {
+    "ad": "TINTENIAC",
+    "adYerel": "TINTENIAC",
+    "vakitIlceId": 13132
+  },
+  {
+    "ad": "VITRE",
+    "adYerel": "VITRE",
+    "vakitIlceId": 13133
+  },
+  {
+    "ad": "BARENTIN",
+    "adYerel": "BARENTIN",
+    "vakitIlceId": 13134
+  },
+  {
+    "ad": "BERNAY (E )",
+    "adYerel": "BERNAY (E )",
+    "vakitIlceId": 13135
+  },
+  {
+    "ad": "BEURGTHEROULDE",
+    "adYerel": "BEURGTHEROULDE",
+    "vakitIlceId": 13136
+  },
+  {
+    "ad": "BOLBEC",
+    "adYerel": "BOLBEC",
+    "vakitIlceId": 13137
+  },
+  {
+    "ad": "BRIONNE",
+    "adYerel": "BRIONNE",
+    "vakitIlceId": 13138
+  },
+  {
+    "ad": "DARNETAL",
+    "adYerel": "DARNETAL",
+    "vakitIlceId": 13139
+  },
+  {
+    "ad": "DIEPPE",
+    "adYerel": "DIEPPE",
+    "vakitIlceId": 13140
+  },
+  {
+    "ad": "ETREPAGNY",
+    "adYerel": "ETREPAGNY",
+    "vakitIlceId": 13141
+  },
+  {
+    "ad": "EVREUX",
+    "adYerel": "EVREUX",
+    "vakitIlceId": 13142
+  },
+  {
+    "ad": "FORMERIE",
+    "adYerel": "FORMERIE",
+    "vakitIlceId": 13143
+  },
+  {
+    "ad": "GAILLON",
+    "adYerel": "GAILLON",
+    "vakitIlceId": 13144
+  },
+  {
+    "ad": "GOURNAY-EN-BRAY",
+    "adYerel": "GOURNAY-EN-BRAY",
+    "vakitIlceId": 13145
+  },
+  {
+    "ad": "LE NEUBOURG",
+    "adYerel": "LE NEUBOURG",
+    "vakitIlceId": 13146
+  },
+  {
+    "ad": "LES ANDELYS",
+    "adYerel": "LES ANDELYS",
+    "vakitIlceId": 13147
+  },
+  {
+    "ad": "LILLEBONNE",
+    "adYerel": "LILLEBONNE",
+    "vakitIlceId": 13148
+  },
+  {
+    "ad": "LOUVIERS",
+    "adYerel": "LOUVIERS",
+    "vakitIlceId": 13149
+  },
+  {
+    "ad": "MAROMME",
+    "adYerel": "MAROMME",
+    "vakitIlceId": 13150
+  },
+  {
+    "ad": "NEUFCHATEL EN BRAY",
+    "adYerel": "NEUFCHATEL EN BRAY",
+    "vakitIlceId": 13151
+  },
+  {
+    "ad": "OISSEL",
+    "adYerel": "OISSEL",
+    "vakitIlceId": 13152
+  },
+  {
+    "ad": "PONT AUDEMER",
+    "adYerel": "PONT AUDEMER",
+    "vakitIlceId": 13153
+  },
+  {
+    "ad": "TOTES (S-M)",
+    "adYerel": "TOTES (S-M)",
+    "vakitIlceId": 13154
+  },
+  {
+    "ad": "YERVILLE (S-M)",
+    "adYerel": "YERVILLE (S-M)",
+    "vakitIlceId": 13155
+  },
+  {
+    "ad": "YVETOT",
+    "adYerel": "YVETOT",
+    "vakitIlceId": 13156
+  },
+  {
+    "ad": "COMMERCY",
+    "adYerel": "COMMERCY",
+    "vakitIlceId": 13157
+  },
+  {
+    "ad": "LIGNY-EN-BARROIS",
+    "adYerel": "LIGNY-EN-BARROIS",
+    "vakitIlceId": 13158
+  },
+  {
+    "ad": "VITRY-LE-FRANCOIS",
+    "adYerel": "VITRY-LE-FRANCOIS",
+    "vakitIlceId": 13159
+  },
+  {
+    "ad": "BARR",
+    "adYerel": "BARR",
+    "vakitIlceId": 13160
+  },
+  {
+    "ad": "GUEBWILLER",
+    "adYerel": "GUEBWILLER",
+    "vakitIlceId": 13161
+  },
+  {
+    "ad": "HAGUENAU",
+    "adYerel": "HAGUENAU",
+    "vakitIlceId": 13162
+  },
+  {
+    "ad": "HERRLISHEIM",
+    "adYerel": "HERRLISHEIM",
+    "vakitIlceId": 13163
+  },
+  {
+    "ad": "INGWILLER",
+    "adYerel": "INGWILLER",
+    "vakitIlceId": 13164
+  },
+  {
+    "ad": "SARREBOURG",
+    "adYerel": "SARREBOURG",
+    "vakitIlceId": 13165
+  },
+  {
+    "ad": "SARREGUEMINES",
+    "adYerel": "SARREGUEMINES",
+    "vakitIlceId": 13166
+  },
+  {
+    "ad": "AURAY",
+    "adYerel": "AURAY",
+    "vakitIlceId": 13167
+  },
+  {
+    "ad": "CARNAC (M)",
+    "adYerel": "CARNAC (M)",
+    "vakitIlceId": 13168
+  },
+  {
+    "ad": "ELVEN (M)",
+    "adYerel": "ELVEN (M)",
+    "vakitIlceId": 13169
+  },
+  {
+    "ad": "ETEL",
+    "adYerel": "ETEL",
+    "vakitIlceId": 13170
+  },
+  {
+    "ad": "GUERANDE",
+    "adYerel": "GUERANDE",
+    "vakitIlceId": 13171
+  },
+  {
+    "ad": "HERBIGNAC",
+    "adYerel": "HERBIGNAC",
+    "vakitIlceId": 13172
+  },
+  {
+    "ad": "LA ROCHE-BERNARD",
+    "adYerel": "LA ROCHE-BERNARD",
+    "vakitIlceId": 13173
+  },
+  {
+    "ad": "LOCMARIAQUER",
+    "adYerel": "LOCMARIAQUER",
+    "vakitIlceId": 13174
+  },
+  {
+    "ad": "MALANSAC",
+    "adYerel": "MALANSAC",
+    "vakitIlceId": 13175
+  },
+  {
+    "ad": "MALESTROIT",
+    "adYerel": "MALESTROIT",
+    "vakitIlceId": 13176
+  },
+  {
+    "ad": "MUZILLAC",
+    "adYerel": "MUZILLAC",
+    "vakitIlceId": 13177
+  },
+  {
+    "ad": "PLUVIGNER",
+    "adYerel": "PLUVIGNER",
+    "vakitIlceId": 13178
+  },
+  {
+    "ad": "PORT-NAVALLO",
+    "adYerel": "PORT-NAVALLO",
+    "vakitIlceId": 13179
+  },
+  {
+    "ad": "QUIBERON",
+    "adYerel": "QUIBERON",
+    "vakitIlceId": 13180
+  },
+  {
+    "ad": "SARZEAU",
+    "adYerel": "SARZEAU",
+    "vakitIlceId": 13181
+  },
+  {
+    "ad": "BONNEVILLE (H)",
+    "adYerel": "BONNEVILLE (H)",
+    "vakitIlceId": 13182
+  },
+  {
+    "ad": "LA ROCHE SUR FORON",
+    "adYerel": "LA ROCHE SUR FORON",
+    "vakitIlceId": 13183
+  },
+  {
+    "ad": "RUMILLY (H)",
+    "adYerel": "RUMILLY (H)",
+    "vakitIlceId": 13184
+  },
+  {
+    "ad": "ST. JULIEN EN GENEVOIS",
+    "adYerel": "ST. JULIEN EN GENEVOIS",
+    "vakitIlceId": 13185
+  },
+  {
+    "ad": "THONON LES BAINS",
+    "adYerel": "THONON LES BAINS",
+    "vakitIlceId": 13186
+  },
+  {
+    "ad": "ALES",
+    "adYerel": "ALES",
+    "vakitIlceId": 13187
+  },
+  {
+    "ad": "BOLLENE",
+    "adYerel": "BOLLENE",
+    "vakitIlceId": 13188
+  },
+  {
+    "ad": "LE PONTET",
+    "adYerel": "LE PONTET",
+    "vakitIlceId": 13189
+  },
+  {
+    "ad": "PIERRELATTE",
+    "adYerel": "PIERRELATTE",
+    "vakitIlceId": 13190
+  },
+  {
+    "ad": "BRIVE LA GAILLARDE",
+    "adYerel": "BRIVE LA GAILLARDE",
+    "vakitIlceId": 13191
+  },
+  {
+    "ad": "EGLETONS",
+    "adYerel": "EGLETONS",
+    "vakitIlceId": 13192
+  },
+  {
+    "ad": "MONTAUBAN (MP)",
+    "adYerel": "MONTAUBAN (MP)",
+    "vakitIlceId": 13193
+  },
+  {
+    "ad": "TERRASSON-LAVILLEDIEU",
+    "adYerel": "TERRASSON-LAVILLEDIEU",
+    "vakitIlceId": 13194
+  },
+  {
+    "ad": "LIBOURNE",
+    "adYerel": "LIBOURNE",
+    "vakitIlceId": 13197
+  },
+  {
+    "ad": "MOUILLAC",
+    "adYerel": "MOUILLAC",
+    "vakitIlceId": 13198
+  },
+  {
+    "ad": "PERIGUEUX",
+    "adYerel": "PERIGUEUX",
+    "vakitIlceId": 13199
+  },
+  {
+    "ad": "ROCHEFORT (P)",
+    "adYerel": "ROCHEFORT (P)",
+    "vakitIlceId": 13200
+  },
+  {
+    "ad": "PERONNAS",
+    "adYerel": "PERONNAS",
+    "vakitIlceId": 13201
+  },
+  {
+    "ad": "VIRIAT",
+    "adYerel": "VIRIAT",
+    "vakitIlceId": 13202
+  },
+  {
+    "ad": "AIX-LES-BAINS",
+    "adYerel": "AIX-LES-BAINS",
+    "vakitIlceId": 13203
+  },
+  {
+    "ad": "ALBERTVILLE",
+    "adYerel": "ALBERTVILLE",
+    "vakitIlceId": 13204
+  },
+  {
+    "ad": "ALLEVARD",
+    "adYerel": "ALLEVARD",
+    "vakitIlceId": 13205
+  },
+  {
+    "ad": "BELLEY (AIN)",
+    "adYerel": "BELLEY (AIN)",
+    "vakitIlceId": 13206
+  },
+  {
+    "ad": "LE PONT-DE-BEAUVOISIN",
+    "adYerel": "LE PONT-DE-BEAUVOISIN",
+    "vakitIlceId": 13207
+  },
+  {
+    "ad": "PONTCHARRA (I)",
+    "adYerel": "PONTCHARRA (I)",
+    "vakitIlceId": 13208
+  },
+  {
+    "ad": "ISSOIRE",
+    "adYerel": "ISSOIRE",
+    "vakitIlceId": 13209
+  },
+  {
+    "ad": "MONTLUCON",
+    "adYerel": "MONTLUCON",
+    "vakitIlceId": 13210
+  },
+  {
+    "ad": "MOULINS",
+    "adYerel": "MOULINS",
+    "vakitIlceId": 13211
+  },
+  {
+    "ad": "PONT DU CHATEAU",
+    "adYerel": "PONT DU CHATEAU",
+    "vakitIlceId": 13212
+  },
+  {
+    "ad": "RIOM",
+    "adYerel": "RIOM",
+    "vakitIlceId": 13213
+  },
+  {
+    "ad": "USSEL (CORREZE)",
+    "adYerel": "USSEL (CORREZE)",
+    "vakitIlceId": 13214
+  },
+  {
+    "ad": "VOLVIC",
+    "adYerel": "VOLVIC",
+    "vakitIlceId": 13215
+  },
+  {
+    "ad": "DIGNE LES BAINS(DIGNE)",
+    "adYerel": "DIGNE LES BAINS(DIGNE)",
+    "vakitIlceId": 13216
+  },
+  {
+    "ad": "EMBRUN",
+    "adYerel": "EMBRUN",
+    "vakitIlceId": 13217
+  },
+  {
+    "ad": "L ARGENTIER LA BESSE",
+    "adYerel": "L ARGENTIER LA BESSE",
+    "vakitIlceId": 13218
+  },
+  {
+    "ad": "CHENOVE",
+    "adYerel": "CHENOVE",
+    "vakitIlceId": 13219
+  },
+  {
+    "ad": "DOLE",
+    "adYerel": "DOLE",
+    "vakitIlceId": 13220
+  },
+  {
+    "ad": "MARSANNAY-LA-COTE",
+    "adYerel": "MARSANNAY-LA-COTE",
+    "vakitIlceId": 13221
+  },
+  {
+    "ad": "ST. USAGE (C )",
+    "adYerel": "ST. USAGE (C )",
+    "vakitIlceId": 13222
+  },
+  {
+    "ad": "ECHIROLLES",
+    "adYerel": "ECHIROLLES",
+    "vakitIlceId": 13224
+  },
+  {
+    "ad": "FONTAINE (RA)",
+    "adYerel": "FONTAINE (RA)",
+    "vakitIlceId": 13225
+  },
+  {
+    "ad": "LA MURE (RA)",
+    "adYerel": "LA MURE (RA)",
+    "vakitIlceId": 13226
+  },
+  {
+    "ad": "LE PONT-DE-CLAIX",
+    "adYerel": "LE PONT-DE-CLAIX",
+    "vakitIlceId": 13227
+  },
+  {
+    "ad": "MODANE",
+    "adYerel": "MODANE",
+    "vakitIlceId": 13228
+  },
+  {
+    "ad": "ST. MARCELLIN",
+    "adYerel": "ST. MARCELLIN",
+    "vakitIlceId": 13229
+  },
+  {
+    "ad": "ST. ANDRE-DE-ROSANS",
+    "adYerel": "ST. ANDRE-DE-ROSANS",
+    "vakitIlceId": 13230
+  },
+  {
+    "ad": "TULLINS",
+    "adYerel": "TULLINS",
+    "vakitIlceId": 13231
+  },
+  {
+    "ad": "VINAY (RA)",
+    "adYerel": "VINAY (RA)",
+    "vakitIlceId": 13232
+  },
+  {
+    "ad": "VOIRON",
+    "adYerel": "VOIRON",
+    "vakitIlceId": 13233
+  },
+  {
+    "ad": "AIXE-SUR-VIENNE",
+    "adYerel": "AIXE-SUR-VIENNE",
+    "vakitIlceId": 13234
+  },
+  {
+    "ad": "BELLAC",
+    "adYerel": "BELLAC",
+    "vakitIlceId": 13235
+  },
+  {
+    "ad": "BOURGANEUF",
+    "adYerel": "BOURGANEUF",
+    "vakitIlceId": 13236
+  },
+  {
+    "ad": "EYMOUTIERS",
+    "adYerel": "EYMOUTIERS",
+    "vakitIlceId": 13237
+  },
+  {
+    "ad": "GUERET",
+    "adYerel": "GUERET",
+    "vakitIlceId": 13238
+  },
+  {
+    "ad": "MAGNAC-BOURG",
+    "adYerel": "MAGNAC-BOURG",
+    "vakitIlceId": 13239
+  },
+  {
+    "ad": "NEXON",
+    "adYerel": "NEXON",
+    "vakitIlceId": 13240
+  },
+  {
+    "ad": "ROCHECHOUART",
+    "adYerel": "ROCHECHOUART",
+    "vakitIlceId": 13241
+  },
+  {
+    "ad": "TREIGNAC",
+    "adYerel": "TREIGNAC",
+    "vakitIlceId": 13242
+  },
+  {
+    "ad": "TULLE",
+    "adYerel": "TULLE",
+    "vakitIlceId": 13243
+  },
+  {
+    "ad": "UZERCHE",
+    "adYerel": "UZERCHE",
+    "vakitIlceId": 13244
+  },
+  {
+    "ad": "SAINT JUNIEN",
+    "adYerel": "SAINT JUNIEN",
+    "vakitIlceId": 13245
+  },
+  {
+    "ad": "LONS LE SAUNIER",
+    "adYerel": "LONS LE SAUNIER",
+    "vakitIlceId": 13246
+  },
+  {
+    "ad": "CHAMPAGNOLE",
+    "adYerel": "CHAMPAGNOLE",
+    "vakitIlceId": 13247
+  },
+  {
+    "ad": "MOIRANS-EN-MONTAGNE",
+    "adYerel": "MOIRANS-EN-MONTAGNE",
+    "vakitIlceId": 13248
+  },
+  {
+    "ad": "BELLEVILLE ( R)",
+    "adYerel": "BELLEVILLE ( R)",
+    "vakitIlceId": 13249
+  },
+  {
+    "ad": "FEYZIN",
+    "adYerel": "FEYZIN",
+    "vakitIlceId": 13250
+  },
+  {
+    "ad": "GIVORS",
+    "adYerel": "GIVORS",
+    "vakitIlceId": 13251
+  },
+  {
+    "ad": "LA TOUR DU PIN",
+    "adYerel": "LA TOUR DU PIN",
+    "vakitIlceId": 13252
+  },
+  {
+    "ad": "MEYZIEU",
+    "adYerel": "MEYZIEU",
+    "vakitIlceId": 13253
+  },
+  {
+    "ad": "TARARE",
+    "adYerel": "TARARE",
+    "vakitIlceId": 13254
+  },
+  {
+    "ad": "VIENNE",
+    "adYerel": "VIENNE",
+    "vakitIlceId": 13255
+  },
+  {
+    "ad": "VILLEFRANCHE DE ROUERGUE",
+    "adYerel": "VILLEFRANCHE DE ROUERGUE",
+    "vakitIlceId": 13256
+  },
+  {
+    "ad": "AUTUN",
+    "adYerel": "AUTUN",
+    "vakitIlceId": 13257
+  },
+  {
+    "ad": "CHATILLON SUR SEINE",
+    "adYerel": "CHATILLON SUR SEINE",
+    "vakitIlceId": 13258
+  },
+  {
+    "ad": "CHALON SUR SAONE",
+    "adYerel": "CHALON SUR SAONE",
+    "vakitIlceId": 13259
+  },
+  {
+    "ad": "DIGOIN",
+    "adYerel": "DIGOIN",
+    "vakitIlceId": 13260
+  },
+  {
+    "ad": "MONTCEAU LES MINES",
+    "adYerel": "MONTCEAU LES MINES",
+    "vakitIlceId": 13261
+  },
+  {
+    "ad": "COURSAN",
+    "adYerel": "COURSAN",
+    "vakitIlceId": 13263
+  },
+  {
+    "ad": "LEZIGNAN-CORBIERES",
+    "adYerel": "LEZIGNAN-CORBIERES",
+    "vakitIlceId": 13264
+  },
+  {
+    "ad": "LUNEL",
+    "adYerel": "LUNEL",
+    "vakitIlceId": 13265
+  },
+  {
+    "ad": "MAZAMET",
+    "adYerel": "MAZAMET",
+    "vakitIlceId": 13266
+  },
+  {
+    "ad": "NARBONNE PLAGE",
+    "adYerel": "NARBONNE PLAGE",
+    "vakitIlceId": 13267
+  },
+  {
+    "ad": "ARBENT",
+    "adYerel": "ARBENT",
+    "vakitIlceId": 13268
+  },
+  {
+    "ad": "IZERNORE",
+    "adYerel": "IZERNORE",
+    "vakitIlceId": 13269
+  },
+  {
+    "ad": "LES NEYROLLES",
+    "adYerel": "LES NEYROLLES",
+    "vakitIlceId": 13270
+  },
+  {
+    "ad": "MONTREAL LA CLUSE",
+    "adYerel": "MONTREAL LA CLUSE",
+    "vakitIlceId": 13271
+  },
+  {
+    "ad": "ST. GERMAIN DU JOUX",
+    "adYerel": "ST. GERMAIN DU JOUX",
+    "vakitIlceId": 13273
+  },
+  {
+    "ad": "RIVESALTES",
+    "adYerel": "RIVESALTES",
+    "vakitIlceId": 13274
+  },
+  {
+    "ad": "AMBERT",
+    "adYerel": "AMBERT",
+    "vakitIlceId": 13275
+  },
+  {
+    "ad": "ANDREZIEUX",
+    "adYerel": "ANDREZIEUX",
+    "vakitIlceId": 13276
+  },
+  {
+    "ad": "FEURS",
+    "adYerel": "FEURS",
+    "vakitIlceId": 13277
+  },
+  {
+    "ad": "ROANNE",
+    "adYerel": "ROANNE",
+    "vakitIlceId": 13278
+  },
+  {
+    "ad": "RIVE DE GIERS",
+    "adYerel": "RIVE DE GIERS",
+    "vakitIlceId": 13279
+  },
+  {
+    "ad": "LE PUY EN VELAY",
+    "adYerel": "LE PUY EN VELAY",
+    "vakitIlceId": 13280
+  },
+  {
+    "ad": "FIRMINY",
+    "adYerel": "FIRMINY",
+    "vakitIlceId": 13281
+  },
+  {
+    "ad": "MONTBRISON (L)",
+    "adYerel": "MONTBRISON (L)",
+    "vakitIlceId": 13282
+  },
+  {
+    "ad": "ST. CHAMOND",
+    "adYerel": "ST. CHAMOND",
+    "vakitIlceId": 13283
+  },
+  {
+    "ad": "SURY LE COMTAL",
+    "adYerel": "SURY LE COMTAL",
+    "vakitIlceId": 13284
+  },
+  {
+    "ad": "ANNONAY",
+    "adYerel": "ANNONAY",
+    "vakitIlceId": 13285
+  },
+  {
+    "ad": "AUBENAS",
+    "adYerel": "AUBENAS",
+    "vakitIlceId": 13286
+  },
+  {
+    "ad": "CREST",
+    "adYerel": "CREST",
+    "vakitIlceId": 13287
+  },
+  {
+    "ad": "PORTE LES VALENCE",
+    "adYerel": "PORTE LES VALENCE",
+    "vakitIlceId": 13288
+  },
+  {
+    "ad": "PRIVAS",
+    "adYerel": "PRIVAS",
+    "vakitIlceId": 13289
+  },
+  {
+    "ad": "ROMANS-SUR-ISERE",
+    "adYerel": "ROMANS-SUR-ISERE",
+    "vakitIlceId": 13290
+  },
+  {
+    "ad": "TOURNON-SUR-RHONE",
+    "adYerel": "TOURNON-SUR-RHONE",
+    "vakitIlceId": 13291
+  },
+  {
+    "ad": "BOUZONVILLE",
+    "adYerel": "BOUZONVILLE",
+    "vakitIlceId": 13292
+  },
+  {
+    "ad": "REIMS",
+    "adYerel": "REIMS",
+    "vakitIlceId": 13293
+  },
+  {
+    "ad": "ST. ETIENNE",
+    "adYerel": "ST. ETIENNE",
+    "vakitIlceId": 13294
+  },
+  {
+    "ad": "MONTPELLIER",
+    "adYerel": "MONTPELLIER",
+    "vakitIlceId": 13295
+  },
+  {
+    "ad": "PERPIGNAN",
+    "adYerel": "PERPIGNAN",
+    "vakitIlceId": 13296
+  },
+  {
+    "ad": "BESANCON",
+    "adYerel": "BESANCON",
+    "vakitIlceId": 13297
+  },
+  {
+    "ad": "VANNES",
+    "adYerel": "VANNES",
+    "vakitIlceId": 13298
+  },
+  {
+    "ad": "LORIENT",
+    "adYerel": "LORIENT",
+    "vakitIlceId": 13299
+  },
+  {
+    "ad": "BELFORT",
+    "adYerel": "BELFORT",
+    "vakitIlceId": 13300
+  },
+  {
+    "ad": "METZ",
+    "adYerel": "METZ",
+    "vakitIlceId": 13301
+  },
+  {
+    "ad": "COLMAR",
+    "adYerel": "COLMAR",
+    "vakitIlceId": 13302
+  },
+  {
+    "ad": "MULHOUSE",
+    "adYerel": "MULHOUSE",
+    "vakitIlceId": 13303
+  },
+  {
+    "ad": "FORBACH",
+    "adYerel": "FORBACH",
+    "vakitIlceId": 13304
+  },
+  {
+    "ad": "CHARLEVILLE-MEZIERES",
+    "adYerel": "CHARLEVILLE-MEZIERES",
+    "vakitIlceId": 13305
+  },
+  {
+    "ad": "EPERNAY",
+    "adYerel": "EPERNAY",
+    "vakitIlceId": 13306
+  },
+  {
+    "ad": "ORLEANS",
+    "adYerel": "ORLEANS",
+    "vakitIlceId": 13307
+  },
+  {
+    "ad": "CAEN",
+    "adYerel": "CAEN",
+    "vakitIlceId": 13308
+  },
+  {
+    "ad": "ANNECY",
+    "adYerel": "ANNECY",
+    "vakitIlceId": 13309
+  },
+  {
+    "ad": "ANNEMASSE",
+    "adYerel": "ANNEMASSE",
+    "vakitIlceId": 13310
+  },
+  {
+    "ad": "ST. DIE",
+    "adYerel": "ST. DIE",
+    "vakitIlceId": 13311
+  },
+  {
+    "ad": "RENNES",
+    "adYerel": "RENNES",
+    "vakitIlceId": 13312
+  },
+  {
+    "ad": "GRENOBLE",
+    "adYerel": "GRENOBLE",
+    "vakitIlceId": 13313
+  },
+  {
+    "ad": "ANGERS",
+    "adYerel": "ANGERS",
+    "vakitIlceId": 13314
+  },
+  {
+    "ad": "BAR-LE-DUC",
+    "adYerel": "BAR-LE-DUC",
+    "vakitIlceId": 13315
+  },
+  {
+    "ad": "BEZIERS",
+    "adYerel": "BEZIERS",
+    "vakitIlceId": 13316
+  },
+  {
+    "ad": "CHATEAUBRIANT",
+    "adYerel": "CHATEAUBRIANT",
+    "vakitIlceId": 13317
+  },
+  {
+    "ad": "POITIERS",
+    "adYerel": "POITIERS",
+    "vakitIlceId": 13318
+  },
+  {
+    "ad": "BOURGOIN JAILLEU",
+    "adYerel": "BOURGOIN JAILLEU",
+    "vakitIlceId": 13319
+  },
+  {
+    "ad": "GIEN",
+    "adYerel": "GIEN",
+    "vakitIlceId": 13320
+  },
+  {
+    "ad": "LAIGLE",
+    "adYerel": "LAIGLE",
+    "vakitIlceId": 13321
+  },
+  {
+    "ad": "MANTES LA JOLIE",
+    "adYerel": "MANTES LA JOLIE",
+    "vakitIlceId": 13322
+  },
+  {
+    "ad": "MONTEREAU",
+    "adYerel": "MONTEREAU",
+    "vakitIlceId": 13323
+  },
+  {
+    "ad": "PROVINS",
+    "adYerel": "PROVINS",
+    "vakitIlceId": 13324
+  },
+  {
+    "ad": "RAON-L ETAPE",
+    "adYerel": "RAON-L ETAPE",
+    "vakitIlceId": 13325
+  },
+  {
+    "ad": "ROUEN",
+    "adYerel": "ROUEN",
+    "vakitIlceId": 13326
+  },
+  {
+    "ad": "VALENCE(DROME)",
+    "adYerel": "VALENCE(DROME)",
+    "vakitIlceId": 13327
+  },
+  {
+    "ad": "MONTARGIS",
+    "adYerel": "MONTARGIS",
+    "vakitIlceId": 13328
+  },
+  {
+    "ad": "CREPY EN VALOIS",
+    "adYerel": "CREPY EN VALOIS",
+    "vakitIlceId": 13329
+  },
+  {
+    "ad": "BLOIS",
+    "adYerel": "BLOIS",
+    "vakitIlceId": 13330
+  },
+  {
+    "ad": "CHATEAUROUX",
+    "adYerel": "CHATEAUROUX",
+    "vakitIlceId": 13331
+  },
+  {
+    "ad": "TOURS",
+    "adYerel": "TOURS",
+    "vakitIlceId": 13332
+  },
+  {
+    "ad": "NEVERS",
+    "adYerel": "NEVERS",
+    "vakitIlceId": 13333
+  },
+  {
+    "ad": "PONTARLIER",
+    "adYerel": "PONTARLIER",
+    "vakitIlceId": 13334
+  },
+  {
+    "ad": "LE CREUSOT",
+    "adYerel": "LE CREUSOT",
+    "vakitIlceId": 13335
+  },
+  {
+    "ad": "NANTUA",
+    "adYerel": "NANTUA",
+    "vakitIlceId": 13336
+  },
+  {
+    "ad": "SALLANCHES",
+    "adYerel": "SALLANCHES",
+    "vakitIlceId": 13337
+  },
+  {
+    "ad": "MOREZ",
+    "adYerel": "MOREZ",
+    "vakitIlceId": 13338
+  },
+  {
+    "ad": "OYONNAX",
+    "adYerel": "OYONNAX",
+    "vakitIlceId": 13339
+  },
+  {
+    "ad": "BOURG EN BRESSE",
+    "adYerel": "BOURG EN BRESSE",
+    "vakitIlceId": 13340
+  },
+  {
+    "ad": "CHAMBERY",
+    "adYerel": "CHAMBERY",
+    "vakitIlceId": 13341
+  },
+  {
+    "ad": "FREJUS",
+    "adYerel": "FREJUS",
+    "vakitIlceId": 13342
+  },
+  {
+    "ad": "RODEZ",
+    "adYerel": "RODEZ",
+    "vakitIlceId": 13343
+  },
+  {
+    "ad": "CREIL",
+    "adYerel": "CREIL",
+    "vakitIlceId": 13344
+  },
+  {
+    "ad": "COMPIEGNE",
+    "adYerel": "COMPIEGNE",
+    "vakitIlceId": 13345
+  },
+  {
+    "ad": "GOUSSAINVILLE",
+    "adYerel": "GOUSSAINVILLE",
+    "vakitIlceId": 13346
+  },
+  {
+    "ad": "BEAUVAIS",
+    "adYerel": "BEAUVAIS",
+    "vakitIlceId": 13347
+  },
+  {
+    "ad": "VALABRES",
+    "adYerel": "VALABRES",
+    "vakitIlceId": 13348
+  },
+  {
+    "ad": "BRIGNOLES",
+    "adYerel": "BRIGNOLES",
+    "vakitIlceId": 13349
+  },
+  {
+    "ad": "SAINT-NAZAIRE",
+    "adYerel": "SAINT-NAZAIRE",
+    "vakitIlceId": 13350
+  },
+  {
+    "ad": "VIERZON",
+    "adYerel": "VIERZON",
+    "vakitIlceId": 13351
+  },
+  {
+    "ad": "BREST",
+    "adYerel": "BREST",
+    "vakitIlceId": 13352
+  },
+  {
+    "ad": "LE PEAGE DE ROUSSILLION",
+    "adYerel": "LE PEAGE DE ROUSSILLION",
+    "vakitIlceId": 13353
+  },
+  {
+    "ad": "ST. AFFRIQUE",
+    "adYerel": "ST. AFFRIQUE",
+    "vakitIlceId": 13354
+  },
+  {
+    "ad": "MOLSHEIM",
+    "adYerel": "MOLSHEIM",
+    "vakitIlceId": 13355
+  },
+  {
+    "ad": "SELESTAT",
+    "adYerel": "SELESTAT",
+    "vakitIlceId": 13356
+  },
+  {
+    "ad": "BITCHE",
+    "adYerel": "BITCHE",
+    "vakitIlceId": 13357
+  },
+  {
+    "ad": "SENS",
+    "adYerel": "SENS",
+    "vakitIlceId": 13358
+  },
+  {
+    "ad": "MEAUX",
+    "adYerel": "MEAUX",
+    "vakitIlceId": 13359
+  },
+  {
+    "ad": "PONTOISE",
+    "adYerel": "PONTOISE",
+    "vakitIlceId": 13360
+  },
+  {
+    "ad": "NANCY",
+    "adYerel": "NANCY",
+    "vakitIlceId": 13361
+  },
+  {
+    "ad": "LENS",
+    "adYerel": "LENS",
+    "vakitIlceId": 13362
+  },
+  {
+    "ad": "VERSAILES",
+    "adYerel": "VERSAILES",
+    "vakitIlceId": 13363
+  },
+  {
+    "ad": "BELLEGARDE SUR VALSERINE",
+    "adYerel": "BELLEGARDE SUR VALSERINE",
+    "vakitIlceId": 13364
+  },
+  {
+    "ad": "BISCHWILLER",
+    "adYerel": "BISCHWILLER",
+    "vakitIlceId": 13365
+  },
+  {
+    "ad": "CLERMONT-FERRAND",
+    "adYerel": "CLERMONT-FERRAND",
+    "vakitIlceId": 13366
+  },
+  {
+    "ad": "CLICHY S/BOIS",
+    "adYerel": "CLICHY S/BOIS",
+    "vakitIlceId": 13367
+  },
+  {
+    "ad": "MONSOLS",
+    "adYerel": "MONSOLS",
+    "vakitIlceId": 13368
+  },
+  {
+    "ad": "LILLE",
+    "adYerel": "LILLE",
+    "vakitIlceId": 13369
+  },
+  {
+    "ad": "MARIGNANE",
+    "adYerel": "MARIGNANE",
+    "vakitIlceId": 13370
+  },
+  {
+    "ad": "OBERNAI",
+    "adYerel": "OBERNAI",
+    "vakitIlceId": 13371
+  },
+  {
+    "ad": "QUIMPER",
+    "adYerel": "QUIMPER",
+    "vakitIlceId": 13372
+  },
+  {
+    "ad": "PONT A MOUSSON",
+    "adYerel": "PONT A MOUSSON",
+    "vakitIlceId": 13373
+  },
+  {
+    "ad": "SAVERNE",
+    "adYerel": "SAVERNE",
+    "vakitIlceId": 13374
+  },
+  {
+    "ad": "THIERS",
+    "adYerel": "THIERS",
+    "vakitIlceId": 13375
+  },
+  {
+    "ad": "TREVOUX",
+    "adYerel": "TREVOUX",
+    "vakitIlceId": 13376
+  },
+  {
+    "ad": "WISSEMBOURG",
+    "adYerel": "WISSEMBOURG",
+    "vakitIlceId": 13377
+  },
+  {
+    "ad": "FAMECK",
+    "adYerel": "FAMECK",
+    "vakitIlceId": 13378
+  },
+  {
+    "ad": "MENTON",
+    "adYerel": "MENTON",
+    "vakitIlceId": 13379
+  },
+  {
+    "ad": "LANGRES",
+    "adYerel": "LANGRES",
+    "vakitIlceId": 13380
+  },
+  {
+    "ad": "LYON",
+    "adYerel": "LYON",
+    "vakitIlceId": 13381
+  },
+  {
+    "ad": "PARIS",
+    "adYerel": "PARIS",
+    "vakitIlceId": 13382
+  },
+  {
+    "ad": "MARSEILLE",
+    "adYerel": "MARSEILLE",
+    "vakitIlceId": 13383
+  },
+  {
+    "ad": "STRASBOURG",
+    "adYerel": "STRASBOURG",
+    "vakitIlceId": 13384
+  },
+  {
+    "ad": "TOULOUSE",
+    "adYerel": "TOULOUSE",
+    "vakitIlceId": 13385
+  },
+  {
+    "ad": "NANTES",
+    "adYerel": "NANTES",
+    "vakitIlceId": 13386
+  },
+  {
+    "ad": "BORDEAUX",
+    "adYerel": "BORDEAUX",
+    "vakitIlceId": 13387
+  },
+  {
+    "ad": "CANNES",
+    "adYerel": "CANNES",
+    "vakitIlceId": 13388
+  },
+  {
+    "ad": "CALAIS",
+    "adYerel": "CALAIS",
+    "vakitIlceId": 13389
+  },
+  {
+    "ad": "NICE",
+    "adYerel": "NICE",
+    "vakitIlceId": 13390
+  },
+  {
+    "ad": "ST. RAMBERT-D'ALBON",
+    "adYerel": "ST. RAMBERT-D'ALBON",
+    "vakitIlceId": 13391
+  },
+  {
+    "ad": "FOLSCHVILLER",
+    "adYerel": "FOLSCHVILLER",
+    "vakitIlceId": 13392
+  },
+  {
+    "ad": "AIX-EN-PROVENCE",
+    "adYerel": "AIX-EN-PROVENCE",
+    "vakitIlceId": 13393
+  },
+  {
+    "ad": "ALBI",
+    "adYerel": "ALBI",
+    "vakitIlceId": 13394
+  },
+  {
+    "ad": "ANGLET",
+    "adYerel": "ANGLET",
+    "vakitIlceId": 13395
+  },
+  {
+    "ad": "ANGOULEME",
+    "adYerel": "ANGOULEME",
+    "vakitIlceId": 13396
+  },
+  {
+    "ad": "ANTIBES",
+    "adYerel": "ANTIBES",
+    "vakitIlceId": 13397
+  },
+  {
+    "ad": "ARLES",
+    "adYerel": "ARLES",
+    "vakitIlceId": 13398
+  },
+  {
+    "ad": "AUXERRE",
+    "adYerel": "AUXERRE",
+    "vakitIlceId": 13399
+  },
+  {
+    "ad": "BAYONNE",
+    "adYerel": "BAYONNE",
+    "vakitIlceId": 13400
+  },
+  {
+    "ad": "BEAUNE",
+    "adYerel": "BEAUNE",
+    "vakitIlceId": 13401
+  },
+  {
+    "ad": "BIARRITZ",
+    "adYerel": "BIARRITZ",
+    "vakitIlceId": 13402
+  },
+  {
+    "ad": "BOURGES",
+    "adYerel": "BOURGES",
+    "vakitIlceId": 13403
+  },
+  {
+    "ad": "CAMBRAI",
+    "adYerel": "CAMBRAI",
+    "vakitIlceId": 13404
+  },
+  {
+    "ad": "CARCASSONNE",
+    "adYerel": "CARCASSONNE",
+    "vakitIlceId": 13405
+  },
+  {
+    "ad": "CERGY",
+    "adYerel": "CERGY",
+    "vakitIlceId": 13406
+  },
+  {
+    "ad": "CHALONS-EN-CHAMPAGNE",
+    "adYerel": "CHALONS-EN-CHAMPAGNE",
+    "vakitIlceId": 13407
+  },
+  {
+    "ad": "DOUAI",
+    "adYerel": "DOUAI",
+    "vakitIlceId": 13408
+  },
+  {
+    "ad": "ELANCOURT",
+    "adYerel": "ELANCOURT",
+    "vakitIlceId": 13409
+  },
+  {
+    "ad": "GAP",
+    "adYerel": "GAP",
+    "vakitIlceId": 13410
+  },
+  {
+    "ad": "HENIN-BEAUMONT",
+    "adYerel": "HENIN-BEAUMONT",
+    "vakitIlceId": 13411
+  },
+  {
+    "ad": "HYERES",
+    "adYerel": "HYERES",
+    "vakitIlceId": 13412
+  },
+  {
+    "ad": "LA ROCHELLE",
+    "adYerel": "LA ROCHELLE",
+    "vakitIlceId": 13413
+  },
+  {
+    "ad": "LA TESTE-DE-RUCH",
+    "adYerel": "LA TESTE-DE-RUCH",
+    "vakitIlceId": 13414
+  },
+  {
+    "ad": "MARTIGUES",
+    "adYerel": "MARTIGUES",
+    "vakitIlceId": 13415
+  },
+  {
+    "ad": "MONTBELIARD",
+    "adYerel": "MONTBELIARD",
+    "vakitIlceId": 13416
+  },
+  {
+    "ad": "MONTELIMAR",
+    "adYerel": "MONTELIMAR",
+    "vakitIlceId": 13417
+  },
+  {
+    "ad": "NARBONNE",
+    "adYerel": "NARBONNE",
+    "vakitIlceId": 13418
+  },
+  {
+    "ad": "ORANGE",
+    "adYerel": "ORANGE",
+    "vakitIlceId": 13419
+  },
+  {
+    "ad": "PAU",
+    "adYerel": "PAU",
+    "vakitIlceId": 13420
+  },
+  {
+    "ad": "SAINT MALO",
+    "adYerel": "SAINT MALO",
+    "vakitIlceId": 13421
+  },
+  {
+    "ad": "TOULON",
+    "adYerel": "TOULON",
+    "vakitIlceId": 13422
+  },
+  {
+    "ad": "TROYES",
+    "adYerel": "TROYES",
+    "vakitIlceId": 13423
+  },
+  {
+    "ad": "VICHY",
+    "adYerel": "VICHY",
+    "vakitIlceId": 13424
+  },
+  {
+    "ad": "LE MANS",
+    "adYerel": "LE MANS",
+    "vakitIlceId": 13425
+  },
+  {
+    "ad": "LIMOGES",
+    "adYerel": "LIMOGES",
+    "vakitIlceId": 13426
+  },
+  {
+    "ad": "MACON",
+    "adYerel": "MACON",
+    "vakitIlceId": 13427
+  },
+  {
+    "ad": "AVIGNON",
+    "adYerel": "AVIGNON",
+    "vakitIlceId": 13428
+  },
+  {
+    "ad": "DIJON",
+    "adYerel": "DIJON",
+    "vakitIlceId": 13429
+  },
+  {
+    "ad": "ST. GERMAIN LES ARPAJ",
+    "adYerel": "ST. GERMAIN LES ARPAJ",
+    "vakitIlceId": 16703
+  },
+  {
+    "ad": "DREUX",
+    "adYerel": "DREUX",
+    "vakitIlceId": 16729
+  },
+  {
+    "ad": "LONGWY",
+    "adYerel": "LONGWY",
+    "vakitIlceId": 16735
+  },
+  {
+    "ad": "VILLEFRANCHE",
+    "adYerel": "VILLEFRANCHE",
+    "vakitIlceId": 16745
+  },
+  {
+    "ad": "ARGENTEUIL",
+    "adYerel": "ARGENTEUIL",
+    "vakitIlceId": 17845
+  },
+  {
+    "ad": "CHATEAU THIERRY",
+    "adYerel": "CHATEAU THIERRY",
+    "vakitIlceId": 17846
+  },
+  {
+    "ad": "MIGENNES",
+    "adYerel": "MIGENNES",
+    "vakitIlceId": 17847
+  },
+  {
+    "ad": "MONTFERMEIL",
+    "adYerel": "MONTFERMEIL",
+    "vakitIlceId": 17848
+  },
+  {
+    "ad": "RIS ORANGIS",
+    "adYerel": "RIS ORANGIS",
+    "vakitIlceId": 17849
+  },
+  {
+    "ad": "ARGENTAN",
+    "adYerel": "ARGENTAN",
+    "vakitIlceId": 17850
+  },
+  {
+    "ad": "CANTELEU ROUEN",
+    "adYerel": "CANTELEU ROUEN",
+    "vakitIlceId": 17851
+  },
+  {
+    "ad": "CHARTRES",
+    "adYerel": "CHARTRES",
+    "vakitIlceId": 17852
+  },
+  {
+    "ad": "SAINT CLAUDE",
+    "adYerel": "SAINT CLAUDE",
+    "vakitIlceId": 17853
+  },
+  {
+    "ad": "STE.SIGOLENE",
+    "adYerel": "STE.SIGOLENE",
+    "vakitIlceId": 17854
+  },
+  {
+    "ad": "THYEZ",
+    "adYerel": "THYEZ",
+    "vakitIlceId": 17855
+  },
+  {
+    "ad": "LE MUY",
+    "adYerel": "LE MUY",
+    "vakitIlceId": 17856
+  },
+  {
+    "ad": "MENDE",
+    "adYerel": "MENDE",
+    "vakitIlceId": 17857
+  },
+  {
+    "ad": "GRAY",
+    "adYerel": "GRAY",
+    "vakitIlceId": 17858
+  },
+  {
+    "ad": "MORTEAU",
+    "adYerel": "MORTEAU",
+    "vakitIlceId": 17859
+  },
+  {
+    "ad": "ST. DIZIER",
+    "adYerel": "ST. DIZIER",
+    "vakitIlceId": 17860
+  },
+  {
+    "ad": "TOUL",
+    "adYerel": "TOUL",
+    "vakitIlceId": 17861
+  },
+  {
+    "ad": "VALENTIGNEY",
+    "adYerel": "VALENTIGNEY",
+    "vakitIlceId": 17862
+  },
+  {
+    "ad": "NOGENT SUR SEINE",
+    "adYerel": "NOGENT SUR SEINE",
+    "vakitIlceId": 17921
+  },
+  {
+    "ad": "SOULTZ",
+    "adYerel": "SOULTZ",
+    "vakitIlceId": 17928
+  },
+  {
+    "ad": "AUSSILLON",
+    "adYerel": "AUSSILLON",
+    "vakitIlceId": 18960
+  },
+  {
+    "ad": "CELLES SUR DUROLLE",
+    "adYerel": "CELLES SUR DUROLLE",
+    "vakitIlceId": 18965
+  },
+  {
+    "ad": "BALBIGNY",
+    "adYerel": "BALBIGNY",
+    "vakitIlceId": 18968
+  },
+  {
+    "ad": "CHAMPFORGEUIL",
+    "adYerel": "CHAMPFORGEUIL",
+    "vakitIlceId": 18969
+  },
+  {
+    "ad": "ARINTHOD",
+    "adYerel": "ARINTHOD",
+    "vakitIlceId": 18970
+  },
+  {
+    "ad": "CRAN-GEVRIER",
+    "adYerel": "CRAN-GEVRIER",
+    "vakitIlceId": 18971
+  },
+  {
+    "ad": "DECINES CHARPIEU",
+    "adYerel": "DECINES CHARPIEU",
+    "vakitIlceId": 18972
+  },
+  {
+    "ad": "FITILIEU",
+    "adYerel": "FITILIEU",
+    "vakitIlceId": 18973
+  },
+  {
+    "ad": "LA COTE ST ANDRE",
+    "adYerel": "LA COTE ST ANDRE",
+    "vakitIlceId": 18974
+  },
+  {
+    "ad": "LORMONT",
+    "adYerel": "LORMONT",
+    "vakitIlceId": 18975
+  },
+  {
+    "ad": "SAINT BANNET LE CHATEAU",
+    "adYerel": "SAINT BANNET LE CHATEAU",
+    "vakitIlceId": 18976
+  },
+  {
+    "ad": "ST. FONS",
+    "adYerel": "ST. FONS",
+    "vakitIlceId": 18977
+  },
+  {
+    "ad": "SAINT GENIS POUILLY",
+    "adYerel": "SAINT GENIS POUILLY",
+    "vakitIlceId": 18978
+  },
+  {
+    "ad": "TIGNIEU JAMEYZIEU",
+    "adYerel": "TIGNIEU JAMEYZIEU",
+    "vakitIlceId": 18979
+  },
+  {
+    "ad": "TREBES",
+    "adYerel": "TREBES",
+    "vakitIlceId": 18980
+  },
+  {
+    "ad": "VILLEFRANCHE SUR SAONE",
+    "adYerel": "VILLEFRANCHE SUR SAONE",
+    "vakitIlceId": 18981
+  },
+  {
+    "ad": "VILLE LA GRAND",
+    "adYerel": "VILLE LA GRAND",
+    "vakitIlceId": 18982
+  },
+  {
+    "ad": "YZEURE",
+    "adYerel": "YZEURE",
+    "vakitIlceId": 18983
+  },
+  {
+    "ad": "BEAUREPAIRE(ISERE)",
+    "adYerel": "BEAUREPAIRE(ISERE)",
+    "vakitIlceId": 18984
+  },
+  {
+    "ad": "BOURG DE THIZY",
+    "adYerel": "BOURG DE THIZY",
+    "vakitIlceId": 18985
+  },
+  {
+    "ad": "ST. VALLIER(DROME)",
+    "adYerel": "ST. VALLIER(DROME)",
+    "vakitIlceId": 18986
+  },
+  {
+    "ad": "ST. AMOUR(JURA)",
+    "adYerel": "ST. AMOUR(JURA)",
+    "vakitIlceId": 18987
+  },
+  {
+    "ad": "BAR SUR AUBE",
+    "adYerel": "BAR SUR AUBE",
+    "vakitIlceId": 18988
+  },
+  {
+    "ad": "MONDELANGE",
+    "adYerel": "MONDELANGE",
+    "vakitIlceId": 19005
+  },
+  {
+    "ad": "VAULX-EN-VELIN",
+    "adYerel": "VAULX-EN-VELIN",
+    "vakitIlceId": 19023
+  },
+  {
+    "ad": "VENDEUVRE-SUR-BARSE",
+    "adYerel": "VENDEUVRE-SUR-BARSE",
+    "vakitIlceId": 20034
+  },
+  {
+    "ad": "COUTRAS",
+    "adYerel": "COUTRAS",
+    "vakitIlceId": 20068
+  },
+  {
+    "ad": "QUEZAC (CANTAL)",
+    "adYerel": "QUEZAC (CANTAL)",
+    "vakitIlceId": 20085
+  },
+  {
+    "ad": "BOULAY MOSELLE",
+    "adYerel": "BOULAY MOSELLE",
+    "vakitIlceId": 20088
+  },
+  {
+    "ad": "SCHIRMECK",
+    "adYerel": "SCHIRMECK",
+    "vakitIlceId": 20094
+  },
+  {
+    "ad": "BRUYERES",
+    "adYerel": "BRUYERES",
+    "vakitIlceId": 20104
+  },
+  {
+    "ad": "HUTTENHEIM",
+    "adYerel": "HUTTENHEIM",
+    "vakitIlceId": 20105
+  },
+  {
+    "ad": "CHATENOIS(VOSGES)",
+    "adYerel": "CHATENOIS(VOSGES)",
+    "vakitIlceId": 20106
+  },
+  {
+    "ad": "ERSTEIN",
+    "adYerel": "ERSTEIN",
+    "vakitIlceId": 20107
+  },
+  {
+    "ad": "FAREBERSVILLER",
+    "adYerel": "FAREBERSVILLER",
+    "vakitIlceId": 20108
+  },
+  {
+    "ad": "GERARDMER",
+    "adYerel": "GERARDMER",
+    "vakitIlceId": 20109
+  },
+  {
+    "ad": "GRANDVILLARS",
+    "adYerel": "GRANDVILLARS",
+    "vakitIlceId": 20110
+  },
+  {
+    "ad": "HERICOURT",
+    "adYerel": "HERICOURT",
+    "vakitIlceId": 20111
+  },
+  {
+    "ad": "JOINVILLE",
+    "adYerel": "JOINVILLE",
+    "vakitIlceId": 20112
+  },
+  {
+    "ad": "LE THILLOT",
+    "adYerel": "LE THILLOT",
+    "vakitIlceId": 20113
+  },
+  {
+    "ad": "LURE(HAUTE-SAONE)",
+    "adYerel": "LURE(HAUTE-SAONE)",
+    "vakitIlceId": 20114
+  },
+  {
+    "ad": "LUXEUIL LES BAINS",
+    "adYerel": "LUXEUIL LES BAINS",
+    "vakitIlceId": 20115
+  },
+  {
+    "ad": "MIRECOURT",
+    "adYerel": "MIRECOURT",
+    "vakitIlceId": 20116
+  },
+  {
+    "ad": "MONTLEBON",
+    "adYerel": "MONTLEBON",
+    "vakitIlceId": 20117
+  },
+  {
+    "ad": "MARCKOLSHEIM",
+    "adYerel": "MARCKOLSHEIM",
+    "vakitIlceId": 20118
+  },
+  {
+    "ad": "NEUFCHATEAU",
+    "adYerel": "NEUFCHATEAU",
+    "vakitIlceId": 20119
+  },
+  {
+    "ad": "PUTTELANGE AUX LACS",
+    "adYerel": "PUTTELANGE AUX LACS",
+    "vakitIlceId": 20120
+  },
+  {
+    "ad": "RAMBERVILLERS",
+    "adYerel": "RAMBERVILLERS",
+    "vakitIlceId": 20121
+  },
+  {
+    "ad": "REMIREMONT",
+    "adYerel": "REMIREMONT",
+    "vakitIlceId": 20122
+  },
+  {
+    "ad": "REVIGNY SUR ORNAIN",
+    "adYerel": "REVIGNY SUR ORNAIN",
+    "vakitIlceId": 20123
+  },
+  {
+    "ad": "SAINT JEAN ROHRBACH",
+    "adYerel": "SAINT JEAN ROHRBACH",
+    "vakitIlceId": 20124
+  },
+  {
+    "ad": "SAINT LOUIS",
+    "adYerel": "SAINT LOUIS",
+    "vakitIlceId": 20125
+  },
+  {
+    "ad": "SAINT MIHIEL",
+    "adYerel": "SAINT MIHIEL",
+    "vakitIlceId": 20126
+  },
+  {
+    "ad": "SARRE UNION",
+    "adYerel": "SARRE UNION",
+    "vakitIlceId": 20127
+  },
+  {
+    "ad": "SAINTE MARIE AUX MINES",
+    "adYerel": "SAINTE MARIE AUX MINES",
+    "vakitIlceId": 20128
+  },
+  {
+    "ad": "JARGEAU",
+    "adYerel": "JARGEAU",
+    "vakitIlceId": 20129
+  },
+  {
+    "ad": "SAINT-QUENTIN",
+    "adYerel": "SAINT-QUENTIN",
+    "vakitIlceId": 21132
+  },
+  {
+    "ad": "CORBEIL-ESSONES",
+    "adYerel": "CORBEIL-ESSONES",
+    "vakitIlceId": 22190
+  },
+  {
+    "ad": "ARPAJON",
+    "adYerel": "ARPAJON",
+    "vakitIlceId": 22191
+  },
+  {
+    "ad": "AVALLON",
+    "adYerel": "AVALLON",
+    "vakitIlceId": 22192
+  },
+  {
+    "ad": "CHAMPIGNY SUR MARNE",
+    "adYerel": "CHAMPIGNY SUR MARNE",
+    "vakitIlceId": 22193
+  },
+  {
+    "ad": "JOIGNY",
+    "adYerel": "JOIGNY",
+    "vakitIlceId": 22196
+  },
+  {
+    "ad": "LES MUREAUX",
+    "adYerel": "LES MUREAUX",
+    "vakitIlceId": 22197
+  },
+  {
+    "ad": "POISSY",
+    "adYerel": "POISSY",
+    "vakitIlceId": 22198
+  },
+  {
+    "ad": "ST. GRATIEN",
+    "adYerel": "ST. GRATIEN",
+    "vakitIlceId": 22199
+  },
+  {
+    "ad": "TORCY",
+    "adYerel": "TORCY",
+    "vakitIlceId": 22200
+  },
+  {
+    "ad": "VALENTON",
+    "adYerel": "VALENTON",
+    "vakitIlceId": 22201
+  },
+  {
+    "ad": "CHERBOURG",
+    "adYerel": "CHERBOURG",
+    "vakitIlceId": 22202
+  },
+  {
+    "ad": "FAGNIERES",
+    "adYerel": "FAGNIERES",
+    "vakitIlceId": 22203
+  },
+  {
+    "ad": "LEVES",
+    "adYerel": "LEVES",
+    "vakitIlceId": 22204
+  },
+  {
+    "ad": "NEUVILLE LES DIEPPE",
+    "adYerel": "NEUVILLE LES DIEPPE",
+    "vakitIlceId": 22205
+  },
+  {
+    "ad": "VERNEUIL SUR AVRE",
+    "adYerel": "VERNEUIL SUR AVRE",
+    "vakitIlceId": 22206
+  },
+  {
+    "ad": "VERNON",
+    "adYerel": "VERNON",
+    "vakitIlceId": 22207
+  },
+  {
+    "ad": "BENFELD",
+    "adYerel": "BENFELD",
+    "vakitIlceId": 22208
+  },
+  {
+    "ad": "REICHSHOFFEN",
+    "adYerel": "REICHSHOFFEN",
+    "vakitIlceId": 22214
+  },
+  {
+    "ad": "EVRY",
+    "adYerel": "EVRY",
+    "vakitIlceId": 33309
+  },
+  {
+    "ad": "VAL-DE-REUIL",
+    "adYerel": "VAL-DE-REUIL",
+    "vakitIlceId": 33310
+  },
+  {
+    "ad": "NOGENT SUR OISE",
+    "adYerel": "NOGENT SUR OISE",
+    "vakitIlceId": 33311
+  },
+  {
+    "ad": "SEZANNE",
+    "adYerel": "SEZANNE",
+    "vakitIlceId": 33312
+  },
+  {
+    "ad": "VANDOEUVRE LES NANCY",
+    "adYerel": "VANDOEUVRE LES NANCY",
+    "vakitIlceId": 33313
+  },
+  {
+    "ad": "LA BROQUE",
+    "adYerel": "LA BROQUE",
+    "vakitIlceId": 33314
+  },
+  {
+    "ad": "LA SOURCE ORLEANS",
+    "adYerel": "LA SOURCE ORLEANS",
+    "vakitIlceId": 33404
+  },
+  {
+    "ad": "LES ABRETS",
+    "adYerel": "LES ABRETS",
+    "vakitIlceId": 33405
+  },
+  {
+    "ad": "DOUVAINE",
+    "adYerel": "DOUVAINE",
+    "vakitIlceId": 33406
+  },
+  {
+    "ad": "HAUTS DE BIENNE",
+    "adYerel": "HAUTS DE BIENNE",
+    "vakitIlceId": 33407
+  },
+  {
+    "ad": "LURE",
+    "adYerel": "LURE",
+    "vakitIlceId": 33412
+  }
+]

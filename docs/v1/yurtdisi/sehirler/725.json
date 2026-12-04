@@ -1,0 +1,797 @@
+[
+  {
+    "ad": "YEOVIL",
+    "adYerel": "YEOVIL",
+    "vakitIlceId": 14004
+  },
+  {
+    "ad": "HENLOW",
+    "adYerel": "HENLOW",
+    "vakitIlceId": 14005
+  },
+  {
+    "ad": "MARKETHARBOROUGH",
+    "adYerel": "MARKETHARBOROUGH",
+    "vakitIlceId": 14006
+  },
+  {
+    "ad": "PENZANCE",
+    "adYerel": "PENZANCE",
+    "vakitIlceId": 14007
+  },
+  {
+    "ad": "BRIDGWATER",
+    "adYerel": "BRIDGWATER",
+    "vakitIlceId": 14008
+  },
+  {
+    "ad": "RAMSGATE",
+    "adYerel": "RAMSGATE",
+    "vakitIlceId": 14009
+  },
+  {
+    "ad": "CHESTER",
+    "adYerel": "CHESTER",
+    "vakitIlceId": 14010
+  },
+  {
+    "ad": "CARDIFF",
+    "adYerel": "CARDIFF",
+    "vakitIlceId": 14011
+  },
+  {
+    "ad": "EASTBOURNE",
+    "adYerel": "EASTBOURNE",
+    "vakitIlceId": 14012
+  },
+  {
+    "ad": "LEICESTER",
+    "adYerel": "LEICESTER",
+    "vakitIlceId": 14013
+  },
+  {
+    "ad": "READING",
+    "adYerel": "READING",
+    "vakitIlceId": 14014
+  },
+  {
+    "ad": "ABERDEEN",
+    "adYerel": "ABERDEEN",
+    "vakitIlceId": 14015
+  },
+  {
+    "ad": "LUTON",
+    "adYerel": "LUTON",
+    "vakitIlceId": 14016
+  },
+  {
+    "ad": "WALLINGFORD",
+    "adYerel": "WALLINGFORD",
+    "vakitIlceId": 14017
+  },
+  {
+    "ad": "SHEFFIELD",
+    "adYerel": "SHEFFIELD",
+    "vakitIlceId": 14018
+  },
+  {
+    "ad": "STAFFORD",
+    "adYerel": "STAFFORD",
+    "vakitIlceId": 14019
+  },
+  {
+    "ad": "WILMSLOW",
+    "adYerel": "WILMSLOW",
+    "vakitIlceId": 14020
+  },
+  {
+    "ad": "BEDFORD",
+    "adYerel": "BEDFORD",
+    "vakitIlceId": 14021
+  },
+  {
+    "ad": "POOLE",
+    "adYerel": "POOLE",
+    "vakitIlceId": 14022
+  },
+  {
+    "ad": "BRIDLINGTON",
+    "adYerel": "BRIDLINGTON",
+    "vakitIlceId": 14023
+  },
+  {
+    "ad": "STOCKPORT",
+    "adYerel": "STOCKPORT",
+    "vakitIlceId": 14024
+  },
+  {
+    "ad": "DERBY",
+    "adYerel": "DERBY",
+    "vakitIlceId": 14025
+  },
+  {
+    "ad": "WELLS",
+    "adYerel": "WELLS",
+    "vakitIlceId": 14026
+  },
+  {
+    "ad": "TAMWORTH",
+    "adYerel": "TAMWORTH",
+    "vakitIlceId": 14027
+  },
+  {
+    "ad": "BELFAST",
+    "adYerel": "BELFAST",
+    "vakitIlceId": 14028
+  },
+  {
+    "ad": "LONDONDERRY",
+    "adYerel": "LONDONDERRY",
+    "vakitIlceId": 14029
+  },
+  {
+    "ad": "EPSOM",
+    "adYerel": "EPSOM",
+    "vakitIlceId": 14030
+  },
+  {
+    "ad": "GRANTHAM",
+    "adYerel": "GRANTHAM",
+    "vakitIlceId": 14031
+  },
+  {
+    "ad": "LOWESTOFT",
+    "adYerel": "LOWESTOFT",
+    "vakitIlceId": 14032
+  },
+  {
+    "ad": "HORSHAM",
+    "adYerel": "HORSHAM",
+    "vakitIlceId": 14033
+  },
+  {
+    "ad": "CHATHAM",
+    "adYerel": "CHATHAM",
+    "vakitIlceId": 14034
+  },
+  {
+    "ad": "LEWES",
+    "adYerel": "LEWES",
+    "vakitIlceId": 14035
+  },
+  {
+    "ad": "WATFORD (LONDRA)",
+    "adYerel": "WATFORD (LONDRA)",
+    "vakitIlceId": 14036
+  },
+  {
+    "ad": "WINDSOR",
+    "adYerel": "WINDSOR",
+    "vakitIlceId": 14037
+  },
+  {
+    "ad": "CODSALL",
+    "adYerel": "CODSALL",
+    "vakitIlceId": 14038
+  },
+  {
+    "ad": "SHREWSBURY",
+    "adYerel": "SHREWSBURY",
+    "vakitIlceId": 14039
+  },
+  {
+    "ad": "WALSALL",
+    "adYerel": "WALSALL",
+    "vakitIlceId": 14040
+  },
+  {
+    "ad": "WELLINGTON",
+    "adYerel": "WELLINGTON",
+    "vakitIlceId": 14041
+  },
+  {
+    "ad": "CALNE",
+    "adYerel": "CALNE",
+    "vakitIlceId": 14042
+  },
+  {
+    "ad": "CHIPPENHAM (Bristol)",
+    "adYerel": "CHIPPENHAM (Bristol)",
+    "vakitIlceId": 14043
+  },
+  {
+    "ad": "CLEVEDON",
+    "adYerel": "CLEVEDON",
+    "vakitIlceId": 14044
+  },
+  {
+    "ad": "DEVIZES",
+    "adYerel": "DEVIZES",
+    "vakitIlceId": 14045
+  },
+  {
+    "ad": "FILTON",
+    "adYerel": "FILTON",
+    "vakitIlceId": 14046
+  },
+  {
+    "ad": "LONG ASHTON",
+    "adYerel": "LONG ASHTON",
+    "vakitIlceId": 14047
+  },
+  {
+    "ad": "MANGOTSFIELD",
+    "adYerel": "MANGOTSFIELD",
+    "vakitIlceId": 14048
+  },
+  {
+    "ad": "MELKSHAM",
+    "adYerel": "MELKSHAM",
+    "vakitIlceId": 14049
+  },
+  {
+    "ad": "NAILSEA",
+    "adYerel": "NAILSEA",
+    "vakitIlceId": 14050
+  },
+  {
+    "ad": "PATCHWAY",
+    "adYerel": "PATCHWAY",
+    "vakitIlceId": 14051
+  },
+  {
+    "ad": "PORTISHEAD",
+    "adYerel": "PORTISHEAD",
+    "vakitIlceId": 14052
+  },
+  {
+    "ad": "THORNBURY",
+    "adYerel": "THORNBURY",
+    "vakitIlceId": 14053
+  },
+  {
+    "ad": "TROWBRIDGE",
+    "adYerel": "TROWBRIDGE",
+    "vakitIlceId": 14054
+  },
+  {
+    "ad": "ALLOA",
+    "adYerel": "ALLOA",
+    "vakitIlceId": 14055
+  },
+  {
+    "ad": "BATHGATE",
+    "adYerel": "BATHGATE",
+    "vakitIlceId": 14056
+  },
+  {
+    "ad": "DALKEITH",
+    "adYerel": "DALKEITH",
+    "vakitIlceId": 14057
+  },
+  {
+    "ad": "DUNFERMLINE",
+    "adYerel": "DUNFERMLINE",
+    "vakitIlceId": 14058
+  },
+  {
+    "ad": "FALKIRK",
+    "adYerel": "FALKIRK",
+    "vakitIlceId": 14059
+  },
+  {
+    "ad": "GLENROTHES",
+    "adYerel": "GLENROTHES",
+    "vakitIlceId": 14060
+  },
+  {
+    "ad": "HAMILTON",
+    "adYerel": "HAMILTON",
+    "vakitIlceId": 14061
+  },
+  {
+    "ad": "KIRKCALDY",
+    "adYerel": "KIRKCALDY",
+    "vakitIlceId": 14062
+  },
+  {
+    "ad": "LARBERT",
+    "adYerel": "LARBERT",
+    "vakitIlceId": 14063
+  },
+  {
+    "ad": "LIVINGSTON",
+    "adYerel": "LIVINGSTON",
+    "vakitIlceId": 14064
+  },
+  {
+    "ad": "PENICUIK",
+    "adYerel": "PENICUIK",
+    "vakitIlceId": 14065
+  },
+  {
+    "ad": "PERTH",
+    "adYerel": "PERTH",
+    "vakitIlceId": 14066
+  },
+  {
+    "ad": "STIRLING",
+    "adYerel": "STIRLING",
+    "vakitIlceId": 14067
+  },
+  {
+    "ad": "BURY",
+    "adYerel": "BURY",
+    "vakitIlceId": 14068
+  },
+  {
+    "ad": "MOLD",
+    "adYerel": "MOLD",
+    "vakitIlceId": 14069
+  },
+  {
+    "ad": "OLDHAM",
+    "adYerel": "OLDHAM",
+    "vakitIlceId": 14070
+  },
+  {
+    "ad": "SALFORD",
+    "adYerel": "SALFORD",
+    "vakitIlceId": 14071
+  },
+  {
+    "ad": "WIGAN",
+    "adYerel": "WIGAN",
+    "vakitIlceId": 14072
+  },
+  {
+    "ad": "LIVERPOOL",
+    "adYerel": "LIVERPOOL",
+    "vakitIlceId": 14073
+  },
+  {
+    "ad": "HENLEY ON THEM.",
+    "adYerel": "HENLEY ON THEM.",
+    "vakitIlceId": 14074
+  },
+  {
+    "ad": "HULL",
+    "adYerel": "HULL",
+    "vakitIlceId": 14075
+  },
+  {
+    "ad": "POYNTON",
+    "adYerel": "POYNTON",
+    "vakitIlceId": 14076
+  },
+  {
+    "ad": "NEWCASTLE UPON TYNE",
+    "adYerel": "NEWCASTLE UPON TYNE",
+    "vakitIlceId": 14077
+  },
+  {
+    "ad": "MARGATE",
+    "adYerel": "MARGATE",
+    "vakitIlceId": 14078
+  },
+  {
+    "ad": "BRIGHTON",
+    "adYerel": "BRIGHTON",
+    "vakitIlceId": 14079
+  },
+  {
+    "ad": "NORTHAMPTON",
+    "adYerel": "NORTHAMPTON",
+    "vakitIlceId": 14080
+  },
+  {
+    "ad": "FOLKESTONE",
+    "adYerel": "FOLKESTONE",
+    "vakitIlceId": 14081
+  },
+  {
+    "ad": "TORQUAY",
+    "adYerel": "TORQUAY",
+    "vakitIlceId": 14082
+  },
+  {
+    "ad": "DURHAM",
+    "adYerel": "DURHAM",
+    "vakitIlceId": 14083
+  },
+  {
+    "ad": "COVENTRY",
+    "adYerel": "COVENTRY",
+    "vakitIlceId": 14084
+  },
+  {
+    "ad": "DOVER",
+    "adYerel": "DOVER",
+    "vakitIlceId": 14085
+  },
+  {
+    "ad": "LANCASTER",
+    "adYerel": "LANCASTER",
+    "vakitIlceId": 14086
+  },
+  {
+    "ad": "COLCHESTER",
+    "adYerel": "COLCHESTER",
+    "vakitIlceId": 14087
+  },
+  {
+    "ad": "PLYMMOUTH",
+    "adYerel": "PLYMMOUTH",
+    "vakitIlceId": 14088
+  },
+  {
+    "ad": "BATH",
+    "adYerel": "BATH",
+    "vakitIlceId": 14089
+  },
+  {
+    "ad": "BRISTOL",
+    "adYerel": "BRISTOL",
+    "vakitIlceId": 14090
+  },
+  {
+    "ad": "BOURNEMOUTH",
+    "adYerel": "BOURNEMOUTH",
+    "vakitIlceId": 14091
+  },
+  {
+    "ad": "TUNBRIDGE WELS",
+    "adYerel": "TUNBRIDGE WELS",
+    "vakitIlceId": 14092
+  },
+  {
+    "ad": "CAMBRIDGE",
+    "adYerel": "CAMBRIDGE",
+    "vakitIlceId": 14093
+  },
+  {
+    "ad": "BANBURY",
+    "adYerel": "BANBURY",
+    "vakitIlceId": 14094
+  },
+  {
+    "ad": "WORTHING",
+    "adYerel": "WORTHING",
+    "vakitIlceId": 14095
+  },
+  {
+    "ad": "LONDRA",
+    "adYerel": "LONDRA",
+    "vakitIlceId": 14096
+  },
+  {
+    "ad": "GLASGOW",
+    "adYerel": "GLASGOW",
+    "vakitIlceId": 14097
+  },
+  {
+    "ad": "MANCHESTER",
+    "adYerel": "MANCHESTER",
+    "vakitIlceId": 14098
+  },
+  {
+    "ad": "PORTSMOUTH",
+    "adYerel": "PORTSMOUTH",
+    "vakitIlceId": 14099
+  },
+  {
+    "ad": "TWICKENHAM",
+    "adYerel": "TWICKENHAM",
+    "vakitIlceId": 14100
+  },
+  {
+    "ad": "BANGOR",
+    "adYerel": "BANGOR",
+    "vakitIlceId": 14101
+  },
+  {
+    "ad": "SWANSEA",
+    "adYerel": "SWANSEA",
+    "vakitIlceId": 14102
+  },
+  {
+    "ad": "NOTTINGHAM",
+    "adYerel": "NOTTINGHAM",
+    "vakitIlceId": 14103
+  },
+  {
+    "ad": "OXFORD",
+    "adYerel": "OXFORD",
+    "vakitIlceId": 14104
+  },
+  {
+    "ad": "BIRMINGHAM",
+    "adYerel": "BIRMINGHAM",
+    "vakitIlceId": 14105
+  },
+  {
+    "ad": "WIMBLEDON",
+    "adYerel": "WIMBLEDON",
+    "vakitIlceId": 14106
+  },
+  {
+    "ad": "LEEDS",
+    "adYerel": "LEEDS",
+    "vakitIlceId": 14107
+  },
+  {
+    "ad": "ASHFORD",
+    "adYerel": "ASHFORD",
+    "vakitIlceId": 14108
+  },
+  {
+    "ad": "BARNSLEY",
+    "adYerel": "BARNSLEY",
+    "vakitIlceId": 14109
+  },
+  {
+    "ad": "BASILDON",
+    "adYerel": "BASILDON",
+    "vakitIlceId": 14110
+  },
+  {
+    "ad": "BLACKBURN",
+    "adYerel": "BLACKBURN",
+    "vakitIlceId": 14111
+  },
+  {
+    "ad": "BLACKPOOL",
+    "adYerel": "BLACKPOOL",
+    "vakitIlceId": 14112
+  },
+  {
+    "ad": "BRADFORD",
+    "adYerel": "BRADFORD",
+    "vakitIlceId": 14114
+  },
+  {
+    "ad": "CANTERBURY",
+    "adYerel": "CANTERBURY",
+    "vakitIlceId": 14115
+  },
+  {
+    "ad": "CARLISLE",
+    "adYerel": "CARLISLE",
+    "vakitIlceId": 14116
+  },
+  {
+    "ad": "CHELMSFORD",
+    "adYerel": "CHELMSFORD",
+    "vakitIlceId": 14117
+  },
+  {
+    "ad": "CHELTENHAM",
+    "adYerel": "CHELTENHAM",
+    "vakitIlceId": 14118
+  },
+  {
+    "ad": "CHICHESTER",
+    "adYerel": "CHICHESTER",
+    "vakitIlceId": 14119
+  },
+  {
+    "ad": "DARLINGTON",
+    "adYerel": "DARLINGTON",
+    "vakitIlceId": 14120
+  },
+  {
+    "ad": "DONCASTER",
+    "adYerel": "DONCASTER",
+    "vakitIlceId": 14121
+  },
+  {
+    "ad": "DUDLEY",
+    "adYerel": "DUDLEY",
+    "vakitIlceId": 14122
+  },
+  {
+    "ad": "DUNDEE",
+    "adYerel": "DUNDEE",
+    "vakitIlceId": 14123
+  },
+  {
+    "ad": "EDINBURGH",
+    "adYerel": "EDINBURGH",
+    "vakitIlceId": 14124
+  },
+  {
+    "ad": "EXETER",
+    "adYerel": "EXETER",
+    "vakitIlceId": 14125
+  },
+  {
+    "ad": "GLOUCESTER",
+    "adYerel": "GLOUCESTER",
+    "vakitIlceId": 14126
+  },
+  {
+    "ad": "GUILDFORD",
+    "adYerel": "GUILDFORD",
+    "vakitIlceId": 14127
+  },
+  {
+    "ad": "HARROGATE",
+    "adYerel": "HARROGATE",
+    "vakitIlceId": 14128
+  },
+  {
+    "ad": "HUDDERSFIELD",
+    "adYerel": "HUDDERSFIELD",
+    "vakitIlceId": 14129
+  },
+  {
+    "ad": "IPSWICH",
+    "adYerel": "IPSWICH",
+    "vakitIlceId": 14130
+  },
+  {
+    "ad": "MAIDSTONE",
+    "adYerel": "MAIDSTONE",
+    "vakitIlceId": 14131
+  },
+  {
+    "ad": "MIDDLESBROUGH",
+    "adYerel": "MIDDLESBROUGH",
+    "vakitIlceId": 14132
+  },
+  {
+    "ad": "MILTON KEYNES",
+    "adYerel": "MILTON KEYNES",
+    "vakitIlceId": 14133
+  },
+  {
+    "ad": "NEWPORT",
+    "adYerel": "NEWPORT",
+    "vakitIlceId": 14134
+  },
+  {
+    "ad": "NORWICH",
+    "adYerel": "NORWICH",
+    "vakitIlceId": 14135
+  },
+  {
+    "ad": "PETERBOROUGH",
+    "adYerel": "PETERBOROUGH",
+    "vakitIlceId": 14136
+  },
+  {
+    "ad": "PRESTON",
+    "adYerel": "PRESTON",
+    "vakitIlceId": 14137
+  },
+  {
+    "ad": "ROTTERHAM",
+    "adYerel": "ROTTERHAM",
+    "vakitIlceId": 14138
+  },
+  {
+    "ad": "SALISBURY",
+    "adYerel": "SALISBURY",
+    "vakitIlceId": 14139
+  },
+  {
+    "ad": "SCARBOROUGH",
+    "adYerel": "SCARBOROUGH",
+    "vakitIlceId": 14140
+  },
+  {
+    "ad": "SOLIHULL",
+    "adYerel": "SOLIHULL",
+    "vakitIlceId": 14141
+  },
+  {
+    "ad": "SOUTHAMPTON",
+    "adYerel": "SOUTHAMPTON",
+    "vakitIlceId": 14142
+  },
+  {
+    "ad": "SOUTHEND-ON SEA",
+    "adYerel": "SOUTHEND-ON SEA",
+    "vakitIlceId": 14143
+  },
+  {
+    "ad": "ST. HELENS",
+    "adYerel": "ST. HELENS",
+    "vakitIlceId": 14144
+  },
+  {
+    "ad": "STOKE ON TRENT",
+    "adYerel": "STOKE ON TRENT",
+    "vakitIlceId": 14145
+  },
+  {
+    "ad": "STRATFORD-UPON-AVON",
+    "adYerel": "STRATFORD-UPON-AVON",
+    "vakitIlceId": 14146
+  },
+  {
+    "ad": "STROUD",
+    "adYerel": "STROUD",
+    "vakitIlceId": 14147
+  },
+  {
+    "ad": "SUNDERLAND",
+    "adYerel": "SUNDERLAND",
+    "vakitIlceId": 14148
+  },
+  {
+    "ad": "SWINDON",
+    "adYerel": "SWINDON",
+    "vakitIlceId": 14149
+  },
+  {
+    "ad": "WAKEFIELD",
+    "adYerel": "WAKEFIELD",
+    "vakitIlceId": 14150
+  },
+  {
+    "ad": "WARRINGTON",
+    "adYerel": "WARRINGTON",
+    "vakitIlceId": 14151
+  },
+  {
+    "ad": "WARWICK",
+    "adYerel": "WARWICK",
+    "vakitIlceId": 14152
+  },
+  {
+    "ad": "WINCHESTER",
+    "adYerel": "WINCHESTER",
+    "vakitIlceId": 14153
+  },
+  {
+    "ad": "WOLVERHAMPTON",
+    "adYerel": "WOLVERHAMPTON",
+    "vakitIlceId": 14154
+  },
+  {
+    "ad": "YORK",
+    "adYerel": "YORK",
+    "vakitIlceId": 14155
+  },
+  {
+    "ad": "WORCESTERSHIRE",
+    "adYerel": "WORCESTERSHIRE",
+    "vakitIlceId": 17817
+  },
+  {
+    "ad": "TAUNTON",
+    "adYerel": "TAUNTON",
+    "vakitIlceId": 17825
+  },
+  {
+    "ad": "VENTNOR",
+    "adYerel": "VENTNOR",
+    "vakitIlceId": 33348
+  },
+  {
+    "ad": "WREXHAM",
+    "adYerel": "WREXHAM",
+    "vakitIlceId": 33394
+  },
+  {
+    "ad": "TELFORD",
+    "adYerel": "TELFORD",
+    "vakitIlceId": 33410
+  },
+  {
+    "ad": "ABERDARE",
+    "adYerel": "ABERDARE",
+    "vakitIlceId": 33411
+  },
+  {
+    "ad": "LINCOLN",
+    "adYerel": "LINCOLN",
+    "vakitIlceId": 33437
+  },
+  {
+    "ad": "BOSTON",
+    "adYerel": "BOSTON",
+    "vakitIlceId": 33438
+  }
+]

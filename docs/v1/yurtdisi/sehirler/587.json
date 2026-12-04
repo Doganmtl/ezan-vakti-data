@@ -1,0 +1,27 @@
+[
+  {
+    "ad": "BOULDER",
+    "adYerel": "BOULDER",
+    "vakitIlceId": 8666
+  },
+  {
+    "ad": "COLORADO SPRINGS",
+    "adYerel": "COLORADO SPRINGS",
+    "vakitIlceId": 8667
+  },
+  {
+    "ad": "DENVER",
+    "adYerel": "DENVER",
+    "vakitIlceId": 8669
+  },
+  {
+    "ad": "FORT COLLINS",
+    "adYerel": "FORT COLLINS",
+    "vakitIlceId": 8670
+  },
+  {
+    "ad": "SPRINGFIELD",
+    "adYerel": "SPRINGFIELD",
+    "vakitIlceId": 8671
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "ad": "RIYAD",
+    "adYerel": "RIYAD",
+    "vakitIlceId": 16307
+  },
+  {
+    "ad": "MEDINE",
+    "adYerel": "MEDINE",
+    "vakitIlceId": 16308
+  },
+  {
+    "ad": "MEKKE",
+    "adYerel": "MEKKE",
+    "vakitIlceId": 16309
+  },
+  {
+    "ad": "CIDDE",
+    "adYerel": "CIDDE",
+    "vakitIlceId": 16310
+  },
+  {
+    "ad": "AD DAMMAM",
+    "adYerel": "AD DAMMAM",
+    "vakitIlceId": 16311
+  },
+  {
+    "ad": "HAIL",
+    "adYerel": "HAIL",
+    "vakitIlceId": 16312
+  },
+  {
+    "ad": "SHAQRA",
+    "adYerel": "SHAQRA",
+    "vakitIlceId": 16313
+  },
+  {
+    "ad": "AL HUFUF",
+    "adYerel": "AL HUFUF",
+    "vakitIlceId": 16314
+  },
+  {
+    "ad": "BURAYDAH",
+    "adYerel": "BURAYDAH",
+    "vakitIlceId": 16315
+  },
+  {
+    "ad": "TABUK",
+    "adYerel": "TABUK",
+    "vakitIlceId": 16316
+  }
+]

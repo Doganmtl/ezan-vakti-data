@@ -1,0 +1,42 @@
+[
+  {
+    "ad": "ROSTOCK",
+    "adYerel": "ROSTOCK",
+    "vakitIlceId": 10551
+  },
+  {
+    "ad": "GREIFSWALD",
+    "adYerel": "GREIFSWALD",
+    "vakitIlceId": 10564
+  },
+  {
+    "ad": "BOIZENBURG",
+    "adYerel": "BOIZENBURG",
+    "vakitIlceId": 10652
+  },
+  {
+    "ad": "GREVESMUHLEN",
+    "adYerel": "GREVESMUHLEN",
+    "vakitIlceId": 10684
+  },
+  {
+    "ad": "WISMAR",
+    "adYerel": "WISMAR",
+    "vakitIlceId": 10687
+  },
+  {
+    "ad": "LUDWIGSLUST",
+    "adYerel": "LUDWIGSLUST",
+    "vakitIlceId": 16795
+  },
+  {
+    "ad": "PARCHIM",
+    "adYerel": "PARCHIM",
+    "vakitIlceId": 17936
+  },
+  {
+    "ad": "SCHWERIN",
+    "adYerel": "SCHWERIN",
+    "vakitIlceId": 33265
+  }
+]

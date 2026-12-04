@@ -1,0 +1,1037 @@
+[
+  {
+    "ad": "FREYSTADT",
+    "adYerel": "FREYSTADT",
+    "vakitIlceId": 9986
+  },
+  {
+    "ad": "FRIEDBERG (BAVARIA)",
+    "adYerel": "FRIEDBERG (BAVARIA)",
+    "vakitIlceId": 9987
+  },
+  {
+    "ad": "FAURSTENFELDBRUCK",
+    "adYerel": "FAURSTENFELDBRUCK",
+    "vakitIlceId": 9990
+  },
+  {
+    "ad": "GARCHING",
+    "adYerel": "GARCHING",
+    "vakitIlceId": 9996
+  },
+  {
+    "ad": "GARMISCH-PART.",
+    "adYerel": "GARMISCH-PART.",
+    "vakitIlceId": 9997
+  },
+  {
+    "ad": "GEISENFELD",
+    "adYerel": "GEISENFELD",
+    "vakitIlceId": 9998
+  },
+  {
+    "ad": "GERMERING",
+    "adYerel": "GERMERING",
+    "vakitIlceId": 10009
+  },
+  {
+    "ad": "GILCHING",
+    "adYerel": "GILCHING",
+    "vakitIlceId": 10013
+  },
+  {
+    "ad": "ALTDORF B. NURNBERG",
+    "adYerel": "ALTDORF B. NURNBERG",
+    "vakitIlceId": 10046
+  },
+  {
+    "ad": "BABENHAUSEN/BAVAIRA",
+    "adYerel": "BABENHAUSEN/BAVAIRA",
+    "vakitIlceId": 10047
+  },
+  {
+    "ad": "WAGING SEE",
+    "adYerel": "WAGING SEE",
+    "vakitIlceId": 10048
+  },
+  {
+    "ad": "BRUCKMUHL",
+    "adYerel": "BRUCKMUHL",
+    "vakitIlceId": 10065
+  },
+  {
+    "ad": "BUCHLOE",
+    "adYerel": "BUCHLOE",
+    "vakitIlceId": 10067
+  },
+  {
+    "ad": "BURGAU",
+    "adYerel": "BURGAU",
+    "vakitIlceId": 10068
+  },
+  {
+    "ad": "BURGHAUSEN",
+    "adYerel": "BURGHAUSEN",
+    "vakitIlceId": 10070
+  },
+  {
+    "ad": "BURGKIRCHEN AN DER ALZ",
+    "adYerel": "BURGKIRCHEN AN DER ALZ",
+    "vakitIlceId": 10071
+  },
+  {
+    "ad": "BURGLENGENFELD",
+    "adYerel": "BURGLENGENFELD",
+    "vakitIlceId": 10072
+  },
+  {
+    "ad": "COBURG",
+    "adYerel": "COBURG",
+    "vakitIlceId": 10075
+  },
+  {
+    "ad": "DEGGENDORF",
+    "adYerel": "DEGGENDORF",
+    "vakitIlceId": 10077
+  },
+  {
+    "ad": "DINGOLFING",
+    "adYerel": "DINGOLFING",
+    "vakitIlceId": 10080
+  },
+  {
+    "ad": "EICHSTATT",
+    "adYerel": "EICHSTATT",
+    "vakitIlceId": 10086
+  },
+  {
+    "ad": "ERLENBACH AM MAIN",
+    "adYerel": "ERLENBACH AM MAIN",
+    "vakitIlceId": 10089
+  },
+  {
+    "ad": "FORCHEIM",
+    "adYerel": "FORCHEIM",
+    "vakitIlceId": 10094
+  },
+  {
+    "ad": "FREISING",
+    "adYerel": "FREISING",
+    "vakitIlceId": 10096
+  },
+  {
+    "ad": "FUSSEN",
+    "adYerel": "FUSSEN",
+    "vakitIlceId": 10098
+  },
+  {
+    "ad": "GERSTHOFEN",
+    "adYerel": "GERSTHOFEN",
+    "vakitIlceId": 10105
+  },
+  {
+    "ad": "GUNZBURG",
+    "adYerel": "GUNZBURG",
+    "vakitIlceId": 10112
+  },
+  {
+    "ad": "GUNZENHAUSEN",
+    "adYerel": "GUNZENHAUSEN",
+    "vakitIlceId": 10113
+  },
+  {
+    "ad": "HELMBRECHTS",
+    "adYerel": "HELMBRECHTS",
+    "vakitIlceId": 10120
+  },
+  {
+    "ad": "KELHEIM",
+    "adYerel": "KELHEIM",
+    "vakitIlceId": 10158
+  },
+  {
+    "ad": "KIPFENBERG",
+    "adYerel": "KIPFENBERG",
+    "vakitIlceId": 10162
+  },
+  {
+    "ad": "MAINBURG",
+    "adYerel": "MAINBURG",
+    "vakitIlceId": 10198
+  },
+  {
+    "ad": "MUNCHBERG",
+    "adYerel": "MUNCHBERG",
+    "vakitIlceId": 10216
+  },
+  {
+    "ad": "NEUMARKT IN DER OBER",
+    "adYerel": "NEUMARKT IN DER OBER",
+    "vakitIlceId": 10222
+  },
+  {
+    "ad": "OLCHING",
+    "adYerel": "OLCHING",
+    "vakitIlceId": 10241
+  },
+  {
+    "ad": "PARSBERG",
+    "adYerel": "PARSBERG",
+    "vakitIlceId": 10246
+  },
+  {
+    "ad": "ROTH",
+    "adYerel": "ROTH",
+    "vakitIlceId": 10270
+  },
+  {
+    "ad": "ROTHENBACH -A.D.PEGNITZ",
+    "adYerel": "ROTHENBACH -A.D.PEGNITZ",
+    "vakitIlceId": 10271
+  },
+  {
+    "ad": "SCHROBENHAUSEN",
+    "adYerel": "SCHROBENHAUSEN",
+    "vakitIlceId": 10278
+  },
+  {
+    "ad": "SELBITZ",
+    "adYerel": "SELBITZ",
+    "vakitIlceId": 10284
+  },
+  {
+    "ad": "UNTERSCHLEISSHEIM",
+    "adYerel": "UNTERSCHLEISSHEIM",
+    "vakitIlceId": 10319
+  },
+  {
+    "ad": "WENDELSTEIN",
+    "adYerel": "WENDELSTEIN",
+    "vakitIlceId": 10345
+  },
+  {
+    "ad": "HAUSHAM/MIESBACH",
+    "adYerel": "HAUSHAM/MIESBACH",
+    "vakitIlceId": 10370
+  },
+  {
+    "ad": "HERSBRUCK",
+    "adYerel": "HERSBRUCK",
+    "vakitIlceId": 10373
+  },
+  {
+    "ad": "HERZOGENAURACH",
+    "adYerel": "HERZOGENAURACH",
+    "vakitIlceId": 10375
+  },
+  {
+    "ad": "HORGAU",
+    "adYerel": "HORGAU",
+    "vakitIlceId": 10381
+  },
+  {
+    "ad": "ICHENHAUSEN",
+    "adYerel": "ICHENHAUSEN",
+    "vakitIlceId": 10384
+  },
+  {
+    "ad": "ILLERTISSEN",
+    "adYerel": "ILLERTISSEN",
+    "vakitIlceId": 10385
+  },
+  {
+    "ad": "IMMENSTADT",
+    "adYerel": "IMMENSTADT",
+    "vakitIlceId": 10386
+  },
+  {
+    "ad": "INNINGEN",
+    "adYerel": "INNINGEN",
+    "vakitIlceId": 10387
+  },
+  {
+    "ad": "KARLSTADT",
+    "adYerel": "KARLSTADT",
+    "vakitIlceId": 10390
+  },
+  {
+    "ad": "KAUFBEUREN",
+    "adYerel": "KAUFBEUREN",
+    "vakitIlceId": 10392
+  },
+  {
+    "ad": "KITZINGEN",
+    "adYerel": "KITZINGEN",
+    "vakitIlceId": 10396
+  },
+  {
+    "ad": "KOLBERMOOR",
+    "adYerel": "KOLBERMOOR",
+    "vakitIlceId": 10397
+  },
+  {
+    "ad": "KONIGSBRUNN",
+    "adYerel": "KONIGSBRUNN",
+    "vakitIlceId": 10399
+  },
+  {
+    "ad": "KULMBACH",
+    "adYerel": "KULMBACH",
+    "vakitIlceId": 10404
+  },
+  {
+    "ad": "LANDSBERG AM LECH",
+    "adYerel": "LANDSBERG AM LECH",
+    "vakitIlceId": 10406
+  },
+  {
+    "ad": "LANDSHUT",
+    "adYerel": "LANDSHUT",
+    "vakitIlceId": 10407
+  },
+  {
+    "ad": "LAPPERSDORF",
+    "adYerel": "LAPPERSDORF",
+    "vakitIlceId": 10411
+  },
+  {
+    "ad": "LAUF A.D.PEGNITZ",
+    "adYerel": "LAUF A.D.PEGNITZ",
+    "vakitIlceId": 10416
+  },
+  {
+    "ad": "LAUFACH",
+    "adYerel": "LAUFACH",
+    "vakitIlceId": 10417
+  },
+  {
+    "ad": "LAUINGEN",
+    "adYerel": "LAUINGEN",
+    "vakitIlceId": 10418
+  },
+  {
+    "ad": "LICHTENFELS",
+    "adYerel": "LICHTENFELS",
+    "vakitIlceId": 10424
+  },
+  {
+    "ad": "LINDENBERG IM ALLGAU",
+    "adYerel": "LINDENBERG IM ALLGAU",
+    "vakitIlceId": 10426
+  },
+  {
+    "ad": "MARKT ERLBACH",
+    "adYerel": "MARKT ERLBACH",
+    "vakitIlceId": 10435
+  },
+  {
+    "ad": "MARKT SCHWABEN",
+    "adYerel": "MARKT SCHWABEN",
+    "vakitIlceId": 10436
+  },
+  {
+    "ad": "MARKTHEIDENFELD",
+    "adYerel": "MARKTHEIDENFELD",
+    "vakitIlceId": 10437
+  },
+  {
+    "ad": "MARKTOBERDORF",
+    "adYerel": "MARKTOBERDORF",
+    "vakitIlceId": 10438
+  },
+  {
+    "ad": "MARKTREDWITZ",
+    "adYerel": "MARKTREDWITZ",
+    "vakitIlceId": 10439
+  },
+  {
+    "ad": "MEMMINGEN",
+    "adYerel": "MEMMINGEN",
+    "vakitIlceId": 10442
+  },
+  {
+    "ad": "MIESBACH",
+    "adYerel": "MIESBACH",
+    "vakitIlceId": 10447
+  },
+  {
+    "ad": "MILTENBERG",
+    "adYerel": "MILTENBERG",
+    "vakitIlceId": 10448
+  },
+  {
+    "ad": "MINDELHEIM",
+    "adYerel": "MINDELHEIM",
+    "vakitIlceId": 10449
+  },
+  {
+    "ad": "MOOSBURG",
+    "adYerel": "MOOSBURG",
+    "vakitIlceId": 10451
+  },
+  {
+    "ad": "MURNAU",
+    "adYerel": "MURNAU",
+    "vakitIlceId": 10456
+  },
+  {
+    "ad": "NERSINGEN",
+    "adYerel": "NERSINGEN",
+    "vakitIlceId": 10461
+  },
+  {
+    "ad": "NEUFAHRN IN NIEDERBAYERN",
+    "adYerel": "NEUFAHRN IN NIEDERBAYERN",
+    "vakitIlceId": 10462
+  },
+  {
+    "ad": "NEUSTADT B. COBURG",
+    "adYerel": "NEUSTADT B. COBURG",
+    "vakitIlceId": 10464
+  },
+  {
+    "ad": "NEUTRAUBLING",
+    "adYerel": "NEUTRAUBLING",
+    "vakitIlceId": 10465
+  },
+  {
+    "ad": "NORDLINGEN",
+    "adYerel": "NORDLINGEN",
+    "vakitIlceId": 10467
+  },
+  {
+    "ad": "OBERASBACH",
+    "adYerel": "OBERASBACH",
+    "vakitIlceId": 10470
+  },
+  {
+    "ad": "REDWITZ A.D.RODACH",
+    "adYerel": "REDWITZ A.D.RODACH",
+    "vakitIlceId": 10483
+  },
+  {
+    "ad": "REHAU",
+    "adYerel": "REHAU",
+    "vakitIlceId": 10484
+  },
+  {
+    "ad": "RODACH",
+    "adYerel": "RODACH",
+    "vakitIlceId": 10485
+  },
+  {
+    "ad": "ROSENHEIM",
+    "adYerel": "ROSENHEIM",
+    "vakitIlceId": 10486
+  },
+  {
+    "ad": "ROTHENBURG O.D.TAUBER",
+    "adYerel": "ROTHENBURG O.D.TAUBER",
+    "vakitIlceId": 10487
+  },
+  {
+    "ad": "SCHIRNDING",
+    "adYerel": "SCHIRNDING",
+    "vakitIlceId": 10492
+  },
+  {
+    "ad": "SCHONGAU",
+    "adYerel": "SCHONGAU",
+    "vakitIlceId": 10494
+  },
+  {
+    "ad": "SCHWABACH",
+    "adYerel": "SCHWABACH",
+    "vakitIlceId": 10496
+  },
+  {
+    "ad": "SCHWANDORF",
+    "adYerel": "SCHWANDORF",
+    "vakitIlceId": 10497
+  },
+  {
+    "ad": "SCHWARZENBACH AM WALD",
+    "adYerel": "SCHWARZENBACH AM WALD",
+    "vakitIlceId": 10498
+  },
+  {
+    "ad": "SELB",
+    "adYerel": "SELB",
+    "vakitIlceId": 10501
+  },
+  {
+    "ad": "SENDEN(Bavaria)",
+    "adYerel": "SENDEN(Bavaria)",
+    "vakitIlceId": 10502
+  },
+  {
+    "ad": "STADTPROZELTEN",
+    "adYerel": "STADTPROZELTEN",
+    "vakitIlceId": 10507
+  },
+  {
+    "ad": "STRAUBING",
+    "adYerel": "STRAUBING",
+    "vakitIlceId": 10508
+  },
+  {
+    "ad": "TETTAU",
+    "adYerel": "TETTAU",
+    "vakitIlceId": 10511
+  },
+  {
+    "ad": "TROSTBERG AN DER ALZ",
+    "adYerel": "TROSTBERG AN DER ALZ",
+    "vakitIlceId": 10512
+  },
+  {
+    "ad": "TURKHEIM",
+    "adYerel": "TURKHEIM",
+    "vakitIlceId": 10513
+  },
+  {
+    "ad": "VILSBIBURG",
+    "adYerel": "VILSBIBURG",
+    "vakitIlceId": 10518
+  },
+  {
+    "ad": "VOHRINGEN",
+    "adYerel": "VOHRINGEN",
+    "vakitIlceId": 10519
+  },
+  {
+    "ad": "WEISSENBURG IN BAYER",
+    "adYerel": "WEISSENBURG IN BAYER",
+    "vakitIlceId": 10520
+  },
+  {
+    "ad": "WALDKRAIBURG",
+    "adYerel": "WALDKRAIBURG",
+    "vakitIlceId": 10523
+  },
+  {
+    "ad": "WALLERSDORF",
+    "adYerel": "WALLERSDORF",
+    "vakitIlceId": 10524
+  },
+  {
+    "ad": "WASSERBURG AM BODENS",
+    "adYerel": "WASSERBURG AM BODENS",
+    "vakitIlceId": 10526
+  },
+  {
+    "ad": "WASSERBURG",
+    "adYerel": "WASSERBURG",
+    "vakitIlceId": 10527
+  },
+  {
+    "ad": "WEIDEN",
+    "adYerel": "WEIDEN",
+    "vakitIlceId": 10529
+  },
+  {
+    "ad": "WEILHEIM",
+    "adYerel": "WEILHEIM",
+    "vakitIlceId": 10530
+  },
+  {
+    "ad": "WEISSENHORN",
+    "adYerel": "WEISSENHORN",
+    "vakitIlceId": 10533
+  },
+  {
+    "ad": "WERTINGEN",
+    "adYerel": "WERTINGEN",
+    "vakitIlceId": 10537
+  },
+  {
+    "ad": "ZIRNDORF",
+    "adYerel": "ZIRNDORF",
+    "vakitIlceId": 10546
+  },
+  {
+    "ad": "WEMDING",
+    "adYerel": "WEMDING",
+    "vakitIlceId": 10548
+  },
+  {
+    "ad": "ORTENBURG",
+    "adYerel": "ORTENBURG",
+    "vakitIlceId": 10552
+  },
+  {
+    "ad": "NEU ULM",
+    "adYerel": "NEU ULM",
+    "vakitIlceId": 10559
+  },
+  {
+    "ad": "ERLANGEN",
+    "adYerel": "ERLANGEN",
+    "vakitIlceId": 10561
+  },
+  {
+    "ad": "NEUBURG AN DER DONAU",
+    "adYerel": "NEUBURG AN DER DONAU",
+    "vakitIlceId": 10562
+  },
+  {
+    "ad": "LINDAU (BAVARIA)",
+    "adYerel": "LINDAU (BAVARIA)",
+    "vakitIlceId": 10582
+  },
+  {
+    "ad": "BAYREUTH",
+    "adYerel": "BAYREUTH",
+    "vakitIlceId": 10584
+  },
+  {
+    "ad": "SIMBACH AM INN",
+    "adYerel": "SIMBACH AM INN",
+    "vakitIlceId": 10585
+  },
+  {
+    "ad": "ALZENAU",
+    "adYerel": "ALZENAU",
+    "vakitIlceId": 10731
+  },
+  {
+    "ad": "GOLDBACH (Aschafenburg)",
+    "adYerel": "GOLDBACH (Aschafenburg)",
+    "vakitIlceId": 10782
+  },
+  {
+    "ad": "HAIBACH (Aschafenburg)",
+    "adYerel": "HAIBACH (Aschafenburg)",
+    "vakitIlceId": 10783
+  },
+  {
+    "ad": "HOSBACH",
+    "adYerel": "HOSBACH",
+    "vakitIlceId": 10784
+  },
+  {
+    "ad": "MOMBRIS",
+    "adYerel": "MOMBRIS",
+    "vakitIlceId": 10785
+  },
+  {
+    "ad": "STOCKSTADT AM MAIN",
+    "adYerel": "STOCKSTADT AM MAIN",
+    "vakitIlceId": 10786
+  },
+  {
+    "ad": "LANGWEID",
+    "adYerel": "LANGWEID",
+    "vakitIlceId": 10788
+  },
+  {
+    "ad": "NEUSES",
+    "adYerel": "NEUSES",
+    "vakitIlceId": 10789
+  },
+  {
+    "ad": "NAILA",
+    "adYerel": "NAILA",
+    "vakitIlceId": 10798
+  },
+  {
+    "ad": "OBERKOTZAU",
+    "adYerel": "OBERKOTZAU",
+    "vakitIlceId": 10799
+  },
+  {
+    "ad": "OLSNITZ",
+    "adYerel": "OLSNITZ",
+    "vakitIlceId": 10800
+  },
+  {
+    "ad": "ESSENBACH (Landshut)",
+    "adYerel": "ESSENBACH (Landshut)",
+    "vakitIlceId": 10814
+  },
+  {
+    "ad": "PFARRKIRCHEN",
+    "adYerel": "PFARRKIRCHEN",
+    "vakitIlceId": 10815
+  },
+  {
+    "ad": "DORFEN (Munih)",
+    "adYerel": "DORFEN (Munih)",
+    "vakitIlceId": 10817
+  },
+  {
+    "ad": "ERDING",
+    "adYerel": "ERDING",
+    "vakitIlceId": 10818
+  },
+  {
+    "ad": "FURSTENFELDBRUCK",
+    "adYerel": "FURSTENFELDBRUCK",
+    "vakitIlceId": 10819
+  },
+  {
+    "ad": "GAUTING",
+    "adYerel": "GAUTING",
+    "vakitIlceId": 10820
+  },
+  {
+    "ad": "GRUNWALD",
+    "adYerel": "GRUNWALD",
+    "vakitIlceId": 10821
+  },
+  {
+    "ad": "HAAR (Munih)",
+    "adYerel": "HAAR (Munih)",
+    "vakitIlceId": 10822
+  },
+  {
+    "ad": "OTTOBRUNN",
+    "adYerel": "OTTOBRUNN",
+    "vakitIlceId": 10823
+  },
+  {
+    "ad": "STARNBERG",
+    "adYerel": "STARNBERG",
+    "vakitIlceId": 10824
+  },
+  {
+    "ad": "BAD WINDSHEIM",
+    "adYerel": "BAD WINDSHEIM",
+    "vakitIlceId": 10825
+  },
+  {
+    "ad": "PEGNITZ",
+    "adYerel": "PEGNITZ",
+    "vakitIlceId": 10826
+  },
+  {
+    "ad": "SULZBACH-ROSEMBERG",
+    "adYerel": "SULZBACH-ROSEMBERG",
+    "vakitIlceId": 10827
+  },
+  {
+    "ad": "ERGOLDSBACH",
+    "adYerel": "ERGOLDSBACH",
+    "vakitIlceId": 10834
+  },
+  {
+    "ad": "IHRLESTEIN",
+    "adYerel": "IHRLESTEIN",
+    "vakitIlceId": 10835
+  },
+  {
+    "ad": "PLATTLING",
+    "adYerel": "PLATTLING",
+    "vakitIlceId": 10836
+  },
+  {
+    "ad": "REGENSTAUF",
+    "adYerel": "REGENSTAUF",
+    "vakitIlceId": 10837
+  },
+  {
+    "ad": "RODING",
+    "adYerel": "RODING",
+    "vakitIlceId": 10838
+  },
+  {
+    "ad": "AY",
+    "adYerel": "AY",
+    "vakitIlceId": 10858
+  },
+  {
+    "ad": "DILLINGEN AN DER DONAU",
+    "adYerel": "DILLINGEN AN DER DONAU",
+    "vakitIlceId": 10859
+  },
+  {
+    "ad": "EBRACH (Wurzburg)",
+    "adYerel": "EBRACH (Wurzburg)",
+    "vakitIlceId": 10860
+  },
+  {
+    "ad": "KONIGHOFEN IM GRABFELD",
+    "adYerel": "KONIGHOFEN IM GRABFELD",
+    "vakitIlceId": 10861
+  },
+  {
+    "ad": "MOMLINGEN",
+    "adYerel": "MOMLINGEN",
+    "vakitIlceId": 10862
+  },
+  {
+    "ad": "OCHSENFURT",
+    "adYerel": "OCHSENFURT",
+    "vakitIlceId": 10863
+  },
+  {
+    "ad": "LANDAU AN DER ISAR",
+    "adYerel": "LANDAU AN DER ISAR",
+    "vakitIlceId": 10866
+  },
+  {
+    "ad": "ELSENFELD",
+    "adYerel": "ELSENFELD",
+    "vakitIlceId": 10881
+  },
+  {
+    "ad": "ALLERSBERG",
+    "adYerel": "ALLERSBERG",
+    "vakitIlceId": 10883
+  },
+  {
+    "ad": "BAAR-EBENHAUSEN",
+    "adYerel": "BAAR-EBENHAUSEN",
+    "vakitIlceId": 10885
+  },
+  {
+    "ad": "ALTENERDING",
+    "adYerel": "ALTENERDING",
+    "vakitIlceId": 10887
+  },
+  {
+    "ad": "AMBERG",
+    "adYerel": "AMBERG",
+    "vakitIlceId": 10890
+  },
+  {
+    "ad": "ASCHAFFENBURG",
+    "adYerel": "ASCHAFFENBURG",
+    "vakitIlceId": 10894
+  },
+  {
+    "ad": "BADENDORF",
+    "adYerel": "BADENDORF",
+    "vakitIlceId": 10902
+  },
+  {
+    "ad": "DACHAU",
+    "adYerel": "DACHAU",
+    "vakitIlceId": 10967
+  },
+  {
+    "ad": "MUNCHEN",
+    "adYerel": "MUNCHEN",
+    "vakitIlceId": 11022
+  },
+  {
+    "ad": "NURNBERG",
+    "adYerel": "NURNBERG",
+    "vakitIlceId": 11024
+  },
+  {
+    "ad": "REGENSBURG",
+    "adYerel": "REGENSBURG",
+    "vakitIlceId": 11025
+  },
+  {
+    "ad": "WURZBURG",
+    "adYerel": "WURZBURG",
+    "vakitIlceId": 11029
+  },
+  {
+    "ad": "PASSAU",
+    "adYerel": "PASSAU",
+    "vakitIlceId": 11034
+  },
+  {
+    "ad": "AUGSBURG",
+    "adYerel": "AUGSBURG",
+    "vakitIlceId": 11036
+  },
+  {
+    "ad": "BOBINGEN",
+    "adYerel": "BOBINGEN",
+    "vakitIlceId": 11039
+  },
+  {
+    "ad": "BAMBERG",
+    "adYerel": "BAMBERG",
+    "vakitIlceId": 11067
+  },
+  {
+    "ad": "KRUMBACH",
+    "adYerel": "KRUMBACH",
+    "vakitIlceId": 11071
+  },
+  {
+    "ad": "FURTH",
+    "adYerel": "FURTH",
+    "vakitIlceId": 11081
+  },
+  {
+    "ad": "HOF",
+    "adYerel": "HOF",
+    "vakitIlceId": 11085
+  },
+  {
+    "ad": "KEMPTEN",
+    "adYerel": "KEMPTEN",
+    "vakitIlceId": 11104
+  },
+  {
+    "ad": "ANSBACH",
+    "adYerel": "ANSBACH",
+    "vakitIlceId": 11106
+  },
+  {
+    "ad": "SCHWEINFURT",
+    "adYerel": "SCHWEINFURT",
+    "vakitIlceId": 11107
+  },
+  {
+    "ad": "INGOLSTADT",
+    "adYerel": "INGOLSTADT",
+    "vakitIlceId": 11108
+  },
+  {
+    "ad": "ALLACH",
+    "adYerel": "ALLACH",
+    "vakitIlceId": 11110
+  },
+  {
+    "ad": "DONAUWORTH",
+    "adYerel": "DONAUWORTH",
+    "vakitIlceId": 11115
+  },
+  {
+    "ad": "ASBACH(LANZING)",
+    "adYerel": "ASBACH(LANZING)",
+    "vakitIlceId": 16740
+  },
+  {
+    "ad": "ASBACH-BAUMENHEIM",
+    "adYerel": "ASBACH-BAUMENHEIM",
+    "vakitIlceId": 16741
+  },
+  {
+    "ad": "KIRCHSEEON",
+    "adYerel": "KIRCHSEEON",
+    "vakitIlceId": 16752
+  },
+  {
+    "ad": "LEIPHEIM",
+    "adYerel": "LEIPHEIM",
+    "vakitIlceId": 16757
+  },
+  {
+    "ad": "SCHWARZENBACH A.D.SAALE",
+    "adYerel": "SCHWARZENBACH A.D.SAALE",
+    "vakitIlceId": 17929
+  },
+  {
+    "ad": "HEILSBRON",
+    "adYerel": "HEILSBRON",
+    "vakitIlceId": 18949
+  },
+  {
+    "ad": "FEUCHTWANGEN",
+    "adYerel": "FEUCHTWANGEN",
+    "vakitIlceId": 21150
+  },
+  {
+    "ad": "DIETENHOFEN",
+    "adYerel": "DIETENHOFEN",
+    "vakitIlceId": 21151
+  },
+  {
+    "ad": "NEUNBURG VORM WALD",
+    "adYerel": "NEUNBURG VORM WALD",
+    "vakitIlceId": 21152
+  },
+  {
+    "ad": "BEILNGRIES",
+    "adYerel": "BEILNGRIES",
+    "vakitIlceId": 21153
+  },
+  {
+    "ad": "GERETSRIED",
+    "adYerel": "GERETSRIED",
+    "vakitIlceId": 21161
+  },
+  {
+    "ad": "LANGQUAID",
+    "adYerel": "LANGQUAID",
+    "vakitIlceId": 21162
+  },
+  {
+    "ad": "MUHLDORF AM INN",
+    "adYerel": "MUHLDORF AM INN",
+    "vakitIlceId": 21163
+  },
+  {
+    "ad": "SCHWINDEGG",
+    "adYerel": "SCHWINDEGG",
+    "vakitIlceId": 21165
+  },
+  {
+    "ad": "UNTERNEUKIRCHEN",
+    "adYerel": "UNTERNEUKIRCHEN",
+    "vakitIlceId": 21166
+  },
+  {
+    "ad": "WOLNZACH",
+    "adYerel": "WOLNZACH",
+    "vakitIlceId": 21167
+  },
+  {
+    "ad": "RAIN",
+    "adYerel": "RAIN",
+    "vakitIlceId": 21168
+  },
+  {
+    "ad": "AICHACH",
+    "adYerel": "AICHACH",
+    "vakitIlceId": 21174
+  },
+  {
+    "ad": "WALDSASSEN",
+    "adYerel": "WALDSASSEN",
+    "vakitIlceId": 22210
+  },
+  {
+    "ad": "EBERSDORF BEI COBURG",
+    "adYerel": "EBERSDORF BEI COBURG",
+    "vakitIlceId": 22211
+  },
+  {
+    "ad": "LOHR A.M.",
+    "adYerel": "LOHR A.M.",
+    "vakitIlceId": 27076
+  },
+  {
+    "ad": "ALTENMARK AN DER ALZ",
+    "adYerel": "ALTENMARK AN DER ALZ",
+    "vakitIlceId": 33282
+  },
+  {
+    "ad": "TRAUNREUT",
+    "adYerel": "TRAUNREUT",
+    "vakitIlceId": 33283
+  },
+  {
+    "ad": "TRAUNSTEIN",
+    "adYerel": "TRAUNSTEIN",
+    "vakitIlceId": 33284
+  },
+  {
+    "ad": "OBING",
+    "adYerel": "OBING",
+    "vakitIlceId": 33286
+  },
+  {
+    "ad": "TITTMONING",
+    "adYerel": "TITTMONING",
+    "vakitIlceId": 33287
+  },
+  {
+    "ad": "ARNSTORF",
+    "adYerel": "ARNSTORF",
+    "vakitIlceId": 33347
+  },
+  {
+    "ad": "TREUCHTLINGEN",
+    "adYerel": "TREUCHTLINGEN",
+    "vakitIlceId": 33367
+  }
+]

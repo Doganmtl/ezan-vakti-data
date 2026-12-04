@@ -1,0 +1,377 @@
+[
+  {
+    "ad": "FRANKENTHAL",
+    "adYerel": "FRANKENTHAL",
+    "vakitIlceId": 9983
+  },
+  {
+    "ad": "FURTHEN (SIEG)",
+    "adYerel": "FURTHEN (SIEG)",
+    "vakitIlceId": 9991
+  },
+  {
+    "ad": "GEROLSTEIN",
+    "adYerel": "GEROLSTEIN",
+    "vakitIlceId": 10010
+  },
+  {
+    "ad": "GRUNSTADT",
+    "adYerel": "GRUNSTADT",
+    "vakitIlceId": 10023
+  },
+  {
+    "ad": "HOHR -GRENZHAUSEN",
+    "adYerel": "HOHR -GRENZHAUSEN",
+    "vakitIlceId": 10135
+  },
+  {
+    "ad": "INGELHEIM",
+    "adYerel": "INGELHEIM",
+    "vakitIlceId": 10148
+  },
+  {
+    "ad": "JUNKERATH",
+    "adYerel": "JUNKERATH",
+    "vakitIlceId": 10152
+  },
+  {
+    "ad": "KIRN",
+    "adYerel": "KIRN",
+    "vakitIlceId": 10164
+  },
+  {
+    "ad": "KONZ",
+    "adYerel": "KONZ",
+    "vakitIlceId": 10166
+  },
+  {
+    "ad": "LANDAU IN DER PFALZ",
+    "adYerel": "LANDAU IN DER PFALZ",
+    "vakitIlceId": 10175
+  },
+  {
+    "ad": "LANDSTUHL",
+    "adYerel": "LANDSTUHL",
+    "vakitIlceId": 10176
+  },
+  {
+    "ad": "LINZ AM RHEIN",
+    "adYerel": "LINZ AM RHEIN",
+    "vakitIlceId": 10187
+  },
+  {
+    "ad": "OGGERSHEIM (LUDWIGS)H",
+    "adYerel": "OGGERSHEIM (LUDWIGS)H",
+    "vakitIlceId": 10193
+  },
+  {
+    "ad": "LUSTADT",
+    "adYerel": "LUSTADT",
+    "vakitIlceId": 10197
+  },
+  {
+    "ad": "MAXDORF",
+    "adYerel": "MAXDORF",
+    "vakitIlceId": 10202
+  },
+  {
+    "ad": "MONTABAUR",
+    "adYerel": "MONTABAUR",
+    "vakitIlceId": 10213
+  },
+  {
+    "ad": "MUTTERSTADT",
+    "adYerel": "MUTTERSTADT",
+    "vakitIlceId": 10217
+  },
+  {
+    "ad": "NASSAU",
+    "adYerel": "NASSAU",
+    "vakitIlceId": 10219
+  },
+  {
+    "ad": "NEUSTADT A.D. WEINSTRASSE",
+    "adYerel": "NEUSTADT A.D. WEINSTRASSE",
+    "vakitIlceId": 10227
+  },
+  {
+    "ad": "NEUWIED",
+    "adYerel": "NEUWIED",
+    "vakitIlceId": 10229
+  },
+  {
+    "ad": "PIRMASENS",
+    "adYerel": "PIRMASENS",
+    "vakitIlceId": 10251
+  },
+  {
+    "ad": "RANSBACH-BAUMBACH",
+    "adYerel": "RANSBACH-BAUMBACH",
+    "vakitIlceId": 10254
+  },
+  {
+    "ad": "REMAGEN",
+    "adYerel": "REMAGEN",
+    "vakitIlceId": 10258
+  },
+  {
+    "ad": "ROCKENHAUSEN",
+    "adYerel": "ROCKENHAUSEN",
+    "vakitIlceId": 10267
+  },
+  {
+    "ad": "SCHIFFERSTADT",
+    "adYerel": "SCHIFFERSTADT",
+    "vakitIlceId": 10274
+  },
+  {
+    "ad": "SELTERS",
+    "adYerel": "SELTERS",
+    "vakitIlceId": 10285
+  },
+  {
+    "ad": "SIMMERN",
+    "adYerel": "SIMMERN",
+    "vakitIlceId": 10288
+  },
+  {
+    "ad": "SINZIG",
+    "adYerel": "SINZIG",
+    "vakitIlceId": 10289
+  },
+  {
+    "ad": "SPEYER",
+    "adYerel": "SPEYER",
+    "vakitIlceId": 10294
+  },
+  {
+    "ad": "ULMEN",
+    "adYerel": "ULMEN",
+    "vakitIlceId": 10317
+  },
+  {
+    "ad": "WITTLICH",
+    "adYerel": "WITTLICH",
+    "vakitIlceId": 10361
+  },
+  {
+    "ad": "ZWEIBRUCKEN",
+    "adYerel": "ZWEIBRUCKEN",
+    "vakitIlceId": 10369
+  },
+  {
+    "ad": "GERMERSHEIM",
+    "adYerel": "GERMERSHEIM",
+    "vakitIlceId": 10556
+  },
+  {
+    "ad": "BAD KREUZNACH",
+    "adYerel": "BAD KREUZNACH",
+    "vakitIlceId": 10573
+  },
+  {
+    "ad": "KAISERSLAUTERN",
+    "adYerel": "KAISERSLAUTERN",
+    "vakitIlceId": 10581
+  },
+  {
+    "ad": "ANNWEILER",
+    "adYerel": "ANNWEILER",
+    "vakitIlceId": 10736
+  },
+  {
+    "ad": "BELLHEIM",
+    "adYerel": "BELLHEIM",
+    "vakitIlceId": 10737
+  },
+  {
+    "ad": "MAIKAMMER",
+    "adYerel": "MAIKAMMER",
+    "vakitIlceId": 10738
+  },
+  {
+    "ad": "RULZHEIM",
+    "adYerel": "RULZHEIM",
+    "vakitIlceId": 10741
+  },
+  {
+    "ad": "BOPPARD",
+    "adYerel": "BOPPARD",
+    "vakitIlceId": 10749
+  },
+  {
+    "ad": "ETTRINGEN",
+    "adYerel": "ETTRINGEN",
+    "vakitIlceId": 10750
+  },
+  {
+    "ad": "KAISERSESCH",
+    "adYerel": "KAISERSESCH",
+    "vakitIlceId": 10752
+  },
+  {
+    "ad": "LAHNSTEIN",
+    "adYerel": "LAHNSTEIN",
+    "vakitIlceId": 10753
+  },
+  {
+    "ad": "MAYEN",
+    "adYerel": "MAYEN",
+    "vakitIlceId": 10754
+  },
+  {
+    "ad": "ALSENBORN",
+    "adYerel": "ALSENBORN",
+    "vakitIlceId": 10764
+  },
+  {
+    "ad": "RUDESHEIM",
+    "adYerel": "RUDESHEIM",
+    "vakitIlceId": 10770
+  },
+  {
+    "ad": "SPRENDLINGEN",
+    "adYerel": "SPRENDLINGEN",
+    "vakitIlceId": 10772
+  },
+  {
+    "ad": "GURNSTADT (RP)",
+    "adYerel": "GURNSTADT (RP)",
+    "vakitIlceId": 10795
+  },
+  {
+    "ad": "WORTH AM RHEIN",
+    "adYerel": "WORTH AM RHEIN",
+    "vakitIlceId": 10805
+  },
+  {
+    "ad": "DANNSTADT",
+    "adYerel": "DANNSTADT",
+    "vakitIlceId": 10872
+  },
+  {
+    "ad": "ALTENKIRCHEN",
+    "adYerel": "ALTENKIRCHEN",
+    "vakitIlceId": 10888
+  },
+  {
+    "ad": "ALZEY",
+    "adYerel": "ALZEY",
+    "vakitIlceId": 10889
+  },
+  {
+    "ad": "ANDERNACH",
+    "adYerel": "ANDERNACH",
+    "vakitIlceId": 10891
+  },
+  {
+    "ad": "BAD DURKHEIM",
+    "adYerel": "BAD DURKHEIM",
+    "vakitIlceId": 10901
+  },
+  {
+    "ad": "BENDORF (RHINELAND)",
+    "adYerel": "BENDORF (RHINELAND)",
+    "vakitIlceId": 10918
+  },
+  {
+    "ad": "BETZDORF",
+    "adYerel": "BETZDORF",
+    "vakitIlceId": 10925
+  },
+  {
+    "ad": "BINGEN",
+    "adYerel": "BINGEN",
+    "vakitIlceId": 10929
+  },
+  {
+    "ad": "BULLAY",
+    "adYerel": "BULLAY",
+    "vakitIlceId": 10960
+  },
+  {
+    "ad": "EISENBERG",
+    "adYerel": "EISENBERG",
+    "vakitIlceId": 10987
+  },
+  {
+    "ad": "EMMELSHAUSEN",
+    "adYerel": "EMMELSHAUSEN",
+    "vakitIlceId": 10992
+  },
+  {
+    "ad": "KOBLENZ",
+    "adYerel": "KOBLENZ",
+    "vakitIlceId": 11017
+  },
+  {
+    "ad": "MAINZ",
+    "adYerel": "MAINZ",
+    "vakitIlceId": 11020
+  },
+  {
+    "ad": "WORMS",
+    "adYerel": "WORMS",
+    "vakitIlceId": 11088
+  },
+  {
+    "ad": "BAD EMS",
+    "adYerel": "BAD EMS",
+    "vakitIlceId": 11092
+  },
+  {
+    "ad": "LUDWIGSHAFEN",
+    "adYerel": "LUDWIGSHAFEN",
+    "vakitIlceId": 11094
+  },
+  {
+    "ad": "TRIER",
+    "adYerel": "TRIER",
+    "vakitIlceId": 11125
+  },
+  {
+    "ad": "WEISENTHURM",
+    "adYerel": "WEISENTHURM",
+    "vakitIlceId": 16756
+  },
+  {
+    "ad": "WIRGES",
+    "adYerel": "WIRGES",
+    "vakitIlceId": 16764
+  },
+  {
+    "ad": "BUDENHEIM",
+    "adYerel": "BUDENHEIM",
+    "vakitIlceId": 17807
+  },
+  {
+    "ad": "BAD NEUENAHR-AHRWEILER",
+    "adYerel": "BAD NEUENAHR-AHRWEILER",
+    "vakitIlceId": 17924
+  },
+  {
+    "ad": "BURGBROHL",
+    "adYerel": "BURGBROHL",
+    "vakitIlceId": 18947
+  },
+  {
+    "ad": "WORRSTADT",
+    "adYerel": "WORRSTADT",
+    "vakitIlceId": 18948
+  },
+  {
+    "ad": "RENNEROD",
+    "adYerel": "RENNEROD",
+    "vakitIlceId": 20024
+  },
+  {
+    "ad": "HACHENBURG",
+    "adYerel": "HACHENBURG",
+    "vakitIlceId": 20025
+  },
+  {
+    "ad": "ADENAU",
+    "adYerel": "ADENAU",
+    "vakitIlceId": 20026
+  }
+]

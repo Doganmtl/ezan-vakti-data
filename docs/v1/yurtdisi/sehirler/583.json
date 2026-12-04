@@ -1,0 +1,42 @@
+[
+  {
+    "ad": "CHANDLER",
+    "adYerel": "CHANDLER",
+    "vakitIlceId": 8591
+  },
+  {
+    "ad": "GLENDALE",
+    "adYerel": "GLENDALE",
+    "vakitIlceId": 8592
+  },
+  {
+    "ad": "GRAND CANYON",
+    "adYerel": "GRAND CANYON",
+    "vakitIlceId": 8593
+  },
+  {
+    "ad": "MESA",
+    "adYerel": "MESA",
+    "vakitIlceId": 8594
+  },
+  {
+    "ad": "PHOENIX",
+    "adYerel": "PHOENIX",
+    "vakitIlceId": 8595
+  },
+  {
+    "ad": "SCOTTSDALE",
+    "adYerel": "SCOTTSDALE",
+    "vakitIlceId": 8596
+  },
+  {
+    "ad": "TEMPE",
+    "adYerel": "TEMPE",
+    "vakitIlceId": 8597
+  },
+  {
+    "ad": "TUCSON",
+    "adYerel": "TUCSON",
+    "vakitIlceId": 8598
+  }
+]

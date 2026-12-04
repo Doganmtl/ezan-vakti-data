@@ -1,0 +1,47 @@
+[
+  {
+    "ad": "ANCHORAGE",
+    "adYerel": "ANCHORAGE",
+    "vakitIlceId": 8584
+  },
+  {
+    "ad": "CORDOVA",
+    "adYerel": "CORDOVA",
+    "vakitIlceId": 8585
+  },
+  {
+    "ad": "JUNEAU",
+    "adYerel": "JUNEAU",
+    "vakitIlceId": 8586
+  },
+  {
+    "ad": "KODIAK",
+    "adYerel": "KODIAK",
+    "vakitIlceId": 8587
+  },
+  {
+    "ad": "NAKNEK",
+    "adYerel": "NAKNEK",
+    "vakitIlceId": 8588
+  },
+  {
+    "ad": "SEWARD",
+    "adYerel": "SEWARD",
+    "vakitIlceId": 8589
+  },
+  {
+    "ad": "PETERSBURG",
+    "adYerel": "PETERSBURG",
+    "vakitIlceId": 17818
+  },
+  {
+    "ad": "VALDEZ",
+    "adYerel": "VALDEZ",
+    "vakitIlceId": 17819
+  },
+  {
+    "ad": "GALENA",
+    "adYerel": "GALENA",
+    "vakitIlceId": 20072
+  }
+]

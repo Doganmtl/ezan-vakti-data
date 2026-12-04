@@ -1,0 +1,1107 @@
+[
+  {
+    "ad": "LIER",
+    "adYerel": "LIER",
+    "vakitIlceId": 11701
+  },
+  {
+    "ad": "WINTERSLAG",
+    "adYerel": "WINTERSLAG",
+    "vakitIlceId": 11702
+  },
+  {
+    "ad": "BERINGEN",
+    "adYerel": "BERINGEN",
+    "vakitIlceId": 11703
+  },
+  {
+    "ad": "AALST",
+    "adYerel": "AALST",
+    "vakitIlceId": 11704
+  },
+  {
+    "ad": "OOSTENDE",
+    "adYerel": "OOSTENDE",
+    "vakitIlceId": 11705
+  },
+  {
+    "ad": "LEUVEN (LOUVAIN)",
+    "adYerel": "LEUVEN (LOUVAIN)",
+    "vakitIlceId": 11706
+  },
+  {
+    "ad": "AARSCHOT",
+    "adYerel": "AARSCHOT",
+    "vakitIlceId": 11707
+  },
+  {
+    "ad": "ARENDONK",
+    "adYerel": "ARENDONK",
+    "vakitIlceId": 11708
+  },
+  {
+    "ad": "ARLON",
+    "adYerel": "ARLON",
+    "vakitIlceId": 11709
+  },
+  {
+    "ad": "ATH",
+    "adYerel": "ATH",
+    "vakitIlceId": 11710
+  },
+  {
+    "ad": "BERLAAR",
+    "adYerel": "BERLAAR",
+    "vakitIlceId": 11711
+  },
+  {
+    "ad": "BINCHE",
+    "adYerel": "BINCHE",
+    "vakitIlceId": 11712
+  },
+  {
+    "ad": "BOORTMEERBEEK",
+    "adYerel": "BOORTMEERBEEK",
+    "vakitIlceId": 11713
+  },
+  {
+    "ad": "HAMME",
+    "adYerel": "HAMME",
+    "vakitIlceId": 11714
+  },
+  {
+    "ad": "BREE",
+    "adYerel": "BREE",
+    "vakitIlceId": 11715
+  },
+  {
+    "ad": "ANDENNE",
+    "adYerel": "ANDENNE",
+    "vakitIlceId": 11716
+  },
+  {
+    "ad": "DIKSMUIDE",
+    "adYerel": "DIKSMUIDE",
+    "vakitIlceId": 11717
+  },
+  {
+    "ad": "DILBEEK",
+    "adYerel": "DILBEEK",
+    "vakitIlceId": 11718
+  },
+  {
+    "ad": "FRAMERIES",
+    "adYerel": "FRAMERIES",
+    "vakitIlceId": 11719
+  },
+  {
+    "ad": "GAVERE",
+    "adYerel": "GAVERE",
+    "vakitIlceId": 11720
+  },
+  {
+    "ad": "GEEL",
+    "adYerel": "GEEL",
+    "vakitIlceId": 11721
+  },
+  {
+    "ad": "ALLEUD",
+    "adYerel": "ALLEUD",
+    "vakitIlceId": 11722
+  },
+  {
+    "ad": "RIXENSARD",
+    "adYerel": "RIXENSARD",
+    "vakitIlceId": 11723
+  },
+  {
+    "ad": "BILZEN",
+    "adYerel": "BILZEN",
+    "vakitIlceId": 11724
+  },
+  {
+    "ad": "GRIMBERGEN",
+    "adYerel": "GRIMBERGEN",
+    "vakitIlceId": 11725
+  },
+  {
+    "ad": "MOUSCRON",
+    "adYerel": "MOUSCRON",
+    "vakitIlceId": 11726
+  },
+  {
+    "ad": "HARELBEKE",
+    "adYerel": "HARELBEKE",
+    "vakitIlceId": 11727
+  },
+  {
+    "ad": "HEIST-OP-DEN-BERG",
+    "adYerel": "HEIST-OP-DEN-BERG",
+    "vakitIlceId": 11728
+  },
+  {
+    "ad": "COLFONTAINE",
+    "adYerel": "COLFONTAINE",
+    "vakitIlceId": 11729
+  },
+  {
+    "ad": "HERENTALS",
+    "adYerel": "HERENTALS",
+    "vakitIlceId": 11730
+  },
+  {
+    "ad": "SAINT-GHISLAIN",
+    "adYerel": "SAINT-GHISLAIN",
+    "vakitIlceId": 11731
+  },
+  {
+    "ad": "HUY",
+    "adYerel": "HUY",
+    "vakitIlceId": 11732
+  },
+  {
+    "ad": "IZEGEM",
+    "adYerel": "IZEGEM",
+    "vakitIlceId": 11733
+  },
+  {
+    "ad": "JODOIGNE",
+    "adYerel": "JODOIGNE",
+    "vakitIlceId": 11734
+  },
+  {
+    "ad": "KEERBERGEN",
+    "adYerel": "KEERBERGEN",
+    "vakitIlceId": 11735
+  },
+  {
+    "ad": "LOMMEL",
+    "adYerel": "LOMMEL",
+    "vakitIlceId": 11736
+  },
+  {
+    "ad": "BOUSSU",
+    "adYerel": "BOUSSU",
+    "vakitIlceId": 11737
+  },
+  {
+    "ad": "KNOKKE-HEIST",
+    "adYerel": "KNOKKE-HEIST",
+    "vakitIlceId": 11738
+  },
+  {
+    "ad": "LANAKEN",
+    "adYerel": "LANAKEN",
+    "vakitIlceId": 11739
+  },
+  {
+    "ad": "ST. TRUIDEN",
+    "adYerel": "ST. TRUIDEN",
+    "vakitIlceId": 11740
+  },
+  {
+    "ad": "LOKEREN",
+    "adYerel": "LOKEREN",
+    "vakitIlceId": 11741
+  },
+  {
+    "ad": "MAASEIK",
+    "adYerel": "MAASEIK",
+    "vakitIlceId": 11742
+  },
+  {
+    "ad": "MALDEGEM",
+    "adYerel": "MALDEGEM",
+    "vakitIlceId": 11743
+  },
+  {
+    "ad": "EVERGEM",
+    "adYerel": "EVERGEM",
+    "vakitIlceId": 11744
+  },
+  {
+    "ad": "MECHELEN (MalInes)",
+    "adYerel": "MECHELEN (MalInes)",
+    "vakitIlceId": 11745
+  },
+  {
+    "ad": "MERELBEKE",
+    "adYerel": "MERELBEKE",
+    "vakitIlceId": 11746
+  },
+  {
+    "ad": "ROESELARE",
+    "adYerel": "ROESELARE",
+    "vakitIlceId": 11747
+  },
+  {
+    "ad": "IEPER",
+    "adYerel": "IEPER",
+    "vakitIlceId": 11748
+  },
+  {
+    "ad": "MORTSEL",
+    "adYerel": "MORTSEL",
+    "vakitIlceId": 11749
+  },
+  {
+    "ad": "NINOVE",
+    "adYerel": "NINOVE",
+    "vakitIlceId": 11750
+  },
+  {
+    "ad": "NIVELLES",
+    "adYerel": "NIVELLES",
+    "vakitIlceId": 11751
+  },
+  {
+    "ad": "OTTIGNIES-LAUVAIN-LA-NUVE",
+    "adYerel": "OTTIGNIES-LAUVAIN-LA-NUVE",
+    "vakitIlceId": 11752
+  },
+  {
+    "ad": "OUDENAARDE",
+    "adYerel": "OUDENAARDE",
+    "vakitIlceId": 11753
+  },
+  {
+    "ad": "OVERIJSE",
+    "adYerel": "OVERIJSE",
+    "vakitIlceId": 11754
+  },
+  {
+    "ad": "OOSTKAMP",
+    "adYerel": "OOSTKAMP",
+    "vakitIlceId": 11755
+  },
+  {
+    "ad": "WEVELGEM",
+    "adYerel": "WEVELGEM",
+    "vakitIlceId": 11756
+  },
+  {
+    "ad": "MENEN",
+    "adYerel": "MENEN",
+    "vakitIlceId": 11757
+  },
+  {
+    "ad": "ZWEVEGEM",
+    "adYerel": "ZWEVEGEM",
+    "vakitIlceId": 11758
+  },
+  {
+    "ad": "DEINZE",
+    "adYerel": "DEINZE",
+    "vakitIlceId": 11759
+  },
+  {
+    "ad": "RONSE",
+    "adYerel": "RONSE",
+    "vakitIlceId": 11760
+  },
+  {
+    "ad": "TIENEN",
+    "adYerel": "TIENEN",
+    "vakitIlceId": 11761
+  },
+  {
+    "ad": "TONGEREN",
+    "adYerel": "TONGEREN",
+    "vakitIlceId": 11762
+  },
+  {
+    "ad": "TOURNAI",
+    "adYerel": "TOURNAI",
+    "vakitIlceId": 11763
+  },
+  {
+    "ad": "BEVEREN",
+    "adYerel": "BEVEREN",
+    "vakitIlceId": 11764
+  },
+  {
+    "ad": "VILVOORDE",
+    "adYerel": "VILVOORDE",
+    "vakitIlceId": 11765
+  },
+  {
+    "ad": "WAREGEM",
+    "adYerel": "WAREGEM",
+    "vakitIlceId": 11766
+  },
+  {
+    "ad": "WATERLOO",
+    "adYerel": "WATERLOO",
+    "vakitIlceId": 11767
+  },
+  {
+    "ad": "WAVRE",
+    "adYerel": "WAVRE",
+    "vakitIlceId": 11768
+  },
+  {
+    "ad": "KAPELLEN",
+    "adYerel": "KAPELLEN",
+    "vakitIlceId": 11769
+  },
+  {
+    "ad": "WOLUWE-SAINT-LAMBERT",
+    "adYerel": "WOLUWE-SAINT-LAMBERT",
+    "vakitIlceId": 11770
+  },
+  {
+    "ad": "WOLUWE-SAINT-PIERRE",
+    "adYerel": "WOLUWE-SAINT-PIERRE",
+    "vakitIlceId": 11771
+  },
+  {
+    "ad": "ZOTTEGEM",
+    "adYerel": "ZOTTEGEM",
+    "vakitIlceId": 11772
+  },
+  {
+    "ad": "MOL",
+    "adYerel": "MOL",
+    "vakitIlceId": 11773
+  },
+  {
+    "ad": "GERAARDSBERGEN",
+    "adYerel": "GERAARDSBERGEN",
+    "vakitIlceId": 11774
+  },
+  {
+    "ad": "BRASSCHAAT",
+    "adYerel": "BRASSCHAAT",
+    "vakitIlceId": 11775
+  },
+  {
+    "ad": "SCHOTEN",
+    "adYerel": "SCHOTEN",
+    "vakitIlceId": 11776
+  },
+  {
+    "ad": "BRECHT",
+    "adYerel": "BRECHT",
+    "vakitIlceId": 11777
+  },
+  {
+    "ad": "EDEGEM",
+    "adYerel": "EDEGEM",
+    "vakitIlceId": 11778
+  },
+  {
+    "ad": "SCHERPENHEUVEL",
+    "adYerel": "SCHERPENHEUVEL",
+    "vakitIlceId": 11779
+  },
+  {
+    "ad": "WESTERLOO",
+    "adYerel": "WESTERLOO",
+    "vakitIlceId": 11780
+  },
+  {
+    "ad": "HOUTHALEN",
+    "adYerel": "HOUTHALEN",
+    "vakitIlceId": 11781
+  },
+  {
+    "ad": "DEERLIJK",
+    "adYerel": "DEERLIJK",
+    "vakitIlceId": 11782
+  },
+  {
+    "ad": "HEULE",
+    "adYerel": "HEULE",
+    "vakitIlceId": 11783
+  },
+  {
+    "ad": "HOOGLEDE",
+    "adYerel": "HOOGLEDE",
+    "vakitIlceId": 11784
+  },
+  {
+    "ad": "LAUWE",
+    "adYerel": "LAUWE",
+    "vakitIlceId": 11785
+  },
+  {
+    "ad": "MEULEBEKE",
+    "adYerel": "MEULEBEKE",
+    "vakitIlceId": 11786
+  },
+  {
+    "ad": "MOORSLEDE",
+    "adYerel": "MOORSLEDE",
+    "vakitIlceId": 11787
+  },
+  {
+    "ad": "RUMBEKE",
+    "adYerel": "RUMBEKE",
+    "vakitIlceId": 11788
+  },
+  {
+    "ad": "ZULTE",
+    "adYerel": "ZULTE",
+    "vakitIlceId": 11789
+  },
+  {
+    "ad": "AMAY",
+    "adYerel": "AMAY",
+    "vakitIlceId": 11790
+  },
+  {
+    "ad": "ANS",
+    "adYerel": "ANS",
+    "vakitIlceId": 11791
+  },
+  {
+    "ad": "ESNEUX",
+    "adYerel": "ESNEUX",
+    "vakitIlceId": 11792
+  },
+  {
+    "ad": "HERSTAL",
+    "adYerel": "HERSTAL",
+    "vakitIlceId": 11793
+  },
+  {
+    "ad": "SPA",
+    "adYerel": "SPA",
+    "vakitIlceId": 11794
+  },
+  {
+    "ad": "STAVELOT",
+    "adYerel": "STAVELOT",
+    "vakitIlceId": 11795
+  },
+  {
+    "ad": "ACHEL",
+    "adYerel": "ACHEL",
+    "vakitIlceId": 11796
+  },
+  {
+    "ad": "BALEN",
+    "adYerel": "BALEN",
+    "vakitIlceId": 11797
+  },
+  {
+    "ad": "BOCHOLT",
+    "adYerel": "BOCHOLT",
+    "vakitIlceId": 11798
+  },
+  {
+    "ad": "DESSEL",
+    "adYerel": "DESSEL",
+    "vakitIlceId": 11799
+  },
+  {
+    "ad": "HAMONT",
+    "adYerel": "HAMONT",
+    "vakitIlceId": 11800
+  },
+  {
+    "ad": "HECHTEL",
+    "adYerel": "HECHTEL",
+    "vakitIlceId": 11801
+  },
+  {
+    "ad": "KINROOI",
+    "adYerel": "KINROOI",
+    "vakitIlceId": 11802
+  },
+  {
+    "ad": "OVERPELT",
+    "adYerel": "OVERPELT",
+    "vakitIlceId": 11803
+  },
+  {
+    "ad": "PEER",
+    "adYerel": "PEER",
+    "vakitIlceId": 11804
+  },
+  {
+    "ad": "BORGLOON",
+    "adYerel": "BORGLOON",
+    "vakitIlceId": 11805
+  },
+  {
+    "ad": "HOESELT",
+    "adYerel": "HOESELT",
+    "vakitIlceId": 11806
+  },
+  {
+    "ad": "BEAURAING",
+    "adYerel": "BEAURAING",
+    "vakitIlceId": 11807
+  },
+  {
+    "ad": "BASTOGNE",
+    "adYerel": "BASTOGNE",
+    "vakitIlceId": 11808
+  },
+  {
+    "ad": "LA ROCHE EN ARDENNE",
+    "adYerel": "LA ROCHE EN ARDENNE",
+    "vakitIlceId": 11809
+  },
+  {
+    "ad": "LE HOUISSE",
+    "adYerel": "LE HOUISSE",
+    "vakitIlceId": 11810
+  },
+  {
+    "ad": "ST. HUBERT",
+    "adYerel": "ST. HUBERT",
+    "vakitIlceId": 11811
+  },
+  {
+    "ad": "CINEY",
+    "adYerel": "CINEY",
+    "vakitIlceId": 11812
+  },
+  {
+    "ad": "DINANT",
+    "adYerel": "DINANT",
+    "vakitIlceId": 11813
+  },
+  {
+    "ad": "FLOREFFE",
+    "adYerel": "FLOREFFE",
+    "vakitIlceId": 11814
+  },
+  {
+    "ad": "PROFONDEVILLE",
+    "adYerel": "PROFONDEVILLE",
+    "vakitIlceId": 11815
+  },
+  {
+    "ad": "BAUDOUR",
+    "adYerel": "BAUDOUR",
+    "vakitIlceId": 11816
+  },
+  {
+    "ad": "CORON",
+    "adYerel": "CORON",
+    "vakitIlceId": 11817
+  },
+  {
+    "ad": "DOUR",
+    "adYerel": "DOUR",
+    "vakitIlceId": 11818
+  },
+  {
+    "ad": "ERBAUT",
+    "adYerel": "ERBAUT",
+    "vakitIlceId": 11819
+  },
+  {
+    "ad": "JEMAPPES",
+    "adYerel": "JEMAPPES",
+    "vakitIlceId": 11820
+  },
+  {
+    "ad": "HAVRE",
+    "adYerel": "HAVRE",
+    "vakitIlceId": 11821
+  },
+  {
+    "ad": "HORNU",
+    "adYerel": "HORNU",
+    "vakitIlceId": 11822
+  },
+  {
+    "ad": "PATURAGES",
+    "adYerel": "PATURAGES",
+    "vakitIlceId": 11823
+  },
+  {
+    "ad": "PERUWELZ",
+    "adYerel": "PERUWELZ",
+    "vakitIlceId": 11824
+  },
+  {
+    "ad": "BORNEM",
+    "adYerel": "BORNEM",
+    "vakitIlceId": 11825
+  },
+  {
+    "ad": "KRUIBEKE",
+    "adYerel": "KRUIBEKE",
+    "vakitIlceId": 11826
+  },
+  {
+    "ad": "STEKENE",
+    "adYerel": "STEKENE",
+    "vakitIlceId": 11827
+  },
+  {
+    "ad": "WACHTEBEKE",
+    "adYerel": "WACHTEBEKE",
+    "vakitIlceId": 11828
+  },
+  {
+    "ad": "DISON",
+    "adYerel": "DISON",
+    "vakitIlceId": 11829
+  },
+  {
+    "ad": "ENSIVAL",
+    "adYerel": "ENSIVAL",
+    "vakitIlceId": 11830
+  },
+  {
+    "ad": "EUPEN",
+    "adYerel": "EUPEN",
+    "vakitIlceId": 11831
+  },
+  {
+    "ad": "LA CALAMINE",
+    "adYerel": "LA CALAMINE",
+    "vakitIlceId": 11832
+  },
+  {
+    "ad": "THEUX",
+    "adYerel": "THEUX",
+    "vakitIlceId": 11833
+  },
+  {
+    "ad": "WELKENRAEDT",
+    "adYerel": "WELKENRAEDT",
+    "vakitIlceId": 11834
+  },
+  {
+    "ad": "ATHUS",
+    "adYerel": "ATHUS",
+    "vakitIlceId": 11835
+  },
+  {
+    "ad": "BERTRIX",
+    "adYerel": "BERTRIX",
+    "vakitIlceId": 11836
+  },
+  {
+    "ad": "BOUILLON",
+    "adYerel": "BOUILLON",
+    "vakitIlceId": 11837
+  },
+  {
+    "ad": "FLORENVILLE",
+    "adYerel": "FLORENVILLE",
+    "vakitIlceId": 11838
+  },
+  {
+    "ad": "HABAY LA NEUVE",
+    "adYerel": "HABAY LA NEUVE",
+    "vakitIlceId": 11839
+  },
+  {
+    "ad": "NEUFCHATEAU",
+    "adYerel": "NEUFCHATEAU",
+    "vakitIlceId": 11840
+  },
+  {
+    "ad": "BOECHOUT",
+    "adYerel": "BOECHOUT",
+    "vakitIlceId": 11841
+  },
+  {
+    "ad": "BOOM",
+    "adYerel": "BOOM",
+    "vakitIlceId": 11842
+  },
+  {
+    "ad": "HEMIKSEM",
+    "adYerel": "HEMIKSEM",
+    "vakitIlceId": 11843
+  },
+  {
+    "ad": "KONTICH",
+    "adYerel": "KONTICH",
+    "vakitIlceId": 11844
+  },
+  {
+    "ad": "NIJLEN",
+    "adYerel": "NIJLEN",
+    "vakitIlceId": 11845
+  },
+  {
+    "ad": "RUMST",
+    "adYerel": "RUMST",
+    "vakitIlceId": 11846
+  },
+  {
+    "ad": "ASSE (Bruksel)",
+    "adYerel": "ASSE (Bruksel)",
+    "vakitIlceId": 11847
+  },
+  {
+    "ad": "BUGGENHOUT",
+    "adYerel": "BUGGENHOUT",
+    "vakitIlceId": 11848
+  },
+  {
+    "ad": "EDINGEN (Enghien)",
+    "adYerel": "EDINGEN (Enghien)",
+    "vakitIlceId": 11849
+  },
+  {
+    "ad": "GEMBLOUX",
+    "adYerel": "GEMBLOUX",
+    "vakitIlceId": 11850
+  },
+  {
+    "ad": "TIELT(FB)",
+    "adYerel": "TIELT(FB)",
+    "vakitIlceId": 11851
+  },
+  {
+    "ad": "SINT-TRUIDEN",
+    "adYerel": "SINT-TRUIDEN",
+    "vakitIlceId": 11852
+  },
+  {
+    "ad": "ADEGEM",
+    "adYerel": "ADEGEM",
+    "vakitIlceId": 11853
+  },
+  {
+    "ad": "BEERNEM",
+    "adYerel": "BEERNEM",
+    "vakitIlceId": 11854
+  },
+  {
+    "ad": "BLANKENBERGE",
+    "adYerel": "BLANKENBERGE",
+    "vakitIlceId": 11855
+  },
+  {
+    "ad": "BREDENE",
+    "adYerel": "BREDENE",
+    "vakitIlceId": 11856
+  },
+  {
+    "ad": "DE HAAN",
+    "adYerel": "DE HAAN",
+    "vakitIlceId": 11857
+  },
+  {
+    "ad": "GISTEL",
+    "adYerel": "GISTEL",
+    "vakitIlceId": 11858
+  },
+  {
+    "ad": "OODELEM",
+    "adYerel": "OODELEM",
+    "vakitIlceId": 11859
+  },
+  {
+    "ad": "RUDDERVOORDE",
+    "adYerel": "RUDDERVOORDE",
+    "vakitIlceId": 11860
+  },
+  {
+    "ad": "WENDUINE",
+    "adYerel": "WENDUINE",
+    "vakitIlceId": 11861
+  },
+  {
+    "ad": "ANDERLUES",
+    "adYerel": "ANDERLUES",
+    "vakitIlceId": 11862
+  },
+  {
+    "ad": "CHATELINEAU",
+    "adYerel": "CHATELINEAU",
+    "vakitIlceId": 11863
+  },
+  {
+    "ad": "CUESMES",
+    "adYerel": "CUESMES",
+    "vakitIlceId": 11864
+  },
+  {
+    "ad": "FLEURUS",
+    "adYerel": "FLEURUS",
+    "vakitIlceId": 11865
+  },
+  {
+    "ad": "FLORENNES",
+    "adYerel": "FLORENNES",
+    "vakitIlceId": 11866
+  },
+  {
+    "ad": "MANAGE",
+    "adYerel": "MANAGE",
+    "vakitIlceId": 11867
+  },
+  {
+    "ad": "PHILIPPEVILLE",
+    "adYerel": "PHILIPPEVILLE",
+    "vakitIlceId": 11868
+  },
+  {
+    "ad": "THUIN",
+    "adYerel": "THUIN",
+    "vakitIlceId": 11869
+  },
+  {
+    "ad": "DILSEN",
+    "adYerel": "DILSEN",
+    "vakitIlceId": 11870
+  },
+  {
+    "ad": "ERTVELDE",
+    "adYerel": "ERTVELDE",
+    "vakitIlceId": 11871
+  },
+  {
+    "ad": "LAARNE",
+    "adYerel": "LAARNE",
+    "vakitIlceId": 11872
+  },
+  {
+    "ad": "LOCHRISTI",
+    "adYerel": "LOCHRISTI",
+    "vakitIlceId": 11873
+  },
+  {
+    "ad": "RUISELEDE",
+    "adYerel": "RUISELEDE",
+    "vakitIlceId": 11874
+  },
+  {
+    "ad": "WAARSCHOOT",
+    "adYerel": "WAARSCHOOT",
+    "vakitIlceId": 11875
+  },
+  {
+    "ad": "WETTEREN",
+    "adYerel": "WETTEREN",
+    "vakitIlceId": 11876
+  },
+  {
+    "ad": "ALKEN",
+    "adYerel": "ALKEN",
+    "vakitIlceId": 11877
+  },
+  {
+    "ad": "DIEPENBEEK",
+    "adYerel": "DIEPENBEEK",
+    "vakitIlceId": 11878
+  },
+  {
+    "ad": "HERK-DE-STAD",
+    "adYerel": "HERK-DE-STAD",
+    "vakitIlceId": 11879
+  },
+  {
+    "ad": "ZONHOVEN",
+    "adYerel": "ZONHOVEN",
+    "vakitIlceId": 11880
+  },
+  {
+    "ad": "ZOUTLEEUW",
+    "adYerel": "ZOUTLEEUW",
+    "vakitIlceId": 11881
+  },
+  {
+    "ad": "BEVERLO",
+    "adYerel": "BEVERLO",
+    "vakitIlceId": 11882
+  },
+  {
+    "ad": "KOERSEL",
+    "adYerel": "KOERSEL",
+    "vakitIlceId": 11883
+  },
+  {
+    "ad": "LEOPOLDSBURG",
+    "adYerel": "LEOPOLDSBURG",
+    "vakitIlceId": 11884
+  },
+  {
+    "ad": "PAAL",
+    "adYerel": "PAAL",
+    "vakitIlceId": 11885
+  },
+  {
+    "ad": "TESSENDERLO",
+    "adYerel": "TESSENDERLO",
+    "vakitIlceId": 11886
+  },
+  {
+    "ad": "EISDEN",
+    "adYerel": "EISDEN",
+    "vakitIlceId": 11887
+  },
+  {
+    "ad": "KORTRIJK",
+    "adYerel": "KORTRIJK",
+    "vakitIlceId": 11888
+  },
+  {
+    "ad": "NAMUR",
+    "adYerel": "NAMUR",
+    "vakitIlceId": 11889
+  },
+  {
+    "ad": "M.FAMENNE",
+    "adYerel": "M.FAMENNE",
+    "vakitIlceId": 11890
+  },
+  {
+    "ad": "BRUGGE",
+    "adYerel": "BRUGGE",
+    "vakitIlceId": 11891
+  },
+  {
+    "ad": "VIRTON",
+    "adYerel": "VIRTON",
+    "vakitIlceId": 11892
+  },
+  {
+    "ad": "TURNHOUT",
+    "adYerel": "TURNHOUT",
+    "vakitIlceId": 11893
+  },
+  {
+    "ad": "ZEEBRUGGE",
+    "adYerel": "ZEEBRUGGE",
+    "vakitIlceId": 11894
+  },
+  {
+    "ad": "CHARLEROI",
+    "adYerel": "CHARLEROI",
+    "vakitIlceId": 11895
+  },
+  {
+    "ad": "DENDERMONDE",
+    "adYerel": "DENDERMONDE",
+    "vakitIlceId": 11896
+  },
+  {
+    "ad": "DIEST",
+    "adYerel": "DIEST",
+    "vakitIlceId": 11897
+  },
+  {
+    "ad": "GENK",
+    "adYerel": "GENK",
+    "vakitIlceId": 11898
+  },
+  {
+    "ad": "HASSELT",
+    "adYerel": "HASSELT",
+    "vakitIlceId": 11899
+  },
+  {
+    "ad": "MALMEDY",
+    "adYerel": "MALMEDY",
+    "vakitIlceId": 11900
+  },
+  {
+    "ad": "MONS",
+    "adYerel": "MONS",
+    "vakitIlceId": 11901
+  },
+  {
+    "ad": "TEMSE",
+    "adYerel": "TEMSE",
+    "vakitIlceId": 11902
+  },
+  {
+    "ad": "VERVIERS",
+    "adYerel": "VERVIERS",
+    "vakitIlceId": 11903
+  },
+  {
+    "ad": "ZELE",
+    "adYerel": "ZELE",
+    "vakitIlceId": 11904
+  },
+  {
+    "ad": "HOBOKEN",
+    "adYerel": "HOBOKEN",
+    "vakitIlceId": 11905
+  },
+  {
+    "ad": "CHATELET",
+    "adYerel": "CHATELET",
+    "vakitIlceId": 11906
+  },
+  {
+    "ad": "LA LOUVIERE",
+    "adYerel": "LA LOUVIERE",
+    "vakitIlceId": 11907
+  },
+  {
+    "ad": "WATERSCHEI",
+    "adYerel": "WATERSCHEI",
+    "vakitIlceId": 11908
+  },
+  {
+    "ad": "MAASMECHELEN",
+    "adYerel": "MAASMECHELEN",
+    "vakitIlceId": 11909
+  },
+  {
+    "ad": "HEUSDEN",
+    "adYerel": "HEUSDEN",
+    "vakitIlceId": 11910
+  },
+  {
+    "ad": "ZOLDER",
+    "adYerel": "ZOLDER",
+    "vakitIlceId": 11911
+  },
+  {
+    "ad": "ST. NIKLAAS",
+    "adYerel": "ST. NIKLAAS",
+    "vakitIlceId": 11912
+  },
+  {
+    "ad": "SOIGNIES",
+    "adYerel": "SOIGNIES",
+    "vakitIlceId": 11913
+  },
+  {
+    "ad": "ANTWERPEN",
+    "adYerel": "ANTWERPEN",
+    "vakitIlceId": 11914
+  },
+  {
+    "ad": "BRUKSEL",
+    "adYerel": "BRUKSEL",
+    "vakitIlceId": 11915
+  },
+  {
+    "ad": "GENT",
+    "adYerel": "GENT",
+    "vakitIlceId": 11916
+  },
+  {
+    "ad": "LIEGE",
+    "adYerel": "LIEGE",
+    "vakitIlceId": 11917
+  },
+  {
+    "ad": "QUAREGNON",
+    "adYerel": "QUAREGNON",
+    "vakitIlceId": 17842
+  },
+  {
+    "ad": "HALLE",
+    "adYerel": "HALLE",
+    "vakitIlceId": 22178
+  },
+  {
+    "ad": "WILLEBROEK",
+    "adYerel": "WILLEBROEK",
+    "vakitIlceId": 33315
+  },
+  {
+    "ad": "HENSIES",
+    "adYerel": "HENSIES",
+    "vakitIlceId": 33425
+  }
+]

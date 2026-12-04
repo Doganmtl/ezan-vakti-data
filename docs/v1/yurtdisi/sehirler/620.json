@@ -1,0 +1,107 @@
+[
+  {
+    "ad": "LEVITTOWN",
+    "adYerel": "LEVITTOWN",
+    "vakitIlceId": 8944
+  },
+  {
+    "ad": "BENSALEM",
+    "adYerel": "BENSALEM",
+    "vakitIlceId": 8945
+  },
+  {
+    "ad": "BETHLEHEM",
+    "adYerel": "BETHLEHEM",
+    "vakitIlceId": 8946
+  },
+  {
+    "ad": "BRISTOL",
+    "adYerel": "BRISTOL",
+    "vakitIlceId": 8947
+  },
+  {
+    "ad": "CHESTER",
+    "adYerel": "CHESTER",
+    "vakitIlceId": 8948
+  },
+  {
+    "ad": "ERIE",
+    "adYerel": "ERIE",
+    "vakitIlceId": 8949
+  },
+  {
+    "ad": "HARRISBURG",
+    "adYerel": "HARRISBURG",
+    "vakitIlceId": 8950
+  },
+  {
+    "ad": "INDIANA",
+    "adYerel": "INDIANA",
+    "vakitIlceId": 8951
+  },
+  {
+    "ad": "MCKEESPORT",
+    "adYerel": "MCKEESPORT",
+    "vakitIlceId": 8952
+  },
+  {
+    "ad": "NEW CASTLE",
+    "adYerel": "NEW CASTLE",
+    "vakitIlceId": 8953
+  },
+  {
+    "ad": "NORRISTOWN",
+    "adYerel": "NORRISTOWN",
+    "vakitIlceId": 8954
+  },
+  {
+    "ad": "PHILADELPHIA",
+    "adYerel": "PHILADELPHIA",
+    "vakitIlceId": 8955
+  },
+  {
+    "ad": "PHOENIXVILLE",
+    "adYerel": "PHOENIXVILLE",
+    "vakitIlceId": 8956
+  },
+  {
+    "ad": "PITTSBURGH",
+    "adYerel": "PITTSBURGH",
+    "vakitIlceId": 8957
+  },
+  {
+    "ad": "POTTSTOWN",
+    "adYerel": "POTTSTOWN",
+    "vakitIlceId": 8958
+  },
+  {
+    "ad": "READING",
+    "adYerel": "READING",
+    "vakitIlceId": 8959
+  },
+  {
+    "ad": "STATE COLLEGE",
+    "adYerel": "STATE COLLEGE",
+    "vakitIlceId": 8960
+  },
+  {
+    "ad": "TAMAQUA",
+    "adYerel": "TAMAQUA",
+    "vakitIlceId": 8961
+  },
+  {
+    "ad": "UNIONTOWN",
+    "adYerel": "UNIONTOWN",
+    "vakitIlceId": 8962
+  },
+  {
+    "ad": "LANCASTER",
+    "adYerel": "LANCASTER",
+    "vakitIlceId": 19003
+  },
+  {
+    "ad": "ALLENTOWN",
+    "adYerel": "ALLENTOWN",
+    "vakitIlceId": 20036
+  }
+]
