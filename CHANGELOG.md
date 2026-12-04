@@ -56,3 +56,10 @@
 - Bu dokümantasyon yalnızca develop için; uygulama kodu ve yayın sürümü değişmez.
 
 Önceki sürüm: v1 JSON sözleşmesi. Tarihsel değişiklikler için mevcut README ve Git geçmişine bak; bu belge eksiksiz geçmiş iddiasında bulunmaz.
+
+
+## 4 Aralık 2026 — Yurt dışı Faz 1B
+
+- GeoNames CC-BY 4.0 admin1/cities5000 tabanlı NFC katalog ve mevcut 4164 Diyanet kimliğini coğrafi çapaya bağlayan çevrimdışı motor eklendi. Yeni çıktılar yalnız docs/v1/yurtdisi/resmi altında; mevcut üretim verisi değişmedi.
+- 21 ülke, 402 bölge, 20715 yerleşim; strict IANA/DST/ülke/250 km kapısı, kaynak atfı/hash ve eşleşmeyen kayıtlar.
+- Yeni 13 test; tam LF paket 235/235; yerel üretim/koruma doğrulaması. Resmî sicil tamlığı veya yakın-konum vakit doğruluğu iddiası yok; mobil bağlantı/yayın yok.
