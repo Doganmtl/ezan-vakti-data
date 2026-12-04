@@ -6,9 +6,9 @@ import {sozlesme2Dogrula,gecisTuru} from "./resmi/sozlesme2.mjs";
 import {bilinenEksikDogrula,KAYNAKLAR} from "./bilinen-eksik.mjs";
 const git=(...args)=>execFileSync("git",args,{encoding:"utf8",maxBuffer:32*1024*1024});
 const kind=process.argv[2];
-if(!["prayer","daily","yurtdisi-katalog"].includes(kind))throw Error("unknown publish kind");
+if(!["prayer","daily","yurtdisi-katalog","yurtdisi-vakit"].includes(kind))throw Error("unknown publish kind");
 const files=git("diff","--cached","--name-only","-z","--no-renames").split("\0").filter(Boolean);
-const allowed=p=>kind==="daily"?p==="docs/v1/gunluk.json":kind==="yurtdisi-katalog"?/^docs\/v1\/yurtdisi\/(meta\.json|ulkeler\.json|(?:eyaletler|sehirler)\/[0-9]+\.json)$/.test(p):/^docs\/v1\/(iller\.json|meta\.json|(?:ilceler|vakitler)\/[0-9]+\.json)$/.test(p);
+const allowed=p=>kind==="daily"?p==="docs/v1/gunluk.json":kind==="yurtdisi-vakit"?/^docs\/v1\/yurtdisi\/(vakit-meta\.json|vakitler\/[0-9]+\.json)$/.test(p):kind==="yurtdisi-katalog"?/^docs\/v1\/yurtdisi\/(meta\.json|ulkeler\.json|(?:eyaletler|sehirler)\/[0-9]+\.json)$/.test(p):/^docs\/v1\/(iller\.json|meta\.json|(?:ilceler|vakitler)\/[0-9]+\.json)$/.test(p);
 if(!files.length||files.some(p=>!allowed(p)))throw Error("unexpected staged path");
 if(git("diff","--cached","--no-renames","--diff-filter=D","--name-only").trim())throw Error("deletion forbidden");
 const json=(p,old=false)=>JSON.parse(git("show",(old?"HEAD:":":")+"docs/v1/"+p));
@@ -26,6 +26,24 @@ if(kind==="daily"){
  const days=archive(d),prior=archive(old);
  const expected=[...new Set([...prior,...days])].sort().slice(-400);
  if(days.size!==expected.length||expected.some(t=>!days.has(t)))throw Error("daily archive lost or exceeds retention");
+}else if(kind==="yurtdisi-vakit"){
+ // Faz 1C: yalnız ofsetli sözleşme 2 yıllık dosyalar ve vakit-meta.json. Hedef kümesi gözden geçirilmiş commit'teki (HEAD) katalogdan.
+ const {vakitMetaDogrula}=await import("./resmi/yurtdisi-vakit-motor.mjs");
+ if(!files.includes("docs/v1/yurtdisi/vakit-meta.json"))throw Error("vakit-meta.json must be staged with yurtdisi prayer files");
+ const m=vakitMetaDogrula(json("yurtdisi/vakit-meta.json"));stamp(m.guncelleme);
+ if(git("ls-tree","HEAD","--","docs/v1/yurtdisi/vakit-meta.json").trim())notOlder(m.guncelleme,json("yurtdisi/vakit-meta.json",true).guncelleme);
+ const hedef=new Set();
+ for(const u of json("yurtdisi/ulkeler.json",true)){let e=[];try{e=json("yurtdisi/eyaletler/"+u.id+".json",true);}catch{continue;}
+  for(const x of e){let c=[];try{c=json("yurtdisi/sehirler/"+x.id+".json",true);}catch{continue;}for(const s of c)hedef.add(s.vakitIlceId);}}
+ if(m.toplamHedef!==hedef.size)throw Error("vakit-meta toplamHedef differs from reviewed catalog");
+ for(const p of files){const mm=p.match(/^docs\/v1\/yurtdisi\/vakitler\/([0-9]+)\.json$/);if(!mm)continue;const id=Number(mm[1]);
+  if(!hedef.has(id))throw Error("yurtdisi prayer file outside catalog: "+id);
+  const cur=json(p.slice(8)),head=git("ls-tree","HEAD","--",p).trim()?json(p.slice(8),true):null;
+  sozlesme2Dogrula(cur,{simdi:new Date(Date.now()).toISOString(),ofsetZorunlu:true});
+  if(cur.kaynak.tur!=="resmi-yillik"||cur.kaynak.resmiId!==id)throw Error("yurtdisi prayer source/id mismatch: "+id);
+  const tur=gecisTuru(head,cur),z=tur==="dogrulandi"?cur.dogrulama.zaman:cur.guncelleme;
+  if(stamp(z)>Date.parse(m.guncelleme))throw Error("yurtdisi prayer file newer than vakit-meta: "+id);
+  gunlerDogrula(cur.gunler,today,14);}
 }else if(kind==="yurtdisi-katalog"){
  const {yurtdisiKatalogDogrula}=await import("./resmi/yurtdisi-katalog.mjs");
  const m=json("yurtdisi/meta.json");

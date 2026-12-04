@@ -1,0 +1,79 @@
+name: Yurt dışı vakitleri güncelle (resmi yıllık — DateRange, ofsetli)
+# Faz 1C: yalnız elle tetiklenir (otomatik zamanlama yok; kullanıcı onayıyla ayrıca eklenir).
+# 365 günlük sözleşme 2 dosyaları (o: dakika UTC ofseti) docs/v1/yurtdisi/vakitler/ altına, özet docs/v1/yurtdisi/vakit-meta.json.
+# Türkiye dosyalarına ve yurt dışı kataloğuna dokunmaz. Kaldığı yerden devam: taze dosyalar (son gün > bugün+130) istenmez;
+# aday yoksa giriş/Quota/DateRange isteği gönderilmez. D24 kota kapısı ve kalıcı `kota-defteri` dalı Türkiye hattıyla aynıdır.
+# kuru_calis=true: 0 HTTP isteğiyle aday raporu; defter dalı alınmaz/kaydedilmez, commit/push (yayın) yapılmaz.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Bu çalışmada en çok kaç yer (DateRange; D24 yer/ay ve parametre kotası ayrıca sınırlar)"
+        required: true
+        default: "50"
+      ulke:
+        description: "Yalnız bu ülke (countryId ya da iso2, ör. 13 veya DE); boş = hepsi"
+        required: false
+        default: ""
+      kuru_calis:
+        description: "Kuru çalışma: 0 HTTP isteğiyle aday raporu, yayın yok"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: veri-guncelleme
+  cancel-in-progress: false
+
+jobs:
+  yurtdisi-vakitler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment: awqat-uretim
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      # Ağ isteği ve kota tüketmeden önce: testler başarısızsa kaynak çağrılmaz, yayın yapılmaz.
+      - name: Offline testler
+        run: |
+          for f in scripts/*.mjs scripts/resmi/*.mjs; do node --check "$f"; done
+          node --test test/*.test.mjs
+          node scripts/eslesme-dogrula.mjs
+
+      # D23: kalıcı defter dalı (operasyonel HTTP + Diyanet kota). Yoksa istek gönderilmez; sayaç sıfırlanmaz.
+      - name: Defter dalını al
+        if: ${{ inputs.kuru_calis != true }}
+        run: bash scripts/defter-dali.sh al
+
+      - name: Yurt dışı vakitleri çek ve doğrula (DateRange)
+        id: cek
+        env:
+          LIMIT: ${{ inputs.limit || '50' }}
+          ULKE: ${{ inputs.ulke }}
+          KURU_CALIS: ${{ inputs.kuru_calis }}
+          RESMI_TOPLAM_ISTEK_SINIRI: "110"
+          GUNLUK_ISTEK_TAVANI: "yok"
+          AWQAT_DEFTER: .defter/awqat.json
+          AWQAT_KOTA_DEFTERI: .defter/awqat-kota.json
+          KOTA_DEFTERI_ZORUNLU: evet
+          AWQAT_EMAIL: ${{ secrets.AWQAT_EMAIL }}
+          AWQAT_PASSWORD: ${{ secrets.AWQAT_PASSWORD }}
+        run: node scripts/yurtdisi-vakit-cek.mjs
+
+      # Başarısız ya da yarım çalışmanın istekleri de deftere yazılır (kuru çalışmada defter alınmadı).
+      - name: Defteri kaydet
+        if: always()
+        run: bash scripts/defter-dali.sh kaydet
+
+      # Kısmi ilerleme (kota duruşu, reddedilen yanıt) da yayınlanır: yayin-dogrula her dosyayı yeniden doğrular.
+      # Kuru çalışmada commit/push yok.
+      - name: Doğrulanmış yurt dışı vakitleri yayınla
+        if: ${{ !cancelled() && inputs.kuru_calis != true && (steps.cek.outcome == 'success' || steps.cek.outcome == 'failure') }}
+        run: bash scripts/publish-data.sh yurtdisi-vakit

@@ -131,3 +131,10 @@ Mevcut gelişmiş ezan/bildirim, namaz takibi ve kapalı Ramazan modu kullanıc�
 - [x] alternateNamesV2 akış süzgeci ile adYerel (NFC): München, Bayern, Wien, Nordrhein-Westfalen, Köln, Zürich.
 - [x] KKTC countryId=1 fail-closed güney filtresi ve doğrulama kapısı (kktcGuneyIhlali 0).
 - [ ] KKTC'nin 6 resmî ilçesi GeoNames admin1'de yok; ilçe düzeyi eyalet ataması ayrı karar ister. 473 Diyanet kaydı hâlâ çapasız (meta.eslesmeyenDiyanet).
+
+## 4 Aralık 2026 — Yurt dışı Faz 1C (yıllık ofsetli vakit hattı, yerel)
+
+- [x] `scripts/resmi/yurtdisi-vakit-motor.mjs`: 4.164 hedef, çapa öncelikli deterministik sıra, tazelik (son gün > bugün+130), ofsetli DateRange ayrıştırma (fail-closed), sözleşme 2 dosyası, `vakit-meta.json`.
+- [x] `scripts/yurtdisi-vakit-cek.mjs`: `--limit/--ulke/--kuru-calis/--cikti-dizini`; 0 adayda Quota/My öncesi çıkış; D24 kota kapısı ve defterler; kotada güvenli duruş.
+- [x] `.github/workflows/yurtdisi-vakitler.yml` yalnız `workflow_dispatch`; `publish-data.sh yurtdisi-vakit` + `yayin-dogrula.mjs` doğrulaması.
+- [ ] Canlı ilk çalışma (önce `kuru_calis=true`), otomatik zamanlama ve mobil istemci tüketimi ayrı kullanıcı onayı ister.

@@ -1,0 +1,235 @@
+// Faz 1C: yurt dışı yıllık (365 gün, ofsetli `o`, sözleşme 2) vakit çekici. Kaldığı yerden devam eder: taze dosyaları atlar,
+// yalnız dosyası olmayan, yenilemesi gelmiş ya da geçersiz hedefleri DateRange ile çeker. Saf mantık motorda
+// (scripts/resmi/yurtdisi-vakit-motor.mjs); kota kapısı mevcut D24 kurallarıyla (scripts/resmi/kota.mjs, defter.mjs, kota-defteri.mjs).
+//
+// Kullanım:
+//   node scripts/yurtdisi-vakit-cek.mjs [--limit N] [--ulke <countryId|iso2>] [--kuru-calis] [--cikti-dizini <yol>] [--katalog-dizini <yol>]
+//   Ortam yedekleri (iş akışı): LIMIT, ULKE, KURU_CALIS=true|evet, CIKTI_DIZINI, KATALOG_DIZINI, TODAY (test).
+//
+// Güvenceler:
+//   --kuru-calis       : kimlik bilgisi istemez, istemci kurmaz; 0 HTTP isteğiyle hedef/aday sayısını ve ilk 10 hedefi raporlar.
+//   aday sayısı 0      : kota kapısından (Quota/My) ÖNCE erken çıkış; giriş, Quota/My ve DateRange isteği yok.
+//   kota kapısı dolu   : (Quota/My aşımı, parametre/ay sınırı, 429, çalışma istek tavanı) güvenli duruş; o ana kadar doğrulanmış
+//                        dosyalar ve vakit-meta.json atomik yazılır, defterler her durumda kaydedilir.
+//   doğrulama hatası   : (ofset yok/bozuk, vakit sırası, eksik gün) o hedefin dosyası yazılmaz (fail-closed), hata sayılır.
+// Çıkış kodu: 0 = tamam ya da kota nedeniyle güvenli duruş; 2 = en az bir yanıt reddedildi (geçerliler yine yazıldı);
+//             1 = kimlik/ağ/yetki ya da ön koşul hatası.
+import fs from "node:fs/promises";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { yazToplu } from "./atomik-yaz.mjs";
+import * as M from "./resmi/yurtdisi-vakit-motor.mjs";
+
+export const VARSAYILAN_LIMIT = 50;
+export const AZAMI_LIMIT = 500;
+const VARSAYILAN_DIZIN = "docs/v1/yurtdisi";
+const SOZLESME_DOSYA = "config/awqat-sozlesme.json";
+/** Bu hatalarda çalışma durur (yeni istek yok); o ana kadarki geçerli dosyalar yine yazılır. */
+const KOTA_DURUS = new Set(["KOTA", "KOTA_HIZMET", "KOTA_KORUMA"]);
+const DIGER_DURUS = new Set(["YETKI", "GIRIS", "YENILE", "TOKEN", "AG", "SOZLESME", "KIMLIK"]);
+
+export const bugunIstanbul = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(new Date());
+
+/** Argümanlar (+ ortam yedekleri). Hatalı değer → hata (istek yok). */
+export function argumanlariCoz(argv = [], env = {}) {
+  const deger = (ad) => {
+    const i = argv.findIndex((a) => a === ad || a.startsWith(ad + "="));
+    if (i < 0) return undefined;
+    if (argv[i].includes("=")) return argv[i].slice(ad.length + 1);
+    const s = argv[i + 1];
+    if (s === undefined || s.startsWith("--")) throw Error(`${ad} için değer yok`);
+    return s;
+  };
+  const bilinen = ["--limit", "--ulke", "--kuru-calis", "--cikti-dizini", "--katalog-dizini"];
+  for (const a of argv) if (a.startsWith("--") && !bilinen.includes(a.split("=")[0])) throw Error(`bilinmeyen argüman: ${a}`);
+  const hamLimit = deger("--limit") ?? (env.LIMIT || undefined) ?? String(VARSAYILAN_LIMIT);
+  const limit = Number(hamLimit);
+  if (!Number.isSafeInteger(limit) || limit < 1 || limit > AZAMI_LIMIT) throw Error(`geçersiz --limit: ${hamLimit} (1..${AZAMI_LIMIT})`);
+  const ulke = (deger("--ulke") ?? env.ULKE ?? "").trim() || null;
+  if (ulke !== null && !/^(\d+|[A-Za-z]{2})$/.test(ulke)) throw Error(`geçersiz --ulke: ${ulke} (countryId ya da iso2)`);
+  const kuruCalis = argv.includes("--kuru-calis") || ["true", "evet", "1"].includes(String(env.KURU_CALIS ?? "").trim().toLowerCase());
+  return { limit, ulke, kuruCalis,
+    ciktiDizini: deger("--cikti-dizini") ?? (env.CIKTI_DIZINI || VARSAYILAN_DIZIN),
+    katalogDizini: deger("--katalog-dizini") ?? (env.KATALOG_DIZINI || VARSAYILAN_DIZIN) };
+}
+
+/**
+ * Resmî kota kapısı (D24): operasyonel HTTP defteri + Diyanet kota defteri + Quota/My + AwqatIstemci. Kurulumu ağ isteği
+ * göndermez; ilk istek kotaIzni() içindedir (giriş + Quota/My).
+ */
+export async function resmiKapiKur({ env, sozlesme, bugun, log = console.log, fetchFn }) {
+  const { AwqatIstemci } = await import("./resmi/awqat-adaptor.mjs");
+  const { defterOku, calismaSiniri, defterYaz, rezervYaz, tavanOku } = await import("./resmi/defter.mjs");
+  const KD = await import("./resmi/kota-defteri.mjs");
+  const K = await import("./resmi/kota.mjs");
+  if (!env.AWQAT_EMAIL || !env.AWQAT_PASSWORD) throw Object.assign(Error("AWQAT_EMAIL ve AWQAT_PASSWORD zorunludur"), { kod: "KIMLIK" });
+  const envSinir = Number(env.RESMI_TOPLAM_ISTEK_SINIRI);
+  if (!Number.isSafeInteger(envSinir) || envSinir < 1) throw Object.assign(Error("RESMI_TOPLAM_ISTEK_SINIRI tanımlı değil: kota belirsiz, varsayılan kullanılmaz"), { kod: "KIMLIK" });
+  const zorunlu = env.KOTA_DEFTERI_ZORUNLU === "evet";
+  const calismaId = env.GITHUB_RUN_ID ?? "yerel";
+  const defter = await defterOku(env.AWQAT_DEFTER, bugun, { zorunlu });
+  const sinir = calismaSiniri({ envSinir, tavan: tavanOku(env.GUNLUK_ISTEK_TAVANI), defter });
+  if (sinir < 4) throw Object.assign(Error(`çalışma istek tavanı yetersiz (${sinir}); istek gönderilmedi`), { kod: "KOTA" });
+  const kotaDefteri = await KD.kotaDefteriOku(env.AWQAT_KOTA_DEFTERI, bugun, { zorunlu, calisma: calismaId });
+  if (kotaDefteri.bozuk) throw Object.assign(Error("kota defteri bozuk; istek gönderilmedi"), { kod: "KOTA" });
+  const azami = sozlesme.kota.calismaBasinaUcParametreAzami;
+  const hizli = env.AWQAT_TEST_HIZLI === "1" && /^http:\/\/127\.0\.0\.1:/.test(sozlesme.baseUrl);
+  const istemci = new AwqatIstemci({ sozlesme, email: env.AWQAT_EMAIL, sifre: env.AWQAT_PASSWORD, toplamIstekSiniri: sinir,
+    timeoutMs: Number(env.REQUEST_TIMEOUT_MS ?? 20_000), ...(fetchFn ? { fetchFn } : {}), ...(hizli ? { bekle: async () => {} } : {}) });
+  let durum = null, kayitli = false;
+  return {
+    istemci, sinir,
+    /** Quota/My (1 istek, kota sayılmaz) + hizmet kararı. Dönüş: bu çalışmada istenebilecek en çok hedef sayısı. */
+    async kotaIzni() {
+      const kota = await istemci.getir("kotaTum", {});
+      log(`KOTA_OZET ${JSON.stringify(K.kotaLogOzeti(kota))}`);
+      durum = K.hizmetDurumu(kota, { hizmet: K.DATERANGE, kotaDefteri, kural: sozlesme.kota, bugun });
+      log(`KOTA_DURUM ${JSON.stringify({ izin: durum.izin, sebep: durum.sebep })}`);
+      if (!durum.izin) throw Object.assign(Error(`${durum.sebep}; DateRange isteği gönderilmedi`), { kod: "KOTA" });
+      return Math.max(0, Math.min(durum.kalan - (azami - 1), sinir - 3));
+    },
+    parametreIzni(resmiId) {
+      return K.parametreIzni({ durum, hizmet: K.DATERANGE, parametre: String(resmiId), kotaDefteri,
+        calisma: KD.calismaSayaci(istemci.istekSayilari), kural: sozlesme.kota, azami });
+    },
+    /** Önceden yazma (ani kesinti): seçilen her yer için en kötü durum rezervasyonu; üretimde dala push edilir. */
+    async oncedenYaz(resmiIdler) {
+      Object.assign(kotaDefteri, KD.rezervasyonEkle(kotaDefteri, { calisma: calismaId, planlanan: resmiIdler.map((p) => ({ hizmet: K.DATERANGE, parametre: String(p) })), azami }));
+      if (env.AWQAT_KOTA_DEFTERI) await KD.kotaDefteriYaz(env.AWQAT_KOTA_DEFTERI, kotaDefteri);
+      if (env.AWQAT_DEFTER) await rezervYaz(env.AWQAT_DEFTER, defter, { calisma: calismaId, uc: "YurtdisiDateRange", istek: sinir });
+      if (zorunlu) {
+        const { execFileSync } = await import("node:child_process");
+        try { execFileSync("bash", ["scripts/defter-dali.sh", "kaydet"], { stdio: "inherit" }); }
+        catch { throw Object.assign(Error("önceden yazma (rezervasyon) kalıcı dala kaydedilemedi; istek gönderilmedi"), { kod: "KOTA" }); }
+      }
+      log(`Önceden yazma: ${resmiIdler.length} yer × ${azami} istek rezerve; HTTP ${sinir}.`);
+    },
+    aralik: (g) => istemci.getir("aralik", {}, { cityId: g.cityId, startDate: g.startDate, endDate: g.endDate }),
+    /** Defterler her durumda (başarısız/yarım çalışma dahil) yazılır; bir kez. */
+    async kaydet() {
+      if (kayitli) return; kayitli = true;
+      if (env.AWQAT_DEFTER) await defterYaz(env.AWQAT_DEFTER, defter, { calisma: calismaId, uc: "YurtdisiDateRange", istek: istemci.toplamIstek });
+      if (env.AWQAT_KOTA_DEFTERI) await KD.kotaDefteriYaz(env.AWQAT_KOTA_DEFTERI, KD.kotaDefterineEkle(kotaDefteri, istemci.istekSayilari, { calisma: calismaId }));
+      log(`Defter: bu çalışma ${istemci.toplamIstek} HTTP isteği.`);
+    },
+  };
+}
+
+/**
+ * Çekim akışı (bağımlılık enjeksiyonlu; testler sahte kapı ya da yerel HTTP ile çalışır).
+ * kapiKur: async () => kapı (yalnız ağ gerektiğinde çağrılır). Dönüş: rapor nesnesi.
+ */
+export async function vakitCekCalistir({ secenekler, sozlesme, bugun = bugunIstanbul(), simdi = () => new Date().toISOString(),
+  calisma = { runId: "yerel", commit: null }, kapiKur, log = console.log }) {
+  const { limit, ulke, kuruCalis, ciktiDizini, katalogDizini } = secenekler;
+  const tumHedefler = await M.hedefleriOku(katalogDizini);
+  const hedefler = M.ulkeSuz(tumHedefler, ulke);
+  const baslangic = simdi();
+  const durumlar = await M.durumlariOku(ciktiDizini, hedefler, { bugun, simdi: baslangic });
+  const adaylar = M.adaylariSec(hedefler, durumlar);
+  const sayim = { yok: 0, eski: 0, gecersiz: 0, taze: 0 };
+  for (const d of durumlar.values()) sayim[d.durum]++;
+  const rapor = { toplamHedef: hedefler.length, katalogHedef: tumHedefler.length, aday: adaylar.length, durumlar: sayim, http: 0,
+    ilk10: adaylar.slice(0, 10).map((h) => ({ vakitIlceId: h.vakitIlceId, ad: h.ad, iso2: h.iso2, countryId: h.countryId, aktif: h.aktif, yerlesim: h.yerlesim })) };
+
+  if (kuruCalis) {
+    rapor.kuruCalis = true; rapor.secilecek = Math.min(limit, adaylar.length);
+    return rapor;
+  }
+  // 0 aday: kota kapısından ÖNCE erken çıkış (0 giriş / 0 Quota/My / 0 DateRange). Dosyaya dokunulmaz.
+  if (adaylar.length === 0) { rapor.erkenCikis = true; return rapor; }
+
+  const kapi = await kapiKur();
+  const yeni = new Map(), reddedilen = [], kotaAtlanan = [];
+  let durdu = null, secilen = [];
+  try {
+    const izin = await kapi.kotaIzni();
+    const boyut = Math.min(limit, adaylar.length, izin);
+    log(`Kota: izin ${izin}; bu çalışmada en çok ${boyut} yer (aday ${adaylar.length}, limit ${limit}).`);
+    if (boyut < 1) throw Object.assign(Error("kota izni yok; DateRange isteği gönderilmedi"), { kod: "KOTA" });
+    secilen = adaylar.slice(0, boyut);
+    await kapi.oncedenYaz(secilen.map((h) => h.vakitIlceId));
+    for (const h of secilen) {
+      const id = h.vakitIlceId;
+      const pi = kapi.parametreIzni(id);
+      if (!pi.izin) {
+        if (pi.hizmetDoldu) throw Object.assign(Error(`kota: ${pi.sebep}`), { kod: "KOTA_HIZMET" });
+        kotaAtlanan.push({ vakitIlceId: id, sebep: pi.sebep });
+        continue;
+      }
+      const g = M.aralikIstegi(id, bugun);
+      let ham;
+      try { ham = await kapi.aralik(g); }
+      catch (e) {
+        if (KOTA_DURUS.has(e.kod) || DIGER_DURUS.has(e.kod)) throw e;
+        reddedilen.push({ vakitIlceId: id, sebep: `${e.kod ?? "HATA"}: ${e.message}` });
+        continue;
+      }
+      try {
+        const gunler = M.aralikAyristir(ham, sozlesme, { ilk: g.ilk, son: g.son, resmiId: id });
+        const eski = durumlar.get(id)?.dosya ?? null;
+        const alindi = simdi();
+        const { dosya, tur } = M.yayinDosyasiUret({ resmiId: id, gunler, alindi, calisma, eski, bugun });
+        yeni.set(id, dosya);
+        durumlar.set(id, M.dosyaDurumu(dosya, { bugun, simdi: alindi }));
+        log(`  ✓ ${id} ${h.iso2 ?? h.countryId} ${h.ad}: ${tur} (${dosya.gecerlilik.ilk}..${dosya.gecerlilik.son})`);
+      } catch (e) {
+        reddedilen.push({ vakitIlceId: id, sebep: `doğrulama: ${e.message}` });
+        log(`  ✗ ${id} ${h.ad}: reddedildi (${e.message}); dosya yazılmadı`);
+      }
+    }
+  } catch (e) {
+    durdu = { kod: e.kod ?? "HATA", sebep: e.message };
+    log(`DURDU (${durdu.kod}): ${durdu.sebep}`);
+  } finally {
+    // Kısmi ilerleme tutarlı kaydedilir: geçerli yeni dosyalar + çalışma SONRASI duruma göre vakit-meta.json (tek atomik toplu yazım).
+    const bitis = simdi();
+    const meta = M.vakitMetaUret({ hedefler: tumHedefler === hedefler ? hedefler : tumHedefler,
+      durumlar: tumHedefler === hedefler ? durumlar : new Map([...(await M.durumlariOku(ciktiDizini, tumHedefler, { bugun, simdi: bitis })), ...durumlar]),
+      simdi: bitis, hataSayisi: reddedilen.length,
+      sonCalisma: { runId: calisma.runId, ulke: ulke ?? null, secilen: secilen.length, yazilan: yeni.size, reddedilen: reddedilen.length,
+        kotaAtlanan: kotaAtlanan.length, durdu: durdu ? durdu.kod : null } });
+    M.vakitMetaDogrula(meta);
+    const girdiler = [...yeni].sort((a, b) => a[0] - b[0]).map(([id, d]) => [path.join(ciktiDizini, "vakitler", `${id}.json`), d]);
+    girdiler.push([path.join(ciktiDizini, "vakit-meta.json"), meta, 1]);
+    await yazToplu(girdiler);
+    rapor.meta = meta;
+    if (kapi) { rapor.http = kapi.istemci?.toplamIstek ?? rapor.http; await kapi.kaydet?.(); }
+  }
+  Object.assign(rapor, { secilen: secilen.length, yazilan: yeni.size, reddedilen, kotaAtlanan, durdu });
+  return rapor;
+}
+
+/** Rapor → çıkış kodu. */
+export const cikisKodu = (r) => (r.durdu && !KOTA_DURUS.has(r.durdu.kod) ? 1 : (r.reddedilen?.length ? 2 : 0));
+
+async function ana() {
+  const env = process.env;
+  const secenekler = argumanlariCoz(process.argv.slice(2), env);
+  const sozlesme = JSON.parse(await fs.readFile(env.AWQAT_SOZLESME ?? SOZLESME_DOSYA, "utf8"));
+  if (env.AWQAT_BASE_URL) {
+    // Yalnız yerel sahte sunucu (testler); canlı adres sözleşmeden gelir.
+    if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(env.AWQAT_BASE_URL)) throw Error("AWQAT_BASE_URL yalnız yerel test sunucusu olabilir");
+    sozlesme.baseUrl = env.AWQAT_BASE_URL;
+  }
+  const bugun = env.TODAY ?? bugunIstanbul();
+  const rapor = await vakitCekCalistir({ secenekler, sozlesme, bugun,
+    calisma: { runId: env.GITHUB_RUN_ID ?? "yerel", commit: env.GITHUB_SHA ?? null },
+    kapiKur: () => resmiKapiKur({ env, sozlesme, bugun }) });
+  if (rapor.kuruCalis) {
+    console.log(`KURU_CALIS toplam hedef ${rapor.toplamHedef}, aday ${rapor.aday}, bu çalışmada seçilecek ${rapor.secilecek} (limit ${secenekler.limit}); HTTP isteği: ${rapor.http}`);
+    console.log("Öncelikli ilk 10:");
+    for (const [i, h] of rapor.ilk10.entries()) console.log(`  ${i + 1}. ${h.vakitIlceId} ${h.iso2 ?? h.countryId} ${h.ad}${h.aktif ? ` (çapa, ${h.yerlesim} yerleşim)` : ""}`);
+  } else if (rapor.erkenCikis) {
+    console.log(`Tüm ${rapor.toplamHedef} hedef taze; istek gönderilmedi (0 giriş / 0 Quota / 0 DateRange), hiçbir dosya değiştirilmedi.`);
+  } else {
+    console.log(`Tamam: seçilen ${rapor.secilen}, yazılan ${rapor.yazilan}, reddedilen ${rapor.reddedilen.length}, kota nedeniyle atlanan ${rapor.kotaAtlanan.length}; HTTP ${rapor.http}.`);
+    for (const r of rapor.reddedilen) console.log(`::warning title=Yurt dışı vakit reddedildi::${r.vakitIlceId}: ${r.sebep}`);
+  }
+  console.log(`YURTDISI_VAKIT_OZET ${JSON.stringify({ ...rapor, ilk10: undefined, reddedilen: rapor.reddedilen?.length, kotaAtlanan: rapor.kotaAtlanan?.length })}`);
+  process.exitCode = cikisKodu(rapor);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  ana().catch((e) => { console.error(`HATA: ${e?.message ?? e}`); process.exitCode = 1; });
+}
