@@ -1,17 +1,24 @@
 {
- "guncelleme": "2026-12-04T05:32:45.034Z",
+ "guncelleme": "2026-12-04T14:35:19.902Z",
  "kaynak": {
   "gunluk": "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
   "hutbe": "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü (ayna: github.com/Strekeos/turkce-hutbe-api)"
  },
  "hutbe": {
-  "baslik": "Yetim",
-  "tarih": "2026-11-27",
-  "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Yetim.pdf",
-  "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Yetim.doc",
-  "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Yetim).mp3"
+  "baslik": "Üç Aylar",
+  "tarih": "2026-12-04",
+  "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/U%CC%88c%CC%A7%20Aylar.pdf",
+  "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/U%CC%88c%CC%A7%20Aylar.doc",
+  "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(U%CC%88c%CC%A7%20Aylar).mp3"
  },
  "hutbeler": [
+  {
+   "baslik": "Üç Aylar",
+   "tarih": "2026-12-04",
+   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/U%CC%88c%CC%A7%20Aylar.pdf",
+   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/U%CC%88c%CC%A7%20Aylar.doc",
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(U%CC%88c%CC%A7%20Aylar).mp3"
+  },
   {
    "baslik": "Yetim",
    "tarih": "2026-11-27",
