@@ -1489,5 +1489,16 @@
    "PrayerTime/Monthly|9197": 1,
    "PrayerTime/Monthly|9198": 1
   }
- }
+ },
+ "rezervasyonlar": [
+  {
+   "calisma": "47274517468",
+   "gun": "2026-12-04",
+   "zaman": "2026-12-04T05:32:43.457Z",
+   "kota": {
+    "DailyContent": 1,
+    "DailyContent|": 1
+   }
+  }
+ ]
 }
