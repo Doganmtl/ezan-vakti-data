@@ -3,6 +3,13 @@
 ## Mevcut GitHub Actions
 guncelle.yml: Pazartesi/Perşembe 04:17 TR, manuel; gunluk.yml: günlük 03:07 ve 07:37 TR, manuel. Ortak concurrency; main üzerine otomatik commit. AWQAT_EMAIL/PASSWORD opsiyonel doğrulama secret referansları, mevcut değerler bilinmiyor.
 
+### yurtdisi-vakitler.yml (D24 kademeli çekim, Dogan onayı 4 Aralık 2026)
+- Zamanlama (UTC → TSİ): 01:47 → 04:47, 12:07 → 15:07, 14:53 → 17:53, 20:29 → 23:29. Zamanlanmış çalışma canlıdır (`KURU_CALIS=false`), en çok 100 yer (100 DateRange + giriş + Quota/My = 102 HTTP ≤ 110), tüm ülkeler. Elle tetikleme varsayılanı `kuru_calis=true` (0 HTTP).
+- Slotlar Türkiye iş akışlarından (guncelle 23:13/07:13/17:43, guncelle-aylik 03:23, gunluk 00:07/04:37/Cuma 10:15 UTC) en az 75 dk uzaktır: tüm veri iş akışları `veri-guncelleme` grubundadır (`cancel-in-progress: false`) ve GitHub grupta yalnız bir bekleyen çalışma tutar. `timeout-minutes: 30`.
+- Kaldığı yerden devam: taze dosya (son gün > bugün+130) ve aktif karantinadaki yer istenmez. Aday yoksa (bakım modu) çalışma giriş/Quota/DateRange isteği göndermeden biter, dosya değişmez; yalnız offline testler ve defter dalı git işlemleri koşar.
+- Reddedilen yer `vakit-meta.json` `karantina` listesine girer (doğrulama 30/90/180 gün, geçici HTTP 7 gün); `hataSayisi`/`karantinaSayisi` ve uyarı satırları izlenir. Red olan çalışma çıkış 2 ile kırmızı görünür; geçerli dosyalar yine yayınlanır.
+- Dolum tahmini: 3.688 bekleyen yer / 400 yer/gün ≈ 10 gün. İlk tazeleme dalgası dosyalar alındıktan ~233 gün sonra (2027 Temmuz sonu); aynı cron yakalar.
+
 ## Önceki Claude rutinleri (arşiv kaydı; burada yeniden kurulmadı)
 Türkiye saati: 08:35 Apple Developer/App Store Connect, 08:43 Play Console, 08:51 Gmail/Outlook, 11:37 Data pipeline, 12:47 iOS GitHub, Cuma 12:23 haftalık rapor. Son günlük rutinlerde başarısızlık raporlandı; neden doğrulanmadı. Mağaza erişimi ve yeni ChatGPT otomasyonları henüz kurulmadı.
 

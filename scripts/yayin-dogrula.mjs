@@ -32,7 +32,7 @@ if(kind==="daily"){
 }else if(kind==="yurtdisi-vakit"){
  // Faz 1C: yalnız ofsetli sözleşme 2 yıllık dosyalar ve vakit-meta.json. Hedef kümesi gözden geçirilmiş commit'teki (HEAD) katalogdan.
  // Faz 1C.2: hedef = katalog ∩ resmi/meta.json çapaları (lat/lon/IANA tz); her günün o'su o tz'nin ofsetine eşit olmalı.
- const {vakitMetaDogrula,capaKonumlari,dosyaOfsetDogrula}=await import("./resmi/yurtdisi-vakit-motor.mjs");
+ const {vakitMetaDogrula,vakitMetaUret,durumlariOku,capaKonumlari,dosyaOfsetDogrula}=await import("./resmi/yurtdisi-vakit-motor.mjs");
  if(!files.includes("docs/v1/yurtdisi/vakit-meta.json"))throw Error("vakit-meta.json must be staged with yurtdisi prayer files");
  const m=vakitMetaDogrula(json("yurtdisi/vakit-meta.json"));stamp(m.guncelleme);
  if(git("ls-tree","HEAD","--","docs/v1/yurtdisi/vakit-meta.json").trim())notOlder(m.guncelleme,json("yurtdisi/vakit-meta.json",true).guncelleme);
@@ -40,6 +40,10 @@ if(kind==="daily"){
  for(const u of json("yurtdisi/ulkeler.json",true)){let e=[];try{e=json("yurtdisi/eyaletler/"+u.id+".json",true);}catch{continue;}
   for(const x of e){let c=[];try{c=json("yurtdisi/sehirler/"+x.id+".json",true);}catch{continue;}for(const s of c)if(konum.has(s.vakitIlceId))hedef.set(s.vakitIlceId,konum.get(s.vakitIlceId).tz);}}
  if(m.toplamHedef!==hedef.size)throw Error("vakit-meta toplamHedef differs from reviewed catalog");
+ // Karantina (D24 kademeli çekim): her kayıt hedef kümesinde; sayaçlar yayınlanacak dosyalardan meta.gun'e göre yeniden
+ // hesaplanır ve kesişimsiz bölüm (taze + karantinaSayisi + bekleyen = toplamHedef) ile hazir birebir tutmalı.
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(m.gun??""))throw Error("vakit-meta.gun required (karantina)");
+ for(const k of m.karantina)if(!hedef.has(k.id))throw Error("vakit-meta karantina id outside catalog: "+k.id);
  for(const p of files){const mm=p.match(/^docs\/v1\/yurtdisi\/vakitler\/([0-9]+)\.json$/);if(!mm)continue;const id=Number(mm[1]);
   if(!hedef.has(id))throw Error("yurtdisi prayer file outside catalog: "+id);
   const cur=json(p.slice(8)),head=git("ls-tree","HEAD","--",p).trim()?json(p.slice(8),true):null;
@@ -49,6 +53,10 @@ if(kind==="daily"){
   const tur=gecisTuru(head,cur),z=tur==="dogrulandi"?cur.dogrulama.zaman:cur.guncelleme;
   if(stamp(z)>Date.parse(m.guncelleme))throw Error("yurtdisi prayer file newer than vakit-meta: "+id);
   gunlerDogrula(cur.gunler,today,14);}
+ {const hl=[...hedef].map(([vakitIlceId,tz])=>({vakitIlceId,tz}));
+  const d=await durumlariOku("docs/v1/yurtdisi",hl,{bugun:m.gun,simdi:m.guncelleme});
+  const r=vakitMetaUret({hedefler:hl,durumlar:d,simdi:m.guncelleme,gun:m.gun,karantina:m.karantina});
+  for(const k of ["hazir","taze","karantinaSayisi","bekleyen","enErkenBitis"])if(r[k]!==m[k])throw Error("vakit-meta "+k+" differs from published files: "+m[k]+" != "+r[k]);}
 }else if(kind==="yurtdisi-katalog"){
  const {yurtdisiKatalogDogrula}=await import("./resmi/yurtdisi-katalog.mjs");
  const m=json("yurtdisi/meta.json");

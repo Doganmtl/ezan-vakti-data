@@ -1,10 +1,19 @@
 name: Yurt dışı vakitleri güncelle (resmi yıllık — DateRange, ofsetli)
-# Faz 1C: yalnız elle tetiklenir (otomatik zamanlama yok; kullanıcı onayıyla ayrıca eklenir).
+# D24 kademeli çekim (Dogan onayı, 4 Aralık 2026): günde 4 zamanlanmış CANLI çalışma, her biri en çok 100 yer
+# (100 DateRange + giriş + Quota/My = 102 HTTP ≤ 110). Saatler Türkiye iş akışlarından (guncelle, guncelle-aylik, gunluk)
+# en az ~75 dk uzak: ortak `veri-guncelleme` grubunda bekleyen tek çalışma tutulur, araya giren kuyruk girdisi bekleyeni iptal eder.
+# Elle tetikleme varsayılanı güvenli kalır: kuru_calis=true (0 HTTP). Reddedilen yer vakit-meta karantinasına girer ve geri
+# çekilme süresince istenmez; her şey taze/karantinadaysa çalışma giriş/Quota/DateRange isteği göndermeden biter (bakım modu).
 # 365 günlük sözleşme 2 dosyaları (o: dakika UTC ofseti) docs/v1/yurtdisi/vakitler/ altına, özet docs/v1/yurtdisi/vakit-meta.json.
 # Türkiye dosyalarına ve yurt dışı kataloğuna dokunmaz. Kaldığı yerden devam: taze dosyalar (son gün > bugün+130) istenmez;
 # aday yoksa giriş/Quota/DateRange isteği gönderilmez. D24 kota kapısı ve kalıcı `kota-defteri` dalı Türkiye hattıyla aynıdır.
 # kuru_calis=true: 0 HTTP isteğiyle aday raporu; defter dalı alınmaz/kaydedilmez, commit/push (yayın) yapılmaz.
 on:
+  schedule:
+    - cron: "47 1 * * *"   # 04:47 TSİ
+    - cron: "7 12 * * *"   # 15:07 TSİ
+    - cron: "53 14 * * *"  # 17:53 TSİ
+    - cron: "29 20 * * *"  # 23:29 TSİ
   workflow_dispatch:
     inputs:
       limit:
@@ -31,7 +40,7 @@ concurrency:
 jobs:
   yurtdisi-vakitler:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 30
     environment: awqat-uretim
     steps:
       - uses: actions/checkout@v5
@@ -55,9 +64,10 @@ jobs:
       - name: Yurt dışı vakitleri çek ve doğrula (DateRange)
         id: cek
         env:
-          LIMIT: ${{ inputs.limit || '50' }}
-          ULKE: ${{ inputs.ulke }}
-          KURU_CALIS: ${{ inputs.kuru_calis }}
+          # schedule: inputs boş → canlı (KURU_CALIS=false), LIMIT=100, tüm ülkeler. Elle: girilen değerler (varsayılan kuru).
+          LIMIT: ${{ github.event_name == 'schedule' && '100' || inputs.limit || '50' }}
+          ULKE: ${{ github.event_name != 'schedule' && inputs.ulke || '' }}
+          KURU_CALIS: ${{ github.event_name == 'schedule' && 'false' || inputs.kuru_calis }}
           RESMI_TOPLAM_ISTEK_SINIRI: "110"
           GUNLUK_ISTEK_TAVANI: "yok"
           AWQAT_DEFTER: .defter/awqat.json
