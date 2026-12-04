@@ -9,33 +9,42 @@ import { execFile, execFileSync } from "node:child_process";
 import { promisify } from "node:util";
 import * as M from "../scripts/resmi/yurtdisi-vakit-motor.mjs";
 import { argumanlariCoz, vakitCekCalistir, resmiKapiKur, cikisKodu } from "../scripts/yurtdisi-vakit-cek.mjs";
-import { sozlesme2Dogrula, gunlerKesintisiz } from "../scripts/resmi/sozlesme2.mjs";
-import { gunEkle } from "../scripts/v1-dogrulama.mjs";
+import { sozlesme2Dogrula, gunlerKesintisiz, surumHesapla } from "../scripts/resmi/sozlesme2.mjs";
+import { gunEkle, isoTarih } from "../scripts/v1-dogrulama.mjs";
+import * as O from "../scripts/resmi/yurtdisi-ofset.mjs";
 
 const calistir = promisify(execFile);
 const SOZ = JSON.parse(await fs.readFile("config/awqat-sozlesme.json", "utf8"));
 const BUGUN = "2027-01-10"; // aralık Mart ve Ekim/Kasım DST geçişlerini içerir
-const TZ = { 11002: "Europe/Berlin", 11003: "Europe/Berlin", 8573: "America/New_York", 8574: "America/New_York" };
-
-/** ISO tarih için yerel öğle vaktindeki UTC ofseti (dk), Intl ile. */
-function ofsetDk(iso, tz) {
-  const s = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "longOffset" }).formatToParts(new Date(iso + "T12:00:00Z")).find((p) => p.type === "timeZoneName").value;
-  const m = /GMT(?:([+-])(\d{2}):(\d{2}))?/.exec(s);
-  return m[1] ? (m[1] === "-" ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3])) : 0;
-}
-const ofsetMetni = (dk) => `${dk < 0 ? "-" : "+"}${String(Math.floor(Math.abs(dk) / 60)).padStart(2, "0")}:${String(Math.abs(dk) % 60).padStart(2, "0")}`;
+/** Test hedeflerinin konumları (resmi/meta.json çapalarıyla aynı). 8573/8574 Alabama: America/Chicago. */
+const KONUM = {
+  11002: { lat: 52.52437, lon: 13.41053, tz: "Europe/Berlin" }, 11003: { lat: 52.39886, lon: 13.06566, tz: "Europe/Berlin" },
+  8573: { lat: 32.60986, lon: -85.48078, tz: "America/Chicago" }, 8574: { lat: 33.52066, lon: -86.80249, tz: "America/Chicago" },
+};
 const kisa = (iso) => iso.split("-").reverse().join(".");
+/** Şehrin o yılki kış (15 Ocak) ofseti: DST uygulamayan Diyanet'in sabit taban ofseti. */
+const kisOfseti = (tz, iso) => O.ianaOfsetDk(tz, iso.slice(0, 4) + "-01-15");
 
-/** Sahte DateRange yanıtı (Awqat alan adlarıyla). bozuk: { ofsetYok: iso, ofsetBozuk: iso, sira: iso } */
-function hamYanit(g, tz, bozuk = {}) {
+/**
+ * Sahte DateRange yanıtı (Awqat alan adlarıyla; gregorianDateLongIso8601 canlıdaki gibi İstanbul +03:00). Vakitler güneş öğlesinden
+ * üretilir: öğle = UTC güneş öğlesi + 5 dk + taban(iso). Varsayılan taban: kış ofseti sabit (Diyanet'in DST'siz davranışı).
+ * bozuk: { isoYok, isoBozuk, sira, ogleKaydir: { iso, dk }, taban: (iso) => dk, yatsi: { iso, saat }, imsak: { iso, saat } }
+ */
+function hamYanit(g, konum, bozuk = {}) {
+  const taban = bozuk.taban ?? ((d) => kisOfseti(konum.tz, d));
   const gunler = [];
   for (let i = 0; i < 365; i++) {
-    const d = gunEkle(g.ilk, i), o = ofsetDk(d, tz);
-    const x = { cityId: g.cityId, gregorianDateShort: kisa(d), gregorianDateLongIso8601: `${d}T00:00:00.0000000${ofsetMetni(o)}`,
-      hijriDateLong: "1 Recep 1448", fajr: "05:30", sunrise: "07:05", dhuhr: "12:31", asr: "15:20", maghrib: "17:58", isha: "19:27" };
-    if (bozuk.ofsetYok === d) delete x.gregorianDateLongIso8601;
-    if (bozuk.ofsetBozuk === d) x.gregorianDateLongIso8601 = `${d}T00:00:00+01:07`;
-    if (bozuk.sira === d) x.asr = "12:00";
+    const d = gunEkle(g.ilk, i);
+    let ogle = Math.round(O.gunesOglesiUtcDk(d, konum.lon) + 5 + taban(d));
+    if (bozuk.ogleKaydir?.iso === d) ogle += bozuk.ogleKaydir.dk;
+    const s = (dk) => O.saatDk(dk);
+    const x = { cityId: g.cityId, gregorianDateShort: kisa(d), gregorianDateLongIso8601: `${d}T00:00:00.0000000+03:00`,
+      hijriDateLong: "1 Recep 1448", fajr: s(ogle - 390), sunrise: s(ogle - 300), dhuhr: s(ogle), asr: s(ogle + 180), maghrib: s(ogle + 330), isha: s(ogle + 420) };
+    if (bozuk.isoYok === d) delete x.gregorianDateLongIso8601;
+    if (bozuk.isoBozuk === d) x.gregorianDateLongIso8601 = `${d}T00:00:00+01:07`;
+    if (bozuk.sira === d) x.asr = x.sunrise;
+    if (bozuk.yatsi?.iso === d) x.isha = bozuk.yatsi.saat;
+    if (bozuk.imsak?.iso === d) x.fajr = bozuk.imsak.saat;
     gunler.push(x);
   }
   return gunler;
@@ -47,17 +56,21 @@ async function katalogKur(dir) {
   await yaz("ulkeler.json", [{ id: 13, ad: "Almanya", adYerel: "ALMANYA", iso2: "DE" }, { id: 33, ad: "ABD", adYerel: "ABD", iso2: "US" }]);
   await yaz("eyaletler/13.json", [{ id: 850, ad: "BERLIN", adYerel: "BERLIN" }]);
   await yaz("eyaletler/33.json", [{ id: 581, ad: "ALABAMA", adYerel: "ALABAMA" }]);
-  await yaz("sehirler/850.json", [{ ad: "BERLIN", adYerel: "BERLIN", vakitIlceId: 11002 }, { ad: "POTSDAM", adYerel: "POTSDAM", vakitIlceId: 11003 }]);
+  // 11004 çapasız, 11005 geçersiz tz'li çapa: ikisi de hedef değildir (kapsam dışı).
+  await yaz("sehirler/850.json", [{ ad: "BERLIN", adYerel: "BERLIN", vakitIlceId: 11002 }, { ad: "POTSDAM", adYerel: "POTSDAM", vakitIlceId: 11003 },
+    { ad: "ORANIENBURG", adYerel: "ORANIENBURG", vakitIlceId: 11004 }, { ad: "BOZUKTZ", adYerel: "BOZUKTZ", vakitIlceId: 11005 }]);
   await yaz("sehirler/581.json", [{ ad: "AUBURN", adYerel: "AUBURN", vakitIlceId: 8573 }, { ad: "BIRMINGHAM", adYerel: "BIRMINGHAM", vakitIlceId: 8574 }]);
   // Çapalar: 8574 üç yerleşime, 11002 iki yerleşime hizmet eder; 8573 ve 11003 çapa değil. ABD resmî kataloğu daha büyük.
   await yaz("resmi/sehirler/13.json", [{ id: 1, vakitIlceId: 11002, nufus: 100 }, { id: 2, vakitIlceId: 11002, nufus: 50 }]);
   await yaz("resmi/sehirler/33.json", [{ id: 3, vakitIlceId: 8574, nufus: 10 }, { id: 4, vakitIlceId: 8574, nufus: 10 }, { id: 5, vakitIlceId: 8574, nufus: 10 }, { id: 6, vakitIlceId: null }]);
+  await yaz("resmi/meta.json", { surum: 1, capalar: [...Object.entries(KONUM).map(([id, k]) => ({ vakitIlceId: Number(id), ...k })),
+    { vakitIlceId: 11005, lat: 52.5, lon: 13.4, tz: "Mars/Olympus" }] });
   return k;
 }
 const geciciDizin = async (t, ad) => { const d = await fs.mkdtemp(path.join(os.tmpdir(), ad)); t.after(() => fs.rm(d, { recursive: true, force: true })); return d; };
 const zamanSayaci = () => { let n = Date.parse("2026-12-04T10:00:00Z"); return () => new Date((n += 1000)).toISOString(); };
 /** Bellek içi sahte kapı: istek yok; çağrıları kaydeder. */
-function sahteKapi(kayit, uret = (g) => hamYanit(g, TZ[g.cityId])) {
+function sahteKapi(kayit, uret = (g) => hamYanit(g, KONUM[g.cityId])) {
   return async () => { kayit.kur++; return { istemci: { toplamIstek: 0 }, async kotaIzni() { kayit.kota++; return kayit.izin ?? 100; },
     parametreIzni: () => ({ izin: true }), async oncedenYaz(ids) { kayit.rezerv.push(...ids); },
     async aralik(g) { kayit.aralik.push(g.cityId); return uret(g); }, async kaydet() { kayit.kaydet++; } }; };
@@ -79,10 +92,13 @@ test("argümanlar: varsayılanlar, bayraklar, ortam yedekleri ve hatalı değerl
   assert.throws(() => argumanlariCoz(["--zorla"], {}), /bilinmeyen argüman/);
 });
 
-test("hedef listesi: tekil vakitIlceId, aktif çapa önceliği ve deterministik sıra; --ulke süzgeci", async (t) => {
+test("hedef listesi: yalnız lat/lon/tz çapalı tekil vakitIlceId, aktif çapa önceliği ve deterministik sıra; --ulke süzgeci", async (t) => {
   const k = await katalogKur(await geciciDizin(t, "yd-vakit-hedef-"));
   const h = await M.hedefleriOku(k);
   assert.deepEqual(h.map((x) => x.vakitIlceId), [8574, 11002, 8573, 11003]);
+  assert.equal(h.kapsamDisi, 2); // 11004 çapasız, 11005 geçersiz tz
+  assert.deepEqual(h.map((x) => x.tz), ["America/Chicago", "Europe/Berlin", "America/Chicago", "Europe/Berlin"]);
+  assert.deepEqual([h[1].lat, h[1].lon], [KONUM[11002].lat, KONUM[11002].lon]);
   assert.deepEqual(h.map((x) => x.aktif), [true, true, false, false]);
   assert.deepEqual((await M.hedefleriOku(k)).map((x) => x.vakitIlceId), h.map((x) => x.vakitIlceId));
   assert.deepEqual(M.ulkeSuz(h, "de").map((x) => x.vakitIlceId), [11002, 11003]);
@@ -90,15 +106,20 @@ test("hedef listesi: tekil vakitIlceId, aktif çapa önceliği ve deterministik 
   assert.throws(() => M.ulkeSuz(h, "FR"), /hedef yok/);
   await fs.writeFile(path.join(k, "sehirler/581.json"), JSON.stringify([{ ad: "X", vakitIlceId: 11002 }]));
   await assert.rejects(M.hedefleriOku(k), /tekrarlanan vakitIlceId/);
+  // resmi/meta.json yoksa fail-closed (konumsuz hedef listesi üretilmez).
+  await fs.rm(path.join(k, "resmi", "meta.json"));
+  await assert.rejects(M.hedefleriOku(k), /ENOENT|meta\.json/);
+  assert.throws(() => M.capaKonumlari({}), /capalar/);
+  assert.throws(() => M.capaKonumlari({ capalar: [{ vakitIlceId: 1, lat: 1, lon: 1, tz: "UTC" }, { vakitIlceId: 1, lat: 1, lon: 1, tz: "UTC" }] }), /tekrarlanan/);
 });
 
-test("DST geçişli 365 günlük ofsetli dosyalar (Avrupa +60↔+120, ABD −300↔−240) sözleşme 2 ile üretilir", async (t) => {
+test("DST geçişli 365 günlük ofsetli dosyalar (Avrupa +60↔+120, ABD −360↔−300) sözleşme 2 ile üretilir; DST'siz ham veri kaydırılır", async (t) => {
   const dir = await geciciDizin(t, "yd-vakit-dst-");
   const k = await katalogKur(dir), c = path.join(dir, "cikti"), kayit = yeniKayit();
   const r = await vakitCekCalistir({ secenekler: secenek(k, c), sozlesme: SOZ, bugun: BUGUN, simdi: zamanSayaci(), kapiKur: sahteKapi(kayit), log: () => {} });
   assert.equal(r.yazilan, 4); assert.equal(r.reddedilen.length, 0); assert.equal(r.durdu, null); assert.equal(cikisKodu(r), 0);
   assert.deepEqual(kayit.aralik, [8574, 11002, 8573, 11003]); // öncelik sırası
-  for (const [id, beklenen] of [[11002, [60, 120]], [8573, [-300, -240]]]) {
+  for (const [id, beklenen] of [[11002, [60, 120]], [8573, [-360, -300]]]) {
     const d = await oku(path.join(c, "vakitler", `${id}.json`));
     const s = sozlesme2Dogrula(d, { simdi: new Date().toISOString(), ofsetZorunlu: true });
     assert.equal(s.gun, 365); assert.equal(s.ofsetli, true); assert.equal(s.dstGecis, 2);
@@ -108,6 +129,16 @@ test("DST geçişli 365 günlük ofsetli dosyalar (Avrupa +60↔+120, ABD −300
     assert.match(d.surum, /^sha256:[0-9a-f]{64}$/);
     assert.equal(d.gunler.find((g) => g.t === "01.07.2027").o, beklenen[1]); // yaz saati
     assert.equal(d.gunler.find((g) => g.t === "10.01.2027").o, beklenen[0]); // kış saati
+    // Düzeltme izi: ham taban sabit kış ofseti; yaz günleri +60 kaydırıldı, kış günleri 0.
+    assert.equal(d.kaynak.ofset.yontem, O.OFSET_YONTEMI); assert.equal(d.kaynak.ofset.tz, KONUM[id].tz);
+    assert.deepEqual(Object.keys(d.kaynak.ofset.hamOfset), [String(beklenen[0])]);
+    assert.deepEqual(Object.keys(d.kaynak.ofset.kaydirma).sort(), ["0", "60"]);
+    assert.equal(d.kaynak.ofset.kaydirma["0"] + d.kaynak.ofset.kaydirma["60"], 365);
+    // Yazın öğle yerel güneş öğlesine (+5 dk) oturur: UTC güneş öğlesi + o + 5.
+    for (const t of ["10.01.2027", "01.07.2027"]) {
+      const g = d.gunler.find((x) => x.t === t);
+      assert.ok(Math.abs(O.dkSaat(g.v[2]) - (O.gunesOglesiUtcDk(isoTarih(t), KONUM[id].lon) + g.o + 5)) <= 1, `${id} ${t}`);
+    }
   }
   const meta = M.vakitMetaDogrula(await oku(path.join(c, "vakit-meta.json")));
   assert.deepEqual([meta.toplamHedef, meta.hazir, meta.taze, meta.bekleyen, meta.hataSayisi], [4, 4, 4, 0, 0]);
@@ -150,16 +181,16 @@ test("0 aday: kota kapısından önce erken çıkış (0 kapı kurulumu / 0 Quot
   assert.equal(await fs.readFile(path.join(c, "vakit-meta.json"), "utf8"), metaOnce);
 });
 
-test("fail-closed: eksik ofset, geçersiz ofset, bozuk vakit sırası ve kısa aralık reddedilir; dosya yazılmaz", async (t) => {
+test("fail-closed: eksik/bozuk ISO alanı, bozuk vakit sırası ve kısa aralık reddedilir; dosya yazılmaz", async (t) => {
   const dir = await geciciDizin(t, "yd-vakit-red-");
   const k = await katalogKur(dir), c = path.join(dir, "cikti"), kayit = yeniKayit();
   const orta = gunEkle(BUGUN, 100);
   const uret = (g) => {
-    const tz = TZ[g.cityId];
-    if (g.cityId === 8574) return hamYanit(g, tz, { ofsetYok: orta });
-    if (g.cityId === 11002) return hamYanit(g, tz, { ofsetBozuk: orta });
-    if (g.cityId === 8573) return hamYanit(g, tz, { sira: orta });
-    return hamYanit(g, tz).slice(0, 364);
+    const kn = KONUM[g.cityId];
+    if (g.cityId === 8574) return hamYanit(g, kn, { isoYok: orta });
+    if (g.cityId === 11002) return hamYanit(g, kn, { isoBozuk: orta });
+    if (g.cityId === 8573) return hamYanit(g, kn, { sira: orta });
+    return hamYanit(g, kn).slice(0, 364);
   };
   const r = await vakitCekCalistir({ secenekler: secenek(k, c), sozlesme: SOZ, bugun: BUGUN, simdi: zamanSayaci(), kapiKur: sahteKapi(kayit, uret), log: () => {} });
   assert.equal(r.yazilan, 0); assert.equal(r.reddedilen.length, 4); assert.equal(cikisKodu(r), 2);
@@ -169,13 +200,119 @@ test("fail-closed: eksik ofset, geçersiz ofset, bozuk vakit sırası ve kısa a
   await assert.rejects(fs.access(path.join(c, "vakitler")));
   const meta = M.vakitMetaDogrula(await oku(path.join(c, "vakit-meta.json")));
   assert.deepEqual([meta.hazir, meta.hataSayisi, meta.enErkenBitis], [0, 4, null]);
-  // Motor düzeyi: ofsetsiz gün listesi ve 90 dk DST sıçraması reddedilir.
+  // Motor düzeyi: ofsetsiz gün listesi reddedilir; yanıt başka bir yere aitse reddedilir; konum yoksa reddedilir.
   assert.throws(() => gunlerKesintisiz([{ t: "01.01.2027", v: ["05:00", "06:00", "12:00", "15:00", "17:00", "19:00"] }], { ofsetZorunlu: true }), /ofset/);
-  const g = M.aralikIstegi(11002, BUGUN), h = hamYanit(g, "Europe/Berlin");
-  h[50].gregorianDateLongIso8601 = h[50].gregorianDateLongIso8601.replace("+01:00", "+02:30");
-  assert.throws(() => M.aralikAyristir(h, SOZ, { ilk: g.ilk, son: g.son, resmiId: 11002 }), /DST ofset sıçraması/);
-  const h2 = hamYanit(g, "Europe/Berlin"); h2[3].cityId = 999;
-  assert.throws(() => M.aralikAyristir(h2, SOZ, { ilk: g.ilk, son: g.son, resmiId: 11002 }), /başka bir yer/);
+  const g = M.aralikIstegi(11002, BUGUN), kn = KONUM[11002], ayr = (h, konum = kn) => M.aralikAyristir(h, SOZ, { ilk: g.ilk, son: g.son, resmiId: 11002, konum });
+  const h2 = hamYanit(g, kn); h2[3].cityId = 999;
+  assert.throws(() => ayr(h2), /başka bir yer/);
+  assert.throws(() => ayr(hamYanit(g, kn), null), /lat\/lon\/tz/);
+  assert.throws(() => ayr(hamYanit(g, kn), { ...kn, tz: "Yok/Boyle" }), /lat\/lon\/tz/);
+});
+
+test("ofset kapıları: güneş öğlesinden >10 dk sapan öğle ve tz ile uyumsuz taban fail-closed reddedilir; ISO +03:00 ofseti kullanılmaz", () => {
+  const g = M.aralikIstegi(11002, BUGUN), kn = KONUM[11002], orta = gunEkle(BUGUN, 100);
+  const ayr = (h) => M.aralikAyristir(h, SOZ, { ilk: g.ilk, son: g.son, resmiId: 11002, konum: kn });
+  // Tek günde öğle 20 / 11 / 40 dk kaymış: 15 dk ızgarasına göre hamOfset tz ile ±60/0 dışına düşer → red.
+  for (const dk of [20, -20, 11, 40]) assert.throws(() => ayr(hamYanit(g, kn, { ogleKaydir: { iso: orta, dk } })), /izinli değil|sapıyor/, `kayma ${dk}`);
+  // Bütün yıl 2 saat kaymış veri (ör. İstanbul ofsetiyle üretilmiş) → red.
+  assert.throws(() => ayr(hamYanit(g, kn, { taban: () => 180 })), /fark -60|fark 60|izinli değil/);
+  assert.throws(() => ayr(hamYanit(g, kn, { taban: (d) => kisOfseti(kn.tz, d) + 120 })), /izinli değil/);
+  // ±5 dk temkin oynaması kabul edilir (sapma ≤ 10 dk eşiği içinde ve aynı 15 dk ızgarasında).
+  const tamam = ayr(hamYanit(g, kn, { ogleKaydir: { iso: orta, dk: 4 } }));
+  assert.equal(tamam.length, 365);
+  // Doğrudan birim: kapı 1 (sapma) ve kapı 2 (taban).
+  assert.throws(() => O.gunOfseti({ iso: "2027-01-10", ogle: "15:00", konum: kn }), (e) => e.kod === "TABAN");
+  assert.doesNotThrow(() => O.gunOfseti({ iso: "2027-01-10", ogle: O.saatDk(Math.round(O.gunesOglesiUtcDk("2027-01-10", kn.lon) + 65)), konum: kn }));
+  // ISO alanındaki +03:00 hiçbir günde `o` olmaz.
+  assert.ok(tamam.every((x) => x.o === O.ianaOfsetDk(kn.tz, isoTarih(x.t))));
+});
+
+test("çift kaydırma yok: Diyanet DST'yi zaten uyguluyorsa (ham = IANA) vakitler aynen kalır, o = IANA ofseti", () => {
+  for (const id of [11002, 8573]) {
+    const g = M.aralikIstegi(id, BUGUN), kn = KONUM[id];
+    const ham = hamYanit(g, kn, { taban: (d) => O.ianaOfsetDk(kn.tz, d) });
+    const gunler = M.aralikAyristir(ham, SOZ, { ilk: g.ilk, son: g.son, resmiId: id, konum: kn });
+    assert.deepEqual(Object.keys(gunler.ofsetIzi.kaydirma), ["0"]);
+    for (const [i, x] of gunler.entries()) {
+      const h = ham.find((y) => y.gregorianDateShort === x.t);
+      assert.deepEqual(x.v, [h.fajr, h.sunrise, h.dhuhr, h.asr, h.maghrib, h.isha], `${id} ${x.t}`);
+    }
+    const yaz = gunler.find((x) => x.t === "01.07.2027"), kis = gunler.find((x) => x.t === "10.01.2027");
+    assert.equal(yaz.o - kis.o, 60); // +120 değil
+    assert.ok(Math.abs(O.dkSaat(yaz.v[2]) - (O.gunesOglesiUtcDk("2027-07-01", kn.lon) + yaz.o + 5)) <= 1);
+  }
+});
+
+test("gece yarısı kuralı: kaydırma yatsıyı ≥24:00'e ya da imsakı <00:00'a taşırsa dosya reddedilir; sınırda kabul", () => {
+  // Yüksek enlem (Stockholm 59,33°K) yaz: Diyanet kış tabanında (+60) yatsı 23:30 → +60 kaydırma 00:30 olur → red.
+  const st = { lat: 59.32938, lon: 18.06871, tz: "Europe/Stockholm" };
+  const g = M.aralikIstegi(1, BUGUN), ayr = (h, konum) => M.aralikAyristir(h, SOZ, { ilk: g.ilk, son: g.son, resmiId: 1, konum });
+  const yazGunu = "2027-06-21";
+  assert.throws(() => ayr(hamYanit(g, st, { yatsi: { iso: yazGunu, saat: "23:30" } }), st), (e) => e.kod === "GECE_YARISI" && /yatsı 23:30 \+60/.test(e.message));
+  // Sınır: 22:59 + 60 = 23:59 kabul edilir.
+  const sinir = ayr(hamYanit(g, st, { yatsi: { iso: yazGunu, saat: "22:59" } }), st);
+  assert.equal(sinir.find((x) => x.t === "21.06.2027").v[5], "23:59");
+  // Negatif kaydırma (Diyanet tabanı tz'den 60 dk ileri): kışın imsak 00:30 → −60 → −00:30 → red.
+  const ch = KONUM[8573], kisGunu = "2027-01-20";
+  assert.throws(() => ayr(hamYanit(g, ch, { taban: (d) => kisOfseti(ch.tz, d) + 60, imsak: { iso: kisGunu, saat: "00:30" } }), ch), (e) => e.kod === "GECE_YARISI" && /imsak/.test(e.message));
+  // Kural birim düzeyinde: ofsetDuzelt hiçbir zaman 24:00 ya da negatif saat üretmez.
+  assert.throws(() => O.ofsetDuzelt([{ t: "21.06.2027", v: ["01:00", "02:00", O.saatDk(Math.round(O.gunesOglesiUtcDk(yazGunu, st.lon) + 65)), "16:00", "22:00", "23:59"] }], st, isoTarih), /gece yarısını aşıyor/);
+});
+
+test("güneş öğlesi ve IANA ofset yardımcıları; eski tz veritabanı fail-closed", () => {
+  // Londra 21.06.2027 güneş öğlesi ≈ 12:02 UTC; St. Louis 04.12.2026 ≈ 17:51 UTC (±1 dk).
+  assert.ok(Math.abs(O.gunesOglesiUtcDk("2027-06-21", -0.12574) - (12 * 60 + 2)) <= 1);
+  assert.ok(Math.abs(O.gunesOglesiUtcDk("2026-12-04", -90.19789) - (17 * 60 + 51)) <= 1);
+  assert.throws(() => O.gunesOglesiUtcDk("2027-02-30", 0), /ISO gün/);
+  assert.equal(O.ianaOfsetDk("Europe/London", "2027-03-27"), 0); assert.equal(O.ianaOfsetDk("Europe/London", "2027-03-28"), 60);
+  assert.equal(O.ianaOfsetDk("America/Chicago", "2027-03-13"), -360); assert.equal(O.ianaOfsetDk("America/Chicago", "2027-03-14"), -300);
+  assert.equal(O.ianaOfsetDk("America/Chicago", "2027-11-06"), -300); assert.equal(O.ianaOfsetDk("America/Chicago", "2027-11-07"), -360);
+  assert.equal(O.ianaOfsetDk("Asia/Kolkata", "2027-01-01"), 330); assert.equal(O.ianaOfsetDk("Pacific/Auckland", "2027-01-01"), 780);
+  // Alberta 2026'dan beri kalıcı UTC−6 (tzdata 2026c+).
+  assert.equal(O.ianaOfsetDk("America/Edmonton", "2026-12-04"), -360); assert.equal(O.ianaOfsetDk("America/Edmonton", "2027-07-01"), -360);
+  assert.throws(() => O.ianaOfsetDk("Yok/Boyle", "2027-01-01"), /IANA/);
+  assert.equal(O.tzVerisiDogrula("2026c"), "2026c"); assert.equal(O.tzVerisiDogrula("2027a"), "2027a");
+  for (const x of ["2026b", "2025c", null, "x"]) assert.throws(() => O.tzVerisiDogrula(x), (e) => e.kod === "TZ_VERI");
+  assert.doesNotThrow(() => O.tzVerisiDogrula()); // bu çalışma ortamı
+});
+
+test("gerçek pilot verisi (run 47398015110): Londra/St. Louis yazın +60 kaydırılır, Calgary yıl boyu −360; o=IANA", async () => {
+  const ham = JSON.parse(await fs.readFile("test/vektorler/yurtdisi-pilot-ham.json", "utf8"));
+  const capalar = new Map(JSON.parse(await fs.readFile("docs/v1/yurtdisi/resmi/meta.json", "utf8")).capalar.map((c) => [c.vakitIlceId, c]));
+  const ilk = "2026-12-03", son = "2027-12-02";
+  const cikti = {};
+  for (const id of [14096, 8856, 9060]) {
+    const c = capalar.get(id), konum = { lat: c.lat, lon: c.lon, tz: c.tz };
+    const yanit = ham[id].map((satir) => {
+      const [t, ...v] = satir.split(" "), iso = isoTarih(t);
+      return { cityId: id, gregorianDateShort: t, gregorianDateLongIso8601: `${iso}T00:00:00.0000000+03:00`, hijriDateLong: "x",
+        fajr: v[0], sunrise: v[1], dhuhr: v[2], asr: v[3], maghrib: v[4], isha: v[5] };
+    });
+    const gunler = M.aralikAyristir(yanit, SOZ, { ilk, son, resmiId: id, konum });
+    assert.equal(gunler.length, 365);
+    cikti[id] = { gunler, iz: gunler.ofsetIzi, k: gunlerKesintisiz(gunler, { ofsetZorunlu: true }) };
+    const g = (t) => gunler.find((x) => x.t === t);
+    for (const x of gunler) assert.equal(x.o, O.ianaOfsetDk(konum.tz, isoTarih(x.t)));
+    cikti[id].g = g;
+  }
+  const L = cikti[14096], S = cikti[8856], C = cikti[9060];
+  assert.equal(L.k.dstGecis, 2); assert.equal(S.k.dstGecis, 2); assert.equal(C.k.dstGecis, 0);
+  assert.deepEqual(L.iz.hamOfset, { 0: 365 }); assert.deepEqual(S.iz.hamOfset, { "-360": 365 }); assert.deepEqual(C.iz.hamOfset, { "-360": 365 });
+  assert.deepEqual(C.iz.kaydirma, { 0: 365 });
+  // [tarih, öğle, o] — kış / DST geçişleri / yaz.
+  const beklenen = {
+    14096: [["04.12.2026", "11:55", 0], ["27.03.2027", "12:11", 0], ["29.03.2027", "13:10", 60], ["21.06.2027", "13:07", 60], ["30.10.2027", "12:49", 60], ["01.11.2027", "11:49", 0]],
+    8856: [["04.12.2026", "11:56", -360], ["13.03.2027", "12:16", -360], ["15.03.2027", "13:15", -300], ["21.06.2027", "13:08", -300], ["06.11.2027", "12:49", -300], ["08.11.2027", "11:50", -360]],
+    9060: [["04.12.2026", "13:31", -360], ["13.03.2027", "13:51", -360], ["15.03.2027", "13:50", -360], ["21.06.2027", "13:43", -360], ["08.11.2027", "13:25", -360]],
+  };
+  for (const id in beklenen) for (const [t, ogle, o] of beklenen[id]) {
+    const x = cikti[id].g(t);
+    assert.deepEqual([x.v[2], x.o], [ogle, o], `${id} ${t}`);
+  }
+  // Bütün vakitler aynı farkla kaydırılır (St. Louis 21.06.2027: ham 02:38 04:30 12:08 16:02 19:36 21:10).
+  assert.deepEqual(S.g("21.06.2027").v, ["03:38", "05:30", "13:08", "17:02", "20:36", "22:10"]);
+  assert.deepEqual(L.g("21.06.2027").v, ["03:08", "04:36", "13:07", "17:29", "21:28", "22:47"]);
+  assert.deepEqual(C.g("04.12.2026").v, ["07:20", "09:14", "13:31", "15:18", "17:39", "19:19"]);
 });
 
 /** Yerel sahte Awqat sunucusu (127.0.0.1). Hiçbir canlı adrese gitmez. */
@@ -192,7 +329,7 @@ async function sahteSunucu(t, { dateRange429Sonra = Infinity } = {}) {
       if (req.url === "/api/PrayerTime/DateRange") {
         if (++dr > dateRange429Sonra) { res.statusCode = 429; return res.end("{}"); }
         const b = JSON.parse(govde), ilk = b.startDate.slice(0, 10);
-        return ok(hamYanit({ cityId: b.cityId, ilk }, TZ[b.cityId] ?? "Europe/Berlin"));
+        return ok(hamYanit({ cityId: b.cityId, ilk }, KONUM[b.cityId] ?? KONUM[11002]));
       }
       res.statusCode = 404; res.end("{}");
     });
@@ -232,13 +369,14 @@ test("kota kapısı: parametre (yer/ay) dolu olan atlanır, 429'da güvenli duru
   for (const f of [kotaDefteri, defter, path.join(c, "vakit-meta.json")]) assert.doesNotMatch(await fs.readFile(f, "utf8"), /pw-gizli|erisim-xyz|example\.invalid/);
 });
 
-test("CLI --kuru-calis gerçek yerel katalogda 0 HTTP isteğiyle 4.164 hedefi raporlar; 0 adayda CLI erken çıkar", async (t) => {
+test("CLI --kuru-calis gerçek yerel katalogda 0 HTTP isteğiyle 3.691 çapalı hedefi raporlar; 0 adayda CLI erken çıkar", async (t) => {
   const dir = await geciciDizin(t, "yd-vakit-cli-");
   const { url, hits } = await sahteSunucu(t);
   const env = { ...process.env, AWQAT_BASE_URL: url, AWQAT_EMAIL: "", AWQAT_PASSWORD: "", TODAY: BUGUN };
   const { stdout } = await calistir(process.execPath, ["scripts/yurtdisi-vakit-cek.mjs", "--kuru-calis", "--cikti-dizini", path.join(dir, "bos")], { env });
-  assert.match(stdout, /toplam hedef 4164, aday 4164, bu çalışmada seçilecek 50/);
+  assert.match(stdout, /toplam hedef 3691, aday 3691, bu çalışmada seçilecek 50/);
   assert.match(stdout, /HTTP isteği: 0/);
+  assert.match(stdout, /Kapsam dışı \(lat\/lon\/tz çapası yok, çekilmez\): 473/);
   assert.equal((stdout.match(/^\s+\d+\. \d+ /gm) ?? []).length, 10);
   await assert.rejects(fs.access(path.join(dir, "bos")));
   // 0 aday: küçük katalog, önce sahte kapıyla doldurulur; sonra CLI kimlik bilgisi olmadan bile istek göndermeden çıkar.
@@ -306,6 +444,19 @@ test("yayin-dogrula.mjs yurtdisi-vakit: geçerli kısmi yayını kabul eder; kat
   d.kaynak.resmiId = 11002; await fs.writeFile(f, JSON.stringify(d)); g("add", f);
   assert.throws(dogrula, /surum|source\/id mismatch/);
   await fs.writeFile(f, asil); g("add", f);
+  // o ≠ IANA ofseti olan dosya (surum içerikle tutarlı olsa bile) reddedilir: pilotun o=180 hatası ve tek günlük sapma.
+  for (const boz of [(x) => x.gunler.forEach((y) => (y.o = 180)), (x) => { x.gunler[40].o += 60; }]) {
+    const b = JSON.parse(asil); boz(b); b.surum = surumHesapla(b.gunler);
+    await fs.writeFile(f, JSON.stringify(b)); g("add", f);
+    assert.throws(dogrula, /offset != IANA tz offset: 8574/);
+    assert.equal(M.dosyaDurumu(b, { bugun, simdi: new Date().toISOString(), tz: "America/Chicago" }).durum, "gecersiz");
+  }
+  await fs.writeFile(f, asil); g("add", f);
+  assert.match(dogrula(), /staged snapshot validated/);
+  // Çapasız katalog kaydı (11004) hedef değildir: dosyası katalog dışı sayılır.
+  await fs.copyFile(f, path.join(yd, "vakitler", "11004.json")); g("add", "-A", "docs/v1/yurtdisi/vakitler");
+  assert.throws(dogrula, /outside catalog: 11004/);
+  g("rm", "-q", "-f", path.join(yd, "vakitler", "11004.json"));
   // Katalog dışı kimlik reddedilir.
   await fs.copyFile(f, path.join(yd, "vakitler", "99999.json")); g("add", "-A", "docs/v1/yurtdisi/vakitler");
   assert.throws(dogrula, /outside catalog/);

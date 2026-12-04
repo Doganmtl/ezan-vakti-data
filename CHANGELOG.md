@@ -1,5 +1,11 @@
 # Değişiklik günlüğü
 
+## 2026-12-04 — Yurt dışı Faz 1C.2 ofset/DST düzeltmesi (yerel commit)
+- `o` artık Diyanet ISO alanından alınmıyor: günün taban ofseti güneş öğlesinden çıkarılıyor, vakitler IANA tz ofsetine kaydırılıyor, `o` = IANA ofseti; kaynak.ofset düzeltme izi.
+- Fail-closed kapılar (sapma, tz uyumsuz taban, gece yarısı, eski tzdata) ve yayin-dogrula'da gün bazlı `o === IANA` kontrolü.
+- Hedefler 4.164 → 3.691 (lat/lon/tz çapalı); hatalı 3 pilot dosyası silindi, vakit-meta sıfırlandı.
+- Canlı API, push, PR, merge, CI yok.
+
 ## 2026-12-04 — Yurt dışı Faz 1C yıllık ofsetli vakit hattı (yerel commit)
 - Yeni motor ve CLI: 4.164 yurt dışı hedef için 365 günlük, gün başına dakika ofsetli (o) sözleşme 2 dosyaları; kaldığı yerden devam, 0 adayda istek yok, kotada güvenli duruş, bozuk ofset/vakit sırasında fail-closed red.
 - Yalnız elle tetiklenen yurtdisi-vakitler.yml (kuru çalışma varsayılan); yayın yalnız docs/v1/yurtdisi/vakitler ve vakit-meta.json, yayin-dogrula ile.

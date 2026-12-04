@@ -2,13 +2,17 @@
 // açıkça çağrılan katalog/durum okuyucularında. Ağ, kota ve defter işleri CLI'dadır (scripts/yurtdisi-vakit-cek.mjs).
 //
 // Kurallar:
-//  - Hedefler: docs/v1/yurtdisi/sehirler/*.json içindeki tekil vakitIlceId kayıtları (Diyanet cityId = resmiId).
+//  - Hedefler (Faz 1C.2, fail-closed): docs/v1/yurtdisi/sehirler/*.json içindeki tekil vakitIlceId kayıtlarından YALNIZ
+//    docs/v1/yurtdisi/resmi/meta.json `capalar` listesinde geçerli lat/lon ve IANA tz bilgisiyle çapalanmış olanlar
+//    (Diyanet cityId = resmiId). Konumu/tz'si olmayan kayıt çekilmez (ofset düzeltmesi yapılamaz).
 //  - Öncelik (deterministik): resmî kullanıcı kataloğunda (docs/v1/yurtdisi/resmi/sehirler/*.json) çapa olarak aktif kullanılanlar
 //    önce; sonra hizmet ettiği yerleşim sayısı (çok → az), hizmet ettiği nüfus, ülkenin resmî yerleşim sayısı, en son vakitIlceId.
 //  - Tazelik: geçerli sözleşme 2 dosyasının son günü bugun + YENILEME_ONCESI_GUN (130) ötesindeyse atlanır; dosyası yok, eski ya da
 //    geçersizse aday olur.
-//  - DateRange yanıtı fail-closed doğrulanır: tam 365 gün, kesintisiz, 6 vakit sıralı, her günde geçerli dakika ofseti (o: -720..+840,
-//    15 dk katı), ISO tarih kısmı gün tarihiyle aynı, DST sıçraması yalnız 30/60 dk. Herhangi bir hata → dosya üretilmez.
+//  - DateRange yanıtı fail-closed doğrulanır: tam 365 gün, kesintisiz, 6 vakit sıralı, ISO tarih kısmı gün tarihiyle aynı.
+//  - Ofset/DST (Faz 1C.2, scripts/resmi/yurtdisi-ofset.mjs): `o` Diyanet'in ISO alanından ALINMAZ. Günün fiilî taban ofseti güneş
+//    öğlesinden çıkarılır, vakitler şehrin IANA tz ofsetine kaydırılır ve `o` = IANA ofseti yazılır (DST sıçraması yalnız 30/60 dk).
+//    Sapma/taban/gece yarısı kapılarından biri ihlal edilirse → dosya üretilmez. kaynak.ofset düzeltme izini taşır.
 //  - Yayın dosyası sözleşme 2, kaynak.tur "resmi-yillik", uc "DateRange"; surum = sha256(kanonik metin, o dahil).
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -16,6 +20,7 @@ import { gunEkle, isoTarih, gunlerDogrula } from "../v1-dogrulama.mjs";
 import { SOZLESME, surumHesapla, gunlerKesintisiz, sozlesme2Dogrula, gecisTuru, zamanDogrula } from "./sozlesme2.mjs";
 import { YIL_GUN, YENILEME_ONCESI_GUN, aralikDogrula } from "./yillik.mjs";
 import { vakitDonustur } from "./awqat-adaptor.mjs";
+import { ofsetDuzelt, ofsetlerIanaIle, tzGecerli } from "./yurtdisi-ofset.mjs";
 
 export { YENILEME_ONCESI_GUN, YIL_GUN };
 export const VAKIT_META_SURUM = 1;
@@ -29,13 +34,37 @@ const okuJson = async (f) => JSON.parse(await fs.readFile(f, "utf8"));
 const sayisal = (a) => a.filter((f) => /^[0-9]+\.json$/.test(f)).sort((x, y) => parseInt(x) - parseInt(y));
 
 /**
- * Yerel katalogdan hedef listesi. Dönüş: [{ vakitIlceId, ad, adYerel, countryId, iso2, eyaletId, aktif, yerlesim, nufus, ulkeYerlesim }]
- * Tekil olmayan vakitIlceId → hata (katalog bozuk; fail-closed).
+ * resmi/meta.json `capalar` → Map(vakitIlceId → { lat, lon, tz }). Yalnız sonlu lat/lon ve geçerli IANA tz'li kayıtlar.
+ * Aynı vakitIlceId iki kez → hata. Saf (yayin-dogrula da kullanır).
+ */
+export function capaKonumlari(resmiMeta) {
+  if (!Array.isArray(resmiMeta?.capalar)) throw Error("resmi/meta.json capalar listesi yok");
+  const m = new Map(), gorulen = new Set();
+  for (const c of resmiMeta.capalar) {
+    const id = c?.vakitIlceId;
+    if (!Number.isSafeInteger(id) || id <= 0) continue;
+    if (gorulen.has(id)) throw Error(`çapa listesinde tekrarlanan vakitIlceId: ${id}`);
+    gorulen.add(id);
+    if (Number.isFinite(c.lat) && Math.abs(c.lat) <= 90 && Number.isFinite(c.lon) && Math.abs(c.lon) <= 180 && tzGecerli(c.tz))
+      m.set(id, { lat: c.lat, lon: c.lon, tz: c.tz });
+  }
+  return m;
+}
+
+/** Yayın kapısı: dosyanın her günündeki `o`, hedefin IANA tz ofsetine eşit olmalı. */
+export const dosyaOfsetDogrula = (dosya, tz) => ofsetlerIanaIle(dosya.gunler, tz, isoTarih);
+
+/**
+ * Yerel katalogdan hedef listesi. Dönüş: [{ vakitIlceId, ad, adYerel, countryId, iso2, eyaletId, lat, lon, tz, aktif, yerlesim, nufus, ulkeYerlesim }]
+ * Tekil olmayan vakitIlceId → hata (katalog bozuk; fail-closed). resmi/meta.json yoksa → hata. Çapası (lat/lon/tz) olmayan kayıt
+ * hedef değildir; dönen dizinin `kapsamDisi` özelliği bu kayıtların sayısını taşır.
  */
 export async function hedefleriOku(katalogDizini) {
+  const konumlar = capaKonumlari(await okuJson(path.join(katalogDizini, "resmi", "meta.json")));
   const ulkeler = await okuJson(path.join(katalogDizini, "ulkeler.json"));
   if (!Array.isArray(ulkeler) || !ulkeler.length) throw Error("ulkeler.json okunamadı");
   const hedefler = [], gorulen = new Set();
+  let kapsamDisi = 0;
   for (const u of ulkeler) {
     if (!Number.isSafeInteger(u?.id) || u.id === 2) throw Error("geçersiz ülke kaydı ya da Türkiye");
     let eyaletler;
@@ -48,8 +77,10 @@ export async function hedefleriOku(katalogDizini) {
         if (!Number.isSafeInteger(id) || id <= 0) throw Error(`geçersiz vakitIlceId (eyalet ${e.id})`);
         if (gorulen.has(id)) throw Error(`tekrarlanan vakitIlceId: ${id}`);
         gorulen.add(id);
+        const k = konumlar.get(id);
+        if (!k) { kapsamDisi++; continue; }
         hedefler.push({ vakitIlceId: id, ad: s.ad, adYerel: s.adYerel ?? s.ad, countryId: u.id, iso2: u.iso2 ?? null, eyaletId: e.id,
-          aktif: false, yerlesim: 0, nufus: 0, ulkeYerlesim: 0 });
+          lat: k.lat, lon: k.lon, tz: k.tz, aktif: false, yerlesim: 0, nufus: 0, ulkeYerlesim: 0 });
       }
     }
   }
@@ -72,7 +103,7 @@ export async function hedefleriOku(katalogDizini) {
     if (x) Object.assign(h, { aktif: true, yerlesim: x.yerlesim, nufus: x.nufus });
     h.ulkeYerlesim = ulkeYerlesim.get(h.countryId) ?? 0;
   }
-  return hedefleriSirala(hedefler);
+  return Object.assign(hedefleriSirala(hedefler), { kapsamDisi });
 }
 
 /** Deterministik öncelik: aktif çapa → yerleşim ↓ → nüfus ↓ → ülke büyüklüğü ↓ → vakitIlceId ↑. */
@@ -90,12 +121,16 @@ export function ulkeSuz(hedefler, ulke) {
   return sonuc;
 }
 
-/** Mevcut yayın dosyasının durumu: { durum: "yok"|"gecersiz"|"eski"|"taze", dosya?, son?, sebep? }. */
-export function dosyaDurumu(dosya, { bugun, simdi }) {
+/**
+ * Mevcut yayın dosyasının durumu: { durum: "yok"|"gecersiz"|"eski"|"taze", dosya?, son?, sebep? }.
+ * tz verilirse her günün `o` değeri IANA ofsetiyle karşılaştırılır; uymayan (ör. Faz 1C pilotundaki o=180) dosya geçersizdir.
+ */
+export function dosyaDurumu(dosya, { bugun, simdi, tz }) {
   if (dosya === null || dosya === undefined) return { durum: "yok" };
   try {
     sozlesme2Dogrula(dosya, { simdi, ofsetZorunlu: true });
     if (dosya.kaynak.tur !== "resmi-yillik") throw Error("resmi-yillik değil");
+    if (tz !== undefined) dosyaOfsetDogrula(dosya, tz);
   } catch (e) { return { durum: "gecersiz", sebep: e.message }; }
   const son = dosya.gecerlilik.son;
   return { durum: son > gunEkle(bugun, YENILEME_ONCESI_GUN) ? "taze" : "eski", dosya, son };
@@ -108,7 +143,7 @@ export async function durumlariOku(ciktiDizini, hedefler, { bugun, simdi }) {
     let d = null, bozuk = false;
     try { d = await okuJson(path.join(ciktiDizini, "vakitler", `${h.vakitIlceId}.json`)); }
     catch (e) { bozuk = e.code !== "ENOENT"; }
-    m.set(h.vakitIlceId, bozuk ? { durum: "gecersiz", sebep: "okunamadı" } : dosyaDurumu(d, { bugun, simdi }));
+    m.set(h.vakitIlceId, bozuk ? { durum: "gecersiz", sebep: "okunamadı" } : dosyaDurumu(d, { bugun, simdi, tz: h.tz }));
   }
   return m;
 }
@@ -123,29 +158,34 @@ export function aralikIstegi(resmiId, bugun, gun = YIL_GUN) {
 }
 
 /**
- * Ham DateRange yanıtı → doğrulanmış {t, v, h?, o} günleri. Fail-closed: herhangi bir gün bozuksa hata fırlatır.
- * Ofset alanı: sozlesme.vakit.ofsetIso (gregorianDateLongIso8601); tarih kısmı gregorianDateShort ile aynı olmalı.
+ * Ham DateRange yanıtı → doğrulanmış, ofset/DST düzeltilmiş {t, v, h?, o} günleri. Fail-closed: herhangi bir gün bozuksa hata.
+ * sozlesme.vakit.ofsetIso (gregorianDateLongIso8601) yalnız biçim ve tarih denetimi içindir (tarih kısmı gregorianDateShort ile
+ * aynı olmalı); Awqat'ta bu ofset İstanbul'unkidir ve KULLANILMAZ. `o` ve kaydırma konumdan (lat/lon/tz) hesaplanır.
+ * Dönüş: gün listesi; dizinin `ofsetIzi` özelliği kaynak.ofset için düzeltme özetini taşır.
  */
-export function aralikAyristir(ham, sozlesme, { ilk, son, resmiId }) {
+export function aralikAyristir(ham, sozlesme, { ilk, son, resmiId, konum }) {
   if (!Array.isArray(ham)) throw Error("DateRange yanıtı liste değil");
   if (ham.length !== YIL_GUN) throw Error(`DateRange yanıtı ${YIL_GUN} gün değil (${ham.length})`);
   const isoAlani = sozlesme.vakit.ofsetIso ?? "gregorianDateLongIso8601";
   const gunler = ham.map((x) => {
-    const g = vakitDonustur(x, sozlesme, { ofsetEkle: true });
+    const { o: _isoOfset, ...g } = vakitDonustur(x, sozlesme, { ofsetEkle: true }); // ISO biçimi doğrulanır, ofseti atılır
     const isoGun = String(x?.[isoAlani] ?? "").slice(0, 10);
     if (isoGun !== isoTarih(g.t)) throw Error(`${g.t}: ISO tarih (${isoGun || "yok"}) gün tarihiyle uyuşmuyor`);
     return g;
   });
-  gunlerKesintisiz(gunler, { ofsetZorunlu: true });
+  gunlerKesintisiz(gunler);
   aralikDogrula(gunler, { ilk, son, resmiId, yanitKimlikleri: ham.map((x) => x?.cityId ?? x?.placeId) });
-  return gunler.sort((a, b) => (isoTarih(a.t) < isoTarih(b.t) ? -1 : 1));
+  gunler.sort((a, b) => (isoTarih(a.t) < isoTarih(b.t) ? -1 : 1));
+  const { gunler: duzeltilmis, iz } = ofsetDuzelt(gunler, konum, isoTarih);
+  gunlerKesintisiz(duzeltilmis, { ofsetZorunlu: true });
+  return Object.assign(duzeltilmis, { ofsetIzi: iz });
 }
 
 /**
  * Sözleşme 2 yayın dosyası (ofsetli). İçerik ve aralık eskisiyle aynıysa eski dosya korunur, yalnız doğrulama ilerler
  * (sahte güncellik yok). Üretilen dosya sozlesme2Dogrula (ofset zorunlu) + gecisTuru + gunlerDogrula(bugun, 14) geçmelidir.
  */
-export function yayinDosyasiUret({ resmiId, gunler, alindi, calisma, eski = null, bugun }) {
+export function yayinDosyasiUret({ resmiId, gunler, alindi, calisma, eski = null, bugun, ofsetIzi = gunler.ofsetIzi ?? null }) {
   zamanDogrula(alindi, alindi, "alindi");
   const k = gunlerKesintisiz(gunler, { ofsetZorunlu: true });
   const temiz = gunler.map((g) => (g.h ? { t: g.t, v: [...g.v], h: g.h, o: g.o } : { t: g.t, v: [...g.v], o: g.o }));
@@ -155,7 +195,7 @@ export function yayinDosyasiUret({ resmiId, gunler, alindi, calisma, eski = null
     dosya = { ...eski, dogrulama: { zaman: alindi, uc: "DateRange", ilk: k.ilk, son: k.son, gun: k.gun, sonuc: "esit", calisma } };
   else
     dosya = { guncelleme: alindi, gunler: temiz, sozlesme: SOZLESME,
-      kaynak: { tur: "resmi-yillik", uc: "DateRange", alindi, resmiId, calisma },
+      kaynak: { tur: "resmi-yillik", uc: "DateRange", alindi, resmiId, calisma, ...(ofsetIzi ? { ofset: ofsetIzi } : {}) },
       gecerlilik: { ilk: k.ilk, son: k.son }, duzeltmeler: [], dogrulama: null, surum };
   sozlesme2Dogrula(dosya, { simdi: alindi, ofsetZorunlu: true });
   const tur = gecisTuru(eski?.sozlesme === SOZLESME ? eski : null, dosya);
