@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
-kind=${1:?usage: publish-data.sh prayer|daily}
+kind=${1:?usage: publish-data.sh prayer|daily|yurtdisi-katalog}
 case "$kind" in
  prayer) scope=(docs/v1/iller.json docs/v1/ilceler docs/v1/vakitler docs/v1/meta.json);;
  daily) scope=(docs/v1/gunluk.json);;
+ yurtdisi-katalog) scope=(docs/v1/yurtdisi);;
  *) exit 2;;
 esac
 base=$(git rev-parse HEAD)

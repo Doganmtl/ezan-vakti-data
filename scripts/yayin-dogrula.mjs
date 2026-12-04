@@ -6,9 +6,9 @@ import {sozlesme2Dogrula,gecisTuru} from "./resmi/sozlesme2.mjs";
 import {bilinenEksikDogrula,KAYNAKLAR} from "./bilinen-eksik.mjs";
 const git=(...args)=>execFileSync("git",args,{encoding:"utf8",maxBuffer:32*1024*1024});
 const kind=process.argv[2];
-if(!["prayer","daily"].includes(kind))throw Error("unknown publish kind");
+if(!["prayer","daily","yurtdisi-katalog"].includes(kind))throw Error("unknown publish kind");
 const files=git("diff","--cached","--name-only","-z","--no-renames").split("\0").filter(Boolean);
-const allowed=p=>kind==="daily"?p==="docs/v1/gunluk.json":/^docs\/v1\/(iller\.json|meta\.json|(?:ilceler|vakitler)\/[0-9]+\.json)$/.test(p);
+const allowed=p=>kind==="daily"?p==="docs/v1/gunluk.json":kind==="yurtdisi-katalog"?/^docs\/v1\/yurtdisi\/(meta\.json|ulkeler\.json|(?:eyaletler|sehirler)\/[0-9]+\.json)$/.test(p):/^docs\/v1\/(iller\.json|meta\.json|(?:ilceler|vakitler)\/[0-9]+\.json)$/.test(p);
 if(!files.length||files.some(p=>!allowed(p)))throw Error("unexpected staged path");
 if(git("diff","--cached","--no-renames","--diff-filter=D","--name-only").trim())throw Error("deletion forbidden");
 const json=(p,old=false)=>JSON.parse(git("show",(old?"HEAD:":":")+"docs/v1/"+p));
@@ -26,6 +26,20 @@ if(kind==="daily"){
  const days=archive(d),prior=archive(old);
  const expected=[...new Set([...prior,...days])].sort().slice(-400);
  if(days.size!==expected.length||expected.some(t=>!days.has(t)))throw Error("daily archive lost or exceeds retention");
+}else if(kind==="yurtdisi-katalog"){
+ const {yurtdisiKatalogDogrula}=await import("./resmi/yurtdisi-katalog.mjs");
+ const m=json("yurtdisi/meta.json");
+ stamp(m.guncelleme);
+ if(git("ls-tree","HEAD","--","docs/v1/yurtdisi/meta.json").trim()){notOlder(m.guncelleme,json("yurtdisi/meta.json",true).guncelleme);}
+ if(m.turkiyeHaric!==true)throw Error("yurtdisi meta must exclude Turkey");
+ const ulkeler=json("yurtdisi/ulkeler.json");
+ if(!Array.isArray(ulkeler)||!ulkeler.length||ulkeler.some(u=>u.id===2))throw Error("invalid yurtdisi countries or Turkey included");
+ const eyaletler=[],sehirler=[];
+ for(const p of files){
+  if(/^docs\/v1\/yurtdisi\/eyaletler\/[0-9]+\.json$/.test(p))eyaletler.push(...json(p.slice("docs/v1/".length)));
+  if(/^docs\/v1\/yurtdisi\/sehirler\/[0-9]+\.json$/.test(p))sehirler.push(...json(p.slice("docs/v1/".length)));
+ }
+ yurtdisiKatalogDogrula({ulkeler,eyaletler,sehirler});
 }else{
  const m=json("meta.json"),old=json("meta.json",true);
  notOlder(m.guncelleme,old.guncelleme);
