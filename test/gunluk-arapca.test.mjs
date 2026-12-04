@@ -488,6 +488,10 @@ test("gunluk.mjs strict dayOfYear: stale web proxy (335) falls back to fresh off
   assert.equal(bugun1.g, 336);
   assert.equal(bugun1.ayet.k, "(Tâ-Hâ, 20/132)");
   assert.match(bugun1.ayet.m, /Ailene namazı emret/);
+  // Kaynak "…" / “…” ile sarılı gönderiyor: dış tırnaklar soyulmuş olmalı (scripts/resmi/tirnak-duzenle.mjs).
+  assert.equal(bugun1.ayet.m, "Ailene namazı emret ve kendin de ona devam et. Senden rızık istemiyoruz.");
+  assert.equal(bugun1.hadis.m, "Mü’min ülfet eden (insanlarla iyi geçinen) kişidir. İnsanlarla ülfet etmeyen kimsede hayır yoktur.");
+  assert.equal(bugun1.dua.m, "Kirlerimizden arındır, günahlarımızdan temizle bizi Allah’ım.");
   assert.equal(bugun1.hadis.k, "(Ahmed b. Hanbel, II, 4, 5, 335)");
   assert.match(bugun1.hadis.m, /Mü’min ülfet eden/);
   assert.match(bugun1.dua.m, /Kirlerimizden arındır/);

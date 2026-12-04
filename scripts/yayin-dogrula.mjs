@@ -26,6 +26,9 @@ if(kind==="daily"){
  const days=archive(d),prior=archive(old);
  const expected=[...new Set([...prior,...days])].sort().slice(-400);
  if(days.size!==expected.length||expected.some(t=>!days.has(t)))throw Error("daily archive lost or exceeds retention");
+ // Tırnak kuralı (scripts/resmi/tirnak-duzenle.mjs): ayet/hadis/dua metinleri dış/yetim tırnakla başlayıp bitmez ve dengelidir.
+ const {tirnakHatasi}=await import("./resmi/tirnak-duzenle.mjs");
+ for(const g of d.gunler)for(const tur of ["ayet","hadis","dua"]){if(g[tur]===undefined)continue;const h=tirnakHatasi(g[tur]?.m);if(h)throw Error("daily quote rule: "+g.t+" "+tur+": "+h);}
 }else if(kind==="yurtdisi-vakit"){
  // Faz 1C: yalnız ofsetli sözleşme 2 yıllık dosyalar ve vakit-meta.json. Hedef kümesi gözden geçirilmiş commit'teki (HEAD) katalogdan.
  const {vakitMetaDogrula}=await import("./resmi/yurtdisi-vakit-motor.mjs");
