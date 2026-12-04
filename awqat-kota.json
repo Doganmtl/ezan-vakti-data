@@ -159,10 +159,14 @@
    "Place/States|64": 1,
    "Place/Cities|819": 1,
    "Place/States|93": 1,
-   "Place/Cities|668": 1
+   "Place/Cities|668": 1,
+   "PrayerTime/DateRange": 3,
+   "PrayerTime/DateRange|14096": 1,
+   "PrayerTime/DateRange|9060": 1,
+   "PrayerTime/DateRange|8856": 1
   },
   "ay": {
-   "PrayerTime/DateRange": 269,
+   "PrayerTime/DateRange": 272,
    "PrayerTime/DateRange|9824": 1,
    "PrayerTime/DateRange|9825": 1,
    "PrayerTime/DateRange|9826": 1,
@@ -640,7 +644,10 @@
    "Place/States|64": 1,
    "Place/Cities|819": 1,
    "Place/States|93": 1,
-   "Place/Cities|668": 1
+   "Place/Cities|668": 1,
+   "PrayerTime/DateRange|14096": 1,
+   "PrayerTime/DateRange|9060": 1,
+   "PrayerTime/DateRange|8856": 1
   },
   "yil": {
    "Place/Countries": 2,
@@ -733,7 +740,7 @@
    "Place/Cities|578": 1,
    "Place/Cities|579": 1,
    "Place/Cities|580": 1,
-   "PrayerTime/DateRange": 871,
+   "PrayerTime/DateRange": 874,
    "PrayerTime/DateRange|9541": 2,
    "PrayerTime/DateRange|9206": 2,
    "PrayerTime/DateRange|9146": 1,
@@ -1855,20 +1862,10 @@
    "Place/States|64": 1,
    "Place/Cities|819": 1,
    "Place/States|93": 1,
-   "Place/Cities|668": 1
+   "Place/Cities|668": 1,
+   "PrayerTime/DateRange|14096": 1,
+   "PrayerTime/DateRange|9060": 1,
+   "PrayerTime/DateRange|8856": 1
   }
- },
- "rezervasyonlar": [
-  {
-   "calisma": "47398015110",
-   "gun": "2026-12-04",
-   "zaman": "2026-12-04T18:29:14.499Z",
-   "kota": {
-    "PrayerTime/DateRange": 6,
-    "PrayerTime/DateRange|14096": 2,
-    "PrayerTime/DateRange|9060": 2,
-    "PrayerTime/DateRange|8856": 2
-   }
-  }
- ]
+ }
 }
