@@ -2,6 +2,7 @@
 // gelir; kodda varsayım yoktur. Kimlik bilgileri yalnız çağıran tarafından (ortam/secret) verilir, loglanmaz.
 // Bu modül tek başına ağ isteği başlatmaz; istemci oluşturulup çağrılmadıkça hiçbir şey yapmaz.
 import { isoTarih } from "../v1-dogrulama.mjs";
+import { isoOfsetDk } from "./sozlesme2.mjs";
 
 const SAAT = /^([01]\d|2[0-3]):[0-5]\d$/;
 export class AwqatHatasi extends Error {
@@ -57,15 +58,24 @@ export function tokenOzeti({ veri, erisim, yenileme, uc, simdi = Date.now(), yen
   };
 }
 
-/** Resmi API'nin bir gününü v1 {t, v, h?} biçimine çevirir; geçersizse hata. */
-export function vakitDonustur(g, s) {
+/** Resmi API'nin bir gününü v1/v2 {t, v, h?, o?} biçimine çevirir; geçersizse hata. */
+export function vakitDonustur(g, s, { ofsetEkle = false } = {}) {
   const t = String(g?.[s.vakit.tarih] ?? "").trim();
   isoTarih(t);
   const v = s.vakit.alanlar.map((k) => String(g?.[k] ?? "").trim().slice(0, 5));
   if (v.some((x) => !SAAT.test(x))) throw new AwqatHatasi("VERI", `${t}: geçersiz saat`);
   for (let i = 1; i < 6; i++) if (v[i] <= v[i - 1]) throw new AwqatHatasi("VERI", `${t}: vakitler sıralı değil`);
   const h = s.vakit.hicri && g[s.vakit.hicri] ? String(g[s.vakit.hicri]).trim() : undefined;
-  return h ? { t, v, h } : { t, v };
+  const sonuc = h ? { t, v, h } : { t, v };
+  if (ofsetEkle) {
+    const isoAlani = s.vakit.ofsetIso ?? "gregorianDateLongIso8601";
+    try {
+      sonuc.o = isoOfsetDk(g?.[isoAlani]);
+    } catch (e) {
+      throw new AwqatHatasi("VERI", `${t}: ${e.message}`);
+    }
+  }
+  return sonuc;
 }
 
 export class AwqatIstemci {
