@@ -32,7 +32,21 @@ test("gunluk.yml: official DailyContent is isolated, capped at 3 HTTP, and uses 
  assert.ok(al>0&&al<cek&&cek<kaydet&&kaydet<yayin,`${al} ${cek} ${kaydet} ${yayin}`);
  assert.match(s,/name: Defteri kaydet\n        if: always\(\)/);
  assert.ok(!/awqat-test|pull_request|pilot\//.test(s));});
-test("no other workflow sends official API requests or uses its secrets",async()=>{for(const f of await fs.readdir(".github/workflows")){if(URETIM.includes(f)||f==="kota-oku.yml"||f==="gunluk.yml")continue;assert.ok(!/AWQAT_|awqatsalah|ALLOW_LIVE_API/i.test(await wf(f)),f);}});
+test("no other workflow sends official API requests or uses its secrets",async()=>{for(const f of await fs.readdir(".github/workflows")){if(URETIM.includes(f)||f==="kota-oku.yml"||f==="gunluk.yml"||f==="yurtdisi-katalog.yml")continue;assert.ok(!/AWQAT_|awqatsalah|ALLOW_LIVE_API/i.test(await wf(f)),f);}});
+
+// yurtdisi-katalog.yml: yalnız elle tetikleme (cron yok), awqat-uretim, ortak concurrency, kalıcı defter zorunlu, yalnız yurtdisi-katalog yayını.
+test("yurtdisi-katalog.yml: manual only, awqat-uretim, shared concurrency, durable ledger, guarded yurtdisi publish",async()=>{const s=await wf("yurtdisi-katalog.yml");
+ assert.match(s,/on:\n  workflow_dispatch:/);assert.doesNotMatch(s,/\n  (push|schedule|pull_request):/);
+ assert.match(s,/\n    environment: awqat-uretim\n/);assert.doesNotMatch(s,/actions\/cache/);
+ assert.match(s,/group: veri-guncelleme\n\s+cancel-in-progress: false/);
+ for(const bad of ["git push","git pull","-X theirs","--force","git commit","scripts/dogrula.mjs","ALLOW_LIVE_API"])assert.ok(!s.includes(bad),"yurtdisi-katalog.yml must not contain "+bad);
+ assert.match(s,/KOTA_DEFTERI_ZORUNLU: evet/);assert.match(s,/AWQAT_DEFTER: \.defter\/awqat\.json/);assert.match(s,/AWQAT_KOTA_DEFTERI: \.defter\/awqat-kota\.json/);
+ const adimlar=s.split(/\n      - /);const gizli=adimlar.filter(a=>/secrets\./.test(a));
+ assert.equal(gizli.length,1);assert.ok(gizli[0].includes("run: node scripts/yurtdisi-katalog-cek.mjs"),"secrets only in the catalog fetch step");
+ const testPos=pos(s,"node --test test/*.test.mjs"),al=pos(s,"bash scripts/defter-dali.sh al"),cek=pos(s,"node scripts/yurtdisi-katalog-cek.mjs"),kaydet=pos(s,"bash scripts/defter-dali.sh kaydet"),yayin=pos(s,"bash scripts/publish-data.sh yurtdisi-katalog");
+ assert.ok(testPos<al&&al<cek&&cek<kaydet&&kaydet<yayin);
+ assert.match(s,/name: Defteri kaydet\n        if: always\(\)/);
+ assert.ok(!/awqat-test|pull_request|pilot\//.test(s));});
 
 // ---- 8. tur G0: Environment ve secret izolasyonu (genel kural; dosya adına bağlı değil) ----
 // Basit, bağımlılıksız YAML okuması: üst düzey "on:" bloğu ve job blokları metin olarak ayrıştırılır.
