@@ -1,5 +1,10 @@
 # Değişiklik günlüğü
 
+## 2026-12-04 — Yurt dışı Faz 1C yıllık ofsetli vakit hattı (yerel commit)
+- Yeni motor ve CLI: 4.164 yurt dışı hedef için 365 günlük, gün başına dakika ofsetli (o) sözleşme 2 dosyaları; kaldığı yerden devam, 0 adayda istek yok, kotada güvenli duruş, bozuk ofset/vakit sırasında fail-closed red.
+- Yalnız elle tetiklenen yurtdisi-vakitler.yml (kuru çalışma varsayılan); yayın yalnız docs/v1/yurtdisi/vakitler ve vakit-meta.json, yayin-dogrula ile.
+- Canlı API, push, PR, merge, CI yok.
+
 ## 2026-12-04 — Yurt dışı Faz 1B.2 veri kalitesi (yerel commit)
 - cities500 ikincil çapa havuzu ve temkinli Diyanet ad varyantları: çapalanan Diyanet 3210 → 3691 / 4164; eşleşmeyen yerleşim 211 → 203.
 - alternateNamesV2 akışla süzülür; adYerel bölgenin resmî dilinde tercihli ad (NFC).
