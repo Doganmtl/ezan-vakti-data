@@ -1,0 +1,65 @@
+name: Yurt dışı katalog güncelle (resmi — Place)
+# Kalıcı iş akışı (Faz 1A): yalnız elle tetiklenir (otomatik cron yok; katalog yılda 1-2 kez güncellenir).
+# Mevcut docs/v1/ Türkiye dosyalarına dokunmaz; yalnız docs/v1/yurtdisi/ altını güvenli yayın hattıyla yayınlar.
+on:
+  workflow_dispatch:
+    inputs:
+      kapsam:
+        description: "Katalog kapsamı (faz1: 21 öncelikli ülke, tumu: Türkiye hariç tüm ülkeler)"
+        required: true
+        type: choice
+        default: faz1
+        options:
+          - faz1
+          - tumu
+
+permissions:
+  contents: write
+
+concurrency:
+  group: veri-guncelleme
+  cancel-in-progress: false
+
+jobs:
+  yurtdisi-katalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: awqat-uretim
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      # Ağ isteği ve kota tüketmeden önce: testler başarısızsa kaynak çağrılmaz, yayın yapılmaz.
+      - name: Offline testler
+        run: |
+          for f in scripts/*.mjs scripts/resmi/*.mjs; do node --check "$f"; done
+          node --test test/*.test.mjs
+          node scripts/eslesme-dogrula.mjs
+
+      # D23: kalıcı defter dalı (operasyonel HTTP + Diyanet kota). Yoksa istek gönderilmez; sayaç sıfırlanmaz.
+      - name: Defter dalını al
+        run: bash scripts/defter-dali.sh al
+
+      - name: Yurt dışı kataloğunu çek ve doğrula
+        env:
+          KAPSAM: ${{ inputs.kapsam || 'faz1' }}
+          RESMI_TOPLAM_ISTEK_SINIRI: "110"
+          GUNLUK_ISTEK_TAVANI: "yok"
+          AWQAT_DEFTER: .defter/awqat.json
+          AWQAT_KOTA_DEFTERI: .defter/awqat-kota.json
+          KOTA_DEFTERI_ZORUNLU: evet
+          AWQAT_EMAIL: ${{ secrets.AWQAT_EMAIL }}
+          AWQAT_PASSWORD: ${{ secrets.AWQAT_PASSWORD }}
+        run: node scripts/yurtdisi-katalog-cek.mjs
+
+      # Başarısız ya da yarım çalışmanın istekleri de deftere yazılır.
+      - name: Defteri kaydet
+        if: always()
+        run: bash scripts/defter-dali.sh kaydet
+
+      # Yalnız docs/v1/yurtdisi/ altını güvenli yayın hattıyla yayınlar; Türkiye dosyaları dokunulmazdır.
+      - name: Doğrulanmış yurt dışı kataloğunu yayınla
+        run: bash scripts/publish-data.sh yurtdisi-katalog
