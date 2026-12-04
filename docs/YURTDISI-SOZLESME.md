@@ -61,6 +61,14 @@ Mevcut Türkiye `sozlesme: 2` dosyaları (`{ t, v, h? }`) bayt düzeyinde aynı 
   - `o === undefined` (Türkiye): `YYYY-MM-DD HH:MM HH:MM HH:MM HH:MM HH:MM HH:MM\n` *(mevcut hash ile %100 aynı)*.
   - `o !== undefined` (Yurt dışı): `YYYY-MM-DD HH:MM HH:MM HH:MM HH:MM HH:MM HH:MM o=<dakika>\n` *(herhangi bir günün ofseti değişirse `surum` hash'i de değişir)*.
 
+
+### `vakit-meta.json` ve karantina (eklemeli alanlar, D24 kademeli çekim)
+
+- `gun` (YYYY-MM-DD, İstanbul günü): sayaçların değerlendirildiği gün.
+- Kesişimsiz bölüm: `toplamHedef = taze + karantinaSayisi + bekleyen`. `taze`: yenilemesi gelmemiş geçerli dosya; `karantinaSayisi`: taze olmayan ve aktif karantinadaki yer (varsa eski dosyası yayında kalır); `bekleyen`: sonraki çalışmada aday olan yer. `hazir` bölümden bağımsızdır (geçerli dosyası olan yer, `hazir ≥ taze`).
+- `karantina`: `[{ id, kod, ilkRed, sonRed, deneme, sonrakiDeneme }]` (id ↑). Kodlar: `GECE_YARISI`, `SAPMA`, `TABAN`, `IANA`, `KONUM`, `TARIH`, `SAAT`, `TZ`, `DOGRULAMA` (geri çekilme 30 / 90 / 180+ gün) ve `HTTP` (7 gün). `gun < sonrakiDeneme` iken yer istenmez; başarılı çekim kaydı siler.
+- İstemciler bu alanları yok sayabilir; karantina öncesi biçimde alanlar yoktur ve `karantinaSayisi` 0 sayılır.
+
 ---
 
 ## 5. D24 Uyumlu Katalog Çekim Stratejisi

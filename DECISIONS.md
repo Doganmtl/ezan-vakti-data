@@ -38,6 +38,10 @@
 Kullanıcı bu görevde origin/main tabanlı feat/yurtdisi-faz1b-resmi-esleme yerel dalını ve yerel commit’i açıkça yetkilendirdi. GeoNames cities5000/admin1 kaynak adları yalnız NFC normalleştirilir; gösterimde ASCII/kaynak dışı yerel ad üretilmez. Çapalar eyalet/ad önceliğinden sonra aynı ülke nüfus kuralıyla seçilir; belirsizlik metadatada saklanır. Yakın eşleme ancak aynı ülke, aynı IANA kimliği, aynı 2026 DST imzası ve 250 km içinde; eşleşmeyene kimlik uydurulmaz. CY ada/KKTC kapsam farkı ve yakın-konumun vakit eşitliği sağlamaması açık sınırlardır. Üretim/mobil bağlama, canlı API, push/PR/merge/CI bu görevin kapsamında değildir. Geçici LF test kopyasının satır sonu uyarlaması ana repo dosyalarını değiştirmez.
 
 
+## 4 Aralık 2026 — Yurt dışı D24 kademeli cron ve karantina
+
+Dogan, salt-okunur /plan'ı onaylayarak yurtdisi-vakitler.yml için günde 4 zamanlanmış canlı çalışmayı (01:47, 12:07, 14:53, 20:29 UTC; her biri en çok 100 yer, 110 HTTP tavanı) açtı. Ortak `veri-guncelleme` concurrency grubu korunur; çalışmalar sıfırdan giriş yapar, refresh token saklanmaz, bu yüzden token rotation ve kota-defteri çakışması yoktur. Reddedilen yer kalıcı olarak yeniden istenmez: vakit-meta.json'a eklemeli `karantina` (id, kod, ilkRed, sonRed, deneme, sonrakiDeneme) ve `karantinaSayisi`; doğrulama redleri 30/90/180 gün, geçici HTTP redleri 7 gün sonra yeniden denenir, başarı kaydı siler. Sayaçlar kesişimsiz: toplamHedef = taze + karantinaSayisi + bekleyen (gun alanına göre); hazir ayrı (geçerli dosya). Durduran hatalar (kota, yetki, ağ) karantinaya yazılmaz. Elle tetikleme varsayılanı kuru kalır.
+
 ## 4 Aralık 2026 — Yurt dışı Faz 1B.2
 
 Kullanıcı talimatıyla: cities500 yalnız Diyanet çapa koordinatı havuzudur, kullanıcı listesi cities5000 kalır; tek istisna KKTC (kuzey-süzülmüş cities500). adYerel alternateNamesV2'den bölgenin resmî dilinde isPreferredName=1 ad (NFC); yoksa kurallı yedekler, son çare GeoNames adı. countryId=1 çıktısına güney Kıbrıs yerleşimi giremez (çokgen + açık ad listesi + doğrulama kapısı); bölünmüş Lefkoşa için yalnız GeoNames 146268 izinli. Parantez içi Diyanet adları yanlış konum riski nedeniyle çapa üretmez.

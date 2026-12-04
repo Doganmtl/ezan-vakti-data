@@ -148,3 +148,13 @@ Mevcut gelişmiş ezan/bildirim, namaz takibi ve kapalı Ramazan modu kullanıc�
 - [x] Hatalı 3 pilot dosyası (14096, 8856, 9060) silindi; vakit-meta sıfırlandı (hazır 0 / bekleyen 3.691).
 - [ ] Yüksek enlem: yaz kaydırması yatsıyı 24:00 sonrasına taşıyan şehirler reddedilir; canlı çalışmada etkilenen şehir sayısı izlenmeli, gerekirse ayrı karar.
 - [ ] GitHub Actions Node 24 tzdata sürümü 2026c+ olmalı; değilse çalışma fail-closed durur.
+
+## 4 Aralık 2026 — Yurt dışı D24 kademeli cron ve karantina
+
+- [x] `vakit-meta.json` eklemeli `gun`, `karantina`, `karantinaSayisi`; kesişimsiz bölüm taze + karantinaSayisi + bekleyen = toplamHedef.
+- [x] Red sınıflandırması ve geri çekilme: GECE_YARISI/SAPMA/TABAN/IANA/… ve genel doğrulama 30/90/180 gün, geçici HTTP 7 gün; başarılı çekim kaydı siler; bozuk karantina → istek yok.
+- [x] Bakım modu: tümü taze ya da aktif karantinadaysa `kapiKur` öncesi çıkış (0 giriş / 0 Quota / 0 DateRange).
+- [x] `yayin-dogrula.mjs`: karantina ⊂ hedef kümesi; sayaçlar yayınlanan dosyalardan yeniden hesaplanır.
+- [x] `yurtdisi-vakitler.yml`: 4 cron (01:47, 12:07, 14:53, 20:29 UTC), zamanlanmışta canlı/100 yer, elle varsayılan kuru, `timeout-minutes: 30`.
+- [x] Testler: karantina akışı, HTTP 7 gün, sayaç kesişimsizliği, Avustralya DST ve Adelaide/Darwin yarım saat vektörleri, zamanlama aralığı.
+- [ ] Dolum (~10 gün) sırasında karantina sayısı ve kodları izlenmeli; |lat| ≥ 55 olan 309 yerde gece yarısı redleri beklenir, gerekirse ayrı karar.

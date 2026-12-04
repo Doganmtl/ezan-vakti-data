@@ -1,5 +1,10 @@
 # Değişiklik günlüğü
 
+## 2026-12-04 — Yurt dışı D24 kademeli cron ve karantina
+- yurtdisi-vakitler.yml günde 4 zamanlanmış canlı çalışma (01:47, 12:07, 14:53, 20:29 UTC; 100 yer, ≤110 HTTP), elle varsayılan kuru, timeout 30 dk.
+- vakit-meta.json eklemeli karantina/geri çekilme (30/90/180 gün doğrulama, 7 gün HTTP); kalıcı red artık her çalışmada istenmez ve dilimi doldurmaz.
+- Bakım modu: tümü taze ya da karantinadaysa 0 giriş / 0 Quota / 0 DateRange. yayin-dogrula sayaçları dosyalardan yeniden hesaplar.
+
 ## 2026-12-04 — Yurt dışı Faz 1C.2 ofset/DST düzeltmesi (yerel commit)
 - `o` artık Diyanet ISO alanından alınmıyor: günün taban ofseti güneş öğlesinden çıkarılıyor, vakitler IANA tz ofsetine kaydırılıyor, `o` = IANA ofseti; kaynak.ofset düzeltme izi.
 - Fail-closed kapılar (sapma, tz uyumsuz taban, gece yarısı, eski tzdata) ve yayin-dogrula'da gün bazlı `o === IANA` kontrolü.

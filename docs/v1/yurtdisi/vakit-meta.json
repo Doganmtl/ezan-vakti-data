@@ -1,13 +1,21 @@
 {
  "surum": 1,
  "sozlesme": 2,
- "guncelleme": "2026-12-04T20:36:36.058Z",
+ "guncelleme": "2026-12-04T20:58:08.629Z",
  "toplamHedef": 3691,
- "hazir": 0,
- "taze": 0,
- "bekleyen": 3691,
- "enErkenBitis": null,
- "sonVakitGuncelleme": null,
+ "hazir": 3,
+ "taze": 3,
+ "bekleyen": 3688,
+ "enErkenBitis": "2027-12-02",
+ "sonVakitGuncelleme": "2026-12-04T20:58:08.617Z",
  "hataSayisi": 0,
- "sonCalisma": null
+ "sonCalisma": {
+  "runId": "47423685667",
+  "ulke": null,
+  "secilen": 3,
+  "yazilan": 3,
+  "reddedilen": 0,
+  "kotaAtlanan": 0,
+  "durdu": null
+ }
 }
