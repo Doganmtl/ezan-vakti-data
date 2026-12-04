@@ -1,8 +1,8 @@
 {
  "surum": 1,
- "okumaZamani": "2026-12-03T04:15:29.248Z",
- "gun": "2026-12-03",
- "kaynak": "Günlük içerik #47033715977 (DailyContent)",
+ "okumaZamani": "2026-12-04T00:59:11.087Z",
+ "gun": "2026-12-04",
+ "kaynak": "Günlük içerik #47239716166 (DailyContent)",
  "not": "API = Quota/My'nin okuma anındaki bildirimi · BELGE = resmî dokümantasyon · DEFTER = çalışma sonrası kendi sayımımız",
  "tablo": [
   {
@@ -11,12 +11,12 @@
    "hizmet": "DailyContent/Get (DailyContent)",
    "parametre": "(grup toplamı)",
    "sinir": 100,
-   "kullanilan": 1,
+   "kullanilan": 0,
    "kalan": null,
    "asim": 0,
    "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
+    "bas": "2026-12-04T00:00:00",
+    "son": "2026-12-04T23:59:59.999"
    },
    "not": "sınır parametre başına (remainingUse); 0 parametre satırı"
   },
@@ -30,8 +30,8 @@
    "kalan": null,
    "asim": 0,
    "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
+    "bas": "2026-12-04T00:00:00",
+    "son": "2026-12-04T23:59:59.999"
    },
    "not": "sınır parametre başına (remainingUse); 0 parametre satırı"
   },
@@ -45,8 +45,8 @@
    "kalan": null,
    "asim": 0,
    "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
+    "bas": "2026-12-04T00:00:00",
+    "son": "2026-12-04T23:59:59.999"
    },
    "not": "sınır parametre başına (remainingUse); 0 parametre satırı"
   },
@@ -60,8 +60,8 @@
    "kalan": null,
    "asim": 0,
    "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
+    "bas": "2026-12-04T00:00:00",
+    "son": "2026-12-04T23:59:59.999"
    },
    "not": "sınır parametre başına (remainingUse); 0 parametre satırı"
   },
@@ -75,8 +75,8 @@
    "kalan": null,
    "asim": 0,
    "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
+    "bas": "2026-12-04T00:00:00",
+    "son": "2026-12-04T23:59:59.999"
    },
    "not": "sınır parametre başına (remainingUse); 0 parametre satırı"
   },
@@ -90,8 +90,8 @@
    "kalan": null,
    "asim": 0,
    "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
+    "bas": "2026-12-04T00:00:00",
+    "son": "2026-12-04T23:59:59.999"
    },
    "not": "sınır parametre başına (remainingUse); 0 parametre satırı"
   },
@@ -105,8 +105,8 @@
    "kalan": null,
    "asim": 0,
    "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
+    "bas": "2026-12-04T00:00:00",
+    "son": "2026-12-04T23:59:59.999"
    },
    "not": "sınır parametre başına (remainingUse); 0 parametre satırı"
   },
@@ -120,8 +120,8 @@
    "kalan": null,
    "asim": 0,
    "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
+    "bas": "2026-12-04T00:00:00",
+    "son": "2026-12-04T23:59:59.999"
    },
    "not": "sınır parametre başına (remainingUse); 0 parametre satırı"
   },
@@ -135,8 +135,8 @@
    "kalan": null,
    "asim": 0,
    "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
+    "bas": "2026-12-04T00:00:00",
+    "son": "2026-12-04T23:59:59.999"
    },
    "not": "sınır parametre başına (remainingUse); 0 parametre satırı"
   },
@@ -150,8 +150,8 @@
    "kalan": null,
    "asim": 0,
    "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
+    "bas": "2026-12-04T00:00:00",
+    "son": "2026-12-04T23:59:59.999"
    },
    "not": "sınır parametre başına (remainingUse); 0 parametre satırı"
   },
@@ -161,434 +161,14 @@
    "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
    "parametre": "(grup toplamı)",
    "sinir": 100,
-   "kullanilan": 30,
+   "kullanilan": 0,
    "kalan": null,
    "asim": 0,
    "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
+    "bas": "2026-12-04T00:00:00",
+    "son": "2026-12-04T23:59:59.999"
    },
-   "not": "sınır parametre başına (remainingUse); 30 parametre satırı"
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:33292",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9146",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9147",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9148",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9149",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9150",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9151",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9152",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9153",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9154",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9155",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9156",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9157",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9158",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9159",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9160",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9161",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9162",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9163",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9164",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9165",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9166",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9167",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9168",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9169",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9170",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9171",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9183",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9206",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
-  },
-  {
-   "kaynak": "API",
-   "donem": "daily",
-   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
-   "parametre": "cityId:9541",
-   "sinir": 100,
-   "kullanilan": 1,
-   "kalan": 99,
-   "asim": 0,
-   "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
-   }
+   "not": "sınır parametre başına (remainingUse); 0 parametre satırı"
   },
   {
    "kaynak": "API",
@@ -600,8 +180,8 @@
    "kalan": null,
    "asim": 0,
    "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
+    "bas": "2026-12-04T00:00:00",
+    "son": "2026-12-04T23:59:59.999"
    },
    "not": "sınır parametre başına (remainingUse); 0 parametre satırı"
   },
@@ -615,8 +195,8 @@
    "kalan": null,
    "asim": 0,
    "yenilenme": {
-    "bas": "2026-12-03T00:00:00",
-    "son": "2026-12-03T23:59:59.999"
+    "bas": "2026-12-04T00:00:00",
+    "son": "2026-12-04T23:59:59.999"
    },
    "not": "sınır parametre başına (remainingUse); 0 parametre satırı"
   },
@@ -656,230 +236,13 @@
    "donem": "daily",
    "hizmet": "DailyContent",
    "parametre": "(hizmet toplamı)",
-   "kullanilan": 2
+   "kullanilan": 1
   },
   {
    "kaynak": "DEFTER",
    "donem": "daily",
    "hizmet": "DailyContent",
    "parametre": "",
-   "kullanilan": 2
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "(hizmet toplamı)",
-   "kullanilan": 30
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "33292",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9146",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9147",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9148",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9149",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9150",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9151",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9152",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9153",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9154",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9155",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9156",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9157",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9158",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9159",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9160",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9161",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9162",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9163",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9164",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9165",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9166",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9167",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9168",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9169",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9170",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9171",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9183",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9206",
-   "kullanilan": 1
-  },
-  {
-   "kaynak": "DEFTER",
-   "donem": "daily",
-   "hizmet": "PrayerTime/Monthly",
-   "parametre": "9541",
    "kullanilan": 1
   },
   {
@@ -887,14 +250,14 @@
    "donem": "monthly",
    "hizmet": "DailyContent",
    "parametre": "(hizmet toplamı)",
-   "kullanilan": 5
+   "kullanilan": 6
   },
   {
    "kaynak": "DEFTER",
    "donem": "monthly",
    "hizmet": "DailyContent",
    "parametre": "",
-   "kullanilan": 5
+   "kullanilan": 6
   },
   {
    "kaynak": "DEFTER",
@@ -3190,14 +2553,14 @@
    "donem": "yearly",
    "hizmet": "DailyContent",
    "parametre": "(hizmet toplamı)",
-   "kullanilan": 8
+   "kullanilan": 9
   },
   {
    "kaynak": "DEFTER",
    "donem": "yearly",
    "hizmet": "DailyContent",
    "parametre": "",
-   "kullanilan": 8
+   "kullanilan": 9
   },
   {
    "kaynak": "DEFTER",
