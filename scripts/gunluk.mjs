@@ -10,6 +10,11 @@
 //
 // Günlük içerik alınamazsa (site kapalı, biçim değişti) eski kayıtlar korunur, hutbe yine güncellenir
 // ve iş akışı hata koduyla biter → GitHub e-posta atar.
+//
+// 0 kota koruması: docs/v1/gunluk.json içinde bugünün (t) ve doğru yılın gününün (g) geçerli ayet/hadis/dua kaydı
+// zaten varsa web proxy ve resmî DailyContent hiç çağrılmaz (0 Diyanet API kotası); yalnız hutbe kaynağı kontrol edilir.
+// Elle zorlamak için: `node scripts/gunluk.mjs --gunluk-zorla` veya GUNLUK_ZORLA=1.
+// İçerik (günler + hutbe arşivi) değişmediyse dosya yazılmaz → yayın adımı boş commit üretmez.
 
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -217,9 +222,35 @@ function ilkDoluMetin(nesne, alanlar) {
  * Yılın günü bizim tarihle birebir tutmalı (±1 toleransı yok) ve başka bir tarihte kayıtlı `g` yeniden kabul edilmez;
  * proxy bayat/hatalıysa Türkçe metin ve `g` güncel resmî yanıttan üretilir. İkisi de geçersizse hata verilir.
  */
-export async function gununIcerigi(tarih, eskiGunler = []) {
+/** Takvim yılının kaçıncı günü (1-tabanlı; ISO tarih "YYYY-MM-DD"). */
+export function yilinGunu(tarih) {
   const [y, a, d] = tarih.split("-").map(Number);
-  const beklenen = Math.round((Date.UTC(y, a - 1, d) - Date.UTC(y, 0, 1)) / 86_400_000) + 1;
+  return Math.round((Date.UTC(y, a - 1, d) - Date.UTC(y, 0, 1)) / 86_400_000) + 1;
+}
+
+const gecerliParca = (p) => Boolean(p && typeof p === "object" && typeof p.m === "string" && temiz(p.m).length >= 10 && typeof p.k === "string");
+
+/**
+ * Mevcut arşivde bugünün geçerli kaydı (saf): `t === tarih`, `g === yılın günü`, ayet/hadis/dua metinleri dolu
+ * ve aynı `g` başka bir tarihte kayıtlı değil. Yoksa null.
+ */
+export function gecerliGunKaydi(gunler, tarih) {
+  if (!Array.isArray(gunler)) return null;
+  const beklenen = yilinGunu(tarih);
+  const kayit = gunler.find((x) => x?.t === tarih);
+  if (!kayit || kayit.g !== beklenen) return null;
+  if (!["ayet", "hadis", "dua"].every((k) => gecerliParca(kayit[k]))) return null;
+  if (gunler.some((x) => x?.t !== tarih && x?.g === beklenen && String(x?.t ?? "").slice(0, 4) === tarih.slice(0, 4))) return null;
+  return kayit;
+}
+
+/** `--gunluk-zorla` argümanı veya GUNLUK_ZORLA=1: bugünün kaydı geçerli olsa da yeniden çek. */
+export function gunlukZorlaMi(argv = process.argv, env = process.env) {
+  return argv.includes("--gunluk-zorla") || env.GUNLUK_ZORLA === "1";
+}
+
+export async function gununIcerigi(tarih, eskiGunler = []) {
+  const beklenen = yilinGunu(tarih);
   const eskiGunNolar = new Set(
     (Array.isArray(eskiGunler) ? eskiGunler : [])
       .filter((x) => x?.t && x.t !== tarih && Number.isInteger(x?.g))
@@ -335,11 +366,17 @@ export async function main() {
   let gun = null;
   let hutbe = eski.hutbe ?? null;
   let hutbeler = Array.isArray(eski.hutbeler) ? eski.hutbeler : (hutbe ? [hutbe] : []);
-  try {
-    gun = await gununIcerigi(tarih, eski.gunler ?? []);
-    console.log(`✓ ${tarih} günün ayeti/hadisi/duası alındı (yılın ${gun.g}. günü)`);
-  } catch (e) {
-    hatalar.push(`Günlük içerik: ${e.message}`);
+  const mevcut = gecerliGunKaydi(eski.gunler, tarih);
+  if (mevcut && !gunlukZorlaMi()) {
+    console.log(`ℹ ${tarih} günün ayeti/hadisi/duası zaten geçerli (yılın ${mevcut.g}. günü); DailyContent ve web proxy çağrılmadı (0 Diyanet API kotası). Zorlamak için --gunluk-zorla veya GUNLUK_ZORLA=1.`);
+  } else {
+    if (mevcut) console.log(`ℹ ${tarih} günün kaydı geçerli ama zorla yeniden çekiliyor (--gunluk-zorla / GUNLUK_ZORLA=1).`);
+    try {
+      gun = await gununIcerigi(tarih, eski.gunler ?? []);
+      console.log(`✓ ${tarih} günün ayeti/hadisi/duası alındı (yılın ${gun.g}. günü)`);
+    } catch (e) {
+      hatalar.push(`Günlük içerik: ${e.message}`);
+    }
   }
   try {
     hutbeler = await hutbeleriGetir(tarih, hutbeler);
@@ -351,8 +388,7 @@ export async function main() {
 
   const gunler = gunlukBirlestir(eski.gunler ?? [], gun);
 
-  const yeni = {
-    guncelleme: new Date().toISOString(),
+  const icerik = {
     kaynak: {
       gunluk: "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
       hutbe: "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü (ayna: github.com/Strekeos/turkce-hutbe-api)",
@@ -361,7 +397,13 @@ export async function main() {
     hutbeler,        // arşiv, en yeni önce (en çok 52)
     gunler: gunler.slice(-400),
   };
-  await yazToplu([[DOSYA, yeni, 1]]);
+  const ayni = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+  const degisti = !eski.guncelleme || !["kaynak", "hutbe", "hutbeler", "gunler"].every((k) => ayni(eski[k], icerik[k]));
+  if (degisti) {
+    await yazToplu([[DOSYA, { guncelleme: new Date().toISOString(), ...icerik }, 1]]);
+  } else {
+    console.log("ℹ Günün kaydı ve hutbe değişmedi; gunluk.json yazılmadı (boş commit yok).");
+  }
 
   if (hatalar.length) {
     console.error("HATA:\n" + hatalar.join("\n"));
