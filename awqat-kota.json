@@ -1857,5 +1857,16 @@
    "Place/States|93": 1,
    "Place/Cities|668": 1
   }
- }
+ },
+ "rezervasyonlar": [
+  {
+   "calisma": "47355313184",
+   "gun": "2026-12-04",
+   "zaman": "2026-12-04T14:35:18.127Z",
+   "kota": {
+    "DailyContent": 1,
+    "DailyContent|": 1
+   }
+  }
+ ]
 }
