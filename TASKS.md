@@ -1,5 +1,16 @@
 # Görev listesi — data
 
+## 5 Aralık 2026 — 207 ülke resmî katalog (yerel commit)
+
+- Owner: Claude Code; dal: `feat/yurtdisi-207-ulke-resmi-katalog` (origin/main aad816e); yalnız yerel commit — push, PR, merge, canlı Diyanet API, workflow yok.
+- [x] 6 siyasi sınır kaydının (29, 40, 108, 204, 205, 206) `onayGerekli` işareti kaldırıldı (Dogan onayı); süzgeçler aynen uygulanır.
+- [x] Eşleme hattı 207 ülkeye genişletildi: Diyanet girdisi `config/yurtdisi-ulke-esleme.json`; GeoNames kapsamı `scripts/resmi/yurtdisi-ulke-kapsam.mjs` ile (Kırım/Ukrayna admin1, IL.WE → Filistin PS.WE, Kudüs = 281184, Ascension SH.01) motordan önce çakışmasız atanır; çıktı gerçek ISO koduna döner (Kudüs iso2 null).
+- [x] Komşu kapısı fail-closed: kendi Diyanet kaydı çapasız büyük şehir komşu çapanın vaktini almaz, `kendi-diyanet-kaydi-capasiz` ile eşleşmesiz kalır (112 şehir; Faz 1'de 0).
+- [x] `docs/v1/yurtdisi/resmi/` 207 ülke: 3.570 eyalet, 63.550 şehir; çapalı Diyanet 7.065 / 7.739 (eski 3.828; mevcut 3.828 çapa birebir aynı), eşleşmeyen 674; tüm kapılar 0. Faz 1'in 21 ülke dosyası değişmedi.
+- [x] vakit-meta: toplamHedef 3.828 → 7.065, bekleyen 3.728 → 6.965; 100 vakit dosyasında yetim 0.
+- Açık: 112 komşu nedeniyle bekletilen büyük şehir (ör. Shiyan, Sevastopol, Jalgaon, Cascavel) ve 674 çapasız Diyanet kaydı için sözlük (capa/reddet) çalışması; 21 dışındaki ülkelerde yerel dil adı (ja, ru, zh …) kuralı yok, adYerel GeoNames adıdır; yeni 3.237 hedefin vakit dosyaları D24 cron dilimleriyle üretilecek.
+- Geri dönüş: dal push edilmedi; yerel commit `git branch -D` ile atılabilir.
+
 ## 5 Aralık 2026 — Yasal metin geri alma ve commit mesajı temizliği
 
 - [x] `docs/gizlilik*.html` ve `docs/kullanim-kosullari.html` origin/main hâline geri alındı (Dogan kararı); eMushaf anlatımı bu dört dosyada v0.9.9 yasal güncellemesine kadar kalır.

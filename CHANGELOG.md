@@ -1,5 +1,11 @@
 # Değişiklik günlüğü
 
+## 2026-12-05 — 207 ülke resmî yurt dışı kataloğu (yerel commit)
+- Resmî katalog (docs/v1/yurtdisi/resmi) 21 ülkeden 207 ülkeye çıktı: 3.570 eyalet, 63.550 şehir; çapalı Diyanet 7.065 / 7.739 (önce 3.828 / 4.164). Faz 1 dosyaları ve mevcut 3.828 çapa değişmedi.
+- Siyasi sınır kayıtları (Kırım, Ukrayna, Tayvan, Filistin, İsrail, Kudüs) kullanıcı onaylı; `onayGerekli` kaldırıldı. Kudüs ülke kaydında iso2 yoktur (null).
+- Komşu kapısı artık fail-closed düşürür: kendi Diyanet kaydı çapasız büyük şehir komşu vaktini almaz (112 şehir eşleşmesiz). Çapraz tz, kırık kimlik, KKTC güney, bozuk ad ve komşu ihlali 0.
+- vakit-meta.json toplamHedef 7.065, bekleyen 6.965; yetim vakit dosyası 0. Canlı API, push, PR, merge yok.
+
 ## 2026-12-05 — Yasal metinler origin/main hâline geri alındı (yerel commit)
 - docs/gizlilik.html, gizlilik-v1.html, gizlilik-v2.html ve kullanim-kosullari.html origin/main hâline döndü: mağazada eski sürüm kullananlar varken canlı yasal metin erken değişmez. Sürüm artırımlı yasal güncelleme v0.9.9 yayınıyla yapılacak; bu dört dosyadaki eMushaf anlatımı o zamana kadar bilinçli olarak korunur.
 
