@@ -60,6 +60,39 @@ test("alternatif ad + eyalet; eyalet bulunmazsa ülke içinde nüfus, eşitlikte
   assert.equal(k.meta.capalar[0].adaySayisi, 2);
 });
 
+test("gerçek eyalet (US/CA/DE): eyalet dışı adaş şehre ülke-nüfus çapası yok; ikincil havuz eyaletiyle bulur (8671/8693/8798)", () => {
+  const usAdm = admin1Parse(["US.CO\tColorado\tColorado\t201", "US.MO\tMissouri\tMissouri\t202", "US.CT\tConnecticut\tConnecticut\t203",
+    "US.NJ\tNew Jersey\tNew Jersey\t204", "US.ME\tMaine\tMaine\t205", "DE.06\tLower Saxony\tLower Saxony\t206", "DE.05\tHesse\tHesse\t207"].join("\n"));
+  const ey = [{ id: 587, ad: "COLORADO" }, { id: 588, ad: "CONNECTICUT" }, { id: 601, ad: "MAINE" }].map((e) => ({ ...e, countryId: 33, iso2: "US" }));
+  const ds = [[8671, "SPRINGFIELD", 587], [8693, "VERNON", 588], [8798, "CAMDEN", 601]].map(([vakitIlceId, ad, stateId]) => ({ ad, stateId, countryId: 33, iso2: "US", vakitIlceId }));
+  const us = (o) => satir({ iso2: "US", ...o });
+  // cities5000: yalnız başka eyaletteki adaşlar (eski yanlış çapalar: Springfield MO, Verona NJ ~ "Vernon" alt adı, Camden NJ).
+  const birincil = citiesParse([us({ id: 4409896, ad: "Springfield", admin1: "MO", lat: 37.21533, lon: -93.29824, nufus: 170188, tz: "America/Chicago" }),
+    us({ id: 5105809, ad: "Verona", alt: "Vernon", admin1: "NJ", lat: 40.82982, lon: -74.24015, nufus: 13545, tz: "America/New_York" }),
+    us({ id: 4501018, ad: "Camden", admin1: "NJ", lat: 39.92595, lon: -75.11962, nufus: 76119, tz: "America/New_York" })].join("\n"));
+  const ilk = diyanetCapalariniKoordinatla({ diyanetEyaletler: ey, diyanetSehirler: ds, geonamesAdmin1: usAdm, geonamesSehirler: birincil });
+  assert.deepEqual(ilk.capalar, []);
+  assert.deepEqual(ilk.eslesmeyenler.map((e) => [e.vakitIlceId, e.sebep, e.admin1Kodu]),
+    [[8671, "eyalet-uyumsuz-aday", "US.CO"], [8693, "eyalet-uyumsuz-aday", "US.CT"], [8798, "eyalet-uyumsuz-aday", "US.ME"]]);
+  // cities500: kendi eyaletindeki yerleşim eyalet doğrulamalı (tam-eyalet) çapa olur; VERNON için CT'de ad yoksa çapasız kalır.
+  const ikincil = citiesParse([us({ id: 5440032, ad: "Springfield", admin1: "CO", lat: 37.40835, lon: -102.61436, nufus: 1396, tz: "America/Denver" }),
+    us({ id: 4959908, ad: "Camden", admin1: "ME", lat: 44.2098, lon: -69.06476, nufus: 3570, tz: "America/New_York" })].join("\n"));
+  const ikinci = diyanetCapalariniKoordinatla({ diyanetEyaletler: ey, diyanetSehirler: ds, geonamesAdmin1: usAdm, geonamesSehirler: ikincil, ulkeSeviyesiTekil: true, kaynak: "cities500" });
+  assert.deepEqual(ikinci.capalar.map((c) => [c.vakitIlceId, c.geonameId, c.admin1, c.capaYontemi, c.tz]),
+    [[8671, 5440032, "CO", "tam-eyalet", "America/Denver"], [8798, 4959908, "ME", "tam-eyalet", "America/New_York"]]);
+  assert.deepEqual(ikinci.eslesmeyenler.map((e) => [e.vakitIlceId, e.sebep]), [[8693, "ad-eslesmesi-yok"]]);
+  // Ad karşılaştırmasıyla çözülmeyen DE eyaleti (NIEDERSACHSEN ↔ Lower Saxony) sabit tabloyla çözülür: HESSEN'deki adaş reddedilir.
+  const deEy = [{ id: 857, ad: "NIEDERSACHSEN", countryId: 13, iso2: "DE" }];
+  const deS = citiesParse(satir({ id: 1, ad: "Kirchdorf", iso2: "DE", admin1: "05", tz: "Europe/Berlin", lat: 50.5, lon: 9.5 }));
+  const de = diyanetCapalariniKoordinatla({ diyanetEyaletler: deEy, diyanetSehirler: [{ ad: "KIRCHDORF", stateId: 857, countryId: 13, iso2: "DE", vakitIlceId: 10033 }], geonamesAdmin1: usAdm, geonamesSehirler: deS });
+  assert.deepEqual(de.eslesmeyenler.map((e) => [e.sebep, e.admin1Kodu]), [["eyalet-uyumsuz-aday", "DE.06"]]);
+  // Eyaleti bilinen kayıt komşu kapısında yalnız kendi eyaletindeki büyük şehirle karşılaştırılır.
+  const buyuk = (admin1Kodu) => ({ id: 2, ad: "Springfield", adYerel: "Springfield", countryId: 33, admin1Kodu, eslemeYontemi: "yakin-konum", nufus: 170188, vakitIlceId: 1 });
+  const e = { countryId: 33, ad: "SPRINGFIELD", vakitIlceId: 8671, sebep: "eyalet-uyumsuz-aday", admin1Kodu: "US.CO" };
+  assert.equal(komsuIhlalleri([buyuk("US.MO")], [e], (x) => [x.ad]).length, 0);
+  assert.equal(komsuIhlalleri([buyuk("US.CO")], [e], (x) => [x.ad]).length, 1);
+});
+
 test("Latin dışı boş kompakt anahtar farklı Arapça/Cyrillic adları eşleştiremez", () => {
   const ss = citiesParse(satir({ ad: "مدينة", ascii: "City", alt: "Город" }));
   assert.equal(uret(ss, diyanet("بلدة")).meta.capalar.length, 0);
@@ -199,7 +232,10 @@ test("cities500 yalnız çapa havuzu: cities5000'de eşleşmeyen Diyanet kaydı 
   assert.equal(k.meta.istatistikler[0].capalananIkincil, 1);
   const belirsiz = citiesParse([satir({ id: 8, ad: "Dup", admin1: "SCT" }), satir({ id: 9, ad: "Dup", admin1: "SCT", lat: 55 })].join("\n"));
   const b = resmiKatalogUret({ faz1Ulkeler: [ulke], diyanetVerisi: diyanet("DUP"), geonamesAdmin1: adm(), geonamesSehirler: birincil, geonamesSehirlerIkincil: belirsiz });
-  assert.equal(b.meta.eslesmeyenDiyanet[0].sebep, "belirsiz-ulke-adayi");
+  // Diyanet eyaleti (ENGLAND) çözülür ve adaylar başka eyalette (SCT): belirsiz değil, eyalet uyumsuz.
+  assert.equal(b.meta.eslesmeyenDiyanet[0].sebep, "eyalet-uyumsuz-aday");
+  const b2 = resmiKatalogUret({ faz1Ulkeler: [ulke], diyanetVerisi: diyanet("DUP", "UNKNOWN"), geonamesAdmin1: adm(), geonamesSehirler: birincil, geonamesSehirlerIkincil: belirsiz });
+  assert.equal(b2.meta.eslesmeyenDiyanet[0].sebep, "belirsiz-ulke-adayi");
 });
 
 const CY = (id, ad, lat, lon, admin1, nufus = 6000) => satir({ id, ad, lat, lon, iso2: "CY", admin1, nufus, tz: "Asia/Nicosia" });
@@ -422,6 +458,14 @@ test("üretilen katalog: kullanıcı listesindeki ekzonim/yazım/tarihî ad kay�
     assert.equal(capa(ad)?.geonameId, geonameId, ad);
   }
   assert.equal(meta.toplam.capalananSozluk >= 100, true);
+  // TABAN reddi alan 3 ABD kaydı kendi Diyanet eyaletinde: SPRINGFIELD/CO, VERNON/CT (Vernon kasabası merkezi Rockville), CAMDEN/ME.
+  const id = (n) => meta.capalar.find((c) => c.vakitIlceId === n);
+  for (const [n, geonameId, admin1, tz, lon] of [[8671, 5440032, "CO", "America/Denver", -102.61436], [8693, 4841628, "CT", "America/New_York", -72.44953],
+    [8798, 4959908, "ME", "America/New_York", -69.06476]]) {
+    assert.deepEqual([id(n)?.geonameId, id(n)?.admin1, id(n)?.tz, id(n)?.lon], [geonameId, admin1, tz, lon], String(n));
+  }
+  // Eyaleti çözülen Diyanet kaydı (US/CA/DE) artık hiçbir zaman başka eyaletteki adaşa ülke-nüfus çapası almaz.
+  assert.deepEqual(meta.capalar.filter((c) => c.capaYontemi === "ulke-nufus" && ["US", "CA", "DE"].includes(c.iso2)), []);
   const sehir = async (cid, id) => (await oku(`sehirler/${cid}.json`)).find((s) => s.id === id);
   const eyalet = async (cid, id) => (await oku(`eyaletler/${cid}.json`)).find((e) => e.id === id);
   assert.equal((await sehir(93, 292223)).adYerel, "دبي");

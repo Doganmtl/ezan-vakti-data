@@ -301,6 +301,18 @@ function indeksEkle(m, k, v) {
   if (!m.get(k).some((s) => s.geonameId === v.geonameId)) m.get(k).push(v);
 }
 
+/**
+ * Diyanet eyalet kimliği → GeoNames admin1 kodu. Ad karşılaştırması tutmayan (Türkçe/Almanca yazım, kısaltma, yazım hatası)
+ * gerçek eyaletler için elle doğrulanmış sabit tablo: DE 16 eyalet (GeoNames İngilizce adlı), CA'nın ad tutmayan üçü, US HAVAI ADALARI.
+ * Tablodaki ya da adı admin1'e çözülen Diyanet eyaletinde başka eyaletteki adaş şehir çapa olamaz (8671 SPRINGFIELD/CO,
+ * 8693 VERNON/CT, 8798 CAMDEN/ME ülke nüfus sırasıyla MO/NJ adaşına düşüp 15–37 dk güneş öğlesi kaymasıyla TABAN reddi aldı).
+ */
+export const DIYANET_EYALET_ADMIN1 = Object.freeze(new Map([
+  [850, "DE.01"], [851, "DE.02"], [852, "DE.16"], [853, "DE.11"], [854, "DE.03"], [855, "DE.04"], [856, "DE.05"], [857, "DE.06"],
+  [858, "DE.12"], [859, "DE.07"], [860, "DE.08"], [861, "DE.09"], [862, "DE.15"], [863, "DE.13"], [864, "DE.14"], [865, "DE.10"],
+  [634, "CA.02"], [636, "CA.05"], [641, "CA.09"], [593, "US.HI"],
+]));
+
 export function diyanetCapalariniKoordinatla({ diyanetEyaletler, diyanetSehirler, geonamesAdmin1, geonamesSehirler, ulkeSeviyesiTekil = false, kaynak = "cities5000" }) {
   const eyaletler = new Map(diyanetEyaletler.map((e) => [e.id, e]));
   const adminler = new Map(geonamesAdmin1.map((a) => [a.kod, a]));
@@ -319,8 +331,14 @@ export function diyanetCapalariniKoordinatla({ diyanetEyaletler, diyanetSehirler
   const anaAnahtar = (d) => `${d.iso2 ?? eyaletler.get(d.stateId)?.iso2}:${kompaktAnahtar(diyanetAdVaryantlari(d.ad)[0]?.[1][0] ?? d.ad)}`;
   const anaSayisi = new Map();
   for (const d of diyanetSehirler) anaSayisi.set(anaAnahtar(d), (anaSayisi.get(anaAnahtar(d)) ?? 0) + 1);
-  const eyaletCozulur = (e, iso2) => geonamesAdmin1.some((a) => a.iso2 === iso2 && [e.ad, e.adYerel].filter(Boolean).some((ad) =>
-    [a.ad, a.adAscii, a.admin1].some((isim) => aramaAnahtari(ad) === aramaAnahtari(isim) || (kompaktAnahtar(ad) && kompaktAnahtar(ad) === kompaktAnahtar(isim)))));
+  // Diyanet eyaletinin GeoNames admin1 kodu (sabit tablo, yoksa tekil ad eşleşmesi); çözülemezse null.
+  const eyaletKodu = (e, iso2) => {
+    const sabit = DIYANET_EYALET_ADMIN1.get(e.id);
+    if (sabit?.startsWith(`${iso2}.`)) return sabit;
+    const l = geonamesAdmin1.filter((a) => a.iso2 === iso2 && [e.ad, e.adYerel].filter(Boolean).some((ad) =>
+      [a.ad, a.adAscii, a.admin1].some((isim) => aramaAnahtari(ad) === aramaAnahtari(isim) || (kompaktAnahtar(ad) && kompaktAnahtar(ad) === kompaktAnahtar(isim)))));
+    return l.length ? l[0].kod : null;
+  };
   for (const d of [...diyanetSehirler].sort((a, b) => a.vakitIlceId - b.vakitIlceId)) {
     if (!kimlik(d.vakitIlceId) || gorulen.has(d.vakitIlceId)) throw Error("Geçersiz/tekrarlı Diyanet vakitIlceId");
     gorulen.add(d.vakitIlceId);
@@ -333,6 +351,8 @@ export function diyanetCapalariniKoordinatla({ diyanetEyaletler, diyanetSehirler
     const eyaletUyumlu = (s) => {
       const a = adminler.get(`${iso2}.${s.admin1}`);
       if (!a) return false;
+      const sabit = DIYANET_EYALET_ADMIN1.get(e.id);
+      if (sabit?.startsWith(`${iso2}.`)) return a.kod === sabit;
       return [e.ad, e.adYerel].filter(Boolean).some((ad) =>
         [a.ad, a.adAscii, a.admin1, a.kod].some((isim) => aramaAnahtari(ad) === aramaAnahtari(isim) ||
           (kompaktAnahtar(ad) && kompaktAnahtar(ad) === kompaktAnahtar(isim))));
@@ -350,15 +370,18 @@ export function diyanetCapalariniKoordinatla({ diyanetEyaletler, diyanetSehirler
     }
     // İkincil (cities500) havuzda veya ad varyantında eyalet doğrulaması olmayan ülke düzeyi eşleşme yalnız tekil adayla kabul edilir.
     const temkinli = (ulkeSeviyesiTekil || adVaryanti) && seviye === 3;
-    const belirsiz = temkinli && adaylar.length > 1;
-    // Diyanet eyaleti GeoNames admin1'e çözülebiliyorsa, başka eyaletteki ülke düzeyi aday temkinli modda reddedilir.
-    const eyaletUyumsuz = temkinli && !belirsiz && eyaletCozulur(e, iso2);
+    const kod = seviye === 3 ? eyaletKodu(e, iso2) : null;
+    const belirsiz = kod === null && temkinli && adaylar.length > 1;
+    // Diyanet eyaleti GeoNames admin1'e çözülebiliyorsa (gerçek eyalet: US, CA, DE), başka eyaletteki ülke düzeyi adaş aday
+    // her havuzda reddedilir; kayıt ikincil havuzda/sözlükte eyaletiyle aranır, bulunamazsa çapasız kalır (fail-closed).
+    const eyaletUyumsuz = kod !== null;
     const s = belirsiz || eyaletUyumsuz ? undefined : adaylar[0];
     let dst;
     try { if (s) dst = dstImzasi(s.tz); } catch { /* Belirsiz saat dilimi çapa olamaz. */ }
     if (!s || !dst) {
       eslesmeyenler.push({ countryId: d.countryId, iso2, stateId: d.stateId, vakitIlceId: d.vakitIlceId,
-        ad: nfcAd(d.ad), sebep: belirsiz ? "belirsiz-ulke-adayi" : eyaletUyumsuz ? "eyalet-uyumsuz-aday" : s ? "gecersiz-tz" : "ad-eslesmesi-yok" });
+        ad: nfcAd(d.ad), sebep: belirsiz ? "belirsiz-ulke-adayi" : eyaletUyumsuz ? "eyalet-uyumsuz-aday" : s ? "gecersiz-tz" : "ad-eslesmesi-yok",
+        ...(eyaletUyumsuz ? { admin1Kodu: kod } : {}) });
       continue;
     }
     capalar.push({ countryId: d.countryId, iso2, stateId: d.stateId, vakitIlceId: d.vakitIlceId,
@@ -478,6 +501,8 @@ export function komsuIhlalleri(sehirler, eslesmeyenDiyanet, adlarFn) {
     const adK = new Set(adlarFn(s).map(kompaktAnahtar).filter((k) => k.length >= 4));
     for (const { e, k } of adaylar) {
       if (e.countryId !== s.countryId) continue;
+      // Eyaleti bilinen (eyalet-uyumsuz-aday) kayıt yalnız kendi eyaletindeki büyük şehirle karşılaştırılır: başka eyaletteki adaş komşu değildir.
+      if (e.admin1Kodu && s.admin1Kodu && e.admin1Kodu !== s.admin1Kodu) continue;
       const tut = [...k].some((dk) => adK.has(dk) || (dk.length >= 6 && [...adK].some((ak) => ak[0] === dk[0] && damerauLevenshtein(dk, ak, 1) <= 1)));
       if (tut) ihlaller.push({ sehirId: s.id, sehir: s.adYerel, nufus: s.nufus, vakitIlceId: s.vakitIlceId, diyanet: e.ad, diyanetVakitIlceId: e.vakitIlceId });
     }

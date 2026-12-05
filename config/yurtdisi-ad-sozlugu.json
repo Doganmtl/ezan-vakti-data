@@ -24,6 +24,62 @@
    "not": "Burlingame, California"
   },
   {
+   "iso2": "CA",
+   "diyanet": "BUCKINGHAM",
+   "geonameId": 6942645,
+   "tur": "ayni-ad",
+   "not": "Buckingham (Gatineau, Québec), Ottawa'nın karşı kıyısı; Diyanet ONTARIO altında listeliyor, aynı tz"
+  },
+  {
+   "iso2": "CA",
+   "diyanet": "HULL",
+   "geonameId": 6942644,
+   "tur": "ayni-ad",
+   "not": "Hull (Gatineau, Québec), Ottawa'nın karşı kıyısı; Diyanet ONTARIO altında listeliyor, aynı tz"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "MUNDEN",
+   "geonameId": 2867613,
+   "tur": "ayni-ad",
+   "not": "Hann. Münden (Niedersachsen, Hessen sınırı); Diyanet HESSEN altında listeliyor"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "MARKNEUKIRCHEN",
+   "geonameId": 2873340,
+   "tur": "ayni-ad",
+   "not": "Markneukirchen (Sachsen, Vogtland); Diyanet SACHSEN ANHALT altında listeliyor"
+  },
+  {
+   "iso2": "US",
+   "diyanet": "OTTOWA",
+   "geonameId": 4276816,
+   "tur": "yazim",
+   "not": "Ottawa, Kansas (Diyanet eyaleti KANSAS); eski çapa Ottawa, Illinois yanlış eyaletti"
+  },
+  {
+   "iso2": "US",
+   "diyanet": "VERNON",
+   "geonameId": 4841628,
+   "tur": "ayni-ad",
+   "not": "Vernon, Connecticut kasabasının merkez yerleşimi Rockville; GeoNames'te CT'de Vernon yerleşimi yok, eski çapa Verona NJ yanlıştı"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "MEISSEN",
+   "geonameId": 2872155,
+   "tur": "ayni-ad",
+   "not": "Meißen; Diyanet SACHSEN ANHALT altında listeliyor, şehir Sachsen'de (komşu eyalet, aynı tz)"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "MITTWEIDA",
+   "geonameId": 2870318,
+   "tur": "ayni-ad",
+   "not": "Mittweida; Diyanet SACHSEN ANHALT altında listeliyor, şehir Sachsen'de (komşu eyalet, aynı tz)"
+  },
+  {
    "iso2": "US",
    "diyanet": "PETELUMA",
    "geonameId": 5382232,
@@ -1122,6 +1178,11 @@
    "iso2": "DE",
    "diyanet": "EBRACH (Wurzburg)",
    "sebep": "Ebrach havuzda yok; Erbach adayları başka eyalette"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "ASBACH(LANZING)",
+   "sebep": "Bavyera'da Asbach (Lanzing) GeoNames'te yok; eski çapa Asbach (Rheinland-Pfalz) yanlış eyaletti, Bad Abbach yalnız yazım benzerliği, doğrulanmadı"
   },
   {
    "iso2": "US",

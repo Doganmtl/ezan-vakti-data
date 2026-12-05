@@ -1,5 +1,14 @@
 # Görev listesi — data
 
+## 5 Aralık 2026 — Eyalet dışı adaş çapa düzeltmesi (8671, 8693, 8798)
+
+- Owner: Claude Code; aynı dal, yalnız yerel commit (canlı API, push, PR yok).
+- [x] Kök neden: ülke-nüfus çapası Diyanet eyaletini yok sayıp başka eyaletteki adaşa düşüyordu (Springfield MO, Verona NJ, Camden NJ); 15–37 dk güneş öğlesi kayması TABAN kapısında reddedildi. Ofset toleransı (round15, SAPMA_ESIK_DK 10) değiştirilmedi; doğru çalıştı.
+- [x] Motor: `DIYANET_EYALET_ADMIN1` (DE 16, CA 3, US HI) + eyaleti çözülen kayıtta ülke-nüfus adaş reddi (`eyalet-uyumsuz-aday`, `admin1Kodu`); komşu kapısı eyalet içi.
+- [x] Sözlük: OTTOWA→Ottawa KS, VERNON→Rockville CT, BUCKINGHAM/HULL (Gatineau QC), MEISSEN/MITTWEIDA/MARKNEUKIRCHEN (Sachsen), MUNDEN; ASBACH(LANZING) red.
+- [x] Birim testi (sentetik + üretilen katalog) ve vakit-meta (3.828, karantina 0).
+- Açık: COLUMBUS (MO), ELLENDALE (DE), MONROEVILLE (NJ), DUDENHOFEN (HE), HIRSAU, HORST, HEESSEN, WESTERHOLT, NEUKIRCHEN (NRW), GLADBACH (NRW), BLUMENTHAL çapasız; ASBACH(LANZING) gerekçeli red; WALDBROL (NIEDERSACHSEN) NRW kaydının tekrarı. Elle doğrulama gerekir.
+
 ## 5 Aralık 2026 — Yurt dışı tüm dünya temizliği ve eMushaf kaldırma (yerel commit)
 
 - Owner: Claude Code; dal: `feat/yurtdisi-tum-dunya-temizlik` (origin/main tabanı); yalnız yerel commit — push, PR, merge, canlı Diyanet API, workflow yok (D24).

@@ -1,5 +1,11 @@
 # Değişiklik günlüğü
 
+## 2026-12-05 — Yurt dışı eyalet dışı adaş çapa düzeltmesi (yerel commit)
+- 8671 SPRINGFIELD (CO), 8693 VERNON (CT), 8798 CAMDEN (ME) yanlış eyaletteki adaşa (Springfield MO, Verona NJ, Camden NJ) çapalanmıştı; boylam farkı 37/7/24 dk güneş öğlesi kayması ve TABAN reddi demekti. Doğru çapalar: Springfield CO (cities500), Rockville CT (sözlük; Vernon kasabasının merkezi), Camden ME (cities500).
+- Motor: Diyanet eyaleti GeoNames admin1'e çözülüyorsa (US, CA, DE) başka eyaletteki adaşa ülke-nüfus çapası verilmez; ad tutmayan DE 16, CA 3 ve US HAVAI ADALARI eyaleti stateId → admin1 sabit tablosuyla çözülür. Komşu kapısı eyaleti bilinen kayıtta yalnız aynı eyalete bakar.
+- 21 ülke yeniden üretildi: çapa 3.839 → 3.828 / 4.164 (26 çapa doğru eyalete taşındı, 2 yeni çapa, doğrulanamayan 13 kayıt çapasız; sözlük 154 çapa / 30 red); tüm kapılar 0. vakit-meta: toplamHedef 3.828, 3 TABAN karantinası kaldırıldı (kök neden giderildi). Mevcut 100 vakit dosyasının çapası değişmedi.
+- Canlı API, push, PR, merge yok.
+
 ## 2026-12-05 — Yurt dışı tüm dünya temizliği ve eMushaf kaldırma (yerel commit)
 - Üçüncü taraf ayna (eMushaf) bağlantıları, yedek kaynak metinleri ve varsayılan URL'ler scripts/test/docs/workflow'dan kaldırıldı; varsayılan kaynak resmî API, SOURCE_URL yalnız loopback test sunucusu.
 - 207 ülke: ulkeler-tumu.json, --yalniz-ulkeler bayrağı, kapsam=tumu düzeltmesi, toplu uçlar varsayılan kapalı; ISO 3166-1/CLDR/yerel ad eşleme tablosu (config/yurtdisi-ulke-esleme.json).

@@ -42,6 +42,10 @@ Kullanıcı bu görevde origin/main tabanlı feat/yurtdisi-faz1b-resmi-esleme ye
 
 Dogan, salt-okunur /plan'ı onaylayarak yurtdisi-vakitler.yml için günde 4 zamanlanmış canlı çalışmayı (01:47, 12:07, 14:53, 20:29 UTC; her biri en çok 100 yer, 110 HTTP tavanı) açtı. Ortak `veri-guncelleme` concurrency grubu korunur; çalışmalar sıfırdan giriş yapar, refresh token saklanmaz, bu yüzden token rotation ve kota-defteri çakışması yoktur. Reddedilen yer kalıcı olarak yeniden istenmez: vakit-meta.json'a eklemeli `karantina` (id, kod, ilkRed, sonRed, deneme, sonrakiDeneme) ve `karantinaSayisi`; doğrulama redleri 30/90/180 gün, geçici HTTP redleri 7 gün sonra yeniden denenir, başarı kaydı siler. Sayaçlar kesişimsiz: toplamHedef = taze + karantinaSayisi + bekleyen (gun alanına göre); hazir ayrı (geçerli dosya). Durduran hatalar (kota, yetki, ağ) karantinaya yazılmaz. Elle tetikleme varsayılanı kuru kalır.
 
+## 5 Aralık 2026 — Eyalet dışı adaş çapası yasak
+
+Diyanet'in gerçek eyalet döndürdüğü ülkelerde (US, CA, DE) Diyanet eyaleti GeoNames admin1'e çözülüyorsa çapa yalnız o eyaletten seçilir; başka eyaletteki adaş (nüfusu büyük olsa bile) çapa olmaz, kayıt ikincil havuzda/sözlükte aranır, yoksa çapasız kalır (fail-closed). Gerekçe: 8671/8693/8798 TABAN reddi; aynı hatayla Salem NJ → Salem OR (190 dk), Cordova AK → Cordova TN gibi 26 yanlış eyalet çapası vardı. Diyanet'in şehri komşu eyalette listelediği doğrulanmış durumlar (Meißen, Hull, Hann. Münden vb.) yalnız gerekçeli sözlük çapasıyla kabul edilir. Güneş öğlesi ofset toleransı değiştirilmez.
+
 ## 5 Aralık 2026 — eMushaf kaldırma ve yurt dışı tüm dünya temizliği
 
 Dogan'ın talimatıyla (yerel commit; push/PR/merge/canlı API yok): üçüncü taraf ayna (eMushaf) hiçbir aşamada yedek değildir; plan adım 7'deki ayna yedeği iptal edildi. `SOURCE_URL` yalnız loopback test sunucusu kabul eder. Eşleme dosyasındaki `emushaf` alanı kaynak adından bağımsız `v1` oldu (kimlik değerleri aynı).
