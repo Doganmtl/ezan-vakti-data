@@ -1,5 +1,14 @@
 # Görev listesi — data
 
+## 6 Aralık 2026 — Yurt dışı vakit Run #5 çıkış 2 / TABAN çapaları (yerel commit)
+
+- Owner: Claude Code; dal: `codex/yurtdisi-kismi-basari-capa` (origin/main 58d53b4 tabanlı); yalnız yerel commit — push, PR, merge, canlı Diyanet API, workflow yok.
+- [x] Kısmi başarıda yayın çalışıyor mu: evet (58d53b4); çıkış 2 artık uyarı + yeşil.
+- [x] 4 TABAN reddi: yanlış adaş çapası; 3'ü sözlük çapası, 1'i reddet. Simülasyon: gerçek konumla fark 0, sapma < 1 dk.
+- [x] 7 ek açık yanlış çapa (BR 6, CN 1) + 14222 SALAMANCA (ES, Run 47574562246 TABAN) sözlükle düzeltildi; origin/main 43ca845 birleştirildi, vakit-meta çevrimdışı yenilendi (6 karantina düştü).
+- Açık: `ulke-nufus` yöntemli çapaların (özellikle eyaleti ülkenin kendisi olan BR, CN) sistematik denetimi; parantezli eyalet ipucu (ör. "(S.P.)", "(SHANXI)") motorda kullanılmıyor. Main'e birleşirken vakit-meta.json çakışırsa main sürümü alınıp `node scripts/yurtdisi-vakit-meta-yenile.mjs --karantina-dus 12125,12128,12511,12514,14222` yeniden çalıştırılmalı (aksi hâlde Offline testler toplamHedef farkıyla durur).
+- Geri dönüş: dal push edilmedi; `git branch -D codex/yurtdisi-kismi-basari-capa`.
+
 ## 5 Aralık 2026 — 207 ülke resmî katalog (yerel commit)
 
 - Owner: Claude Code; dal: `feat/yurtdisi-207-ulke-resmi-katalog` (origin/main aad816e); yalnız yerel commit — push, PR, merge, canlı Diyanet API, workflow yok.
