@@ -1141,6 +1141,13 @@
    "geonameId": 1804591,
    "tur": "ayni-ad",
    "not": "Laiwu (Shandong); ad eşlemesi Shantou yerleşimine düşmüştü"
+  },
+  {
+   "iso2": "ES",
+   "diyanet": "SALAMANCA",
+   "geonameId": 3111108,
+   "tur": "ayni-ad",
+   "not": "Salamanca (Castilla y León) şehri; ad eşlemesi Madrid içindeki Salamanca semtine (PPLX) düşmüştü, 15 dk TABAN reddi verdi (Run 47574562246, 14222)"
   }
  ],
  "reddet": [
