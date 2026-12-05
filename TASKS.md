@@ -1,5 +1,11 @@
 # Görev listesi — data
 
+## 5 Aralık 2026 — Yasal metin geri alma ve commit mesajı temizliği
+
+- [x] `docs/gizlilik*.html` ve `docs/kullanim-kosullari.html` origin/main hâline geri alındı (Dogan kararı); eMushaf anlatımı bu dört dosyada v0.9.9 yasal güncellemesine kadar kalır.
+- [x] Daldaki `[skip ci]` içeren commit mesajı yerelde yeniden yazıldı (push yok).
+- [ ] v0.9.9 ile sürüm artırımlı gizlilik/kullanım koşulları güncellemesi (eMushaf kaldırma metni).
+
 ## 5 Aralık 2026 — Eyalet dışı adaş çapa düzeltmesi (8671, 8693, 8798)
 
 - Owner: Claude Code; aynı dal, yalnız yerel commit (canlı API, push, PR yok).

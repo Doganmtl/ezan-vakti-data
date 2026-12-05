@@ -42,6 +42,10 @@ Kullanıcı bu görevde origin/main tabanlı feat/yurtdisi-faz1b-resmi-esleme ye
 
 Dogan, salt-okunur /plan'ı onaylayarak yurtdisi-vakitler.yml için günde 4 zamanlanmış canlı çalışmayı (01:47, 12:07, 14:53, 20:29 UTC; her biri en çok 100 yer, 110 HTTP tavanı) açtı. Ortak `veri-guncelleme` concurrency grubu korunur; çalışmalar sıfırdan giriş yapar, refresh token saklanmaz, bu yüzden token rotation ve kota-defteri çakışması yoktur. Reddedilen yer kalıcı olarak yeniden istenmez: vakit-meta.json'a eklemeli `karantina` (id, kod, ilkRed, sonRed, deneme, sonrakiDeneme) ve `karantinaSayisi`; doğrulama redleri 30/90/180 gün, geçici HTTP redleri 7 gün sonra yeniden denenir, başarı kaydı siler. Sayaçlar kesişimsiz: toplamHedef = taze + karantinaSayisi + bekleyen (gun alanına göre); hazir ayrı (geçerli dosya). Durduran hatalar (kota, yetki, ağ) karantinaya yazılmaz. Elle tetikleme varsayılanı kuru kalır.
 
+## 5 Aralık 2026 — Yasal metinler v0.9.9'a kadar değişmez
+
+Dogan'ın kararı: mağazada eski sürüm kullananlar varken canlı gizlilik ve kullanım koşulları metni erken değiştirilmez. Bu dalda dört yasal dosya origin/main hâlindedir; eMushaf'ı kaldıran, sürümü artırılmış yasal güncelleme v0.9.9 yayınıyla yapılır. Bu yüzden `grep -ri emushaf docs/` şimdilik yalnız bu dört dosyada sonuç verir.
+
 ## 5 Aralık 2026 — Eyalet dışı adaş çapası yasak
 
 Diyanet'in gerçek eyalet döndürdüğü ülkelerde (US, CA, DE) Diyanet eyaleti GeoNames admin1'e çözülüyorsa çapa yalnız o eyaletten seçilir; başka eyaletteki adaş (nüfusu büyük olsa bile) çapa olmaz, kayıt ikincil havuzda/sözlükte aranır, yoksa çapasız kalır (fail-closed). Gerekçe: 8671/8693/8798 TABAN reddi; aynı hatayla Salem NJ → Salem OR (190 dk), Cordova AK → Cordova TN gibi 26 yanlış eyalet çapası vardı. Diyanet'in şehri komşu eyalette listelediği doğrulanmış durumlar (Meißen, Hull, Hann. Münden vb.) yalnız gerekçeli sözlük çapasıyla kabul edilir. Güneş öğlesi ofset toleransı değiştirilmez.

@@ -49,7 +49,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem;border-top:1px solid v
 <li>Reklam, analiz, çökme raporlama ve kullanıcı takibi yok. Çerez kullanılmaz.</li>
 <li>Namaz takibi, kaza namazı, oruç, zikir ve favori kayıtlarınız <strong>cihazınızda</strong> tutulur; geliştiriciye gönderilmez. İşletim sistemi yedekleri ve sizin başlattığınız paylaşımlar aşağıda açıklanmıştır.</li>
 <li>Konum izni isteğe bağlıdır. Koordinatınız geliştiriciye gönderilmez. Yer adı için işletim sistemi hizmetleri, veri indirmek için seçtiğiniz yerin kodu kullanılır.</li>
-<li>Vakitler yalnız GitHub Pages veri deposundan alınır; mobil uygulama Awqat Salah API’sine doğrudan bağlanmaz ve üçüncü taraf ayna ya da yedek vakit hizmeti kullanmaz.</li>
+<li>Vakitler GitHub Pages veri deposundan veya eMushaf yedek hizmetinden alınır; mobil uygulama Awqat Salah API’sine doğrudan bağlanmaz.</li>
 <li>Kayıtlarınızı uygulama içinden istediğiniz zaman silebilirsiniz: Ayarlar › Gizlilik ve Veri Yönetimi.</li>
 </ul>
 </section>
@@ -149,7 +149,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem;border-top:1px solid v
 <p><strong>Amaç:</strong> İstenen yerin listesi/vakitleri, içerik ve önbellek güncellemesi.</p>
 <p><strong>Toplama/işleme yöntemi:</strong> HTTPS isteği; URL’de ülke/il/ilçe kodu ve bağlantının IP/zaman/teknik istemci bilgileri.</p>
 <p><strong>Hukuki şart:</strong> Geliştiricinin hizmeti sunması için gerekli olağan işlemlerde KVKK m.5/2-c, GDPR m.6/1-b. Sağlayıcının kendi güvenlik/işletim amaçları için belirlediği işlemler onun politikasına tabidir.</p>
-<p><strong>Alıcı kategorileri:</strong> GitHub Pages; kendiniz açarsanız dış site işletmecisi.</p><h3>Destek e-postası ve hak başvurusu</h3>
+<p><strong>Alıcı kategorileri:</strong> GitHub Pages veya eMushaf; kendiniz açarsanız dış site işletmecisi.</p><h3>Destek e-postası ve hak başvurusu</h3>
 <p><strong>Amaç:</strong> Sorunu yanıtlamak; gizlilik veya hak talebini sonuçlandırmak.</p>
 <p><strong>Toplama/işleme yöntemi:</strong> Kullanıcının e-posta uygulamasından göndermesi; adres, metin, eklediği belgeler, uygulama/OS sürümü, dil ve ülke.</p>
 <p><strong>Hukuki şart:</strong> Teknik destek için gerekli olağan veri: KVKK m.5/2-c ve GDPR m.6/1-b; genel geri bildirimi yanıtlama: denge şartıyla m.5/2-f ve m.6/1-f; kanuni başvuru yükümlülüğü: m.5/2-ç ve m.6/1-c; hak tesisi/korunması için gerekli kayıt: m.5/2-e ve GDPR m.6 kapsamındaki ilgili şart. İlgisiz hassas bilgi göndermek genel bir işleme izni vermez.</p>
@@ -238,7 +238,7 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem;border-top:1px solid v
 <h2 id="diyanet">16. Diyanet verileri ve dini içerik kaynakları</h2>
 <ul>
 <li>Türkiye namaz vakitleri için Diyanet İşleri Başkanlığının Awqat Salah verileri, sunucu tarafında alınarak geliştiricinin GitHub Pages veri deposunda yayımlanır. Bu toplama işleminde uygulama kullanıcılarının konumu veya ibadet kayıtları kullanılmaz. API erişim bilgileri mobil uygulamaya konulmaz.</li>
-<li>Mobil uygulama Awqat Salah API’sine doğrudan bağlanmaz. Türkiye ve yurt dışı yer listeleri ile vakitler yalnız statik veri deposundan alınır; üçüncü taraf ayna ya da yedek vakit hizmeti kullanılmaz.</li>
+<li>Mobil uygulama Awqat Salah API’sine doğrudan bağlanmaz. Türkiye için statik depo önceliklidir; yedek hizmet olarak ve yurt dışı yer/vakit sorgularında mevcut eMushaf hizmeti kullanılabilir.</li>
 <li>Günlük ayet, hadis, dua ve Esmâü’l-Hüsnâ, tesbihat ve dinî gün içerikleri veri deposundan alınır veya uygulamayla birlikte gelir. Metinlerin kaynağı ilgili içerikte gösterilir.</li>
 <li>Cuma hutbesi ve dinî bilgi bağlantılarını açarsanız ilgili Diyanet veya Diyanet Haber sitesine bağlantı kurulur; IP adresi ve tarayıcı bilgileri bu sitelerce işlenebilir.</li>
 </ul>
@@ -246,13 +246,15 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem;border-top:1px solid v
 
 <h2 id="internet">17. İnternet bağlantısı ve veri hizmetleri</h2>
 <p>Uygulamanın veri istekleri HTTPS kullanır:</p>
-<ul><li><strong>doganmtl.github.io:</strong> Türkiye vakitleri, il/ilçe listeleri, yurt dışı ülke/eyalet/şehir listeleri ve vakitleri, günlük içerik, dinî günler ve uzaktan içerik ayarları. İlgili isteklerde yer kodu URL’de bulunabilir.</li></ul>
+<ul><li><strong>doganmtl.github.io:</strong> Türkiye vakitleri, il/ilçe listeleri, günlük içerik, dinî günler ve uzaktan içerik ayarları. İlgili isteklerde yer kodu URL’de bulunabilir.</li>
+<li><strong>ezanvakti.emushaf.net:</strong> Ülke/şehir/ilçe listeleri, yurt dışı vakitleri ve yedek vakit kaynağı. Sorguya göre ülke, il veya ilçe kodu iletilir.</li></ul>
 <p>Sunucular IP adresi, istek zamanı, istek adresi ve teknik istemci bilgilerini görebilir ve kendi politikalarına göre kaydedebilir. Geliştirici ibadet kayıtlarını bu isteklere eklemez ve uygulama içinde kullanıcı bazında ağ profili oluşturmaz.</p>
 <p>Bu iki veri adresi; işletim sisteminin konum ve yedekleme hizmetlerini, mağaza değerlendirmesini, e-posta gönderimini veya sizin açtığınız dış bağlantı ve paylaşım uygulamalarını kapsayan tam bir ağ alan adı listesi değildir. Bu işlemlerin alıcıları 7, 11, 18, 20, 31 ve 32. maddelerde açıklanır.</p>
 
 <h2 id="ucuncu">18. Üçüncü taraf hizmet sağlayıcıları</h2>
 <p>Alıcı olmak, her işlemde geliştiricinin veri işleyeni olmak demek değildir. Rol; hangi tarafın belirli işlemin amaç ve esas araçlarını belirlediğine ve ilgili sözleşmeye bağlıdır. Sağlayıcının kendi hesap/güvenlik amaçları ile geliştirici adına yapılan barındırma işlemleri ayrılır.</p><ul>
 <li><strong>GitHub Pages:</strong> Yer kodu, IP, istek adresi/zamanı ve teknik istemci bilgilerini veri dosyası sunumu sırasında alır. GitHub kendi kapsamındaki hizmet/güvenlik işlemlerinde veri sorumlusu rolünü açıklar; bu açıklama geliştirici ile bütün işlemler için veri işleyen sözleşmesi kurulduğu anlamına gelmez. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Gizlilik Bildirimi</a>.</li>
+<li><strong>eMushaf:</strong> Ülke/il/ilçe kodları ve teknik bağlantı bilgilerini liste/vakit hizmeti için alan üçüncü taraf hizmet işletmecisidir. Bu metin eMushaf adına bir hukuki dayanak, veri işleyen sözleşmesi veya saklama/silme garantisi vermez. Hizmet: <a href="https://ezanvakti.emushaf.net">ezanvakti.emushaf.net</a>.</li>
 <li><strong>Google ve cihaza göre konum sağlayıcısı:</strong> Konum/yer adı çözümlemesinde koordinat veya aranan ad; Google Play’de puan/yorum ve mağaza/hesap bilgileri; etkin yedekte yedek içeriği işlenebilir. Google, kendi işletim sistemi/hesap/mağaza işlemlerinin amaçlarını kendi kurallarıyla belirler. <a href="https://policies.google.com/privacy?hl=tr">Google Gizlilik Politikası</a>.</li>
 <li><strong>Apple:</strong> CLGeocoder için konum/yer adı, StoreKit/App Store değerlendirmesi ve hesap işlemleri, etkin cihaz/iCloud yedeği için yedek içeriği söz konusudur. Apple’ın kendi platform işlemleri, geliştiricinin yerel kayıt işlemlerinden ayrıdır. <a href="https://www.apple.com/tr/legal/privacy/">Apple Gizlilik Politikası</a>.</li>
 <li><strong>Microsoft Outlook ve gönderim yaptığınız posta sağlayıcısı:</strong> E-posta adresi, mesaj, ekler ve teknik gönderim bilgilerini iletir/barındırır. Geliştirici destek yazışmasının amacını ve saklama kuralını belirler; sağlayıcının hesap/güvenlik işlemleri kendi koşullarına tabidir. Bu metin, her posta işlemi için belirli bir kurumsal veri işleyen sözleşmesinin varlığını ileri sürmez. <a href="https://privacy.microsoft.com/tr-tr/privacystatement">Microsoft Gizlilik Bildirimi</a>.</li>

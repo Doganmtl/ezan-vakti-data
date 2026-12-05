@@ -1,5 +1,8 @@
 # Değişiklik günlüğü
 
+## 2026-12-05 — Yasal metinler origin/main hâline geri alındı (yerel commit)
+- docs/gizlilik.html, gizlilik-v1.html, gizlilik-v2.html ve kullanim-kosullari.html origin/main hâline döndü: mağazada eski sürüm kullananlar varken canlı yasal metin erken değişmez. Sürüm artırımlı yasal güncelleme v0.9.9 yayınıyla yapılacak; bu dört dosyadaki eMushaf anlatımı o zamana kadar bilinçli olarak korunur.
+
 ## 2026-12-05 — Yurt dışı eyalet dışı adaş çapa düzeltmesi (yerel commit)
 - 8671 SPRINGFIELD (CO), 8693 VERNON (CT), 8798 CAMDEN (ME) yanlış eyaletteki adaşa (Springfield MO, Verona NJ, Camden NJ) çapalanmıştı; boylam farkı 37/7/24 dk güneş öğlesi kayması ve TABAN reddi demekti. Doğru çapalar: Springfield CO (cities500), Rockville CT (sözlük; Vernon kasabasının merkezi), Camden ME (cities500).
 - Motor: Diyanet eyaleti GeoNames admin1'e çözülüyorsa (US, CA, DE) başka eyaletteki adaşa ülke-nüfus çapası verilmez; ad tutmayan DE 16, CA 3 ve US HAVAI ADALARI eyaleti stateId → admin1 sabit tablosuyla çözülür. Komşu kapısı eyaleti bilinen kayıtta yalnız aynı eyalete bakar.
