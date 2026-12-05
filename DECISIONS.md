@@ -42,6 +42,21 @@ Kullanıcı bu görevde origin/main tabanlı feat/yurtdisi-faz1b-resmi-esleme ye
 
 Dogan, salt-okunur /plan'ı onaylayarak yurtdisi-vakitler.yml için günde 4 zamanlanmış canlı çalışmayı (01:47, 12:07, 14:53, 20:29 UTC; her biri en çok 100 yer, 110 HTTP tavanı) açtı. Ortak `veri-guncelleme` concurrency grubu korunur; çalışmalar sıfırdan giriş yapar, refresh token saklanmaz, bu yüzden token rotation ve kota-defteri çakışması yoktur. Reddedilen yer kalıcı olarak yeniden istenmez: vakit-meta.json'a eklemeli `karantina` (id, kod, ilkRed, sonRed, deneme, sonrakiDeneme) ve `karantinaSayisi`; doğrulama redleri 30/90/180 gün, geçici HTTP redleri 7 gün sonra yeniden denenir, başarı kaydı siler. Sayaçlar kesişimsiz: toplamHedef = taze + karantinaSayisi + bekleyen (gun alanına göre); hazir ayrı (geçerli dosya). Durduran hatalar (kota, yetki, ağ) karantinaya yazılmaz. Elle tetikleme varsayılanı kuru kalır.
 
+## 5 Aralık 2026 — Yasal metinler v0.9.9'a kadar değişmez
+
+Dogan'ın kararı: mağazada eski sürüm kullananlar varken canlı gizlilik ve kullanım koşulları metni erken değiştirilmez. Bu dalda dört yasal dosya origin/main hâlindedir; eMushaf'ı kaldıran, sürümü artırılmış yasal güncelleme v0.9.9 yayınıyla yapılır. Bu yüzden `grep -ri emushaf docs/` şimdilik yalnız bu dört dosyada sonuç verir.
+
+## 5 Aralık 2026 — Eyalet dışı adaş çapası yasak
+
+Diyanet'in gerçek eyalet döndürdüğü ülkelerde (US, CA, DE) Diyanet eyaleti GeoNames admin1'e çözülüyorsa çapa yalnız o eyaletten seçilir; başka eyaletteki adaş (nüfusu büyük olsa bile) çapa olmaz, kayıt ikincil havuzda/sözlükte aranır, yoksa çapasız kalır (fail-closed). Gerekçe: 8671/8693/8798 TABAN reddi; aynı hatayla Salem NJ → Salem OR (190 dk), Cordova AK → Cordova TN gibi 26 yanlış eyalet çapası vardı. Diyanet'in şehri komşu eyalette listelediği doğrulanmış durumlar (Meißen, Hull, Hann. Münden vb.) yalnız gerekçeli sözlük çapasıyla kabul edilir. Güneş öğlesi ofset toleransı değiştirilmez.
+
+## 5 Aralık 2026 — eMushaf kaldırma ve yurt dışı tüm dünya temizliği
+
+Dogan'ın talimatıyla (yerel commit; push/PR/merge/canlı API yok): üçüncü taraf ayna (eMushaf) hiçbir aşamada yedek değildir; plan adım 7'deki ayna yedeği iptal edildi. `SOURCE_URL` yalnız loopback test sunucusu kabul eder. Eşleme dosyasındaki `emushaf` alanı kaynak adından bağımsız `v1` oldu (kimlik değerleri aynı).
+Ülke eşlemesi: ISO 3166-1 alpha-2 + CLDR (Node ICU) Türkçe adı; Faz 1 adları korunur. Diyanet'in ayrı kimlik verdiği bölgeler ISO 3166-2 ya da GeoNames admin1/kimlik süzgeciyle çakışmasız bölünür (Kırım UA.11+UA.20, Ukrayna onlar hariç; Batı Şeria Filistin'e; Kudüs yalnız GeoNames 281184). KKTC, Kırım, Filistin, İsrail, Kudüs, Tayvan siyasi/adlandırma kararı olarak `onayGerekli` işaretlidir.
+Ad eşleme: tarihî/Türkçe ad ve yazım hataları yalnız elle doğrulanmış, GeoNames kimliğine sabit sözlükle çapalanır; Damerau-Levenshtein ≤ 2 yalnız aynı eyalet admin1 + aynı IANA tz + tek aday ile denenir ve her öneri elle gözden geçirilir — bu turda 20 önerinin 15'i yanlış (farklı yer) çıktı, sözlükte gerekçeli redde; doğru olanlar sözlük çapasına taşındı (tolerans katkısı 0). Semt (PPLX ve arrondissement/Kreis) kayıtları kullanıcı şehir listesinden dışlanır; PPLX yalnız çapa koordinatı olarak (her iki çapa havuzunda) kalır, çünkü tamamen dışlamak AU'da 184 → 123 çapa kaybı ve San Fernando gibi çapaların başka yere kayması demekti; bir şehrin semtini adlandıran Diyanet kaydı (Essen-Steele, Karlsruhe-Durlach vb.) çapalanmaz. Aynı şehri ikinci kez adlandıran Diyanet kaydı (TIRGOVISTE/ESKICUMA) ikinci çapa almaz.
+Yerel ad: SA/AE Arapça (hareke/tatvil sadeleşir), Kosova resmî Arnavutça, AZ ə (U+0259), KKTC Türkçe; BG/MK eyalet/şehir listesi GeoNames Latin harf çevirisiyle tek alfabededir, ülke adı CLDR Kiril kalır.
+
 ## 4 Aralık 2026 — Yurt dışı Faz 1B.2
 
 Kullanıcı talimatıyla: cities500 yalnız Diyanet çapa koordinatı havuzudur, kullanıcı listesi cities5000 kalır; tek istisna KKTC (kuzey-süzülmüş cities500). adYerel alternateNamesV2'den bölgenin resmî dilinde isPreferredName=1 ad (NFC); yoksa kurallı yedekler, son çare GeoNames adı. countryId=1 çıktısına güney Kıbrıs yerleşimi giremez (çokgen + açık ad listesi + doğrulama kapısı); bölünmüş Lefkoşa için yalnız GeoNames 146268 izinli. Parantez içi Diyanet adları yanlış konum riski nedeniyle çapa üretmez.

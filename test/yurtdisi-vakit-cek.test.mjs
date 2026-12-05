@@ -369,14 +369,14 @@ test("kota kapısı: parametre (yer/ay) dolu olan atlanır, 429'da güvenli duru
   for (const f of [kotaDefteri, defter, path.join(c, "vakit-meta.json")]) assert.doesNotMatch(await fs.readFile(f, "utf8"), /pw-gizli|erisim-xyz|example\.invalid/);
 });
 
-test("CLI --kuru-calis gerçek yerel katalogda 0 HTTP isteğiyle 3.691 çapalı hedefi raporlar; 0 adayda CLI erken çıkar", async (t) => {
+test("CLI --kuru-calis gerçek yerel katalogda 0 HTTP isteğiyle 3.828 çapalı hedefi raporlar; 0 adayda CLI erken çıkar", async (t) => {
   const dir = await geciciDizin(t, "yd-vakit-cli-");
   const { url, hits } = await sahteSunucu(t);
   const env = { ...process.env, AWQAT_BASE_URL: url, AWQAT_EMAIL: "", AWQAT_PASSWORD: "", TODAY: BUGUN };
   const { stdout } = await calistir(process.execPath, ["scripts/yurtdisi-vakit-cek.mjs", "--kuru-calis", "--cikti-dizini", path.join(dir, "bos")], { env });
-  assert.match(stdout, /toplam hedef 3691, aday 3691, bu çalışmada seçilecek 50/);
+  assert.match(stdout, /toplam hedef 3828, aday 3828, bu çalışmada seçilecek 50/);
   assert.match(stdout, /HTTP isteği: 0/);
-  assert.match(stdout, /Kapsam dışı \(lat\/lon\/tz çapası yok, çekilmez\): 473/);
+  assert.match(stdout, /Kapsam dışı \(lat\/lon\/tz çapası yok, çekilmez\): 336/);
   assert.match(stdout, /Aktif karantinada \(bu çalışmada istenmez\): 0/);
   assert.equal((stdout.match(/^\s+\d+\. \d+ /gm) ?? []).length, 10);
   await assert.rejects(fs.access(path.join(dir, "bos")));

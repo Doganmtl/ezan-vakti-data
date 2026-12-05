@@ -11,7 +11,9 @@
 // hata koduyla çıkar; böylece yayındaki veri bozulmaz ve GitHub size e-posta ile haber verir.
 //
 // Ortam değişkenleri (hepsi isteğe bağlı):
-//   SOURCE_URL   Kaynak servis (varsayılan: https://ezanvakti.emushaf.net)
+//   VERI_KAYNAGI resmi (varsayılan; tek üretim kaynağı: Awqat Salah resmi API). "ayna" yalnız testler içindir:
+//                SOURCE_URL ile verilen yerel (127.0.0.1 / localhost) eski biçim JSON sunucusu; dış adres reddedilir.
+//   SOURCE_URL   Yalnız VERI_KAYNAGI=ayna testlerinde yerel sahte sunucu adresi (varsayılanı yok)
 //   OUT_DIR      Çıktı klasörü (varsayılan: docs/v1)
 //   DELAY_MS     İstekler arası bekleme, kaynağı yormamak için (varsayılan: 2000)
 //   TODAY        Test için "bugün" (YYYY-MM-DD)
@@ -25,7 +27,9 @@ import { siniflandir, yayinKarari, dilimSec, oncelik, aralikAdayi } from "./esik
 import { bilinenEksikYukle } from "./bilinen-eksik.mjs";
 import { metaOlustur } from "./resmi/meta.mjs";
 
-const SOURCE = (process.env.SOURCE_URL ?? "https://ezanvakti.emushaf.net").replace(/\/$/, "");
+const SOURCE = (process.env.SOURCE_URL ?? "").replace(/\/$/, "");
+/** Üçüncü taraf ayna/yedek kaynak yoktur: "ayna" modu yalnız yerel sahte sunucuya (test) bağlanabilir. */
+const yerelTestAdresiMi = (url) => /^http:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?(\/|$)/.test(url);
 const OUT = process.env.OUT_DIR ?? "docs/v1";
 const DELAY_MS = Number(process.env.DELAY_MS ?? 2000);           // kaynak ~1 istek/sn'de 429 veriyor
 const RETRY_BASE_MS = Number(process.env.RETRY_BASE_MS ?? 1000);
@@ -138,9 +142,10 @@ function birlestir(eski, yeni, bugun) {
 // Her kaynak: { ad, kaynakMetni, iller(), ilceler(il), vakitler(ilceId) }. Kimlikler her zaman v1 kimliğidir.
 
 function aynaKaynagi() {
+  if (!yerelTestAdresiMi(SOURCE)) throw new Error("VERI_KAYNAGI=ayna yalnız yerel test sunucusuyla (SOURCE_URL=http://127.0.0.1:…) çalışır; üçüncü taraf ayna/yedek kaynak kullanılmaz.");
   return {
     ad: "ayna",
-    kaynakMetni: "T.C. Diyanet İşleri Başkanlığı (ezanvakti.emushaf.net aynası üzerinden)",
+    kaynakMetni: "Yerel test kaynağı (yalnız çevrimdışı testler)",
     async iller() {
       return (await getJson(`${SOURCE}/sehirler/${TURKIYE}`))
         .map((x) => ({ id: Number(x.SehirID), ad: String(x.SehirAdi).trim() }))
@@ -316,7 +321,7 @@ async function main() {
   const bugun = bugunIstanbul();
   const simdi = new Date().toISOString();
   const uyarilar = [];
-  const secim = process.env.VERI_KAYNAGI ?? "ayna";
+  const secim = process.env.VERI_KAYNAGI ?? "resmi";
   if (!["ayna", "resmi"].includes(secim)) throw new Error("VERI_KAYNAGI ayna veya resmi olmalı");
   const kaynak = secim === "resmi" ? await resmiKaynagi() : aynaKaynagi();
   defterKaynagi = kaynak;

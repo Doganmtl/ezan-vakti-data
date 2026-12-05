@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-04T20:03:55.581Z",
+ "guncelleme": "2026-12-05T07:31:34.710Z",
  "kaynak": {
   "gunluk": "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
   "hutbe": "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü (ayna: github.com/Strekeos/turkce-hutbe-api)"
@@ -452,6 +452,22 @@
    },
    "dua": {
     "m": "İçimizdeki bencilliği, öfkeyi, kibri, gururu, nefreti, ihtirası, hasedi, fitne ve fesadı gönül dünyamızdan atmayı bizlere lütfeyle Allah’ım.",
+    "k": ""
+   }
+  },
+  {
+   "t": "2026-12-05",
+   "g": 339,
+   "ayet": {
+    "m": "Mallarınız ve çocuklarınız ancak birer imtihandır; Allah katında ise büyük bir mükafat vardır.",
+    "k": "(Tegâbûn, 64/15)"
+   },
+   "hadis": {
+    "m": "Müslüman dilinden ve elinden Müslümanların emin olduğu kimsedir. Muhacir de Allah’ın yasakladığı şeylerden kaçınan kimsedir.",
+    "k": "(Buhari, “İman”, 4, 5; Müslim, “İman”, 64)"
+   },
+   "dua": {
+    "m": "Tevazuyu, diğergamlığı, sevgiyi, hayırda yarışmayı ve cömertliği bizlere lütfeyle Allah’ım.",
     "k": ""
    }
   }

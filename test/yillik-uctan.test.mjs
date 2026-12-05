@@ -45,8 +45,8 @@ async function kur(t) {
   await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
   t.after(async () => { server.closeAllConnections(); await new Promise((ok) => server.close(ok)); });
   const url = "http://127.0.0.1:" + server.address().port;
-  await fs.writeFile(tablo, JSON.stringify({ surum: 1, ilceler: Object.fromEntries(IDS.map((id, i) => [id, { ilId: i + 1, emushaf: id, resmi: id, dogrulama: { tarih: "2026-11-27" } }])) }));
-  const base = { ...process.env, OUT_DIR: out, DELAY_MS: "0", RETRY_BASE_MS: "1", REQUEST_TIMEOUT_MS: "3000", SOURCE_URL: url, ESLESME_TABLOSU: tablo, GITHUB_RUN_ID: "e2e" };
+  await fs.writeFile(tablo, JSON.stringify({ surum: 1, ilceler: Object.fromEntries(IDS.map((id, i) => [id, { ilId: i + 1, v1: id, resmi: id, dogrulama: { tarih: "2026-11-27" } }])) }));
+  const base = { ...process.env, OUT_DIR: out, DELAY_MS: "0", RETRY_BASE_MS: "1", REQUEST_TIMEOUT_MS: "3000", SOURCE_URL: url, VERI_KAYNAGI: "ayna", ESLESME_TABLOSU: tablo, GITHUB_RUN_ID: "e2e" };
   const resmi = (uc) => ({ VERI_KAYNAGI: "resmi", RESMI_UC: uc, RESMI_KAYNAK_ONAYI: "evet", RESMI_TOPLAM_ISTEK_SINIRI: "400", AWQAT_BASE_URL: url, AWQAT_EMAIL: "e@x.invalid", AWQAT_PASSWORD: "pw", AWQAT_TEST_HIZLI: "1" });
   const guncelle = (env = {}) => exec(process.execPath, [path.join(root, "scripts/guncelle.mjs")], { cwd: root, timeout: 60000, env: { ...base, ...env } });
   // Depo: doğrulayıcı ve yardımcıları + gözden geçirilmiş config (HEAD).

@@ -1,4 +1,4 @@
-// Test için sahte kaynak sunucu: ezanvakti.emushaf.net ile aynı biçimde yanıt verir.
+// Test için sahte kaynak sunucu: guncelle.mjs VERI_KAYNAGI=ayna (yalnız yerel test) eski liste/vakit biçiminde yanıt verir.
 // Kullanım: node test/sahte-kaynak.mjs <port> [mod]
 //   mod = "normal" | "bozuk-saat" | "eksik-il" | "cok-hata" | "429"
 import http from "node:http";
