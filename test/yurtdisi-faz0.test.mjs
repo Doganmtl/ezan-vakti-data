@@ -201,7 +201,8 @@ test("Geriye uyumluluk: mevcut 869 Türkiye dosyasının sozlesme:2 doğrulamas�
   const ankara = JSON.parse(fs.readFileSync(path.resolve("docs/v1/vakitler/9206.json"), "utf8"));
   assert.equal(ankara.sozlesme, 2);
   assert.equal(kanonikMetin(ankara.gunler).includes("o="), false);
-  const s = sozlesme2Dogrula(ankara, { simdi: "2026-12-04T12:00:00.000Z" });
+  // Gerçek zaman: günlük Türkiye snapshot'ı dogrulama.zaman'ı ilerletir; sabit tarih "gelecekteki zaman damgası" sayardı.
+  const s = sozlesme2Dogrula(ankara, { simdi: new Date().toISOString() });
   assert.equal(s.ofsetli, undefined);
   assert.equal(s.gun, 365);
 });
