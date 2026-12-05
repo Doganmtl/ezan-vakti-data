@@ -154,18 +154,21 @@ test("CLI yerel önbellek parametresi ve bozuk ZIP fail-closed", () => {
   assert.throws(() => citiesZipAc(Buffer.from("not a zip")), /ZIP/);
 });
 
-test("üretilen 21 ülke kataloğu: gerçek yerel kimlik, NFC, çapa, tz/DST, mesafe ve sayaç bütünlüğü", async () => {
+test("üretilen 207 ülke kataloğu: gerçek yerel kimlik, NFC, çapa, tz/DST, mesafe ve sayaç bütünlüğü", async () => {
   const out = "docs/v1/yurtdisi/resmi";
   const oku = async (rel) => JSON.parse(await fs.readFile(path.join(out, rel), "utf8"));
   const ulkeler = await oku("ulkeler.json"), meta = await oku("meta.json");
   const eyaletler = {}, sehirler = {};
   for (const u of ulkeler) { eyaletler[u.id] = await oku(`eyaletler/${u.id}.json`); sehirler[u.id] = await oku(`sehirler/${u.id}.json`); }
-  const { faz1, diyanetVerisi } = await diyanetYerelOku();
-  assert.equal(ulkeler.length, 21);
-  assert.deepEqual(ulkeler.map((u) => u.id).sort((a, b) => a - b), faz1.ulkeler.map((u) => u.countryId).sort((a, b) => a - b));
-  assert.equal(diyanetVerisi.sehirler.length, 4164);
-  assert.equal(meta.toplam.diyanetSehir, 4164);
-  assert.equal(meta.capalar.length + meta.eslesmeyenDiyanet.length, 4164);
+  const { esleme, diyanetVerisi } = await diyanetYerelOku();
+  assert.equal(ulkeler.length, 207);
+  assert.deepEqual(ulkeler.map((u) => u.id).sort((a, b) => a - b), esleme.ulkeler.map((u) => u.countryId).sort((a, b) => a - b));
+  // Diyanet ham kataloğu tamam (aad816e: 207 ülke, 7.739 şehir); her kayıt ya çapalı ya gerekçeli eşleşmesiz.
+  assert.equal(diyanetVerisi.sehirler.length, 7739);
+  assert.equal(meta.toplam.diyanetSehir, 7739);
+  assert.equal(meta.capalar.length + meta.eslesmeyenDiyanet.length, 7739);
+  for (const u of ulkeler) assert.equal(u.iso2, esleme.ulkeler.find((x) => x.countryId === u.id).iso2);
+  assert.ok(meta.istatistikler.every((i) => i.capalananDiyanet > 0), "her ülkede en az bir çapa");
   assert.equal(meta.kaynaklar.geonames.lisans, "CC-BY-4.0");
   assert.equal(meta.kaynaklar.diyanet.canliIstek, 0);
   assert.deepEqual(resmiKatalogDogrula({ ulkeler, eyaletler, sehirler, meta }, diyanetVerisi), { caprazTzIhlali: 0, kirikIdSayisi: 0, kktcGuneyIhlali: 0, bozukAdSayisi: 0, komsuIhlali: 0 });

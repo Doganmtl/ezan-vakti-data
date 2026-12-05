@@ -31,29 +31,29 @@ export const ISO_TABLOSU = {
 const BAGIMLI = new Set(["GL", "BM", "CW", "PR", "MQ", "MO", "RE", "HK", "NC", "AI", "MS", "AW", "YT", "SJ", "GU", "GP", "NU", "PN", "IM"]);
 
 /**
- * Özel kayıtlar: ISO alt bölümü (3166-2) veya GeoNames süzgeci ile ayrılan Diyanet ülkeleri. `onay`: kullanıcı/hukuk
- * onayı ile kesinleşecek siyasi sınır kararı; katalog üretimi bu süzgeçleri uygular, kararın kendisini değiştirmez.
+ * Özel kayıtlar: ISO alt bölümü (3166-2) veya GeoNames süzgeci ile ayrılan Diyanet ülkeleri. Siyasi sınır
+ * süzgeçleri (29/40 Kırım–Ukrayna, 204/205/206 Filistin–İsrail–Kudüs, 108 Tayvan) kullanıcı tarafından onaylanmıştır (Aralık 2026).
  */
 export const OZEL = {
   1: { tur: "kktc", ad: "Kuzey Kıbrıs Türk Cumhuriyeti", adYerel: "Kuzey Kıbrıs Türk Cumhuriyeti", iso3166_2: null, yerelDil: "tr",
     geonames: { iso2: "CY", suzgec: "kktc-kuzey" },
     not: "ISO 3166-1'de KKTC kodu yoktur; GeoNames CY kaydının yalnız Yeşil Hat kuzeyi (KKTC çokgeni) kullanılır. 6 ilçe: Lefkoşa, Gazimağusa, Girne, Güzelyurt, İskele, Lefke." },
   29: { tur: "alt-bolge", ad: "Kırım", adYerel: "Крим / Qırım", iso3166_2: "UA-43",
-    geonames: { iso2: "UA", admin1: ["11", "20"] }, onay: true,
+    geonames: { iso2: "UA", admin1: ["11", "20"] },
     not: "ISO 3166-2 UA-43 (Kırım) ve UA-40 (Sivastopol); GeoNames UA.11 + UA.20. Diyanet ayrı ülke kimliği verir." },
-  40: { geonames: { iso2: "UA", admin1Haric: ["11", "20"] }, onay: true, not: "Kırım (countryId 29) hariç Ukrayna." },
-  204: { geonames: { iso2: "PS", ekAdmin1: ["IL.WE"] }, onay: true,
+  40: { geonames: { iso2: "UA", admin1Haric: ["11", "20"] }, not: "Kırım (countryId 29) hariç Ukrayna." },
+  204: { geonames: { iso2: "PS", ekAdmin1: ["IL.WE"] },
     not: "ISO 3166-1 PS. GeoNames'in IL.WE (Batı Şeria) kayıtları Filistin'e katılır; Kudüs (countryId 206) ayrıdır." },
-  205: { geonames: { iso2: "IL", admin1Haric: ["WE"], geonameHaric: [281184] }, onay: true,
+  205: { geonames: { iso2: "IL", admin1Haric: ["WE"], geonameHaric: [281184] },
     not: "IL.WE (Batı Şeria) ve Kudüs (GeoNames 281184) hariç." },
   206: { tur: "ozel-sehir", ad: "Kudüs", adYerel: "القدس / ירושלים", iso3166_2: null,
-    geonames: { geonameIdler: [281184] }, onay: true,
+    geonames: { geonameIdler: [281184] },
     not: "ISO 3166'da ayrı kodu yoktur; Diyanet ayrı ülke kimliği verir. Yalnız Kudüs şehri (GeoNames 281184)." },
   213: { tur: "alt-bolge", iso3166_2: "SH-AC", cldrKod: "AC", geonames: { iso2: "SH", admin1: ["01"] },
     not: "ISO 3166-2 SH-AC (Ascension); GeoNames SH.01." },
   154: { ad: "Myanmar", not: "CLDR Türkçe uzun adı parantezli (Myanmar (Burma)); kısa biçim CLDR'de yok." },
   18: { not: "XK, ISO 3166 kullanıcı atamalı koddur (CLDR ve GeoNames ile aynı)." },
-  108: { onay: true, not: "ISO 3166-1 TW; Türkçe ad CLDR." },
+  108: { not: "ISO 3166-1 TW; Türkçe ad CLDR." },
 };
 
 // CLDR uzun adında idari ek ya da parantez varsa CLDR kısa ad (Filistin, Hong Kong, Makao, Myanmar); yerel ad da kısa biçimde.

@@ -46,7 +46,7 @@ test("CLDR Türkçe ve yerel adlar: Faz 1 adları korunur, kısa biçim ve özel
   for (const x of TABLO.ulkeler) {
     for (const ad of [x.ad, x.adYerel]) { assert.equal(ad, ad.normalize("NFC")); assert.doesNotMatch(ad, /ǝ/); assert.ok(!/\(/.test(ad), `${x.countryId} ${ad}`); }
   }
-  assert.deepEqual(TABLO.ulkeler.filter((x) => x.onayGerekli).map((x) => x.countryId), [29, 40, 108, 204, 205, 206]);
+  assert.deepEqual(TABLO.ulkeler.filter((x) => x.onayGerekli).map((x) => x.countryId), []); // 6 siyasi sınır kaydı kullanıcı onaylı (Aralık 2026)
 });
 
 test("eşleme doğrulaması fail-closed: tekrar, eksik ülke, bozuk ISO, büyük harf ad ve GeoNames çakışması", () => {

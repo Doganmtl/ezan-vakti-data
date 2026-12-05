@@ -369,12 +369,14 @@ test("kota kapısı: parametre (yer/ay) dolu olan atlanır, 429'da güvenli duru
   for (const f of [kotaDefteri, defter, path.join(c, "vakit-meta.json")]) assert.doesNotMatch(await fs.readFile(f, "utf8"), /pw-gizli|erisim-xyz|example\.invalid/);
 });
 
-test("CLI --kuru-calis gerçek yerel katalogda 0 HTTP isteğiyle 3.828 çapalı hedefi raporlar; 0 adayda CLI erken çıkar", async (t) => {
+test("CLI --kuru-calis gerçek yerel katalogda 0 HTTP isteğiyle bütün çapalı hedefleri raporlar; 0 adayda CLI erken çıkar", async (t) => {
   const dir = await geciciDizin(t, "yd-vakit-cli-");
   const { url, hits } = await sahteSunucu(t);
   const env = { ...process.env, AWQAT_BASE_URL: url, AWQAT_EMAIL: "", AWQAT_PASSWORD: "", TODAY: BUGUN };
   const { stdout } = await calistir(process.execPath, ["scripts/yurtdisi-vakit-cek.mjs", "--kuru-calis", "--cikti-dizini", path.join(dir, "bos")], { env });
-  assert.match(stdout, /toplam hedef 3828, aday 3828, bu çalışmada seçilecek 50/);
+  // Çapalı hedef = resmî katalog çapaları (207 ülke, Aralık 2026: 7.065); boş çıktı dizininde hepsi aday.
+  const capaSayisi = JSON.parse(await fs.readFile("docs/v1/yurtdisi/resmi/meta.json", "utf8")).capalar.length;
+  assert.match(stdout, new RegExp(`toplam hedef ${capaSayisi}, aday ${capaSayisi}, bu çalışmada seçilecek 50`));
   assert.match(stdout, /HTTP isteği: 0/);
   // Kapsam dışı = yerel katalogdaki toplam şehir − çapalı hedef; katalog turları şehir ekledikçe değişir, sabit yazılmaz.
   const kat = "docs/v1/yurtdisi";

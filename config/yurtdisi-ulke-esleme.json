@@ -433,7 +433,6 @@
     ]
    },
    "faz1": false,
-   "onayGerekli": true,
    "not": "ISO 3166-2 UA-43 (Kırım) ve UA-40 (Sivastopol); GeoNames UA.11 + UA.20. Diyanet ayrı ülke kimliği verir."
   },
   {
@@ -604,7 +603,6 @@
     ]
    },
    "faz1": false,
-   "onayGerekli": true,
    "not": "Kırım (countryId 29) hariç Ukrayna."
   },
   {
@@ -1581,7 +1579,6 @@
     "iso2": "TW"
    },
    "faz1": false,
-   "onayGerekli": true,
    "not": "ISO 3166-1 TW; Türkçe ad CLDR."
   },
   {
@@ -2982,7 +2979,6 @@
     ]
    },
    "faz1": false,
-   "onayGerekli": true,
    "not": "ISO 3166-1 PS. GeoNames'in IL.WE (Batı Şeria) kayıtları Filistin'e katılır; Kudüs (countryId 206) ayrıdır."
   },
   {
@@ -3005,7 +3001,6 @@
     ]
    },
    "faz1": false,
-   "onayGerekli": true,
    "not": "IL.WE (Batı Şeria) ve Kudüs (GeoNames 281184) hariç."
   },
   {
@@ -3024,7 +3019,6 @@
     ]
    },
    "faz1": false,
-   "onayGerekli": true,
    "not": "ISO 3166'da ayrı kodu yoktur; Diyanet ayrı ülke kimliği verir. Yalnız Kudüs şehri (GeoNames 281184)."
   },
   {
