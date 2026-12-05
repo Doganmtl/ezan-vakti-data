@@ -1,5 +1,33 @@
 # Görev listesi — data
 
+## 5 Aralık 2026 — Yasal metin geri alma ve commit mesajı temizliği
+
+- [x] `docs/gizlilik*.html` ve `docs/kullanim-kosullari.html` origin/main hâline geri alındı (Dogan kararı); eMushaf anlatımı bu dört dosyada v0.9.9 yasal güncellemesine kadar kalır.
+- [x] Daldaki `[skip ci]` içeren commit mesajı yerelde yeniden yazıldı (push yok).
+- [ ] v0.9.9 ile sürüm artırımlı gizlilik/kullanım koşulları güncellemesi (eMushaf kaldırma metni).
+
+## 5 Aralık 2026 — Eyalet dışı adaş çapa düzeltmesi (8671, 8693, 8798)
+
+- Owner: Claude Code; aynı dal, yalnız yerel commit (canlı API, push, PR yok).
+- [x] Kök neden: ülke-nüfus çapası Diyanet eyaletini yok sayıp başka eyaletteki adaşa düşüyordu (Springfield MO, Verona NJ, Camden NJ); 15–37 dk güneş öğlesi kayması TABAN kapısında reddedildi. Ofset toleransı (round15, SAPMA_ESIK_DK 10) değiştirilmedi; doğru çalıştı.
+- [x] Motor: `DIYANET_EYALET_ADMIN1` (DE 16, CA 3, US HI) + eyaleti çözülen kayıtta ülke-nüfus adaş reddi (`eyalet-uyumsuz-aday`, `admin1Kodu`); komşu kapısı eyalet içi.
+- [x] Sözlük: OTTOWA→Ottawa KS, VERNON→Rockville CT, BUCKINGHAM/HULL (Gatineau QC), MEISSEN/MITTWEIDA/MARKNEUKIRCHEN (Sachsen), MUNDEN; ASBACH(LANZING) red.
+- [x] Birim testi (sentetik + üretilen katalog) ve vakit-meta (3.828, karantina 0).
+- Açık: COLUMBUS (MO), ELLENDALE (DE), MONROEVILLE (NJ), DUDENHOFEN (HE), HIRSAU, HORST, HEESSEN, WESTERHOLT, NEUKIRCHEN (NRW), GLADBACH (NRW), BLUMENTHAL çapasız; ASBACH(LANZING) gerekçeli red; WALDBROL (NIEDERSACHSEN) NRW kaydının tekrarı. Elle doğrulama gerekir.
+
+## 5 Aralık 2026 — Yurt dışı tüm dünya temizliği ve eMushaf kaldırma (yerel commit)
+
+- Owner: Claude Code; dal: `feat/yurtdisi-tum-dunya-temizlik` (origin/main tabanı); yalnız yerel commit — push, PR, merge, canlı Diyanet API, workflow yok (D24).
+- [x] eMushaf/üçüncü taraf ayna: scripts, test, docs (gizlilik, kullanım koşulları), workflow ve varsayılan URL'lerden kaldırıldı; `VERI_KAYNAGI` varsayılanı `resmi`, `SOURCE_URL` yalnız loopback test sunucusu; eşleme alanı `emushaf` → `v1`. 869 Türkiye vakit dosyası ve `scripts/resmi/kota.mjs` D24 kuralları değişmedi.
+- [x] 207 ülke katalog altyapısı: `docs/v1/yurtdisi/ulkeler-tumu.json` (Diyanet ham listesi, git 5a1310c kaydından), `--yalniz-ulkeler` / `YALNIZ_ULKELER` (1 Place/Countries isteği), `kapsam=tumu` diskte 21 ülkelik liste varken 0 istekle atlanmaz, toplu GetAllStates/GetAllCities yalnız `--toplu` ile.
+- [x] `config/yurtdisi-ulke-esleme.json`: 207 Diyanet ülkesi → ISO 3166-1 alpha-2 (+3166-2 alt bölge), CLDR 48 Türkçe ad, yerel ad; KKTC 6 ilçe, Filistin/İsrail/Kudüs, Kırım/Ukrayna ayrımı, 19 bağımlı bölge. `onayGerekli`: 29, 40, 108, 204, 205, 206.
+- [x] Eşleme motoru: PPLX/PPLH/PPLQ/PPLW, düzeltme notu, Ct/Highway/WMATA, arrondissement/Kreis ve ülke dışı (Dhekelia, Vaduz) dışlanır; `config/yurtdisi-ad-sozlugu.json` (GeoNames kimliğine sabit ekzonim/yazım/tarihî ad çapaları, gerekçeli red ve yerel ad düzeltmeleri); DL ≤ 2 toleransı yalnız aynı eyalet admin1 + aynı tz + tek aday.
+- [x] Yayın kapıları (hepsi 0, fail-closed): çapraz tz/DST, kırık vakitIlceId, bozuk ad (ə/ǝ, NFC, tamamı büyük harf, çöp, görünmez yön karakteri, BG/MK Kiril karışımı), KKTC güney/ilçe, komşu (kendi Diyanet kaydı olan ≥10.000 nüfuslu şehir komşuya bağlanamaz).
+- [x] 21 ülke `docs/v1/yurtdisi/resmi/` yeniden üretildi: çapalanan Diyanet 3.691 → 3.839 / 4.164 (sözlük 146), komşu/bozuk ad 0; vakit-meta toplamHedef 3.839 / bekleyen 3.736 olarak yeniden hesaplandı.
+- Kabul: `node --check` tüm scripts; `node --test test/*.test.mjs` geçici LF worktree'de yeşil; `grep -ri emushaf scripts/ docs/ test/ .github/` = 0.
+- Açık (kullanıcı kararı): iOS/Android istemcileri hâlâ ayna yedeğini kullanıyor — yeni gizlilik metni istemciler güncellenmeden yayınlanmamalı; gizlilik sürümü/yürürlük tarihi artırılmadı; sözlükle yeni çapalanan vakitIlceId'lerin vakit dosyaları sonraki D24 cron dilimlerinde üretilecek; `onayGerekli` ülkeler.
+- Geri dönüş: dal push edilmedi; yerel commit `git branch -D` ile atılabilir.
+
 ## 29 Kasım 2026 — D24 kurallar ve meta düzeltmesi
 
 - Owner: Codex; dal: `codex/d24-kural-ve-meta-duzeltme`; hedef: `develop`, taslak PR; merge kullanıcı onayı bekler.
@@ -19,7 +47,7 @@ Durum: aşağıdaki işler planlandı; tamamlandı olarak işaretlenmemiştir. P
 - [ ] P0: Veri tazeliği, offline/cache, konum ve saat dilimi, bildirim güvenilirliği; hata durumunda yanlış vakit göstermeme.
 - [ ] P0: iOS Live Activity/Dynamic Island taşması.
 - [ ] P1: Günlük esma, hadis, ayet: Arapça üstte Türkçe altta; doğrulanmış kaynak, sıralı havuz gerekirse; günlük widget ve haftalık Cuma hutbesi widget'ı; remote flags.
-- ~~P1: Alternatif namaz hesaplama yöntemleri~~ — **kapsam dışı** (kullanıcı kararı 27.11.2026, D19). Diyanet tek resmî kaynak; eMushaf yedeği korunur.
+- ~~P1: Alternatif namaz hesaplama yöntemleri~~ — **kapsam dışı** (kullanıcı kararı 27.11.2026, D19). Diyanet tek resmî kaynak; üçüncü taraf ayna yedeği 5 Aralık 2026'da iptal edildi (hiçbir aşamada ayna yedeği yok).
 - [ ] P1: Türkçe-only UI; çeviri kaynaklarını silmeden önce bağımlılık ve migration incelemesi. Takvimde herhangi bir gün seçilince vakit popup; onboarding gösterimi.
 - [ ] P1: Favoriler/arşiv, dini içerik paylaşımı, vakte göre dinamik arka plan.
 - [ ] P2: İslami motif/mimari temalı UI, yeni logo kataloğu ve kullanıcı seçimi, tablet/foldable.

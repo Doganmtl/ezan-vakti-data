@@ -1,0 +1,3155 @@
+{
+ "surum": 1,
+ "kaynak": {
+  "diyanet": "docs/v1/yurtdisi/ulkeler-tumu.json",
+  "cldr": "48.0",
+  "icu": "78.3"
+ },
+ "ulkeSayisi": 207,
+ "ulkeler": [
+  {
+   "countryId": 1,
+   "diyanetAd": "KUZEY KIBRIS",
+   "iso2": "CY",
+   "iso3166_2": null,
+   "tur": "kktc",
+   "ad": "Kuzey Kıbrıs Türk Cumhuriyeti",
+   "adYerel": "Kuzey Kıbrıs Türk Cumhuriyeti",
+   "adKaynagi": "elle",
+   "yerelDil": "tr",
+   "geonames": {
+    "iso2": "CY",
+    "suzgec": "kktc-kuzey"
+   },
+   "faz1": true,
+   "not": "ISO 3166-1'de KKTC kodu yoktur; GeoNames CY kaydının yalnız Yeşil Hat kuzeyi (KKTC çokgeni) kullanılır. 6 ilçe: Lefkoşa, Gazimağusa, Girne, Güzelyurt, İskele, Lefke."
+  },
+  {
+   "countryId": 3,
+   "diyanetAd": "MONAKO",
+   "iso2": "MC",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Monako",
+   "adYerel": "Monaco",
+   "adKaynagi": "cldr",
+   "yerelDil": "fr",
+   "geonames": {
+    "iso2": "MC"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 4,
+   "diyanetAd": "HOLLANDA",
+   "iso2": "NL",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Hollanda",
+   "adYerel": "Nederland",
+   "adKaynagi": "faz1",
+   "yerelDil": "nl",
+   "geonames": {
+    "iso2": "NL"
+   },
+   "faz1": true
+  },
+  {
+   "countryId": 5,
+   "diyanetAd": "AZERBAYCAN",
+   "iso2": "AZ",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Azerbaycan",
+   "adYerel": "Azərbaycan",
+   "adKaynagi": "faz1",
+   "yerelDil": "az",
+   "geonames": {
+    "iso2": "AZ"
+   },
+   "faz1": true
+  },
+  {
+   "countryId": 6,
+   "diyanetAd": "ESTONYA",
+   "iso2": "EE",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Estonya",
+   "adYerel": "Eesti",
+   "adKaynagi": "cldr",
+   "yerelDil": "et",
+   "geonames": {
+    "iso2": "EE"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 7,
+   "diyanetAd": "MACARISTAN",
+   "iso2": "HU",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Macaristan",
+   "adYerel": "Magyarország",
+   "adKaynagi": "cldr",
+   "yerelDil": "hu",
+   "geonames": {
+    "iso2": "HU"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 8,
+   "diyanetAd": "ITALYA",
+   "iso2": "IT",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "İtalya",
+   "adYerel": "Italia",
+   "adKaynagi": "cldr",
+   "yerelDil": "it",
+   "geonames": {
+    "iso2": "IT"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 9,
+   "diyanetAd": "BOSNA HERSEK",
+   "iso2": "BA",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Bosna-Hersek",
+   "adYerel": "Bosna i Hercegovina",
+   "adKaynagi": "faz1",
+   "yerelDil": "bs",
+   "geonames": {
+    "iso2": "BA"
+   },
+   "faz1": true
+  },
+  {
+   "countryId": 10,
+   "diyanetAd": "VATIKAN",
+   "iso2": "VA",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Vatikan",
+   "adYerel": "Città del Vaticano",
+   "adKaynagi": "cldr",
+   "yerelDil": "it",
+   "geonames": {
+    "iso2": "VA"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 11,
+   "diyanetAd": "BELCIKA",
+   "iso2": "BE",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Belçika",
+   "adYerel": "België / Belgique",
+   "adKaynagi": "faz1",
+   "yerelDil": "nl",
+   "geonames": {
+    "iso2": "BE"
+   },
+   "faz1": true
+  },
+  {
+   "countryId": 12,
+   "diyanetAd": "ISVEC",
+   "iso2": "SE",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "İsveç",
+   "adYerel": "Sverige",
+   "adKaynagi": "faz1",
+   "yerelDil": "sv",
+   "geonames": {
+    "iso2": "SE"
+   },
+   "faz1": true
+  },
+  {
+   "countryId": 13,
+   "diyanetAd": "ALMANYA",
+   "iso2": "DE",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Almanya",
+   "adYerel": "Deutschland",
+   "adKaynagi": "faz1",
+   "yerelDil": "de",
+   "geonames": {
+    "iso2": "DE"
+   },
+   "faz1": true
+  },
+  {
+   "countryId": 14,
+   "diyanetAd": "SLOVAKYA",
+   "iso2": "SK",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Slovakya",
+   "adYerel": "Slovensko",
+   "adKaynagi": "cldr",
+   "yerelDil": "sk",
+   "geonames": {
+    "iso2": "SK"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 15,
+   "diyanetAd": "INGILTERE",
+   "iso2": "GB",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Birleşik Krallık",
+   "adYerel": "United Kingdom",
+   "adKaynagi": "faz1",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "GB"
+   },
+   "faz1": true
+  },
+  {
+   "countryId": 16,
+   "diyanetAd": "CEK CUMHURIYETI",
+   "iso2": "CZ",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Çekya",
+   "adYerel": "Česko",
+   "adKaynagi": "cldr",
+   "yerelDil": "cs",
+   "geonames": {
+    "iso2": "CZ"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 17,
+   "diyanetAd": "ANDORRA",
+   "iso2": "AD",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Andorra",
+   "adYerel": "Andorra",
+   "adKaynagi": "cldr",
+   "yerelDil": "ca",
+   "geonames": {
+    "iso2": "AD"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 18,
+   "diyanetAd": "KOSOVA",
+   "iso2": "XK",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Kosova",
+   "adYerel": "Kosova",
+   "adKaynagi": "faz1",
+   "yerelDil": "sq",
+   "geonames": {
+    "iso2": "XK"
+   },
+   "faz1": true,
+   "not": "XK, ISO 3166 kullanıcı atamalı koddur (CLDR ve GeoNames ile aynı)."
+  },
+  {
+   "countryId": 19,
+   "diyanetAd": "SLOVENYA",
+   "iso2": "SI",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Slovenya",
+   "adYerel": "Slovenija",
+   "adKaynagi": "cldr",
+   "yerelDil": "sl",
+   "geonames": {
+    "iso2": "SI"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 20,
+   "diyanetAd": "LETONYA",
+   "iso2": "LV",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Letonya",
+   "adYerel": "Latvija",
+   "adKaynagi": "cldr",
+   "yerelDil": "lv",
+   "geonames": {
+    "iso2": "LV"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 21,
+   "diyanetAd": "FRANSA",
+   "iso2": "FR",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Fransa",
+   "adYerel": "France",
+   "adKaynagi": "faz1",
+   "yerelDil": "fr",
+   "geonames": {
+    "iso2": "FR"
+   },
+   "faz1": true
+  },
+  {
+   "countryId": 22,
+   "diyanetAd": "YUNANISTAN",
+   "iso2": "GR",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Yunanistan",
+   "adYerel": "Ελλάδα",
+   "adKaynagi": "cldr",
+   "yerelDil": "el",
+   "geonames": {
+    "iso2": "GR"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 23,
+   "diyanetAd": "ISPANYA",
+   "iso2": "ES",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "İspanya",
+   "adYerel": "España",
+   "adKaynagi": "cldr",
+   "yerelDil": "es",
+   "geonames": {
+    "iso2": "ES"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 24,
+   "diyanetAd": "MALTA",
+   "iso2": "MT",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Malta",
+   "adYerel": "Malta",
+   "adKaynagi": "cldr",
+   "yerelDil": "mt",
+   "geonames": {
+    "iso2": "MT"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 25,
+   "diyanetAd": "ARNAVUTLUK",
+   "iso2": "AL",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Arnavutluk",
+   "adYerel": "Shqipëri",
+   "adKaynagi": "cldr",
+   "yerelDil": "sq",
+   "geonames": {
+    "iso2": "AL"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 26,
+   "diyanetAd": "DANIMARKA",
+   "iso2": "DK",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Danimarka",
+   "adYerel": "Danmark",
+   "adKaynagi": "faz1",
+   "yerelDil": "da",
+   "geonames": {
+    "iso2": "DK"
+   },
+   "faz1": true
+  },
+  {
+   "countryId": 27,
+   "diyanetAd": "SIRBISTAN",
+   "iso2": "RS",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Sırbistan",
+   "adYerel": "Србија",
+   "adKaynagi": "cldr",
+   "yerelDil": "sr",
+   "geonames": {
+    "iso2": "RS"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 28,
+   "diyanetAd": "MAKEDONYA",
+   "iso2": "MK",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Kuzey Makedonya",
+   "adYerel": "Северна Македонија",
+   "adKaynagi": "faz1",
+   "yerelDil": "mk",
+   "geonames": {
+    "iso2": "MK"
+   },
+   "faz1": true
+  },
+  {
+   "countryId": 29,
+   "diyanetAd": "UKRAYNA-KIRIM",
+   "iso2": "UA",
+   "iso3166_2": "UA-43",
+   "tur": "alt-bolge",
+   "ad": "Kırım",
+   "adYerel": "Крим / Qırım",
+   "adKaynagi": "elle",
+   "yerelDil": "uk",
+   "geonames": {
+    "iso2": "UA",
+    "admin1": [
+     "11",
+     "20"
+    ]
+   },
+   "faz1": false,
+   "onayGerekli": true,
+   "not": "ISO 3166-2 UA-43 (Kırım) ve UA-40 (Sivastopol); GeoNames UA.11 + UA.20. Diyanet ayrı ülke kimliği verir."
+  },
+  {
+   "countryId": 30,
+   "diyanetAd": "HIRVATISTAN",
+   "iso2": "HR",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Hırvatistan",
+   "adYerel": "Hrvatska",
+   "adKaynagi": "cldr",
+   "yerelDil": "hr",
+   "geonames": {
+    "iso2": "HR"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 31,
+   "diyanetAd": "LUKSEMBURG",
+   "iso2": "LU",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Lüksemburg",
+   "adYerel": "Luxembourg",
+   "adKaynagi": "cldr",
+   "yerelDil": "fr",
+   "geonames": {
+    "iso2": "LU"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 32,
+   "diyanetAd": "IRLANDA",
+   "iso2": "IE",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "İrlanda",
+   "adYerel": "Ireland",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "IE"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 33,
+   "diyanetAd": "ABD",
+   "iso2": "US",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Amerika Birleşik Devletleri",
+   "adYerel": "United States",
+   "adKaynagi": "faz1",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "US"
+   },
+   "faz1": true
+  },
+  {
+   "countryId": 34,
+   "diyanetAd": "KARADAG",
+   "iso2": "ME",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Karadağ",
+   "adYerel": "Crna Gora",
+   "adKaynagi": "cldr",
+   "yerelDil": "sr",
+   "geonames": {
+    "iso2": "ME"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 35,
+   "diyanetAd": "AVUSTURYA",
+   "iso2": "AT",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Avusturya",
+   "adYerel": "Österreich",
+   "adKaynagi": "faz1",
+   "yerelDil": "de",
+   "geonames": {
+    "iso2": "AT"
+   },
+   "faz1": true
+  },
+  {
+   "countryId": 36,
+   "diyanetAd": "NORVEC",
+   "iso2": "NO",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Norveç",
+   "adYerel": "Norge",
+   "adKaynagi": "faz1",
+   "yerelDil": "nb",
+   "geonames": {
+    "iso2": "NO"
+   },
+   "faz1": true
+  },
+  {
+   "countryId": 37,
+   "diyanetAd": "ROMANYA",
+   "iso2": "RO",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Romanya",
+   "adYerel": "România",
+   "adKaynagi": "cldr",
+   "yerelDil": "ro",
+   "geonames": {
+    "iso2": "RO"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 38,
+   "diyanetAd": "LIECHTENSTEIN",
+   "iso2": "LI",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Liechtenstein",
+   "adYerel": "Liechtenstein",
+   "adKaynagi": "cldr",
+   "yerelDil": "de",
+   "geonames": {
+    "iso2": "LI"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 39,
+   "diyanetAd": "POLONYA",
+   "iso2": "PL",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Polonya",
+   "adYerel": "Polska",
+   "adKaynagi": "cldr",
+   "yerelDil": "pl",
+   "geonames": {
+    "iso2": "PL"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 40,
+   "diyanetAd": "UKRAYNA",
+   "iso2": "UA",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Ukrayna",
+   "adYerel": "Україна",
+   "adKaynagi": "cldr",
+   "yerelDil": "uk",
+   "geonames": {
+    "iso2": "UA",
+    "admin1Haric": [
+     "11",
+     "20"
+    ]
+   },
+   "faz1": false,
+   "onayGerekli": true,
+   "not": "Kırım (countryId 29) hariç Ukrayna."
+  },
+  {
+   "countryId": 41,
+   "diyanetAd": "FINLANDIYA",
+   "iso2": "FI",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Finlandiya",
+   "adYerel": "Suomi",
+   "adKaynagi": "cldr",
+   "yerelDil": "fi",
+   "geonames": {
+    "iso2": "FI"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 42,
+   "diyanetAd": "LUBNAN",
+   "iso2": "LB",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Lübnan",
+   "adYerel": "لبنان",
+   "adKaynagi": "cldr",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "LB"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 44,
+   "diyanetAd": "BULGARISTAN",
+   "iso2": "BG",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Bulgaristan",
+   "adYerel": "България",
+   "adKaynagi": "faz1",
+   "yerelDil": "bg",
+   "geonames": {
+    "iso2": "BG"
+   },
+   "faz1": true
+  },
+  {
+   "countryId": 45,
+   "diyanetAd": "PORTEKIZ",
+   "iso2": "PT",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Portekiz",
+   "adYerel": "Portugal",
+   "adKaynagi": "cldr",
+   "yerelDil": "pt",
+   "geonames": {
+    "iso2": "PT"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 46,
+   "diyanetAd": "MOLDAVYA",
+   "iso2": "MD",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Moldova",
+   "adYerel": "Republica Moldova",
+   "adKaynagi": "cldr",
+   "yerelDil": "ro",
+   "geonames": {
+    "iso2": "MD"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 47,
+   "diyanetAd": "LITVANYA",
+   "iso2": "LT",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Litvanya",
+   "adYerel": "Lietuva",
+   "adKaynagi": "cldr",
+   "yerelDil": "lt",
+   "geonames": {
+    "iso2": "LT"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 48,
+   "diyanetAd": "GRONLAND",
+   "iso2": "GL",
+   "iso3166_2": null,
+   "tur": "bagimli-bolge",
+   "ad": "Grönland",
+   "adYerel": "Kalaallit Nunaat",
+   "adKaynagi": "cldr",
+   "yerelDil": "kl",
+   "geonames": {
+    "iso2": "GL"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 49,
+   "diyanetAd": "ISVICRE",
+   "iso2": "CH",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "İsviçre",
+   "adYerel": "Schweiz / Suisse",
+   "adKaynagi": "faz1",
+   "yerelDil": "de",
+   "geonames": {
+    "iso2": "CH"
+   },
+   "faz1": true
+  },
+  {
+   "countryId": 51,
+   "diyanetAd": "BERMUDA",
+   "iso2": "BM",
+   "iso3166_2": null,
+   "tur": "bagimli-bolge",
+   "ad": "Bermuda",
+   "adYerel": "Bermuda",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "BM"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 52,
+   "diyanetAd": "KANADA",
+   "iso2": "CA",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Kanada",
+   "adYerel": "Canada",
+   "adKaynagi": "faz1",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "CA"
+   },
+   "faz1": true
+  },
+  {
+   "countryId": 53,
+   "diyanetAd": "MEKSIKA",
+   "iso2": "MX",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Meksika",
+   "adYerel": "México",
+   "adKaynagi": "cldr",
+   "yerelDil": "es",
+   "geonames": {
+    "iso2": "MX"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 54,
+   "diyanetAd": "BAHAMALAR",
+   "iso2": "BS",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Bahamalar",
+   "adYerel": "Bahamas",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "BS"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 55,
+   "diyanetAd": "MALAVI",
+   "iso2": "MW",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Malavi",
+   "adYerel": "Malawi",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "MW"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 56,
+   "diyanetAd": "VANUATU",
+   "iso2": "VU",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Vanuatu",
+   "adYerel": "Vanuatu",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "VU"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 57,
+   "diyanetAd": "KOLOMBIYA",
+   "iso2": "CO",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Kolombiya",
+   "adYerel": "Colombia",
+   "adKaynagi": "cldr",
+   "yerelDil": "es",
+   "geonames": {
+    "iso2": "CO"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 58,
+   "diyanetAd": "GRENADA",
+   "iso2": "GD",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Grenada",
+   "adYerel": "Grenada",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "GD"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 59,
+   "diyanetAd": "AVUSTRALYA",
+   "iso2": "AU",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Avustralya",
+   "adYerel": "Australia",
+   "adKaynagi": "faz1",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "AU"
+   },
+   "faz1": true
+  },
+  {
+   "countryId": 60,
+   "diyanetAd": "MOGOLISTAN",
+   "iso2": "MN",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Moğolistan",
+   "adYerel": "Монгол",
+   "adKaynagi": "cldr",
+   "yerelDil": "mn",
+   "geonames": {
+    "iso2": "MN"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 61,
+   "diyanetAd": "CIN",
+   "iso2": "CN",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Çin",
+   "adYerel": "中国",
+   "adKaynagi": "cldr",
+   "yerelDil": "zh",
+   "geonames": {
+    "iso2": "CN"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 62,
+   "diyanetAd": "GURCISTAN",
+   "iso2": "GE",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Gürcistan",
+   "adYerel": "საქართველო",
+   "adKaynagi": "cldr",
+   "yerelDil": "ka",
+   "geonames": {
+    "iso2": "GE"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 63,
+   "diyanetAd": "EKVATOR GINESI",
+   "iso2": "GQ",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Ekvator Ginesi",
+   "adYerel": "Guinea Ecuatorial",
+   "adKaynagi": "cldr",
+   "yerelDil": "es",
+   "geonames": {
+    "iso2": "GQ"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 64,
+   "diyanetAd": "S. ARABISTAN",
+   "iso2": "SA",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Suudi Arabistan",
+   "adYerel": "المملكة العربية السعودية",
+   "adKaynagi": "faz1",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "SA"
+   },
+   "faz1": true
+  },
+  {
+   "countryId": 65,
+   "diyanetAd": "BURUNDI",
+   "iso2": "BI",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Burundi",
+   "adYerel": "Uburundi",
+   "adKaynagi": "cldr",
+   "yerelDil": "rn",
+   "geonames": {
+    "iso2": "BI"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 66,
+   "diyanetAd": "ÇURAÇAO",
+   "iso2": "CW",
+   "iso3166_2": null,
+   "tur": "bagimli-bolge",
+   "ad": "Curaçao",
+   "adYerel": "Curaçao",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "CW"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 67,
+   "diyanetAd": "GUNEY AFRIKA",
+   "iso2": "ZA",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Güney Afrika",
+   "adYerel": "South Africa",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "ZA"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 68,
+   "diyanetAd": "PORTO RIKO",
+   "iso2": "PR",
+   "iso3166_2": null,
+   "tur": "bagimli-bolge",
+   "ad": "Porto Riko",
+   "adYerel": "Puerto Rico",
+   "adKaynagi": "cldr",
+   "yerelDil": "es",
+   "geonames": {
+    "iso2": "PR"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 69,
+   "diyanetAd": "PERU",
+   "iso2": "PE",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Peru",
+   "adYerel": "Perú",
+   "adKaynagi": "cldr",
+   "yerelDil": "es",
+   "geonames": {
+    "iso2": "PE"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 70,
+   "diyanetAd": "HAITI",
+   "iso2": "HT",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Haiti",
+   "adYerel": "Haiti",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "HT"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 71,
+   "diyanetAd": "TOGO",
+   "iso2": "TG",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Togo",
+   "adYerel": "Togo",
+   "adKaynagi": "cldr",
+   "yerelDil": "fr",
+   "geonames": {
+    "iso2": "TG"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 72,
+   "diyanetAd": "DOMINIK CUMHURIYETI",
+   "iso2": "DO",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Dominik Cumhuriyeti",
+   "adYerel": "República Dominicana",
+   "adKaynagi": "cldr",
+   "yerelDil": "es",
+   "geonames": {
+    "iso2": "DO"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 73,
+   "diyanetAd": "LIBERYA",
+   "iso2": "LR",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Liberya",
+   "adYerel": "Liberia",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "LR"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 74,
+   "diyanetAd": "SRI LANKA",
+   "iso2": "LK",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Sri Lanka",
+   "adYerel": "ශ්‍රී ලංකාව",
+   "adKaynagi": "cldr",
+   "yerelDil": "si",
+   "geonames": {
+    "iso2": "LK"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 75,
+   "diyanetAd": "UGANDA",
+   "iso2": "UG",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Uganda",
+   "adYerel": "Uganda",
+   "adKaynagi": "cldr",
+   "yerelDil": "sw",
+   "geonames": {
+    "iso2": "UG"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 76,
+   "diyanetAd": "NEPAL",
+   "iso2": "NP",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Nepal",
+   "adYerel": "नेपाल",
+   "adKaynagi": "cldr",
+   "yerelDil": "ne",
+   "geonames": {
+    "iso2": "NP"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 77,
+   "diyanetAd": "PAKISTAN",
+   "iso2": "PK",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Pakistan",
+   "adYerel": "پاکستان",
+   "adKaynagi": "cldr",
+   "yerelDil": "ur",
+   "geonames": {
+    "iso2": "PK"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 79,
+   "diyanetAd": "GABON",
+   "iso2": "GA",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Gabon",
+   "adYerel": "Gabon",
+   "adKaynagi": "cldr",
+   "yerelDil": "fr",
+   "geonames": {
+    "iso2": "GA"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 80,
+   "diyanetAd": "ORTA AFRIKA CUMHURIYETI",
+   "iso2": "CF",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Orta Afrika Cumhuriyeti",
+   "adYerel": "Ködörösêse tî Bêafrîka",
+   "adKaynagi": "cldr",
+   "yerelDil": "sg",
+   "geonames": {
+    "iso2": "CF"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 81,
+   "diyanetAd": "RUANDA",
+   "iso2": "RW",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Ruanda",
+   "adYerel": "U Rwanda",
+   "adKaynagi": "cldr",
+   "yerelDil": "rw",
+   "geonames": {
+    "iso2": "RW"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 82,
+   "diyanetAd": "GUYANA",
+   "iso2": "GY",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Guyana",
+   "adYerel": "Guyana",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "GY"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 83,
+   "diyanetAd": "BOLIVYA",
+   "iso2": "BO",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Bolivya",
+   "adYerel": "Bolivia",
+   "adKaynagi": "cldr",
+   "yerelDil": "es",
+   "geonames": {
+    "iso2": "BO"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 84,
+   "diyanetAd": "NIJER",
+   "iso2": "NE",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Nijer",
+   "adYerel": "Nijar",
+   "adKaynagi": "cldr",
+   "yerelDil": "ha",
+   "geonames": {
+    "iso2": "NE"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 85,
+   "diyanetAd": "MIKRONEZYA",
+   "iso2": "FM",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Mikronezya",
+   "adYerel": "Micronesia",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "FM"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 86,
+   "diyanetAd": "CEZAYIR",
+   "iso2": "DZ",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Cezayir",
+   "adYerel": "الجزائر",
+   "adKaynagi": "cldr",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "DZ"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 87,
+   "diyanetAd": "MARTINIK",
+   "iso2": "MQ",
+   "iso3166_2": null,
+   "tur": "bagimli-bolge",
+   "ad": "Martinik",
+   "adYerel": "Martinique",
+   "adKaynagi": "cldr",
+   "yerelDil": "fr",
+   "geonames": {
+    "iso2": "MQ"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 88,
+   "diyanetAd": "KOMORLAR",
+   "iso2": "KM",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Komorlar",
+   "adYerel": "جزر القمر",
+   "adKaynagi": "cldr",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "KM"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 89,
+   "diyanetAd": "PANAMA",
+   "iso2": "PA",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Panama",
+   "adYerel": "Panamá",
+   "adKaynagi": "cldr",
+   "yerelDil": "es",
+   "geonames": {
+    "iso2": "PA"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 90,
+   "diyanetAd": "ANTIGUA VE BARBUDA",
+   "iso2": "AG",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Antigua ve Barbuda",
+   "adYerel": "Antigua & Barbuda",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "AG"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 91,
+   "diyanetAd": "BURKINA FASO",
+   "iso2": "BF",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Burkina Faso",
+   "adYerel": "Burkina Faso",
+   "adKaynagi": "cldr",
+   "yerelDil": "fr",
+   "geonames": {
+    "iso2": "BF"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 92,
+   "diyanetAd": "KAZAKISTAN",
+   "iso2": "KZ",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Kazakistan",
+   "adYerel": "Казахстан",
+   "adKaynagi": "cldr",
+   "yerelDil": "ru",
+   "geonames": {
+    "iso2": "KZ"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 93,
+   "diyanetAd": "BIRLESIK ARAP EMIRLIGI",
+   "iso2": "AE",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Birleşik Arap Emirlikleri",
+   "adYerel": "الإمارات العربية المتحدة",
+   "adKaynagi": "faz1",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "AE"
+   },
+   "faz1": true
+  },
+  {
+   "countryId": 94,
+   "diyanetAd": "KATAR",
+   "iso2": "QA",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Katar",
+   "adYerel": "قطر",
+   "adKaynagi": "cldr",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "QA"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 95,
+   "diyanetAd": "ETYOPYA",
+   "iso2": "ET",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Etiyopya",
+   "adYerel": "ኢትዮጵያ",
+   "adKaynagi": "cldr",
+   "yerelDil": "am",
+   "geonames": {
+    "iso2": "ET"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 96,
+   "diyanetAd": "TRINIDAT VE TOBAGO",
+   "iso2": "TT",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Trinidad ve Tobago",
+   "adYerel": "Trinidad & Tobago",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "TT"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 97,
+   "diyanetAd": "BRUNEI",
+   "iso2": "BN",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Brunei",
+   "adYerel": "Brunei",
+   "adKaynagi": "cldr",
+   "yerelDil": "ms",
+   "geonames": {
+    "iso2": "BN"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 98,
+   "diyanetAd": "MADAGASKAR",
+   "iso2": "MG",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Madagaskar",
+   "adYerel": "Madagasikara",
+   "adKaynagi": "cldr",
+   "yerelDil": "mg",
+   "geonames": {
+    "iso2": "MG"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 99,
+   "diyanetAd": "GUATEMALA",
+   "iso2": "GT",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Guatemala",
+   "adYerel": "Guatemala",
+   "adKaynagi": "cldr",
+   "yerelDil": "es",
+   "geonames": {
+    "iso2": "GT"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 100,
+   "diyanetAd": "MAKAO",
+   "iso2": "MO",
+   "iso3166_2": null,
+   "tur": "bagimli-bolge",
+   "ad": "Makao",
+   "adYerel": "澳門",
+   "adKaynagi": "cldr",
+   "yerelDil": "zh",
+   "geonames": {
+    "iso2": "MO"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 101,
+   "diyanetAd": "TACIKISTAN",
+   "iso2": "TJ",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Tacikistan",
+   "adYerel": "Тоҷикистон",
+   "adKaynagi": "cldr",
+   "yerelDil": "tg",
+   "geonames": {
+    "iso2": "TJ"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 102,
+   "diyanetAd": "SENEGAL",
+   "iso2": "SN",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Senegal",
+   "adYerel": "Senegaal",
+   "adKaynagi": "cldr",
+   "yerelDil": "wo",
+   "geonames": {
+    "iso2": "SN"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 103,
+   "diyanetAd": "MALDIVLER",
+   "iso2": "MV",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Maldivler",
+   "adYerel": "Maldives",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "MV"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 104,
+   "diyanetAd": "ERMENISTAN",
+   "iso2": "AM",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Ermenistan",
+   "adYerel": "Հայաստան",
+   "adKaynagi": "cldr",
+   "yerelDil": "hy",
+   "geonames": {
+    "iso2": "AM"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 105,
+   "diyanetAd": "HONDURAS",
+   "iso2": "HN",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Honduras",
+   "adYerel": "Honduras",
+   "adKaynagi": "cldr",
+   "yerelDil": "es",
+   "geonames": {
+    "iso2": "HN"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 106,
+   "diyanetAd": "MORITANYA",
+   "iso2": "MR",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Moritanya",
+   "adYerel": "موريتانيا",
+   "adKaynagi": "cldr",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "MR"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 107,
+   "diyanetAd": "MALEZYA",
+   "iso2": "MY",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Malezya",
+   "adYerel": "Malaysia",
+   "adKaynagi": "cldr",
+   "yerelDil": "ms",
+   "geonames": {
+    "iso2": "MY"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 108,
+   "diyanetAd": "TAYVAN",
+   "iso2": "TW",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Tayvan",
+   "adYerel": "台灣",
+   "adKaynagi": "cldr",
+   "yerelDil": "zh",
+   "geonames": {
+    "iso2": "TW"
+   },
+   "faz1": false,
+   "onayGerekli": true,
+   "not": "ISO 3166-1 TW; Türkçe ad CLDR."
+  },
+  {
+   "countryId": 109,
+   "diyanetAd": "GAMBIYA",
+   "iso2": "GM",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Gambiya",
+   "adYerel": "Gambia",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "GM"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 110,
+   "diyanetAd": "TANZANYA",
+   "iso2": "TZ",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Tanzanya",
+   "adYerel": "Tanzania",
+   "adKaynagi": "cldr",
+   "yerelDil": "sw",
+   "geonames": {
+    "iso2": "TZ"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 111,
+   "diyanetAd": "GINE",
+   "iso2": "GN",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Gine",
+   "adYerel": "Guinée",
+   "adKaynagi": "cldr",
+   "yerelDil": "fr",
+   "geonames": {
+    "iso2": "GN"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 112,
+   "diyanetAd": "REUNION",
+   "iso2": "RE",
+   "iso3166_2": null,
+   "tur": "bagimli-bolge",
+   "ad": "Reunion",
+   "adYerel": "La Réunion",
+   "adKaynagi": "cldr",
+   "yerelDil": "fr",
+   "geonames": {
+    "iso2": "RE"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 113,
+   "diyanetAd": "HONG KONG",
+   "iso2": "HK",
+   "iso3166_2": null,
+   "tur": "bagimli-bolge",
+   "ad": "Hong Kong",
+   "adYerel": "香港",
+   "adKaynagi": "cldr",
+   "yerelDil": "zh",
+   "geonames": {
+    "iso2": "HK"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 114,
+   "diyanetAd": "KENYA",
+   "iso2": "KE",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Kenya",
+   "adYerel": "Kenya",
+   "adKaynagi": "cldr",
+   "yerelDil": "sw",
+   "geonames": {
+    "iso2": "KE"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 115,
+   "diyanetAd": "YENI KALEDONYA",
+   "iso2": "NC",
+   "iso3166_2": null,
+   "tur": "bagimli-bolge",
+   "ad": "Yeni Kaledonya",
+   "adYerel": "Nouvelle-Calédonie",
+   "adKaynagi": "cldr",
+   "yerelDil": "fr",
+   "geonames": {
+    "iso2": "NC"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 116,
+   "diyanetAd": "JAPONYA",
+   "iso2": "JP",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Japonya",
+   "adYerel": "日本",
+   "adKaynagi": "cldr",
+   "yerelDil": "ja",
+   "geonames": {
+    "iso2": "JP"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 117,
+   "diyanetAd": "ENDONEZYA",
+   "iso2": "ID",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Endonezya",
+   "adYerel": "Indonesia",
+   "adKaynagi": "cldr",
+   "yerelDil": "id",
+   "geonames": {
+    "iso2": "ID"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 118,
+   "diyanetAd": "TUNUS",
+   "iso2": "TN",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Tunus",
+   "adYerel": "تونس",
+   "adKaynagi": "cldr",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "TN"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 119,
+   "diyanetAd": "JAMAIKA",
+   "iso2": "JM",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Jamaika",
+   "adYerel": "Jamaica",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "JM"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 120,
+   "diyanetAd": "FILDISI SAHILI",
+   "iso2": "CI",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Côte d’Ivoire",
+   "adYerel": "Côte d’Ivoire",
+   "adKaynagi": "cldr",
+   "yerelDil": "fr",
+   "geonames": {
+    "iso2": "CI"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 122,
+   "diyanetAd": "IZLANDA",
+   "iso2": "IS",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "İzlanda",
+   "adYerel": "Ísland",
+   "adKaynagi": "cldr",
+   "yerelDil": "is",
+   "geonames": {
+    "iso2": "IS"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 123,
+   "diyanetAd": "DOMINIK",
+   "iso2": "DM",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Dominika",
+   "adYerel": "Dominica",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "DM"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 124,
+   "diyanetAd": "IRAK",
+   "iso2": "IQ",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Irak",
+   "adYerel": "العراق",
+   "adKaynagi": "cldr",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "IQ"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 125,
+   "diyanetAd": "ANGUILLA",
+   "iso2": "AI",
+   "iso3166_2": null,
+   "tur": "bagimli-bolge",
+   "ad": "Anguilla",
+   "adYerel": "Anguilla",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "AI"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 126,
+   "diyanetAd": "FILIPINLER",
+   "iso2": "PH",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Filipinler",
+   "adYerel": "Pilipinas",
+   "adKaynagi": "cldr",
+   "yerelDil": "fil",
+   "geonames": {
+    "iso2": "PH"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 127,
+   "diyanetAd": "NIJERYA",
+   "iso2": "NG",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Nijerya",
+   "adYerel": "Nigeria",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "NG"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 128,
+   "diyanetAd": "GUNEY KORE",
+   "iso2": "KR",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Güney Kore",
+   "adYerel": "대한민국",
+   "adKaynagi": "cldr",
+   "yerelDil": "ko",
+   "geonames": {
+    "iso2": "KR"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 129,
+   "diyanetAd": "SUDAN",
+   "iso2": "SD",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Sudan",
+   "adYerel": "السودان",
+   "adKaynagi": "cldr",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "SD"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 130,
+   "diyanetAd": "TONGA",
+   "iso2": "TO",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Tonga",
+   "adYerel": "Tonga",
+   "adKaynagi": "cldr",
+   "yerelDil": "to",
+   "geonames": {
+    "iso2": "TO"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 131,
+   "diyanetAd": "OZBEKISTAN",
+   "iso2": "UZ",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Özbekistan",
+   "adYerel": "Oʻzbekiston",
+   "adKaynagi": "cldr",
+   "yerelDil": "uz",
+   "geonames": {
+    "iso2": "UZ"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 132,
+   "diyanetAd": "BAHREYN",
+   "iso2": "BH",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Bahreyn",
+   "adYerel": "البحرين",
+   "adKaynagi": "cldr",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "BH"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 133,
+   "diyanetAd": "KUVEYT",
+   "iso2": "KW",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Kuveyt",
+   "adYerel": "الكويت",
+   "adKaynagi": "cldr",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "KW"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 134,
+   "diyanetAd": "LAOS",
+   "iso2": "LA",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Laos",
+   "adYerel": "ລາວ",
+   "adKaynagi": "cldr",
+   "yerelDil": "lo",
+   "geonames": {
+    "iso2": "LA"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 135,
+   "diyanetAd": "VIETNAM",
+   "iso2": "VN",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Vietnam",
+   "adYerel": "Việt Nam",
+   "adKaynagi": "cldr",
+   "yerelDil": "vi",
+   "geonames": {
+    "iso2": "VN"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 136,
+   "diyanetAd": "ST. LUCIA",
+   "iso2": "LC",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Saint Lucia",
+   "adYerel": "St. Lucia",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "LC"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 137,
+   "diyanetAd": "TAYLAND",
+   "iso2": "TH",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Tayland",
+   "adYerel": "ไทย",
+   "adKaynagi": "cldr",
+   "yerelDil": "th",
+   "geonames": {
+    "iso2": "TH"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 138,
+   "diyanetAd": "SEYSEL ADALARI",
+   "iso2": "SC",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Seyşeller",
+   "adYerel": "Seychelles",
+   "adKaynagi": "cldr",
+   "yerelDil": "fr",
+   "geonames": {
+    "iso2": "SC"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 139,
+   "diyanetAd": "EKVATOR",
+   "iso2": "EC",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Ekvador",
+   "adYerel": "Ecuador",
+   "adKaynagi": "cldr",
+   "yerelDil": "es",
+   "geonames": {
+    "iso2": "EC"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 140,
+   "diyanetAd": "ANGOLA",
+   "iso2": "AO",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Angola",
+   "adYerel": "Angola",
+   "adKaynagi": "cldr",
+   "yerelDil": "pt",
+   "geonames": {
+    "iso2": "AO"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 141,
+   "diyanetAd": "NIKARAGUA",
+   "iso2": "NI",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Nikaragua",
+   "adYerel": "Nicaragua",
+   "adKaynagi": "cldr",
+   "yerelDil": "es",
+   "geonames": {
+    "iso2": "NI"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 142,
+   "diyanetAd": "KUZEY KORE",
+   "iso2": "KP",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Kuzey Kore",
+   "adYerel": "북한",
+   "adKaynagi": "cldr",
+   "yerelDil": "ko",
+   "geonames": {
+    "iso2": "KP"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 143,
+   "diyanetAd": "GANA",
+   "iso2": "GH",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Gana",
+   "adYerel": "Gaana",
+   "adKaynagi": "cldr",
+   "yerelDil": "ak",
+   "geonames": {
+    "iso2": "GH"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 144,
+   "diyanetAd": "YESIL BURUN",
+   "iso2": "CV",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Cabo Verde",
+   "adYerel": "Cabo Verde",
+   "adKaynagi": "cldr",
+   "yerelDil": "pt",
+   "geonames": {
+    "iso2": "CV"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 145,
+   "diyanetAd": "FAS",
+   "iso2": "MA",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Fas",
+   "adYerel": "المغرب",
+   "adKaynagi": "cldr",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "MA"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 146,
+   "diyanetAd": "BREZILYA",
+   "iso2": "BR",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Brezilya",
+   "adYerel": "Brasil",
+   "adKaynagi": "cldr",
+   "yerelDil": "pt",
+   "geonames": {
+    "iso2": "BR"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 147,
+   "diyanetAd": "MONTSERRAT (U.K.)",
+   "iso2": "MS",
+   "iso3166_2": null,
+   "tur": "bagimli-bolge",
+   "ad": "Montserrat",
+   "adYerel": "Montserrat",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "MS"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 148,
+   "diyanetAd": "YEMEN",
+   "iso2": "YE",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Yemen",
+   "adYerel": "اليمن",
+   "adKaynagi": "cldr",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "YE"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 149,
+   "diyanetAd": "PALAU",
+   "iso2": "PW",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Palau",
+   "adYerel": "Palau",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "PW"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 150,
+   "diyanetAd": "SOMALI",
+   "iso2": "SO",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Somali",
+   "adYerel": "Soomaaliya",
+   "adKaynagi": "cldr",
+   "yerelDil": "so",
+   "geonames": {
+    "iso2": "SO"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 151,
+   "diyanetAd": "MOZAMBIK",
+   "iso2": "MZ",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Mozambik",
+   "adYerel": "Moçambique",
+   "adKaynagi": "cldr",
+   "yerelDil": "pt",
+   "geonames": {
+    "iso2": "MZ"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 152,
+   "diyanetAd": "MALI",
+   "iso2": "ML",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Mali",
+   "adYerel": "Mali",
+   "adKaynagi": "cldr",
+   "yerelDil": "bm",
+   "geonames": {
+    "iso2": "ML"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 153,
+   "diyanetAd": "ARUBA",
+   "iso2": "AW",
+   "iso3166_2": null,
+   "tur": "bagimli-bolge",
+   "ad": "Aruba",
+   "adYerel": "Aruba",
+   "adKaynagi": "cldr",
+   "yerelDil": "nl",
+   "geonames": {
+    "iso2": "AW"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 154,
+   "diyanetAd": "MYANMAR",
+   "iso2": "MM",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Myanmar",
+   "adYerel": "မြန်မာ",
+   "adKaynagi": "elle",
+   "yerelDil": "my",
+   "geonames": {
+    "iso2": "MM"
+   },
+   "faz1": false,
+   "not": "CLDR Türkçe uzun adı parantezli (Myanmar (Burma)); kısa biçim CLDR'de yok."
+  },
+  {
+   "countryId": 155,
+   "diyanetAd": "BUTAN",
+   "iso2": "BT",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Butan",
+   "adYerel": "འབྲུག",
+   "adKaynagi": "cldr",
+   "yerelDil": "dz",
+   "geonames": {
+    "iso2": "BT"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 156,
+   "diyanetAd": "CAD",
+   "iso2": "TD",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Çad",
+   "adYerel": "تشاد",
+   "adKaynagi": "cldr",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "TD"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 157,
+   "diyanetAd": "MAYOTTE",
+   "iso2": "YT",
+   "iso3166_2": null,
+   "tur": "bagimli-bolge",
+   "ad": "Mayotte",
+   "adYerel": "Mayotte",
+   "adKaynagi": "cldr",
+   "yerelDil": "fr",
+   "geonames": {
+    "iso2": "YT"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 158,
+   "diyanetAd": "ZAMBIYA",
+   "iso2": "ZM",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Zambiya",
+   "adYerel": "Zambia",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "ZM"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 159,
+   "diyanetAd": "TURKMENISTAN",
+   "iso2": "TM",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Türkmenistan",
+   "adYerel": "Türkmenistan",
+   "adKaynagi": "cldr",
+   "yerelDil": "tk",
+   "geonames": {
+    "iso2": "TM"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 160,
+   "diyanetAd": "CIBUTI",
+   "iso2": "DJ",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Cibuti",
+   "adYerel": "Djibouti",
+   "adKaynagi": "cldr",
+   "yerelDil": "fr",
+   "geonames": {
+    "iso2": "DJ"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 161,
+   "diyanetAd": "KAMBOCYA",
+   "iso2": "KH",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Kamboçya",
+   "adYerel": "កម្ពុជា",
+   "adKaynagi": "cldr",
+   "yerelDil": "km",
+   "geonames": {
+    "iso2": "KH"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 162,
+   "diyanetAd": "KOSTARIKA",
+   "iso2": "CR",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Kosta Rika",
+   "adYerel": "Costa Rica",
+   "adKaynagi": "cldr",
+   "yerelDil": "es",
+   "geonames": {
+    "iso2": "CR"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 163,
+   "diyanetAd": "SVALBARD",
+   "iso2": "SJ",
+   "iso3166_2": null,
+   "tur": "bagimli-bolge",
+   "ad": "Svalbard ve Jan Mayen",
+   "adYerel": "Svalbard og Jan Mayen",
+   "adKaynagi": "cldr",
+   "yerelDil": "nb",
+   "geonames": {
+    "iso2": "SJ"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 164,
+   "diyanetAd": "MAURITIUS ADASI",
+   "iso2": "MU",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Mauritius",
+   "adYerel": "Maurice",
+   "adKaynagi": "cldr",
+   "yerelDil": "fr",
+   "geonames": {
+    "iso2": "MU"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 165,
+   "diyanetAd": "EL SALVADOR",
+   "iso2": "SV",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "El Salvador",
+   "adYerel": "El Salvador",
+   "adKaynagi": "cldr",
+   "yerelDil": "es",
+   "geonames": {
+    "iso2": "SV"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 166,
+   "diyanetAd": "AFGANISTAN",
+   "iso2": "AF",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Afganistan",
+   "adYerel": "افغانستان",
+   "adKaynagi": "cldr",
+   "yerelDil": "fa",
+   "geonames": {
+    "iso2": "AF"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 167,
+   "diyanetAd": "BOTSVANA",
+   "iso2": "BW",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Botsvana",
+   "adYerel": "Botswana",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "BW"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 168,
+   "diyanetAd": "KIRGIZISTAN",
+   "iso2": "KG",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Kırgızistan",
+   "adYerel": "Кыргызстан",
+   "adKaynagi": "cldr",
+   "yerelDil": "ky",
+   "geonames": {
+    "iso2": "KG"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 169,
+   "diyanetAd": "GUAM ADASI",
+   "iso2": "GU",
+   "iso3166_2": null,
+   "tur": "bagimli-bolge",
+   "ad": "Guam",
+   "adYerel": "Guam",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "GU"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 170,
+   "diyanetAd": "ESWATINI",
+   "iso2": "SZ",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Esvatini",
+   "adYerel": "Eswatini",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "SZ"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 171,
+   "diyanetAd": "GUADELOPE",
+   "iso2": "GP",
+   "iso3166_2": null,
+   "tur": "bagimli-bolge",
+   "ad": "Guadeloupe",
+   "adYerel": "Guadeloupe",
+   "adKaynagi": "cldr",
+   "yerelDil": "fr",
+   "geonames": {
+    "iso2": "GP"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 172,
+   "diyanetAd": "SURINAM",
+   "iso2": "SR",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Surinam",
+   "adYerel": "Suriname",
+   "adKaynagi": "cldr",
+   "yerelDil": "nl",
+   "geonames": {
+    "iso2": "SR"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 173,
+   "diyanetAd": "UMMAN",
+   "iso2": "OM",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Umman",
+   "adYerel": "عُمان",
+   "adKaynagi": "cldr",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "OM"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 174,
+   "diyanetAd": "LESOTO",
+   "iso2": "LS",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Lesotho",
+   "adYerel": "Lesotho",
+   "adKaynagi": "cldr",
+   "yerelDil": "st",
+   "geonames": {
+    "iso2": "LS"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 175,
+   "diyanetAd": "ERITRE",
+   "iso2": "ER",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Eritre",
+   "adYerel": "ኤርትራ",
+   "adKaynagi": "cldr",
+   "yerelDil": "ti",
+   "geonames": {
+    "iso2": "ER"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 176,
+   "diyanetAd": "DOGU TIMOR",
+   "iso2": "TL",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Timor-Leste",
+   "adYerel": "Timor-Leste",
+   "adKaynagi": "cldr",
+   "yerelDil": "pt",
+   "geonames": {
+    "iso2": "TL"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 177,
+   "diyanetAd": "BANGLADES",
+   "iso2": "BD",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Bangladeş",
+   "adYerel": "বাংলাদেশ",
+   "adKaynagi": "cldr",
+   "yerelDil": "bn",
+   "geonames": {
+    "iso2": "BD"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 178,
+   "diyanetAd": "NIUE",
+   "iso2": "NU",
+   "iso3166_2": null,
+   "tur": "bagimli-bolge",
+   "ad": "Niue",
+   "adYerel": "Niue",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "NU"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 179,
+   "diyanetAd": "SINGAPUR",
+   "iso2": "SG",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Singapur",
+   "adYerel": "Singapore",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "SG"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 180,
+   "diyanetAd": "DEMOKRATIK KONGO CUMHURIYETI",
+   "iso2": "CD",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Kongo - Kinşasa",
+   "adYerel": "Congo-Kinshasa",
+   "adKaynagi": "cldr",
+   "yerelDil": "fr",
+   "geonames": {
+    "iso2": "CD"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 181,
+   "diyanetAd": "BENIN",
+   "iso2": "BJ",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Benin",
+   "adYerel": "Bénin",
+   "adKaynagi": "cldr",
+   "yerelDil": "fr",
+   "geonames": {
+    "iso2": "BJ"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 182,
+   "diyanetAd": "BELIZE",
+   "iso2": "BZ",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Belize",
+   "adYerel": "Belize",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "BZ"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 183,
+   "diyanetAd": "PITCAIRN ADASI",
+   "iso2": "PN",
+   "iso3166_2": null,
+   "tur": "bagimli-bolge",
+   "ad": "Pitcairn Adaları",
+   "adYerel": "Pitcairn Islands",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "PN"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 184,
+   "diyanetAd": "KAMERUN",
+   "iso2": "CM",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Kamerun",
+   "adYerel": "Cameroun",
+   "adKaynagi": "cldr",
+   "yerelDil": "fr",
+   "geonames": {
+    "iso2": "CM"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 185,
+   "diyanetAd": "PAPUA YENI GINE",
+   "iso2": "PG",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Papua Yeni Gine",
+   "adYerel": "Papua New Guinea",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "PG"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 186,
+   "diyanetAd": "VENEZUELA",
+   "iso2": "VE",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Venezuela",
+   "adYerel": "Venezuela",
+   "adKaynagi": "cldr",
+   "yerelDil": "es",
+   "geonames": {
+    "iso2": "VE"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 187,
+   "diyanetAd": "HINDISTAN",
+   "iso2": "IN",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Hindistan",
+   "adYerel": "भारत",
+   "adKaynagi": "cldr",
+   "yerelDil": "hi",
+   "geonames": {
+    "iso2": "IN"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 188,
+   "diyanetAd": "BARBADOS",
+   "iso2": "BB",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Barbados",
+   "adYerel": "Barbados",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "BB"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 189,
+   "diyanetAd": "MISIR",
+   "iso2": "EG",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Mısır",
+   "adYerel": "مصر",
+   "adKaynagi": "cldr",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "EG"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 191,
+   "diyanetAd": "SURIYE",
+   "iso2": "SY",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Suriye",
+   "adYerel": "سوريا",
+   "adKaynagi": "cldr",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "SY"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 192,
+   "diyanetAd": "URDUN",
+   "iso2": "JO",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Ürdün",
+   "adYerel": "الأردن",
+   "adKaynagi": "cldr",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "JO"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 193,
+   "diyanetAd": "YENI ZELANDA",
+   "iso2": "NZ",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Yeni Zelanda",
+   "adYerel": "New Zealand",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "NZ"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 194,
+   "diyanetAd": "PARAGUAY",
+   "iso2": "PY",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Paraguay",
+   "adYerel": "Paraguay",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "PY"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 196,
+   "diyanetAd": "NAMIBYA",
+   "iso2": "NA",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Namibya",
+   "adYerel": "Namibië",
+   "adKaynagi": "cldr",
+   "yerelDil": "af",
+   "geonames": {
+    "iso2": "NA"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 197,
+   "diyanetAd": "FIJI",
+   "iso2": "FJ",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Fiji",
+   "adYerel": "Fiji",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "FJ"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 198,
+   "diyanetAd": "SAMOA",
+   "iso2": "WS",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Samoa",
+   "adYerel": "Samoa",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "WS"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 199,
+   "diyanetAd": "ARJANTIN",
+   "iso2": "AR",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Arjantin",
+   "adYerel": "Argentina",
+   "adKaynagi": "cldr",
+   "yerelDil": "es",
+   "geonames": {
+    "iso2": "AR"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 200,
+   "diyanetAd": "SILI",
+   "iso2": "CL",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Şili",
+   "adYerel": "Chile",
+   "adKaynagi": "cldr",
+   "yerelDil": "es",
+   "geonames": {
+    "iso2": "CL"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 201,
+   "diyanetAd": "URUGUAY",
+   "iso2": "UY",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Uruguay",
+   "adYerel": "Uruguay",
+   "adKaynagi": "cldr",
+   "yerelDil": "es",
+   "geonames": {
+    "iso2": "UY"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 202,
+   "diyanetAd": "IRAN",
+   "iso2": "IR",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "İran",
+   "adYerel": "ایران",
+   "adKaynagi": "cldr",
+   "yerelDil": "fa",
+   "geonames": {
+    "iso2": "IR"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 203,
+   "diyanetAd": "LIBYA",
+   "iso2": "LY",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Libya",
+   "adYerel": "ليبيا",
+   "adKaynagi": "cldr",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "LY"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 204,
+   "diyanetAd": "FILISTIN",
+   "iso2": "PS",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Filistin",
+   "adYerel": "فلسطين",
+   "adKaynagi": "cldr",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "PS",
+    "ekAdmin1": [
+     "IL.WE"
+    ]
+   },
+   "faz1": false,
+   "onayGerekli": true,
+   "not": "ISO 3166-1 PS. GeoNames'in IL.WE (Batı Şeria) kayıtları Filistin'e katılır; Kudüs (countryId 206) ayrıdır."
+  },
+  {
+   "countryId": 205,
+   "diyanetAd": "ISRAIL",
+   "iso2": "IL",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "İsrail",
+   "adYerel": "ישראל",
+   "adKaynagi": "cldr",
+   "yerelDil": "he",
+   "geonames": {
+    "iso2": "IL",
+    "admin1Haric": [
+     "WE"
+    ],
+    "geonameHaric": [
+     281184
+    ]
+   },
+   "faz1": false,
+   "onayGerekli": true,
+   "not": "IL.WE (Batı Şeria) ve Kudüs (GeoNames 281184) hariç."
+  },
+  {
+   "countryId": 206,
+   "diyanetAd": "KUDUS",
+   "iso2": null,
+   "iso3166_2": null,
+   "tur": "ozel-sehir",
+   "ad": "Kudüs",
+   "adYerel": "القدس / ירושלים",
+   "adKaynagi": "elle",
+   "yerelDil": null,
+   "geonames": {
+    "geonameIdler": [
+     281184
+    ]
+   },
+   "faz1": false,
+   "onayGerekli": true,
+   "not": "ISO 3166'da ayrı kodu yoktur; Diyanet ayrı ülke kimliği verir. Yalnız Kudüs şehri (GeoNames 281184)."
+  },
+  {
+   "countryId": 207,
+   "diyanetAd": "RUSYA",
+   "iso2": "RU",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Rusya",
+   "adYerel": "Россия",
+   "adKaynagi": "cldr",
+   "yerelDil": "ru",
+   "geonames": {
+    "iso2": "RU"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 208,
+   "diyanetAd": "BELARUS",
+   "iso2": "BY",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Belarus",
+   "adYerel": "Беларусь",
+   "adKaynagi": "cldr",
+   "yerelDil": "ru",
+   "geonames": {
+    "iso2": "BY"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 209,
+   "diyanetAd": "KUBA",
+   "iso2": "CU",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Küba",
+   "adYerel": "Cuba",
+   "adKaynagi": "cldr",
+   "yerelDil": "es",
+   "geonames": {
+    "iso2": "CU"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 210,
+   "diyanetAd": "SIERRA LEONE",
+   "iso2": "SL",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Sierra Leone",
+   "adYerel": "Sierra Leone",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "SL"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 212,
+   "diyanetAd": "MAN ADASI",
+   "iso2": "IM",
+   "iso3166_2": null,
+   "tur": "bagimli-bolge",
+   "ad": "Man Adası",
+   "adYerel": "Isle of Man",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "IM"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 213,
+   "diyanetAd": "ASCENSION",
+   "iso2": "SH",
+   "iso3166_2": "SH-AC",
+   "tur": "alt-bolge",
+   "ad": "Ascension Adası",
+   "adYerel": "Ascension Island",
+   "adKaynagi": "cldr",
+   "yerelDil": "en",
+   "geonames": {
+    "iso2": "SH",
+    "admin1": [
+     "01"
+    ]
+   },
+   "faz1": false,
+   "not": "ISO 3166-2 SH-AC (Ascension); GeoNames SH.01."
+  },
+  {
+   "countryId": 214,
+   "diyanetAd": "GUNEY SUDAN",
+   "iso2": "SS",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Güney Sudan",
+   "adYerel": "جنوب السودان",
+   "adKaynagi": "cldr",
+   "yerelDil": "ar",
+   "geonames": {
+    "iso2": "SS"
+   },
+   "faz1": false
+  },
+  {
+   "countryId": 216,
+   "diyanetAd": "ZIMBABVE",
+   "iso2": "ZW",
+   "iso3166_2": null,
+   "tur": "ulke",
+   "ad": "Zimbabve",
+   "adYerel": "Zimbabwe",
+   "adKaynagi": "cldr",
+   "yerelDil": "sn",
+   "geonames": {
+    "iso2": "ZW"
+   },
+   "faz1": false
+  }
+ ]
+}

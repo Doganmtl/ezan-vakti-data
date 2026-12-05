@@ -3,11 +3,11 @@
  "sozlesme": 2,
  "guncelleme": "2026-12-05T09:49:09.696Z",
  "gun": "2026-12-05",
- "toplamHedef": 3691,
+ "toplamHedef": 3828,
  "hazir": 100,
  "taze": 100,
- "karantinaSayisi": 3,
- "bekleyen": 3588,
+ "karantinaSayisi": 0,
+ "bekleyen": 3728,
  "enErkenBitis": "2027-12-02",
  "sonVakitGuncelleme": "2026-12-05T09:49:09.685Z",
  "hataSayisi": 3,
@@ -20,30 +20,5 @@
   "kotaAtlanan": 0,
   "durdu": null
  },
- "karantina": [
-  {
-   "id": 8671,
-   "kod": "TABAN",
-   "ilkRed": "2026-12-05",
-   "sonRed": "2026-12-05",
-   "deneme": 1,
-   "sonrakiDeneme": "2027-01-04"
-  },
-  {
-   "id": 8693,
-   "kod": "TABAN",
-   "ilkRed": "2026-12-05",
-   "sonRed": "2026-12-05",
-   "deneme": 1,
-   "sonrakiDeneme": "2027-01-04"
-  },
-  {
-   "id": 8798,
-   "kod": "TABAN",
-   "ilkRed": "2026-12-05",
-   "sonRed": "2026-12-05",
-   "deneme": 1,
-   "sonrakiDeneme": "2027-01-04"
-  }
- ]
+ "karantina": []
 }

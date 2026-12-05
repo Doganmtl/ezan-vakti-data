@@ -47,7 +47,7 @@ o bölümü gizler. Açmak için anahtarı listeden silin.
 - GitHub, 60 gün boyunca etkinlik olmayan public repolarda zamanlanmış iş akışlarını durdurabilir.
   Bu iş akışı her çalıştığında commit attığı için normalde sorun olmaz; Actions sekmesinde uyarı
   görürseniz "Enable workflow" demeniz yeterli.
-- Kaynak: ezanvakti.emushaf.net (Diyanet verisinin aynası). Kaynak değişirse yalnızca
+- Kaynak: Diyanet Awqat Salah resmî API (`VERI_KAYNAGI=resmi`); üçüncü taraf ayna kaldırıldı. Kaynak değişirse yalnızca
   `scripts/guncelle.mjs` değişir; uygulama ve dosya biçimi aynı kalır.
 
 ## Yerel test

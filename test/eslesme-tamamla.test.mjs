@@ -179,7 +179,7 @@ test("province CLI refuses without live flag, credentials or province id (no net
 });
 test("committed state: 869 verified records, ŞUHUT published, combined hash recorded with both run ids", async () => {
   const t = JSON.parse(await fs.readFile("eslesme/ilce-kimlikleri.json", "utf8"));
-  assert.equal(Object.values(t.ilceler).filter((x) => x.resmi !== null && x.resmi === x.emushaf).length, 869);
+  assert.equal(Object.values(t.ilceler).filter((x) => x.resmi !== null && x.resmi === x.v1).length, 869);
   assert.deepEqual(t.tamEslesme.kaynaklar, ["45995729583", "46004878195"]);
   assert.equal(t.tamEslesme.oncekiButunluk, "c35aa2550c28d9cc3efeb4563238952bb2f62b7304b3be4d87ced9714b5afc8b");
   assert.equal(JSON.parse(await fs.readFile("docs/v1/ilceler/502.json", "utf8")).find((x) => x.id === 9183).ad, "ŞUHUT");

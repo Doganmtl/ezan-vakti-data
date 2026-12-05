@@ -1,8 +1,8 @@
 // Faz 1C.2: yurt dışı vakitlerinin ofset/DST düzeltmesi. Saf ve çevrimdışı (ağ ve dosya sistemi yok).
 //
 // Sorun (pilot run 47398015110): Awqat DateRange her şehrin 365 gününü TEK BİR SABİT taban ofsette verir (yaz saati yok) ve
-// gregorianDateLongIso8601 alanı şehrin değil İstanbul'un ofsetini (+03:00) taşır (eMushaf aynasındaki aynı alan ise şehrin
-// ofsetini taşır, ama tz değişikliklerinde güncel olduğu garanti değildir). Bu yüzden `o` hiçbir Diyanet alanından alınmaz.
+// gregorianDateLongIso8601 alanı şehrin değil İstanbul'un ofsetini (+03:00) taşır. Bu yüzden `o` hiçbir Diyanet alanından
+// alınmaz; üçüncü taraf ayna/yedek kaynak kullanılmaz.
 // Örnek (pilot): Londra taban +0, St. Louis taban −6 (yazın +60 kaydırılır); Calgary taban −6 = Alberta'nın 2026'dan beri kalıcı
 // UTC−6 saati (tzdata 2026c+), kaydırma 0.
 //

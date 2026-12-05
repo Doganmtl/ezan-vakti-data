@@ -23,7 +23,7 @@ Bu bölüm eski devir ve karar kayıtlarından önceliklidir.
 - TASKS ve CHANGELOG güncelle; açık kararları DECISIONS'a kaydet. Diğer platforma etkileri belirt. Çakışma halinde dur ve sor.
 - ChatGPT ve Claude Code aynı dalda eşzamanlı yazmasın; görev sahibi ve son commit kontrolü yap.
 
-Platform: Node.js 24, GitHub Pages https://doganmtl.github.io/ezan-vakti-data. scripts/guncelle.mjs, dogrula.mjs, gunluk.mjs; test/sahte-kaynak.mjs; docs/v1/meta.json, iller.json, ilceler/, vakitler/, gunluk.json, dini-gunler.json, uzaktan.json. Mevcut kaynak Diyanet verisinin eMushaf aynası; resmi API entegrasyonu henüz yapılmadı. 81 il, 869 ilçe. Mobil istemciler statik JSON ve fallback kullanır.
+Platform: Node.js 24, GitHub Pages https://doganmtl.github.io/ezan-vakti-data. scripts/guncelle.mjs, dogrula.mjs, gunluk.mjs; test/sahte-kaynak.mjs; docs/v1/meta.json, iller.json, ilceler/, vakitler/, gunluk.json, dini-gunler.json, uzaktan.json. Türkiye vakit kaynağı Diyanet Awqat Salah resmî API'sidir (`VERI_KAYNAGI=resmi` varsayılan); üçüncü taraf ayna 5 Aralık 2026'da tamamen kaldırıldı, `SOURCE_URL` yalnız yerel test sunucusunu (loopback) kabul eder. 81 il, 869 ilçe. Mobil istemciler statik JSON ve fallback kullanır.
 
 Görev başında planı ve etkilenen dosyaları sun; sonunda commit, test çıktısı, kalan riskler ve sonraki adımı raporla. Diyanet API geçişinden önce gerçek sözleşmeyi kullanıcıdan güvenli kanalla al; örnek endpoint uydurma.
 

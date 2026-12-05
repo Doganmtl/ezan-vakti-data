@@ -26,7 +26,7 @@ test("guncelle output is accepted by the independent publish validator (full, pa
  const remote=path.join(dir,"r.git"),a=path.join(dir,"a");git(dir,"init","--bare","--initial-branch=main",remote);git(dir,"clone",remote,a);
  git(a,"config","user.name","T");git(a,"config","user.email","t@example.invalid");
  for(const d of ["scripts","config","eslesme"])await fs.cp(path.join(root,d),path.join(a,d),{recursive:true});
- const env={...process.env,SOURCE_URL:"http://127.0.0.1:"+server.address().port,TODAY:today,DELAY_MS:"0",RETRY_BASE_MS:"1",REQUEST_TIMEOUT_MS:"2000",GITHUB_ACTIONS:"false"};
+ const env={...process.env,VERI_KAYNAGI:"ayna",SOURCE_URL:"http://127.0.0.1:"+server.address().port,TODAY:today,DELAY_MS:"0",RETRY_BASE_MS:"1",REQUEST_TIMEOUT_MS:"2000",GITHUB_ACTIONS:"false"};
  const run=(extra={})=>execA(process.execPath,["scripts/guncelle.mjs"],{cwd:a,env:{...env,...extra},timeout:60000});
  const publish=()=>execFileSync("bash",["scripts/publish-data.sh","prayer"],{cwd:a,env,stdio:"pipe",encoding:"utf8"});
  await run();git(a,"add",".");git(a,"commit","-m","seed");git(a,"push","origin","main");

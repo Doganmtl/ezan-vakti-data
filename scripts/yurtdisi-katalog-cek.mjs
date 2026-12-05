@@ -1,7 +1,10 @@
-// Kalıcı yurt dışı katalog üreticisi (Faz 1A — parametreli fallback + kaldığı yerden devam).
-// Önce Place/Countries + Place/GetAllStates + Place/GetAllCities (3 istek) yolunu dener;
-// toplu uçlar 404/405 dönerse ya da üst kimlik (countryId/stateId) eksik olup eşleşen eyalet/şehir 0 kalırsa
-// otomatik olarak D24 kotalı parametreli States/{countryId} + Cities/{stateId} yedeğine düşer.
+// Kalıcı yurt dışı katalog üreticisi (Faz 1A — parametreli + kaldığı yerden devam).
+// Ülke listesi: docs/v1/yurtdisi/ulkeler-tumu.json (Diyanet Place/Countries ham tam listesi) diskte varsa 0 istekle okunur;
+// yoksa (ya da --zorla / --yalniz-ulkeler) 1 Place/Countries isteğiyle alınır ve ulkeler-tumu.json'a yazılır.
+// ulkeler.json yalnız yayınlanan kapsamı (faz1 ya da tumu) taşır; tam liste yerine geçmez (21 ülke varken tumu atlanmaz).
+// Eyalet/şehir: D24 kotalı parametreli States/{countryId} + Cities/{stateId}. Toplu GetAllStates/GetAllCities yanıtı üst
+// kimlik (countryId/stateId) taşımadığı için (4 Aralık 2026: 2 istek, 0 eyalet) yalnız --toplu ile denenir.
+// ISO 3166-1 kodu ve resmî adlar config/yurtdisi-ulke-esleme.json'dan (207 ülke) gelir.
 // Diskte mevcut geçerli dosyalar varsa (--zorla verilmedikçe) tekrar API isteği atmaz (resumable).
 // Türkiye (countryId=2) her zaman hariç tutulur; mevcut docs/v1/ Türkiye hattına dokunulmaz.
 
@@ -19,6 +22,8 @@ export const TURKIYE_ID = 2;
 export const VARSAYILAN_EN_FAZLA_ISTEK = 250;
 const VARSAYILAN_OUT = "docs/v1/yurtdisi";
 const FAZ1_DOSYA = "scripts/yurtdisi-faz1-ulkeler.json";
+const ESLEME_DOSYA = "config/yurtdisi-ulke-esleme.json";
+export const ULKELER_TUMU = "ulkeler-tumu.json";
 const SOZLESME_DOSYA = "config/awqat-sozlesme.json";
 
 const bugunIstanbul = () =>
@@ -39,8 +44,8 @@ export function secenekleriCoz(argv = process.argv.slice(2), env = process.env) 
   if (!Number.isSafeInteger(enFazlaIstek) || enFazlaIstek < 1) {
     throw Error(`geçersiz --enFazlaIstek değeri: ${hamIstek}`);
   }
-  const zorla = argv.includes("--zorla") || String(env.ZORLA ?? "").toLowerCase() === "evet";
-  return { kapsam, enFazlaIstek, zorla };
+  const bayrak = (ad, degisken) => argv.includes(ad) || String(env[degisken] ?? "").toLowerCase() === "evet";
+  return { kapsam, enFazlaIstek, zorla: bayrak("--zorla", "ZORLA"), yalnizUlkeler: bayrak("--yalniz-ulkeler", "YALNIZ_ULKELER"), toplu: bayrak("--toplu", "TOPLU") };
 }
 
 /** Faz 1 ülke yapılandırmasından (önce kesin countryId, sonra iso2 / ad / adYerel) hızlı eşleme tablosu kurar. */
@@ -80,11 +85,30 @@ async function yerelJsonOku(dosyaYolu) {
   }
 }
 
+/** Diyanet ham ülke listesini (ulkeler-tumu.json) doğrular: Türkiye yok, kimlik tekil ve pozitif, ad boş değil. */
+export function ulkelerTumuDogrula(veri) {
+  const liste = veri?.ulkeler;
+  if (veri?.surum !== 1 || !Array.isArray(liste) || !liste.length || veri.ulkeSayisi !== liste.length) throw Error("geçersiz ulkeler-tumu.json");
+  const idler = new Set();
+  for (const u of liste) {
+    if (!Number.isSafeInteger(u?.id) || u.id <= 0 || u.id === TURKIYE_ID || idler.has(u.id)) throw Error(`ulkeler-tumu.json geçersiz/tekrarlı kimlik: ${u?.id}`);
+    idler.add(u.id);
+    nfcAd(u.ad);
+  }
+  return liste;
+}
+
+/** config/yurtdisi-ulke-esleme.json → countryId → { iso2, ad, adYerel } (ISO 3166-1 ve CLDR adlar). */
+export function eslemeHaritasi(ulkeEsleme = []) {
+  return new Map((ulkeEsleme ?? []).map((u) => [u.countryId, u]));
+}
+
 /** Katalog verisini Türkiye (id=2) hariç, deterministik ID sıralı ve NFC biçimli dosya haritasına dönüştürür. */
 export function katalogDosyalariniHazirla(
   katalog,
   {
     faz1Listesi,
+    ulkeEsleme = [],
     kapsam,
     simdi = new Date().toISOString(),
     kalanUlke = 0,
@@ -92,16 +116,18 @@ export function katalogDosyalariniHazirla(
   },
 ) {
   const esleFaz1 = faz1EsleyiciKur(faz1Listesi);
+  const esleme = eslemeHaritasi(ulkeEsleme);
   const tumUlkeler = katalog.ulkeler
     .filter((u) => u.id !== TURKIYE_ID)
     .map((u) => {
-      const f1 = esleFaz1(u);
+      const f1 = esleFaz1(u), e = esleme.get(u.id);
       const kayit = {
         id: u.id,
-        ad: nfcAd(f1?.ad ?? u.ad),
+        ad: nfcAd(f1?.ad ?? e?.ad ?? u.ad),
         adYerel: nfcAd(u.adYerel ?? f1?.adYerel ?? u.ad),
       };
-      if (f1?.iso2) kayit.iso2 = f1.iso2;
+      const iso2 = f1?.iso2 ?? e?.iso2;
+      if (iso2) kayit.iso2 = iso2;
       return kayit;
     })
     .sort((a, b) => a.id - b.id);
@@ -178,9 +204,12 @@ export async function yurtdisiKatalogCalistir({
   outDir = VARSAYILAN_OUT,
   kapsam = "faz1",
   faz1Listesi,
+  ulkeEsleme = [],
   simdi = new Date().toISOString(),
   enFazlaIstek = VARSAYILAN_EN_FAZLA_ISTEK,
   zorla = false,
+  yalnizUlkeler = false,
+  toplu = false,
   kota = null,
   kotaDefteri = null,
   sozlesme = null,
@@ -202,17 +231,18 @@ export async function yurtdisiKatalogCalistir({
     return await istemci.getir(uc, params);
   };
 
-  // 1) Ülkeler: diskte geçerli ulkeler.json varsa (--zorla değilse) yeniden çekme.
+  // 1) Ülkeler. Tam liste ulkeler-tumu.json'dadır; ulkeler.json yalnız yayınlanan kapsamdır (faz1'de 21 ülke) ve
+  // kapsam=tumu için tam liste sayılmaz. --zorla / --yalniz-ulkeler her zaman 1 Place/Countries isteği atar.
   let ulkeler = null;
-  if (!zorla) {
-    const mevcutUlkeler = await yerelJsonOku(path.join(outDir, "ulkeler.json"));
-    if (Array.isArray(mevcutUlkeler) && mevcutUlkeler.length > 0 && mevcutUlkeler.every((u) => Number.isSafeInteger(u?.id) && u.id > 0 && u.id !== TURKIYE_ID)) {
-      ulkeler = mevcutUlkeler.map((u) => ({
-        id: Number(u.id),
-        ad: nfcAd(u.ad),
-        adYerel: nfcAd(u.adYerel ?? u.ad),
-        iso2: u.iso2,
-      }));
+  let tumListeYaz = null;
+  if (!zorla && !yalnizUlkeler) {
+    const tumu = await yerelJsonOku(path.join(outDir, ULKELER_TUMU));
+    if (tumu) ulkeler = ulkelerTumuDogrula(tumu).map((u) => ({ id: u.id, ad: nfcAd(u.ad), adYerel: nfcAd(u.ad) }));
+    if (!ulkeler && kapsam === "faz1") {
+      const mevcutUlkeler = await yerelJsonOku(path.join(outDir, "ulkeler.json"));
+      if (Array.isArray(mevcutUlkeler) && mevcutUlkeler.length > 0 && mevcutUlkeler.every((u) => Number.isSafeInteger(u?.id) && u.id > 0 && u.id !== TURKIYE_ID)) {
+        ulkeler = mevcutUlkeler.map((u) => ({ id: Number(u.id), ad: nfcAd(u.ad), adYerel: nfcAd(u.adYerel ?? u.ad), iso2: u.iso2 }));
+      }
     }
   }
   if (!ulkeler) {
@@ -225,6 +255,15 @@ export async function yurtdisiKatalogCalistir({
         code: u.code ?? u.iso2,
       }))
       .filter((u) => Number.isSafeInteger(u.id) && u.id > 0 && u.id !== TURKIYE_ID);
+    if (!ulkeler.length) throw Error("Place/Countries boş ya da geçersiz yanıt; hiçbir dosya yazılmadı");
+    tumListeYaz = { surum: 1, kaynak: "Diyanet Awqat Salah Place/Countries", alindi: simdi, kayit: "yurtdisi-katalog-cek.mjs; Türkiye (2) hariç",
+      ulkeSayisi: ulkeler.length, ulkeler: [...ulkeler].sort((a, b) => a.id - b.id).map((u) => ({ id: u.id, ad: u.adYerel })) };
+    ulkelerTumuDogrula(tumListeYaz);
+  }
+  if (yalnizUlkeler) {
+    // Yalnız ülke listesini yeniler: eyalet/şehir isteği yok, ulkeler.json/meta.json değişmez.
+    await yazToplu([[path.join(outDir, ULKELER_TUMU), tumListeYaz, 1]]);
+    return { meta: { yontem: "yalniz-ulkeler", istekSayisi, ulkeSayisi: tumListeYaz.ulkeSayisi }, dosyaSayisi: 1 };
   }
 
   // Hedef ülke listesi: Faz 1 ülkeleri daima önce işlenir.
@@ -244,9 +283,10 @@ export async function yurtdisiKatalogCalistir({
     }
   }
 
-  // 2) Önce toplu GetAllStates + GetAllCities (yalnız diskte eyalet yoksa ve bütçe >= 2 ise).
+  // 2) Toplu GetAllStates + GetAllCities yalnız --toplu ile (diskte eyalet yoksa ve bütçe >= 2 ise): yanıtlar üst kimlik
+  // taşımadığında 2 istek boşa gider.
   let hamKatalog = null;
-  if (!diskteEyaletVar && enFazlaIstek - istekSayisi >= 2) {
+  if (toplu && !diskteEyaletVar && enFazlaIstek - istekSayisi >= 2) {
     try {
       const hamEyaletler = await cagir("tumEyaletler", {});
       const hamSehirler = await cagir("tumSehirler", {});
@@ -361,25 +401,30 @@ export async function yurtdisiKatalogCalistir({
 
   const { meta, dosyalar } = katalogDosyalariniHazirla(hamKatalog, {
     faz1Listesi,
+    ulkeEsleme,
     kapsam,
     simdi,
     kalanUlke: hamKatalog.kalanUlke,
     kalanEyalet: hamKatalog.kalanEyalet,
   });
+  if (tumListeYaz) dosyalar.set(ULKELER_TUMU, tumListeYaz);
   await yazToplu(
-    [...dosyalar.entries()].map(([goreli, veri]) => [path.join(outDir, goreli), veri, 2]),
+    [...dosyalar.entries()].map(([goreli, veri]) => [path.join(outDir, goreli), veri, goreli === ULKELER_TUMU ? 1 : 2]),
   );
   return { meta, dosyaSayisi: dosyalar.size };
 }
 
 async function ana() {
-  const { kapsam, enFazlaIstek, zorla } = secenekleriCoz(process.argv.slice(2), process.env);
+  const { kapsam, enFazlaIstek, zorla, yalnizUlkeler, toplu } = secenekleriCoz(process.argv.slice(2), process.env);
   const env = process.env;
   if (!env.AWQAT_EMAIL || !env.AWQAT_PASSWORD) throw Error("AWQAT_EMAIL ve AWQAT_PASSWORD zorunludur");
 
   const sozlesme = JSON.parse(await fs.readFile(env.AWQAT_SOZLESME ?? SOZLESME_DOSYA, "utf8"));
   if (env.AWQAT_BASE_URL) sozlesme.baseUrl = env.AWQAT_BASE_URL;
   const faz1 = JSON.parse(await fs.readFile(env.FAZ1_ULKELER ?? FAZ1_DOSYA, "utf8")).ulkeler;
+  const { ulkeEslemeDogrula } = await import("./resmi/yurtdisi-ulke-esleme.mjs");
+  const eslemeTablosu = JSON.parse(await fs.readFile(env.ULKE_ESLEME ?? ESLEME_DOSYA, "utf8"));
+  ulkeEslemeDogrula(eslemeTablosu);
   const bugun = env.TODAY ?? bugunIstanbul();
   const zorunlu = env.KOTA_DEFTERI_ZORUNLU === "evet";
   const calismaId = env.GITHUB_RUN_ID ?? "yerel";
@@ -426,8 +471,11 @@ async function ana() {
       outDir: env.OUT_DIR ?? VARSAYILAN_OUT,
       kapsam,
       faz1Listesi: faz1,
+      ulkeEsleme: eslemeTablosu.ulkeler,
       enFazlaIstek: etkinButce,
       zorla,
+      yalnizUlkeler,
+      toplu,
       kota,
       kotaDefteri,
       sozlesme,

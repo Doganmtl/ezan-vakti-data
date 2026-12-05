@@ -10,7 +10,7 @@ const iller = JSON.parse(await fs.readFile(path.join(OUT, "iller.json"), "utf8")
 let eklenen = 0;
 for (const il of iller) for (const x of JSON.parse(await fs.readFile(path.join(OUT, "ilceler", il.id + ".json"), "utf8"))) {
   if (t.ilceler[x.id]) continue;
-  t.ilceler[x.id] = { ilId: il.id, ad: x.ad, emushaf: x.id, resmi: null, dogrulama: null }; eklenen++;
+  t.ilceler[x.id] = { ilId: il.id, ad: x.ad, v1: x.id, resmi: null, dogrulama: null }; eklenen++;
 }
 t.ilceler = Object.fromEntries(Object.entries(t.ilceler).sort((a, b) => a[0] - b[0]));
 await fs.writeFile(TABLO, JSON.stringify({ surum: 1, aciklama: t.aciklama, ilceler: t.ilceler }, null, 1) + "\n");

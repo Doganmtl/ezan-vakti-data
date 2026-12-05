@@ -1,0 +1,837 @@
+{
+ "surum": 1,
+ "kaynak": "Diyanet Awqat Salah Place/Countries",
+ "alindi": "2026-12-04T12:23:30.202Z",
+ "kayit": "git 5a1310c (Data snapshot: yurtdisi-katalog, kapsam=tumu); Türkiye (2) hariç",
+ "ulkeSayisi": 207,
+ "ulkeler": [
+  {
+   "id": 1,
+   "ad": "KUZEY KIBRIS"
+  },
+  {
+   "id": 3,
+   "ad": "MONAKO"
+  },
+  {
+   "id": 4,
+   "ad": "HOLLANDA"
+  },
+  {
+   "id": 5,
+   "ad": "AZERBAYCAN"
+  },
+  {
+   "id": 6,
+   "ad": "ESTONYA"
+  },
+  {
+   "id": 7,
+   "ad": "MACARISTAN"
+  },
+  {
+   "id": 8,
+   "ad": "ITALYA"
+  },
+  {
+   "id": 9,
+   "ad": "BOSNA HERSEK"
+  },
+  {
+   "id": 10,
+   "ad": "VATIKAN"
+  },
+  {
+   "id": 11,
+   "ad": "BELCIKA"
+  },
+  {
+   "id": 12,
+   "ad": "ISVEC"
+  },
+  {
+   "id": 13,
+   "ad": "ALMANYA"
+  },
+  {
+   "id": 14,
+   "ad": "SLOVAKYA"
+  },
+  {
+   "id": 15,
+   "ad": "INGILTERE"
+  },
+  {
+   "id": 16,
+   "ad": "CEK CUMHURIYETI"
+  },
+  {
+   "id": 17,
+   "ad": "ANDORRA"
+  },
+  {
+   "id": 18,
+   "ad": "KOSOVA"
+  },
+  {
+   "id": 19,
+   "ad": "SLOVENYA"
+  },
+  {
+   "id": 20,
+   "ad": "LETONYA"
+  },
+  {
+   "id": 21,
+   "ad": "FRANSA"
+  },
+  {
+   "id": 22,
+   "ad": "YUNANISTAN"
+  },
+  {
+   "id": 23,
+   "ad": "ISPANYA"
+  },
+  {
+   "id": 24,
+   "ad": "MALTA"
+  },
+  {
+   "id": 25,
+   "ad": "ARNAVUTLUK"
+  },
+  {
+   "id": 26,
+   "ad": "DANIMARKA"
+  },
+  {
+   "id": 27,
+   "ad": "SIRBISTAN"
+  },
+  {
+   "id": 28,
+   "ad": "MAKEDONYA"
+  },
+  {
+   "id": 29,
+   "ad": "UKRAYNA-KIRIM"
+  },
+  {
+   "id": 30,
+   "ad": "HIRVATISTAN"
+  },
+  {
+   "id": 31,
+   "ad": "LUKSEMBURG"
+  },
+  {
+   "id": 32,
+   "ad": "IRLANDA"
+  },
+  {
+   "id": 33,
+   "ad": "ABD"
+  },
+  {
+   "id": 34,
+   "ad": "KARADAG"
+  },
+  {
+   "id": 35,
+   "ad": "AVUSTURYA"
+  },
+  {
+   "id": 36,
+   "ad": "NORVEC"
+  },
+  {
+   "id": 37,
+   "ad": "ROMANYA"
+  },
+  {
+   "id": 38,
+   "ad": "LIECHTENSTEIN"
+  },
+  {
+   "id": 39,
+   "ad": "POLONYA"
+  },
+  {
+   "id": 40,
+   "ad": "UKRAYNA"
+  },
+  {
+   "id": 41,
+   "ad": "FINLANDIYA"
+  },
+  {
+   "id": 42,
+   "ad": "LUBNAN"
+  },
+  {
+   "id": 44,
+   "ad": "BULGARISTAN"
+  },
+  {
+   "id": 45,
+   "ad": "PORTEKIZ"
+  },
+  {
+   "id": 46,
+   "ad": "MOLDAVYA"
+  },
+  {
+   "id": 47,
+   "ad": "LITVANYA"
+  },
+  {
+   "id": 48,
+   "ad": "GRONLAND"
+  },
+  {
+   "id": 49,
+   "ad": "ISVICRE"
+  },
+  {
+   "id": 51,
+   "ad": "BERMUDA"
+  },
+  {
+   "id": 52,
+   "ad": "KANADA"
+  },
+  {
+   "id": 53,
+   "ad": "MEKSIKA"
+  },
+  {
+   "id": 54,
+   "ad": "BAHAMALAR"
+  },
+  {
+   "id": 55,
+   "ad": "MALAVI"
+  },
+  {
+   "id": 56,
+   "ad": "VANUATU"
+  },
+  {
+   "id": 57,
+   "ad": "KOLOMBIYA"
+  },
+  {
+   "id": 58,
+   "ad": "GRENADA"
+  },
+  {
+   "id": 59,
+   "ad": "AVUSTRALYA"
+  },
+  {
+   "id": 60,
+   "ad": "MOGOLISTAN"
+  },
+  {
+   "id": 61,
+   "ad": "CIN"
+  },
+  {
+   "id": 62,
+   "ad": "GURCISTAN"
+  },
+  {
+   "id": 63,
+   "ad": "EKVATOR GINESI"
+  },
+  {
+   "id": 64,
+   "ad": "S. ARABISTAN"
+  },
+  {
+   "id": 65,
+   "ad": "BURUNDI"
+  },
+  {
+   "id": 66,
+   "ad": "ÇURAÇAO"
+  },
+  {
+   "id": 67,
+   "ad": "GUNEY AFRIKA"
+  },
+  {
+   "id": 68,
+   "ad": "PORTO RIKO"
+  },
+  {
+   "id": 69,
+   "ad": "PERU"
+  },
+  {
+   "id": 70,
+   "ad": "HAITI"
+  },
+  {
+   "id": 71,
+   "ad": "TOGO"
+  },
+  {
+   "id": 72,
+   "ad": "DOMINIK CUMHURIYETI"
+  },
+  {
+   "id": 73,
+   "ad": "LIBERYA"
+  },
+  {
+   "id": 74,
+   "ad": "SRI LANKA"
+  },
+  {
+   "id": 75,
+   "ad": "UGANDA"
+  },
+  {
+   "id": 76,
+   "ad": "NEPAL"
+  },
+  {
+   "id": 77,
+   "ad": "PAKISTAN"
+  },
+  {
+   "id": 79,
+   "ad": "GABON"
+  },
+  {
+   "id": 80,
+   "ad": "ORTA AFRIKA CUMHURIYETI"
+  },
+  {
+   "id": 81,
+   "ad": "RUANDA"
+  },
+  {
+   "id": 82,
+   "ad": "GUYANA"
+  },
+  {
+   "id": 83,
+   "ad": "BOLIVYA"
+  },
+  {
+   "id": 84,
+   "ad": "NIJER"
+  },
+  {
+   "id": 85,
+   "ad": "MIKRONEZYA"
+  },
+  {
+   "id": 86,
+   "ad": "CEZAYIR"
+  },
+  {
+   "id": 87,
+   "ad": "MARTINIK"
+  },
+  {
+   "id": 88,
+   "ad": "KOMORLAR"
+  },
+  {
+   "id": 89,
+   "ad": "PANAMA"
+  },
+  {
+   "id": 90,
+   "ad": "ANTIGUA VE BARBUDA"
+  },
+  {
+   "id": 91,
+   "ad": "BURKINA FASO"
+  },
+  {
+   "id": 92,
+   "ad": "KAZAKISTAN"
+  },
+  {
+   "id": 93,
+   "ad": "BIRLESIK ARAP EMIRLIGI"
+  },
+  {
+   "id": 94,
+   "ad": "KATAR"
+  },
+  {
+   "id": 95,
+   "ad": "ETYOPYA"
+  },
+  {
+   "id": 96,
+   "ad": "TRINIDAT VE TOBAGO"
+  },
+  {
+   "id": 97,
+   "ad": "BRUNEI"
+  },
+  {
+   "id": 98,
+   "ad": "MADAGASKAR"
+  },
+  {
+   "id": 99,
+   "ad": "GUATEMALA"
+  },
+  {
+   "id": 100,
+   "ad": "MAKAO"
+  },
+  {
+   "id": 101,
+   "ad": "TACIKISTAN"
+  },
+  {
+   "id": 102,
+   "ad": "SENEGAL"
+  },
+  {
+   "id": 103,
+   "ad": "MALDIVLER"
+  },
+  {
+   "id": 104,
+   "ad": "ERMENISTAN"
+  },
+  {
+   "id": 105,
+   "ad": "HONDURAS"
+  },
+  {
+   "id": 106,
+   "ad": "MORITANYA"
+  },
+  {
+   "id": 107,
+   "ad": "MALEZYA"
+  },
+  {
+   "id": 108,
+   "ad": "TAYVAN"
+  },
+  {
+   "id": 109,
+   "ad": "GAMBIYA"
+  },
+  {
+   "id": 110,
+   "ad": "TANZANYA"
+  },
+  {
+   "id": 111,
+   "ad": "GINE"
+  },
+  {
+   "id": 112,
+   "ad": "REUNION"
+  },
+  {
+   "id": 113,
+   "ad": "HONG KONG"
+  },
+  {
+   "id": 114,
+   "ad": "KENYA"
+  },
+  {
+   "id": 115,
+   "ad": "YENI KALEDONYA"
+  },
+  {
+   "id": 116,
+   "ad": "JAPONYA"
+  },
+  {
+   "id": 117,
+   "ad": "ENDONEZYA"
+  },
+  {
+   "id": 118,
+   "ad": "TUNUS"
+  },
+  {
+   "id": 119,
+   "ad": "JAMAIKA"
+  },
+  {
+   "id": 120,
+   "ad": "FILDISI SAHILI"
+  },
+  {
+   "id": 122,
+   "ad": "IZLANDA"
+  },
+  {
+   "id": 123,
+   "ad": "DOMINIK"
+  },
+  {
+   "id": 124,
+   "ad": "IRAK"
+  },
+  {
+   "id": 125,
+   "ad": "ANGUILLA"
+  },
+  {
+   "id": 126,
+   "ad": "FILIPINLER"
+  },
+  {
+   "id": 127,
+   "ad": "NIJERYA"
+  },
+  {
+   "id": 128,
+   "ad": "GUNEY KORE"
+  },
+  {
+   "id": 129,
+   "ad": "SUDAN"
+  },
+  {
+   "id": 130,
+   "ad": "TONGA"
+  },
+  {
+   "id": 131,
+   "ad": "OZBEKISTAN"
+  },
+  {
+   "id": 132,
+   "ad": "BAHREYN"
+  },
+  {
+   "id": 133,
+   "ad": "KUVEYT"
+  },
+  {
+   "id": 134,
+   "ad": "LAOS"
+  },
+  {
+   "id": 135,
+   "ad": "VIETNAM"
+  },
+  {
+   "id": 136,
+   "ad": "ST. LUCIA"
+  },
+  {
+   "id": 137,
+   "ad": "TAYLAND"
+  },
+  {
+   "id": 138,
+   "ad": "SEYSEL ADALARI"
+  },
+  {
+   "id": 139,
+   "ad": "EKVATOR"
+  },
+  {
+   "id": 140,
+   "ad": "ANGOLA"
+  },
+  {
+   "id": 141,
+   "ad": "NIKARAGUA"
+  },
+  {
+   "id": 142,
+   "ad": "KUZEY KORE"
+  },
+  {
+   "id": 143,
+   "ad": "GANA"
+  },
+  {
+   "id": 144,
+   "ad": "YESIL BURUN"
+  },
+  {
+   "id": 145,
+   "ad": "FAS"
+  },
+  {
+   "id": 146,
+   "ad": "BREZILYA"
+  },
+  {
+   "id": 147,
+   "ad": "MONTSERRAT (U.K.)"
+  },
+  {
+   "id": 148,
+   "ad": "YEMEN"
+  },
+  {
+   "id": 149,
+   "ad": "PALAU"
+  },
+  {
+   "id": 150,
+   "ad": "SOMALI"
+  },
+  {
+   "id": 151,
+   "ad": "MOZAMBIK"
+  },
+  {
+   "id": 152,
+   "ad": "MALI"
+  },
+  {
+   "id": 153,
+   "ad": "ARUBA"
+  },
+  {
+   "id": 154,
+   "ad": "MYANMAR"
+  },
+  {
+   "id": 155,
+   "ad": "BUTAN"
+  },
+  {
+   "id": 156,
+   "ad": "CAD"
+  },
+  {
+   "id": 157,
+   "ad": "MAYOTTE"
+  },
+  {
+   "id": 158,
+   "ad": "ZAMBIYA"
+  },
+  {
+   "id": 159,
+   "ad": "TURKMENISTAN"
+  },
+  {
+   "id": 160,
+   "ad": "CIBUTI"
+  },
+  {
+   "id": 161,
+   "ad": "KAMBOCYA"
+  },
+  {
+   "id": 162,
+   "ad": "KOSTARIKA"
+  },
+  {
+   "id": 163,
+   "ad": "SVALBARD"
+  },
+  {
+   "id": 164,
+   "ad": "MAURITIUS ADASI"
+  },
+  {
+   "id": 165,
+   "ad": "EL SALVADOR"
+  },
+  {
+   "id": 166,
+   "ad": "AFGANISTAN"
+  },
+  {
+   "id": 167,
+   "ad": "BOTSVANA"
+  },
+  {
+   "id": 168,
+   "ad": "KIRGIZISTAN"
+  },
+  {
+   "id": 169,
+   "ad": "GUAM ADASI"
+  },
+  {
+   "id": 170,
+   "ad": "ESWATINI"
+  },
+  {
+   "id": 171,
+   "ad": "GUADELOPE"
+  },
+  {
+   "id": 172,
+   "ad": "SURINAM"
+  },
+  {
+   "id": 173,
+   "ad": "UMMAN"
+  },
+  {
+   "id": 174,
+   "ad": "LESOTO"
+  },
+  {
+   "id": 175,
+   "ad": "ERITRE"
+  },
+  {
+   "id": 176,
+   "ad": "DOGU TIMOR"
+  },
+  {
+   "id": 177,
+   "ad": "BANGLADES"
+  },
+  {
+   "id": 178,
+   "ad": "NIUE"
+  },
+  {
+   "id": 179,
+   "ad": "SINGAPUR"
+  },
+  {
+   "id": 180,
+   "ad": "DEMOKRATIK KONGO CUMHURIYETI"
+  },
+  {
+   "id": 181,
+   "ad": "BENIN"
+  },
+  {
+   "id": 182,
+   "ad": "BELIZE"
+  },
+  {
+   "id": 183,
+   "ad": "PITCAIRN ADASI"
+  },
+  {
+   "id": 184,
+   "ad": "KAMERUN"
+  },
+  {
+   "id": 185,
+   "ad": "PAPUA YENI GINE"
+  },
+  {
+   "id": 186,
+   "ad": "VENEZUELA"
+  },
+  {
+   "id": 187,
+   "ad": "HINDISTAN"
+  },
+  {
+   "id": 188,
+   "ad": "BARBADOS"
+  },
+  {
+   "id": 189,
+   "ad": "MISIR"
+  },
+  {
+   "id": 191,
+   "ad": "SURIYE"
+  },
+  {
+   "id": 192,
+   "ad": "URDUN"
+  },
+  {
+   "id": 193,
+   "ad": "YENI ZELANDA"
+  },
+  {
+   "id": 194,
+   "ad": "PARAGUAY"
+  },
+  {
+   "id": 196,
+   "ad": "NAMIBYA"
+  },
+  {
+   "id": 197,
+   "ad": "FIJI"
+  },
+  {
+   "id": 198,
+   "ad": "SAMOA"
+  },
+  {
+   "id": 199,
+   "ad": "ARJANTIN"
+  },
+  {
+   "id": 200,
+   "ad": "SILI"
+  },
+  {
+   "id": 201,
+   "ad": "URUGUAY"
+  },
+  {
+   "id": 202,
+   "ad": "IRAN"
+  },
+  {
+   "id": 203,
+   "ad": "LIBYA"
+  },
+  {
+   "id": 204,
+   "ad": "FILISTIN"
+  },
+  {
+   "id": 205,
+   "ad": "ISRAIL"
+  },
+  {
+   "id": 206,
+   "ad": "KUDUS"
+  },
+  {
+   "id": 207,
+   "ad": "RUSYA"
+  },
+  {
+   "id": 208,
+   "ad": "BELARUS"
+  },
+  {
+   "id": 209,
+   "ad": "KUBA"
+  },
+  {
+   "id": 210,
+   "ad": "SIERRA LEONE"
+  },
+  {
+   "id": 212,
+   "ad": "MAN ADASI"
+  },
+  {
+   "id": 213,
+   "ad": "ASCENSION"
+  },
+  {
+   "id": 214,
+   "ad": "GUNEY SUDAN"
+  },
+  {
+   "id": 216,
+   "ad": "ZIMBABVE"
+  }
+ ]
+}

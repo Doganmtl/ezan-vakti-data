@@ -9,12 +9,14 @@ import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import readline from "node:readline";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { admin1Parse, citiesParse, resmiKatalogUret, resmiKatalogDogrula, alternatifAdSatiriParse, alternatifAdlarIndeksle, kktcKuzeyMi } from "./resmi/yurtdisi-resmi-esle-motor.mjs";
+import { admin1Parse, citiesParse, resmiKatalogUret, resmiKatalogDogrula, alternatifAdSatiriParse, alternatifAdlarIndeksle, kktcKuzeyMi, adSozluguDogrula } from "./resmi/yurtdisi-resmi-esle-motor.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SUNUCU = "https://download.geonames.org/export/dump/";
 const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
 const jsonOku = async (p) => JSON.parse(await fs.readFile(p, "utf8"));
+/** Diyanet ad sözlüğü (ekzonim/tarihî ad/yazım → GeoNames kimliği), gerekçeli redler ve yerel ad düzeltmeleri. */
+export const AD_SOZLUGU = "config/yurtdisi-ad-sozlugu.json";
 
 export async function diyanetYerelOku(repo = REPO) {
   const faz1 = await jsonOku(path.join(repo, "scripts/yurtdisi-faz1-ulkeler.json"));
@@ -153,10 +155,12 @@ export async function uret(argv = process.argv.slice(2)) {
   const utf8 = (b) => new TextDecoder("utf-8", { fatal: true }).decode(b);
   const [adminHam, sehirHam, sehir500Ham, yerel] = await Promise.all([fs.readFile(path.join(dizin, "admin1CodesASCII.txt")), fs.readFile(path.join(dizin, "cities5000.txt")),
     fs.readFile(path.join(dizin, "cities500.txt")), diyanetYerelOku()]);
+  const adSozlugu = adSozluguDogrula(await jsonOku(path.join(REPO, AD_SOZLUGU)));
   const isoSet = new Set(yerel.faz1.ulkeler.map((u) => u.iso2));
   const geonamesAdmin1 = admin1Parse(utf8(adminHam));
-  const geonamesSehirler = citiesParse(utf8(sehirHam), isoSet);
-  const geonamesSehirlerIkincil = citiesParse(utf8(sehir500Ham), isoSet);
+  // PPLX (şehir bölümü) yalnız Diyanet çapa koordinatı olarak tutulur; motor kullanıcı listesinden dışlar.
+  const geonamesSehirler = citiesParse(utf8(sehirHam), isoSet, { semtDahil: true });
+  const geonamesSehirlerIkincil = citiesParse(utf8(sehir500Ham), isoSet, { semtDahil: true });
   // alternateNamesV2: yalnız 21 ülkenin admin1 + kullanıcıya gösterilecek şehir kimlikleri (KKTC: kuzey cities500) akışla süzülür.
   const idSet = new Set([...geonamesAdmin1.filter((a) => isoSet.has(a.iso2)).map((a) => a.geonameId), ...geonamesSehirler.map((s) => s.geonameId),
     ...geonamesSehirlerIkincil.filter((s) => s.iso2 === "CY" && kktcKuzeyMi(s)).map((s) => s.geonameId)]);
@@ -164,14 +168,15 @@ export async function uret(argv = process.argv.slice(2)) {
   const altZip = path.join(dizin, "alternateNamesV2.zip");
   await zipSatirlari(altZip, "alternateNamesV2.txt", (satir) => { if (satir) { const k = alternatifAdSatiriParse(satir, idSet); if (k) altKayitlar.push(k); } });
   const yerelAdlar = alternatifAdlarIndeksle(altKayitlar);
-  const katalog = resmiKatalogUret({ faz1Ulkeler: yerel.faz1, diyanetVerisi: yerel.diyanetVerisi, geonamesAdmin1, geonamesSehirler, geonamesSehirlerIkincil, yerelAdlar });
+  const katalog = resmiKatalogUret({ faz1Ulkeler: yerel.faz1, diyanetVerisi: yerel.diyanetVerisi, geonamesAdmin1, geonamesSehirler, geonamesSehirlerIkincil, yerelAdlar, adSozlugu });
   katalog.meta.kaynaklar = { geonames: { ad: "GeoNames", url: "https://www.geonames.org/", lisans: "CC-BY-4.0", lisansUrl: "https://creativecommons.org/licenses/by/4.0/",
     atif: "GeoNames coğrafi verisinden idari katalog türetilmiş ve yerel Diyanet kimlikleriyle eşlenmiştir. Değişiklikler: NFC ad sunumu, filtreleme ve coğrafi eşleme. GeoNames doğruluk/tamlık garantisi vermez.",
     belgeler: ["admin1CodesASCII.txt", "cities5000.zip", "cities500.zip", "alternateNamesV2.zip"].map((ad) => ({ ad, url: SUNUCU + ad })), admin1Sha256: sha(adminHam), cities5000TxtSha256: sha(sehirHam),
     cities500TxtSha256: sha(sehir500Ham), alternateNamesV2ZipSha256: await dosyaSha(altZip), alternatifAdKaydi: altKayitlar.length },
-    diyanet: { tur: "yerel-katalog", girdiSha256: yerel.girdiSha256, canliIstek: 0 } };
+    diyanet: { tur: "yerel-katalog", girdiSha256: yerel.girdiSha256, canliIstek: 0 },
+    adSozlugu: { dosya: AD_SOZLUGU, capa: adSozlugu.capa.length, reddet: adSozlugu.reddet.length, yerelAd: adSozlugu.yerelAd.length } };
   katalog.meta.ortam = { node: process.versions.node, icu: process.versions.icu, tzdata: process.versions.tz };
-  katalog.meta.toplam = Object.fromEntries(["resmiEyalet", "resmiSehir", "diyanetSehir", "capalananDiyanet", "capalananIkincil", "dogrudan", "yakinKonum", "eslesmeyen"].map((k) => [k, katalog.meta.istatistikler.reduce((n, u) => n + u[k], 0)]));
+  katalog.meta.toplam = Object.fromEntries(["resmiEyalet", "resmiSehir", "diyanetSehir", "capalananDiyanet", "capalananIkincil", "capalananSozluk", "capalananTolerans", "dogrudan", "yakinKonum", "eslesmeyen"].map((k) => [k, katalog.meta.istatistikler.reduce((n, u) => n + u[k], 0)]));
   Object.assign(katalog.meta, resmiKatalogDogrula(katalog, yerel.diyanetVerisi));
   const out = path.join(REPO, "docs/v1/yurtdisi/resmi");
   const dosyalar = new Map([["ulkeler.json", katalog.ulkeler], ["meta.json", katalog.meta]]);
@@ -184,7 +189,7 @@ export async function uret(argv = process.argv.slice(2)) {
     bayt += Buffer.byteLength(metin);
   }
   console.log(JSON.stringify({ ...katalog.meta.toplam, maksMesafeKm: Math.max(...katalog.meta.istatistikler.map((i) => i.maksMesafeKm)), yerelAdKaynaklari: katalog.meta.yerelAdKaynaklari,
-    caprazTzIhlali: katalog.meta.caprazTzIhlali, kirikIdSayisi: katalog.meta.kirikIdSayisi, kktcGuneyIhlali: katalog.meta.kktcGuneyIhlali, dosya: dosyalar.size, bayt, geonamesDizini: dizin }));
+    caprazTzIhlali: katalog.meta.caprazTzIhlali, kirikIdSayisi: katalog.meta.kirikIdSayisi, kktcGuneyIhlali: katalog.meta.kktcGuneyIhlali, bozukAdSayisi: katalog.meta.bozukAdSayisi, komsuIhlali: katalog.meta.komsuIhlali, dosya: dosyalar.size, bayt, geonamesDizini: dizin }));
   return katalog;
 }
 
