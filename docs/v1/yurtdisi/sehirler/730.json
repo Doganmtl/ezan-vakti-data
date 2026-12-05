@@ -1,0 +1,37 @@
+[
+  {
+    "ad": "ASHDOD",
+    "adYerel": "ASHDOD",
+    "vakitIlceId": 14265
+  },
+  {
+    "ad": "BEERSHEBA",
+    "adYerel": "BEERSHEBA",
+    "vakitIlceId": 14266
+  },
+  {
+    "ad": "NETANYA",
+    "adYerel": "NETANYA",
+    "vakitIlceId": 14267
+  },
+  {
+    "ad": "NAZARETH",
+    "adYerel": "NAZARETH",
+    "vakitIlceId": 14268
+  },
+  {
+    "ad": "TEL AVIV",
+    "adYerel": "TEL AVIV",
+    "vakitIlceId": 14269
+  },
+  {
+    "ad": "RISHON LE ZIYYON",
+    "adYerel": "RISHON LE ZIYYON",
+    "vakitIlceId": 14270
+  },
+  {
+    "ad": "HAIFA",
+    "adYerel": "HAIFA",
+    "vakitIlceId": 14271
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "ad": "ALAJUELA",
+    "adYerel": "ALAJUELA",
+    "vakitIlceId": 15128
+  },
+  {
+    "ad": "CARTAGO",
+    "adYerel": "CARTAGO",
+    "vakitIlceId": 15129
+  },
+  {
+    "ad": "HEREDIA",
+    "adYerel": "HEREDIA",
+    "vakitIlceId": 15130
+  },
+  {
+    "ad": "LIBERIA",
+    "adYerel": "LIBERIA",
+    "vakitIlceId": 15131
+  },
+  {
+    "ad": "LIMON",
+    "adYerel": "LIMON",
+    "vakitIlceId": 15132
+  },
+  {
+    "ad": "SAN JOSE",
+    "adYerel": "SAN JOSE",
+    "vakitIlceId": 15133
+  }
+]

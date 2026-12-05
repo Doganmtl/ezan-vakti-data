@@ -1,0 +1,577 @@
+[
+  {
+    "ad": "BANGALORE",
+    "adYerel": "BANGALORE",
+    "vakitIlceId": 13568
+  },
+  {
+    "ad": "AHMEDABAD",
+    "adYerel": "AHMEDABAD",
+    "vakitIlceId": 13569
+  },
+  {
+    "ad": "AGRA",
+    "adYerel": "AGRA",
+    "vakitIlceId": 13570
+  },
+  {
+    "ad": "AHMEDNAGAR",
+    "adYerel": "AHMEDNAGAR",
+    "vakitIlceId": 13571
+  },
+  {
+    "ad": "AKOLA",
+    "adYerel": "AKOLA",
+    "vakitIlceId": 13572
+  },
+  {
+    "ad": "AMBALA",
+    "adYerel": "AMBALA",
+    "vakitIlceId": 13573
+  },
+  {
+    "ad": "AMRAVATI",
+    "adYerel": "AMRAVATI",
+    "vakitIlceId": 13574
+  },
+  {
+    "ad": "AMRITSAR",
+    "adYerel": "AMRITSAR",
+    "vakitIlceId": 13575
+  },
+  {
+    "ad": "BARIPADA",
+    "adYerel": "BARIPADA",
+    "vakitIlceId": 13576
+  },
+  {
+    "ad": "BELGAUM",
+    "adYerel": "BELGAUM",
+    "vakitIlceId": 13577
+  },
+  {
+    "ad": "BHILAI",
+    "adYerel": "BHILAI",
+    "vakitIlceId": 13578
+  },
+  {
+    "ad": "BHIWANDI",
+    "adYerel": "BHIWANDI",
+    "vakitIlceId": 13579
+  },
+  {
+    "ad": "BHOPAL",
+    "adYerel": "BHOPAL",
+    "vakitIlceId": 13580
+  },
+  {
+    "ad": "BHUBANESHWAR",
+    "adYerel": "BHUBANESHWAR",
+    "vakitIlceId": 13581
+  },
+  {
+    "ad": "BHUJ",
+    "adYerel": "BHUJ",
+    "vakitIlceId": 13582
+  },
+  {
+    "ad": "BILASPUR",
+    "adYerel": "BILASPUR",
+    "vakitIlceId": 13583
+  },
+  {
+    "ad": "BHAVANI",
+    "adYerel": "BHAVANI",
+    "vakitIlceId": 13584
+  },
+  {
+    "ad": "BARDDHAMAN",
+    "adYerel": "BARDDHAMAN",
+    "vakitIlceId": 13585
+  },
+  {
+    "ad": "CALCUTTA",
+    "adYerel": "CALCUTTA",
+    "vakitIlceId": 13586
+  },
+  {
+    "ad": "CHANDIGARH",
+    "adYerel": "CHANDIGARH",
+    "vakitIlceId": 13587
+  },
+  {
+    "ad": "CHENNAI",
+    "adYerel": "CHENNAI",
+    "vakitIlceId": 13588
+  },
+  {
+    "ad": "CHHATARPUR",
+    "adYerel": "CHHATARPUR",
+    "vakitIlceId": 13589
+  },
+  {
+    "ad": "CHHINDWARA",
+    "adYerel": "CHHINDWARA",
+    "vakitIlceId": 13590
+  },
+  {
+    "ad": "COCHIN",
+    "adYerel": "COCHIN",
+    "vakitIlceId": 13591
+  },
+  {
+    "ad": "COIMBATORE",
+    "adYerel": "COIMBATORE",
+    "vakitIlceId": 13592
+  },
+  {
+    "ad": "CUDDALORE",
+    "adYerel": "CUDDALORE",
+    "vakitIlceId": 13593
+  },
+  {
+    "ad": "DEHRA DUN",
+    "adYerel": "DEHRA DUN",
+    "vakitIlceId": 13594
+  },
+  {
+    "ad": "GONDIA",
+    "adYerel": "GONDIA",
+    "vakitIlceId": 13595
+  },
+  {
+    "ad": "DIBRUGARH",
+    "adYerel": "DIBRUGARH",
+    "vakitIlceId": 13596
+  },
+  {
+    "ad": "JAMSHEDPUR",
+    "adYerel": "JAMSHEDPUR",
+    "vakitIlceId": 13597
+  },
+  {
+    "ad": "DURG",
+    "adYerel": "DURG",
+    "vakitIlceId": 13598
+  },
+  {
+    "ad": "DURGAPUR",
+    "adYerel": "DURGAPUR",
+    "vakitIlceId": 13599
+  },
+  {
+    "ad": "ERODE",
+    "adYerel": "ERODE",
+    "vakitIlceId": 13600
+  },
+  {
+    "ad": "FAIZABAD",
+    "adYerel": "FAIZABAD",
+    "vakitIlceId": 13601
+  },
+  {
+    "ad": "GANDHINAGAR (GUJARAT)",
+    "adYerel": "GANDHINAGAR (GUJARAT)",
+    "vakitIlceId": 13602
+  },
+  {
+    "ad": "GAUHATI",
+    "adYerel": "GAUHATI",
+    "vakitIlceId": 13603
+  },
+  {
+    "ad": "HALDIA",
+    "adYerel": "HALDIA",
+    "vakitIlceId": 13604
+  },
+  {
+    "ad": "GULBARGA",
+    "adYerel": "GULBARGA",
+    "vakitIlceId": 13605
+  },
+  {
+    "ad": "GUNTUR",
+    "adYerel": "GUNTUR",
+    "vakitIlceId": 13606
+  },
+  {
+    "ad": "GURGAON",
+    "adYerel": "GURGAON",
+    "vakitIlceId": 13607
+  },
+  {
+    "ad": "GUWAHATI",
+    "adYerel": "GUWAHATI",
+    "vakitIlceId": 13608
+  },
+  {
+    "ad": "GWALIOR",
+    "adYerel": "GWALIOR",
+    "vakitIlceId": 13609
+  },
+  {
+    "ad": "HOSHIARPUR",
+    "adYerel": "HOSHIARPUR",
+    "vakitIlceId": 13610
+  },
+  {
+    "ad": "HISAR",
+    "adYerel": "HISAR",
+    "vakitIlceId": 13611
+  },
+  {
+    "ad": "ICHALKARANJI",
+    "adYerel": "ICHALKARANJI",
+    "vakitIlceId": 13612
+  },
+  {
+    "ad": "IMPHAL",
+    "adYerel": "IMPHAL",
+    "vakitIlceId": 13613
+  },
+  {
+    "ad": "INDORE",
+    "adYerel": "INDORE",
+    "vakitIlceId": 13614
+  },
+  {
+    "ad": "JABALPUR",
+    "adYerel": "JABALPUR",
+    "vakitIlceId": 13615
+  },
+  {
+    "ad": "JAIPUR",
+    "adYerel": "JAIPUR",
+    "vakitIlceId": 13616
+  },
+  {
+    "ad": "JALANDHAR ( JULLUNDUR )",
+    "adYerel": "JALANDHAR ( JULLUNDUR )",
+    "vakitIlceId": 13617
+  },
+  {
+    "ad": "JALGAON (MAHARASTITRA)",
+    "adYerel": "JALGAON (MAHARASTITRA)",
+    "vakitIlceId": 13618
+  },
+  {
+    "ad": "JAMMU",
+    "adYerel": "JAMMU",
+    "vakitIlceId": 13619
+  },
+  {
+    "ad": "JORHAT",
+    "adYerel": "JORHAT",
+    "vakitIlceId": 13620
+  },
+  {
+    "ad": "KAKINADA",
+    "adYerel": "KAKINADA",
+    "vakitIlceId": 13621
+  },
+  {
+    "ad": "KALOL",
+    "adYerel": "KALOL",
+    "vakitIlceId": 13622
+  },
+  {
+    "ad": "BALESHWAR",
+    "adYerel": "BALESHWAR",
+    "vakitIlceId": 13623
+  },
+  {
+    "ad": "KALYAN",
+    "adYerel": "KALYAN",
+    "vakitIlceId": 13624
+  },
+  {
+    "ad": "KANPUR",
+    "adYerel": "KANPUR",
+    "vakitIlceId": 13625
+  },
+  {
+    "ad": "KHARAGPUR (WEST BENGAL)",
+    "adYerel": "KHARAGPUR (WEST BENGAL)",
+    "vakitIlceId": 13626
+  },
+  {
+    "ad": "KOLHAPUR",
+    "adYerel": "KOLHAPUR",
+    "vakitIlceId": 13627
+  },
+  {
+    "ad": "KORBA",
+    "adYerel": "KORBA",
+    "vakitIlceId": 13628
+  },
+  {
+    "ad": "KOTTAYAM",
+    "adYerel": "KOTTAYAM",
+    "vakitIlceId": 13629
+  },
+  {
+    "ad": "CUTTACK",
+    "adYerel": "CUTTACK",
+    "vakitIlceId": 13630
+  },
+  {
+    "ad": "CALICUT",
+    "adYerel": "CALICUT",
+    "vakitIlceId": 13631
+  },
+  {
+    "ad": "KUMBAKANOM",
+    "adYerel": "KUMBAKANOM",
+    "vakitIlceId": 13632
+  },
+  {
+    "ad": "LUCKNOW",
+    "adYerel": "LUCKNOW",
+    "vakitIlceId": 13633
+  },
+  {
+    "ad": "LUDHIANA",
+    "adYerel": "LUDHIANA",
+    "vakitIlceId": 13634
+  },
+  {
+    "ad": "MADURAI",
+    "adYerel": "MADURAI",
+    "vakitIlceId": 13635
+  },
+  {
+    "ad": "MALAPPURAM",
+    "adYerel": "MALAPPURAM",
+    "vakitIlceId": 13636
+  },
+  {
+    "ad": "MANDYA",
+    "adYerel": "MANDYA",
+    "vakitIlceId": 13637
+  },
+  {
+    "ad": "MANGALORE",
+    "adYerel": "MANGALORE",
+    "vakitIlceId": 13638
+  },
+  {
+    "ad": "MIRAJ",
+    "adYerel": "MIRAJ",
+    "vakitIlceId": 13639
+  },
+  {
+    "ad": "MEERUT",
+    "adYerel": "MEERUT",
+    "vakitIlceId": 13640
+  },
+  {
+    "ad": "MYSORE",
+    "adYerel": "MYSORE",
+    "vakitIlceId": 13641
+  },
+  {
+    "ad": "NAGPUR",
+    "adYerel": "NAGPUR",
+    "vakitIlceId": 13642
+  },
+  {
+    "ad": "WARDHA",
+    "adYerel": "WARDHA",
+    "vakitIlceId": 13643
+  },
+  {
+    "ad": "NALGONDA",
+    "adYerel": "NALGONDA",
+    "vakitIlceId": 13644
+  },
+  {
+    "ad": "RAIGARH",
+    "adYerel": "RAIGARH",
+    "vakitIlceId": 13645
+  },
+  {
+    "ad": "NELLORE",
+    "adYerel": "NELLORE",
+    "vakitIlceId": 13646
+  },
+  {
+    "ad": "YAVATMAL",
+    "adYerel": "YAVATMAL",
+    "vakitIlceId": 13647
+  },
+  {
+    "ad": "PATNA",
+    "adYerel": "PATNA",
+    "vakitIlceId": 13648
+  },
+  {
+    "ad": "PIMPRI",
+    "adYerel": "PIMPRI",
+    "vakitIlceId": 13649
+  },
+  {
+    "ad": "PONDICHERRY",
+    "adYerel": "PONDICHERRY",
+    "vakitIlceId": 13650
+  },
+  {
+    "ad": "PORT BLAIR",
+    "adYerel": "PORT BLAIR",
+    "vakitIlceId": 13651
+  },
+  {
+    "ad": "PUNE",
+    "adYerel": "PUNE",
+    "vakitIlceId": 13652
+  },
+  {
+    "ad": "RAIPUR",
+    "adYerel": "RAIPUR",
+    "vakitIlceId": 13653
+  },
+  {
+    "ad": "RAJKOT",
+    "adYerel": "RAJKOT",
+    "vakitIlceId": 13654
+  },
+  {
+    "ad": "RANCHI",
+    "adYerel": "RANCHI",
+    "vakitIlceId": 13655
+  },
+  {
+    "ad": "RAJAPALAIYAM",
+    "adYerel": "RAJAPALAIYAM",
+    "vakitIlceId": 13656
+  },
+  {
+    "ad": "RAURKELA",
+    "adYerel": "RAURKELA",
+    "vakitIlceId": 13657
+  },
+  {
+    "ad": "SALEM",
+    "adYerel": "SALEM",
+    "vakitIlceId": 13658
+  },
+  {
+    "ad": "SANGLI",
+    "adYerel": "SANGLI",
+    "vakitIlceId": 13659
+  },
+  {
+    "ad": "SECUNDERABAD",
+    "adYerel": "SECUNDERABAD",
+    "vakitIlceId": 13660
+  },
+  {
+    "ad": "SIVAKASI",
+    "adYerel": "SIVAKASI",
+    "vakitIlceId": 13661
+  },
+  {
+    "ad": "SHOLAPUR",
+    "adYerel": "SHOLAPUR",
+    "vakitIlceId": 13662
+  },
+  {
+    "ad": "SRINAGAR",
+    "adYerel": "SRINAGAR",
+    "vakitIlceId": 13663
+  },
+  {
+    "ad": "TENALI",
+    "adYerel": "TENALI",
+    "vakitIlceId": 13664
+  },
+  {
+    "ad": "THANE",
+    "adYerel": "THANE",
+    "vakitIlceId": 13665
+  },
+  {
+    "ad": "SAMBALPUR",
+    "adYerel": "SAMBALPUR",
+    "vakitIlceId": 13666
+  },
+  {
+    "ad": "THANJAVUR",
+    "adYerel": "THANJAVUR",
+    "vakitIlceId": 13667
+  },
+  {
+    "ad": "TIRUCHIRAPPALLI",
+    "adYerel": "TIRUCHIRAPPALLI",
+    "vakitIlceId": 13668
+  },
+  {
+    "ad": "TIRUNELVELI",
+    "adYerel": "TIRUNELVELI",
+    "vakitIlceId": 13669
+  },
+  {
+    "ad": "TIRUPPUR",
+    "adYerel": "TIRUPPUR",
+    "vakitIlceId": 13670
+  },
+  {
+    "ad": "ADILABAD",
+    "adYerel": "ADILABAD",
+    "vakitIlceId": 13671
+  },
+  {
+    "ad": "TRIVANDRUM",
+    "adYerel": "TRIVANDRUM",
+    "vakitIlceId": 13672
+  },
+  {
+    "ad": "UDAIPUR",
+    "adYerel": "UDAIPUR",
+    "vakitIlceId": 13673
+  },
+  {
+    "ad": "UNNAO",
+    "adYerel": "UNNAO",
+    "vakitIlceId": 13674
+  },
+  {
+    "ad": "VADODARA",
+    "adYerel": "VADODARA",
+    "vakitIlceId": 13675
+  },
+  {
+    "ad": "VASAI",
+    "adYerel": "VASAI",
+    "vakitIlceId": 13676
+  },
+  {
+    "ad": "VIJAYAWADA",
+    "adYerel": "VIJAYAWADA",
+    "vakitIlceId": 13677
+  },
+  {
+    "ad": "VISHAKHAPATNAM",
+    "adYerel": "VISHAKHAPATNAM",
+    "vakitIlceId": 13678
+  },
+  {
+    "ad": "HYDERABAD",
+    "adYerel": "HYDERABAD",
+    "vakitIlceId": 13679
+  },
+  {
+    "ad": "YENI DELHI",
+    "adYerel": "YENI DELHI",
+    "vakitIlceId": 13680
+  },
+  {
+    "ad": "BOMBAY",
+    "adYerel": "BOMBAY",
+    "vakitIlceId": 13681
+  },
+  {
+    "ad": "PIRPUR",
+    "adYerel": "PIRPUR",
+    "vakitIlceId": 20062
+  }
+]

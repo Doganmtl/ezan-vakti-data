@@ -1,16 +1,16 @@
 {
   "surum": 1,
-  "guncelleme": "2026-12-05T13:41:57.514Z",
+  "guncelleme": "2026-12-05T14:22:32.077Z",
   "kapsam": "tumu",
   "yontem": "kademeli",
-  "istekSayisi": 250,
+  "istekSayisi": 122,
   "ulkeSayisi": 207,
-  "eyaletSayisi": 222,
-  "sehirSayisi": 6740,
+  "eyaletSayisi": 283,
+  "sehirSayisi": 7739,
   "faz1UlkeSayisi": 21,
   "faz1SehirSayisi": 4164,
-  "tamamlandi": false,
-  "kalanUlke": 61,
+  "tamamlandi": true,
+  "kalanUlke": 0,
   "kalanEyalet": 0,
   "turkiyeHaric": true
 }
