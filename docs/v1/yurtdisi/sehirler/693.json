@@ -1,0 +1,262 @@
+[
+  {
+    "ad": "KUPANG (TIMOR ADASI)",
+    "adYerel": "KUPANG (TIMOR ADASI)",
+    "vakitIlceId": 12724
+  },
+  {
+    "ad": "DENPASAR (BALI)",
+    "adYerel": "DENPASAR (BALI)",
+    "vakitIlceId": 12725
+  },
+  {
+    "ad": "JAKARTA",
+    "adYerel": "JAKARTA",
+    "vakitIlceId": 12726
+  },
+  {
+    "ad": "AMBON",
+    "adYerel": "AMBON",
+    "vakitIlceId": 12727
+  },
+  {
+    "ad": "CIMAHI",
+    "adYerel": "CIMAHI",
+    "vakitIlceId": 12728
+  },
+  {
+    "ad": "BALIKPAPAN",
+    "adYerel": "BALIKPAPAN",
+    "vakitIlceId": 12729
+  },
+  {
+    "ad": "BANDAR LAMPUNG",
+    "adYerel": "BANDAR LAMPUNG",
+    "vakitIlceId": 12730
+  },
+  {
+    "ad": "BANDUNG (JAWA BARAT)",
+    "adYerel": "BANDUNG (JAWA BARAT)",
+    "vakitIlceId": 12731
+  },
+  {
+    "ad": "BINJAI",
+    "adYerel": "BINJAI",
+    "vakitIlceId": 12732
+  },
+  {
+    "ad": "BEKASI",
+    "adYerel": "BEKASI",
+    "vakitIlceId": 12733
+  },
+  {
+    "ad": "BLITAR",
+    "adYerel": "BLITAR",
+    "vakitIlceId": 12734
+  },
+  {
+    "ad": "BOGOR",
+    "adYerel": "BOGOR",
+    "vakitIlceId": 12735
+  },
+  {
+    "ad": "DEPOK",
+    "adYerel": "DEPOK",
+    "vakitIlceId": 12736
+  },
+  {
+    "ad": "FAKFAK",
+    "adYerel": "FAKFAK",
+    "vakitIlceId": 12737
+  },
+  {
+    "ad": "BANJARMASIN",
+    "adYerel": "BANJARMASIN",
+    "vakitIlceId": 12738
+  },
+  {
+    "ad": "JAYAPURA",
+    "adYerel": "JAYAPURA",
+    "vakitIlceId": 12739
+  },
+  {
+    "ad": "PALANGKARAYA",
+    "adYerel": "PALANGKARAYA",
+    "vakitIlceId": 12740
+  },
+  {
+    "ad": "KLATEN",
+    "adYerel": "KLATEN",
+    "vakitIlceId": 12741
+  },
+  {
+    "ad": "MALANG",
+    "adYerel": "MALANG",
+    "vakitIlceId": 12742
+  },
+  {
+    "ad": "MANADO",
+    "adYerel": "MANADO",
+    "vakitIlceId": 12743
+  },
+  {
+    "ad": "MATARAM",
+    "adYerel": "MATARAM",
+    "vakitIlceId": 12744
+  },
+  {
+    "ad": "MEDAN",
+    "adYerel": "MEDAN",
+    "vakitIlceId": 12745
+  },
+  {
+    "ad": "MAKASSAR",
+    "adYerel": "MAKASSAR",
+    "vakitIlceId": 12746
+  },
+  {
+    "ad": "PALU",
+    "adYerel": "PALU",
+    "vakitIlceId": 12747
+  },
+  {
+    "ad": "PADANG",
+    "adYerel": "PADANG",
+    "vakitIlceId": 12748
+  },
+  {
+    "ad": "PEKANBARU",
+    "adYerel": "PEKANBARU",
+    "vakitIlceId": 12749
+  },
+  {
+    "ad": "PALEMBANG",
+    "adYerel": "PALEMBANG",
+    "vakitIlceId": 12750
+  },
+  {
+    "ad": "PASURUAN",
+    "adYerel": "PASURUAN",
+    "vakitIlceId": 12751
+  },
+  {
+    "ad": "PONTIANAK",
+    "adYerel": "PONTIANAK",
+    "vakitIlceId": 12752
+  },
+  {
+    "ad": "PURWOKERTO",
+    "adYerel": "PURWOKERTO",
+    "vakitIlceId": 12753
+  },
+  {
+    "ad": "CIREBON",
+    "adYerel": "CIREBON",
+    "vakitIlceId": 12754
+  },
+  {
+    "ad": "SAMARINDA",
+    "adYerel": "SAMARINDA",
+    "vakitIlceId": 12755
+  },
+  {
+    "ad": "SEMARANG",
+    "adYerel": "SEMARANG",
+    "vakitIlceId": 12756
+  },
+  {
+    "ad": "CILACAP",
+    "adYerel": "CILACAP",
+    "vakitIlceId": 12757
+  },
+  {
+    "ad": "SURABAYA",
+    "adYerel": "SURABAYA",
+    "vakitIlceId": 12758
+  },
+  {
+    "ad": "SIDOARJO",
+    "adYerel": "SIDOARJO",
+    "vakitIlceId": 12759
+  },
+  {
+    "ad": "SORONG",
+    "adYerel": "SORONG",
+    "vakitIlceId": 12760
+  },
+  {
+    "ad": "CIANJUR",
+    "adYerel": "CIANJUR",
+    "vakitIlceId": 12761
+  },
+  {
+    "ad": "YOGYAKARTA",
+    "adYerel": "YOGYAKARTA",
+    "vakitIlceId": 12762
+  },
+  {
+    "ad": "TASIKMALAYA",
+    "adYerel": "TASIKMALAYA",
+    "vakitIlceId": 12763
+  },
+  {
+    "ad": "SUKANEGARA",
+    "adYerel": "SUKANEGARA",
+    "vakitIlceId": 12764
+  },
+  {
+    "ad": "SUKABUMI",
+    "adYerel": "SUKABUMI",
+    "vakitIlceId": 12765
+  },
+  {
+    "ad": "TANJUNGKARANG-T.",
+    "adYerel": "TANJUNGKARANG-T.",
+    "vakitIlceId": 12766
+  },
+  {
+    "ad": "BENGKULU",
+    "adYerel": "BENGKULU",
+    "vakitIlceId": 12767
+  },
+  {
+    "ad": "JAMBI",
+    "adYerel": "JAMBI",
+    "vakitIlceId": 12768
+  },
+  {
+    "ad": "PANGKALPINANG",
+    "adYerel": "PANGKALPINANG",
+    "vakitIlceId": 12769
+  },
+  {
+    "ad": "TANJUNGBALAI",
+    "adYerel": "TANJUNGBALAI",
+    "vakitIlceId": 12770
+  },
+  {
+    "ad": "PEMATANGSIANTAR",
+    "adYerel": "PEMATANGSIANTAR",
+    "vakitIlceId": 12771
+  },
+  {
+    "ad": "TEBING TINGGI",
+    "adYerel": "TEBING TINGGI",
+    "vakitIlceId": 12772
+  },
+  {
+    "ad": "BANDA ACEH",
+    "adYerel": "BANDA ACEH",
+    "vakitIlceId": 12773
+  },
+  {
+    "ad": "RABA",
+    "adYerel": "RABA",
+    "vakitIlceId": 12774
+  },
+  {
+    "ad": "ENDE",
+    "adYerel": "ENDE",
+    "vakitIlceId": 12775
+  }
+]

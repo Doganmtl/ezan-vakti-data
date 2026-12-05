@@ -1,0 +1,627 @@
+[
+  {
+    "ad": "ASTANA",
+    "adYerel": "ASTANA",
+    "vakitIlceId": 14880
+  },
+  {
+    "ad": "ABAY",
+    "adYerel": "ABAY",
+    "vakitIlceId": 14881
+  },
+  {
+    "ad": "AKHMETAU",
+    "adYerel": "AKHMETAU",
+    "vakitIlceId": 14882
+  },
+  {
+    "ad": "ALEKSEYEVKA(Astana)",
+    "adYerel": "ALEKSEYEVKA(Astana)",
+    "vakitIlceId": 14883
+  },
+  {
+    "ad": "ATBASAR",
+    "adYerel": "ATBASAR",
+    "vakitIlceId": 14884
+  },
+  {
+    "ad": "ANAR",
+    "adYerel": "ANAR",
+    "vakitIlceId": 14885
+  },
+  {
+    "ad": "KAMENKA(Astana)",
+    "adYerel": "KAMENKA(Astana)",
+    "vakitIlceId": 14886
+  },
+  {
+    "ad": "KLYUCHI",
+    "adYerel": "KLYUCHI",
+    "vakitIlceId": 14887
+  },
+  {
+    "ad": "KRASNOZNAMENKA",
+    "adYerel": "KRASNOZNAMENKA",
+    "vakitIlceId": 14888
+  },
+  {
+    "ad": "MARINOVKA(Astana)",
+    "adYerel": "MARINOVKA(Astana)",
+    "vakitIlceId": 14889
+  },
+  {
+    "ad": "OSAKAROVKA",
+    "adYerel": "OSAKAROVKA",
+    "vakitIlceId": 14890
+  },
+  {
+    "ad": "PAVLOVKA",
+    "adYerel": "PAVLOVKA",
+    "vakitIlceId": 14891
+  },
+  {
+    "ad": "SABYNDY",
+    "adYerel": "SABYNDY",
+    "vakitIlceId": 14892
+  },
+  {
+    "ad": "SHORTANDY",
+    "adYerel": "SHORTANDY",
+    "vakitIlceId": 14893
+  },
+  {
+    "ad": "TURGAY(Astana)",
+    "adYerel": "TURGAY(Astana)",
+    "vakitIlceId": 14894
+  },
+  {
+    "ad": "ZHOLYMBET",
+    "adYerel": "ZHOLYMBET",
+    "vakitIlceId": 14895
+  },
+  {
+    "ad": "AKSENGIR",
+    "adYerel": "AKSENGIR",
+    "vakitIlceId": 14897
+  },
+  {
+    "ad": "AKSHIY (Almatı)",
+    "adYerel": "AKSHIY (Almatı)",
+    "vakitIlceId": 14898
+  },
+  {
+    "ad": "BURUNDAY",
+    "adYerel": "BURUNDAY",
+    "vakitIlceId": 14899
+  },
+  {
+    "ad": "DIMITRIYEVKA",
+    "adYerel": "DIMITRIYEVKA",
+    "vakitIlceId": 14900
+  },
+  {
+    "ad": "ESIK",
+    "adYerel": "ESIK",
+    "vakitIlceId": 14901
+  },
+  {
+    "ad": "KARATURYQ",
+    "adYerel": "KARATURYQ",
+    "vakitIlceId": 14902
+  },
+  {
+    "ad": "KOPA(Almatı)",
+    "adYerel": "KOPA(Almatı)",
+    "vakitIlceId": 14903
+  },
+  {
+    "ad": "IMENI PAMFILOVA",
+    "adYerel": "IMENI PAMFILOVA",
+    "vakitIlceId": 14904
+  },
+  {
+    "ad": "QAPSHAQHAG",
+    "adYerel": "QAPSHAQHAG",
+    "vakitIlceId": 14905
+  },
+  {
+    "ad": "SHAMALGAN",
+    "adYerel": "SHAMALGAN",
+    "vakitIlceId": 14906
+  },
+  {
+    "ad": "SHENGELDY(Almatı)",
+    "adYerel": "SHENGELDY(Almatı)",
+    "vakitIlceId": 14907
+  },
+  {
+    "ad": "TALGHAR",
+    "adYerel": "TALGHAR",
+    "vakitIlceId": 14908
+  },
+  {
+    "ad": "TURGEN",
+    "adYerel": "TURGEN",
+    "vakitIlceId": 14909
+  },
+  {
+    "ad": "CHIMKENT",
+    "adYerel": "CHIMKENT",
+    "vakitIlceId": 14910
+  },
+  {
+    "ad": "ARYS",
+    "adYerel": "ARYS",
+    "vakitIlceId": 14911
+  },
+  {
+    "ad": "BADAM",
+    "adYerel": "BADAM",
+    "vakitIlceId": 14912
+  },
+  {
+    "ad": "BELYYE VODY",
+    "adYerel": "BELYYE VODY",
+    "vakitIlceId": 14913
+  },
+  {
+    "ad": "FOGELEVO",
+    "adYerel": "FOGELEVO",
+    "vakitIlceId": 14914
+  },
+  {
+    "ad": "GLINKOVO",
+    "adYerel": "GLINKOVO",
+    "vakitIlceId": 14915
+  },
+  {
+    "ad": "KARATAS",
+    "adYerel": "KARATAS",
+    "vakitIlceId": 14916
+  },
+  {
+    "ad": "KARA BULAK (Cimkent)",
+    "adYerel": "KARA BULAK (Cimkent)",
+    "vakitIlceId": 14917
+  },
+  {
+    "ad": "LENGER",
+    "adYerel": "LENGER",
+    "vakitIlceId": 14918
+  },
+  {
+    "ad": "MONTAYTAS",
+    "adYerel": "MONTAYTAS",
+    "vakitIlceId": 14919
+  },
+  {
+    "ad": "AKKOL (Taraz)",
+    "adYerel": "AKKOL (Taraz)",
+    "vakitIlceId": 14920
+  },
+  {
+    "ad": "AKYRTOBE",
+    "adYerel": "AKYRTOBE",
+    "vakitIlceId": 14921
+  },
+  {
+    "ad": "AKZHAR (Taraz)",
+    "adYerel": "AKZHAR (Taraz)",
+    "vakitIlceId": 14922
+  },
+  {
+    "ad": "BOSTANDYK(Taraz)",
+    "adYerel": "BOSTANDYK(Taraz)",
+    "vakitIlceId": 14923
+  },
+  {
+    "ad": "GRODEKOVO",
+    "adYerel": "GRODEKOVO",
+    "vakitIlceId": 14924
+  },
+  {
+    "ad": "LUGOVOE",
+    "adYerel": "LUGOVOE",
+    "vakitIlceId": 14925
+  },
+  {
+    "ad": "QARATAU",
+    "adYerel": "QARATAU",
+    "vakitIlceId": 14926
+  },
+  {
+    "ad": "SAMSONOVKA (Burnoye)",
+    "adYerel": "SAMSONOVKA (Burnoye)",
+    "vakitIlceId": 14927
+  },
+  {
+    "ad": "AKKOL (Ekibastuz)",
+    "adYerel": "AKKOL (Ekibastuz)",
+    "vakitIlceId": 14929
+  },
+  {
+    "ad": "BASKAMYS",
+    "adYerel": "BASKAMYS",
+    "vakitIlceId": 14930
+  },
+  {
+    "ad": "EKIBASTUZSKIY",
+    "adYerel": "EKIBASTUZSKIY",
+    "vakitIlceId": 14931
+  },
+  {
+    "ad": "ERMAK",
+    "adYerel": "ERMAK",
+    "vakitIlceId": 14932
+  },
+  {
+    "ad": "KALKAMAN",
+    "adYerel": "KALKAMAN",
+    "vakitIlceId": 14933
+  },
+  {
+    "ad": "KARAOBA(Pavlodar)",
+    "adYerel": "KARAOBA(Pavlodar)",
+    "vakitIlceId": 14934
+  },
+  {
+    "ad": "KARAZHAR(Ekibastuz)",
+    "adYerel": "KARAZHAR(Ekibastuz)",
+    "vakitIlceId": 14935
+  },
+  {
+    "ad": "KORYAKOVKA",
+    "adYerel": "KORYAKOVKA",
+    "vakitIlceId": 14936
+  },
+  {
+    "ad": "LENINSKIY (Pavlodar)",
+    "adYerel": "LENINSKIY (Pavlodar)",
+    "vakitIlceId": 14937
+  },
+  {
+    "ad": "MAYKAIN (Ekibastuz)",
+    "adYerel": "MAYKAIN (Ekibastuz)",
+    "vakitIlceId": 14938
+  },
+  {
+    "ad": "RAZUMOVKA",
+    "adYerel": "RAZUMOVKA",
+    "vakitIlceId": 14939
+  },
+  {
+    "ad": "ROMANOVKA",
+    "adYerel": "ROMANOVKA",
+    "vakitIlceId": 14940
+  },
+  {
+    "ad": "ROZHDESTVENKA",
+    "adYerel": "ROZHDESTVENKA",
+    "vakitIlceId": 14941
+  },
+  {
+    "ad": "SARYKAMYSSKIY",
+    "adYerel": "SARYKAMYSSKIY",
+    "vakitIlceId": 14942
+  },
+  {
+    "ad": "SHCHERBAKTY",
+    "adYerel": "SHCHERBAKTY",
+    "vakitIlceId": 14943
+  },
+  {
+    "ad": "TAVOLZHAN",
+    "adYerel": "TAVOLZHAN",
+    "vakitIlceId": 14944
+  },
+  {
+    "ad": "USPENKA(Pavlodar)",
+    "adYerel": "USPENKA(Pavlodar)",
+    "vakitIlceId": 14945
+  },
+  {
+    "ad": "ZHIDKOVKA",
+    "adYerel": "ZHIDKOVKA",
+    "vakitIlceId": 14946
+  },
+  {
+    "ad": "AKSU",
+    "adYerel": "AKSU",
+    "vakitIlceId": 14948
+  },
+  {
+    "ad": "AMANGELDY (Taldy Kurgan)",
+    "adYerel": "AMANGELDY (Taldy Kurgan)",
+    "vakitIlceId": 14949
+  },
+  {
+    "ad": "ARASAN",
+    "adYerel": "ARASAN",
+    "vakitIlceId": 14950
+  },
+  {
+    "ad": "KAPAL",
+    "adYerel": "KAPAL",
+    "vakitIlceId": 14951
+  },
+  {
+    "ad": "KARATALSKOYE",
+    "adYerel": "KARATALSKOYE",
+    "vakitIlceId": 14952
+  },
+  {
+    "ad": "KIROVSKIY (Taldy Kurgan)",
+    "adYerel": "KIROVSKIY (Taldy Kurgan)",
+    "vakitIlceId": 14953
+  },
+  {
+    "ad": "KYZYLAGASH (Taldy Kurgan)",
+    "adYerel": "KYZYLAGASH (Taldy Kurgan)",
+    "vakitIlceId": 14954
+  },
+  {
+    "ad": "MULALY",
+    "adYerel": "MULALY",
+    "vakitIlceId": 14955
+  },
+  {
+    "ad": "SARQANT",
+    "adYerel": "SARQANT",
+    "vakitIlceId": 14956
+  },
+  {
+    "ad": "USHTOBE (Taldy Kurgan)",
+    "adYerel": "USHTOBE (Taldy Kurgan)",
+    "vakitIlceId": 14957
+  },
+  {
+    "ad": "ZHANSUGIROV",
+    "adYerel": "ZHANSUGIROV",
+    "vakitIlceId": 14958
+  },
+  {
+    "ad": "TURKISTAN",
+    "adYerel": "TURKISTAN",
+    "vakitIlceId": 14959
+  },
+  {
+    "ad": "ASHCHYSAY (Turkistan)",
+    "adYerel": "ASHCHYSAY (Turkistan)",
+    "vakitIlceId": 14960
+  },
+  {
+    "ad": "ATABAY",
+    "adYerel": "ATABAY",
+    "vakitIlceId": 14961
+  },
+  {
+    "ad": "BAKYRLY",
+    "adYerel": "BAKYRLY",
+    "vakitIlceId": 14962
+  },
+  {
+    "ad": "BUGUN(Turkistan)",
+    "adYerel": "BUGUN(Turkistan)",
+    "vakitIlceId": 14963
+  },
+  {
+    "ad": "CHAYAN",
+    "adYerel": "CHAYAN",
+    "vakitIlceId": 14964
+  },
+  {
+    "ad": "CHAKPAK",
+    "adYerel": "CHAKPAK",
+    "vakitIlceId": 14965
+  },
+  {
+    "ad": "CHULAKKURGAN",
+    "adYerel": "CHULAKKURGAN",
+    "vakitIlceId": 14966
+  },
+  {
+    "ad": "IBATA",
+    "adYerel": "IBATA",
+    "vakitIlceId": 14967
+  },
+  {
+    "ad": "KENTAU",
+    "adYerel": "KENTAU",
+    "vakitIlceId": 14968
+  },
+  {
+    "ad": "KARASAN",
+    "adYerel": "KARASAN",
+    "vakitIlceId": 14969
+  },
+  {
+    "ad": "KOKSARAY(Turkistan)",
+    "adYerel": "KOKSARAY(Turkistan)",
+    "vakitIlceId": 14970
+  },
+  {
+    "ad": "KUMKENT",
+    "adYerel": "KUMKENT",
+    "vakitIlceId": 14971
+  },
+  {
+    "ad": "MAYAKUM",
+    "adYerel": "MAYAKUM",
+    "vakitIlceId": 14972
+  },
+  {
+    "ad": "SHORNAK",
+    "adYerel": "SHORNAK",
+    "vakitIlceId": 14973
+  },
+  {
+    "ad": "SUZAK",
+    "adYerel": "SUZAK",
+    "vakitIlceId": 14974
+  },
+  {
+    "ad": "TEKE",
+    "adYerel": "TEKE",
+    "vakitIlceId": 14975
+  },
+  {
+    "ad": "TIMUR",
+    "adYerel": "TIMUR",
+    "vakitIlceId": 14976
+  },
+  {
+    "ad": "TORTKOL",
+    "adYerel": "TORTKOL",
+    "vakitIlceId": 14977
+  },
+  {
+    "ad": "YANYKURGAN",
+    "adYerel": "YANYKURGAN",
+    "vakitIlceId": 14978
+  },
+  {
+    "ad": "ZHANGATAS",
+    "adYerel": "ZHANGATAS",
+    "vakitIlceId": 14979
+  },
+  {
+    "ad": "KOKCHETAV",
+    "adYerel": "KOKCHETAV",
+    "vakitIlceId": 14980
+  },
+  {
+    "ad": "AKTAU (Tupqarakhan)",
+    "adYerel": "AKTAU (Tupqarakhan)",
+    "vakitIlceId": 14981
+  },
+  {
+    "ad": "BAUTINO",
+    "adYerel": "BAUTINO",
+    "vakitIlceId": 14982
+  },
+  {
+    "ad": "EKIBASTUZ",
+    "adYerel": "EKIBASTUZ",
+    "vakitIlceId": 14983
+  },
+  {
+    "ad": "ARQALYK",
+    "adYerel": "ARQALYK",
+    "vakitIlceId": 14985
+  },
+  {
+    "ad": "KARAGANDA",
+    "adYerel": "KARAGANDA",
+    "vakitIlceId": 14986
+  },
+  {
+    "ad": "TERENOZEK",
+    "adYerel": "TERENOZEK",
+    "vakitIlceId": 14987
+  },
+  {
+    "ad": "KHROMKAU",
+    "adYerel": "KHROMKAU",
+    "vakitIlceId": 14988
+  },
+  {
+    "ad": "RUDNYY",
+    "adYerel": "RUDNYY",
+    "vakitIlceId": 14989
+  },
+  {
+    "ad": "DZHEZKAZGAN",
+    "adYerel": "DZHEZKAZGAN",
+    "vakitIlceId": 14990
+  },
+  {
+    "ad": "TARAZ",
+    "adYerel": "TARAZ",
+    "vakitIlceId": 14991
+  },
+  {
+    "ad": "FORT SHEVCHENKO",
+    "adYerel": "FORT SHEVCHENKO",
+    "vakitIlceId": 14992
+  },
+  {
+    "ad": "KYZYK",
+    "adYerel": "KYZYK",
+    "vakitIlceId": 14993
+  },
+  {
+    "ad": "ATYRAU",
+    "adYerel": "ATYRAU",
+    "vakitIlceId": 14994
+  },
+  {
+    "ad": "ALMATI",
+    "adYerel": "ALMATI",
+    "vakitIlceId": 14997
+  },
+  {
+    "ad": "KOSCHAGYL",
+    "adYerel": "KOSCHAGYL",
+    "vakitIlceId": 14999
+  },
+  {
+    "ad": "SEMEY",
+    "adYerel": "SEMEY",
+    "vakitIlceId": 15000
+  },
+  {
+    "ad": "AKTEPE (aktyubinsk)",
+    "adYerel": "AKTEPE (aktyubinsk)",
+    "vakitIlceId": 15001
+  },
+  {
+    "ad": "TOLGAR",
+    "adYerel": "TOLGAR",
+    "vakitIlceId": 15002
+  },
+  {
+    "ad": "KUSTANAY",
+    "adYerel": "KUSTANAY",
+    "vakitIlceId": 15003
+  },
+  {
+    "ad": "TALDY KURGAN",
+    "adYerel": "TALDY KURGAN",
+    "vakitIlceId": 15004
+  },
+  {
+    "ad": "OSKEMEN",
+    "adYerel": "OSKEMEN",
+    "vakitIlceId": 15005
+  },
+  {
+    "ad": "PETROPAVLOVSK",
+    "adYerel": "PETROPAVLOVSK",
+    "vakitIlceId": 15006
+  },
+  {
+    "ad": "KYZYLORDA",
+    "adYerel": "KYZYLORDA",
+    "vakitIlceId": 15007
+  },
+  {
+    "ad": "URALSK",
+    "adYerel": "URALSK",
+    "vakitIlceId": 15008
+  },
+  {
+    "ad": "PAVLODAR",
+    "adYerel": "PAVLODAR",
+    "vakitIlceId": 15009
+  },
+  {
+    "ad": "KULSARY",
+    "adYerel": "KULSARY",
+    "vakitIlceId": 22176
+  },
+  {
+    "ad": "TENGIZ ROTATION VILLAGE",
+    "adYerel": "TENGIZ ROTATION VILLAGE",
+    "vakitIlceId": 22177
+  }
+]

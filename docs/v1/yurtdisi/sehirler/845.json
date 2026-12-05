@@ -1,0 +1,222 @@
+[
+  {
+    "ad": "AMPHISSA",
+    "adYerel": "AMPHISSA",
+    "vakitIlceId": 16643
+  },
+  {
+    "ad": "KHALKIS",
+    "adYerel": "KHALKIS",
+    "vakitIlceId": 16644
+  },
+  {
+    "ad": "LEVADHIA",
+    "adYerel": "LEVADHIA",
+    "vakitIlceId": 16645
+  },
+  {
+    "ad": "NAUPLION",
+    "adYerel": "NAUPLION",
+    "vakitIlceId": 16646
+  },
+  {
+    "ad": "FERAI",
+    "adYerel": "FERAI",
+    "vakitIlceId": 16647
+  },
+  {
+    "ad": "ORESTIAS",
+    "adYerel": "ORESTIAS",
+    "vakitIlceId": 16648
+  },
+  {
+    "ad": "PEPLOS",
+    "adYerel": "PEPLOS",
+    "vakitIlceId": 16649
+  },
+  {
+    "ad": "SAPAI",
+    "adYerel": "SAPAI",
+    "vakitIlceId": 16650
+  },
+  {
+    "ad": "ALEXANDRIA",
+    "adYerel": "ALEXANDRIA",
+    "vakitIlceId": 16651
+  },
+  {
+    "ad": "EPANOMI",
+    "adYerel": "EPANOMI",
+    "vakitIlceId": 16652
+  },
+  {
+    "ad": "KILKIS",
+    "adYerel": "KILKIS",
+    "vakitIlceId": 16653
+  },
+  {
+    "ad": "ORMILIA",
+    "adYerel": "ORMILIA",
+    "vakitIlceId": 16654
+  },
+  {
+    "ad": "VASILIKA",
+    "adYerel": "VASILIKA",
+    "vakitIlceId": 16655
+  },
+  {
+    "ad": "IGOUMENITSA",
+    "adYerel": "IGOUMENITSA",
+    "vakitIlceId": 16656
+  },
+  {
+    "ad": "PATRASS",
+    "adYerel": "PATRASS",
+    "vakitIlceId": 16657
+  },
+  {
+    "ad": "RODOS",
+    "adYerel": "RODOS",
+    "vakitIlceId": 16658
+  },
+  {
+    "ad": "CORINTH",
+    "adYerel": "CORINTH",
+    "vakitIlceId": 16659
+  },
+  {
+    "ad": "IRAKLION",
+    "adYerel": "IRAKLION",
+    "vakitIlceId": 16660
+  },
+  {
+    "ad": "KALAMARIA",
+    "adYerel": "KALAMARIA",
+    "vakitIlceId": 16661
+  },
+  {
+    "ad": "KALAMATA",
+    "adYerel": "KALAMATA",
+    "vakitIlceId": 16662
+  },
+  {
+    "ad": "KATERINI",
+    "adYerel": "KATERINI",
+    "vakitIlceId": 16663
+  },
+  {
+    "ad": "KAVALA",
+    "adYerel": "KAVALA",
+    "vakitIlceId": 16664
+  },
+  {
+    "ad": "KERKIRA",
+    "adYerel": "KERKIRA",
+    "vakitIlceId": 16665
+  },
+  {
+    "ad": "KOS",
+    "adYerel": "KOS",
+    "vakitIlceId": 16666
+  },
+  {
+    "ad": "KOZANI",
+    "adYerel": "KOZANI",
+    "vakitIlceId": 16667
+  },
+  {
+    "ad": "KARDITSA",
+    "adYerel": "KARDITSA",
+    "vakitIlceId": 16668
+  },
+  {
+    "ad": "MYTILENE",
+    "adYerel": "MYTILENE",
+    "vakitIlceId": 16669
+  },
+  {
+    "ad": "IDANNINA",
+    "adYerel": "IDANNINA",
+    "vakitIlceId": 16670
+  },
+  {
+    "ad": "NEAPOLIS",
+    "adYerel": "NEAPOLIS",
+    "vakitIlceId": 16671
+  },
+  {
+    "ad": "SERRAI",
+    "adYerel": "SERRAI",
+    "vakitIlceId": 16672
+  },
+  {
+    "ad": "KHANIA",
+    "adYerel": "KHANIA",
+    "vakitIlceId": 16673
+  },
+  {
+    "ad": "VEROIA",
+    "adYerel": "VEROIA",
+    "vakitIlceId": 16674
+  },
+  {
+    "ad": "TRIKALA",
+    "adYerel": "TRIKALA",
+    "vakitIlceId": 16675
+  },
+  {
+    "ad": "TRIPOLIS",
+    "adYerel": "TRIPOLIS",
+    "vakitIlceId": 16676
+  },
+  {
+    "ad": "VOLOS",
+    "adYerel": "VOLOS",
+    "vakitIlceId": 16677
+  },
+  {
+    "ad": "ERMOUPOLIS",
+    "adYerel": "ERMOUPOLIS",
+    "vakitIlceId": 16678
+  },
+  {
+    "ad": "KATAKOLON",
+    "adYerel": "KATAKOLON",
+    "vakitIlceId": 16679
+  },
+  {
+    "ad": "LAMIA",
+    "adYerel": "LAMIA",
+    "vakitIlceId": 16680
+  },
+  {
+    "ad": "LARISA",
+    "adYerel": "LARISA",
+    "vakitIlceId": 16681
+  },
+  {
+    "ad": "DEDEAGAC",
+    "adYerel": "DEDEAGAC",
+    "vakitIlceId": 16682
+  },
+  {
+    "ad": "GUMULCINE(komotini)",
+    "adYerel": "GUMULCINE(komotini)",
+    "vakitIlceId": 16683
+  },
+  {
+    "ad": "SELANIK(thessaloniki)",
+    "adYerel": "SELANIK(thessaloniki)",
+    "vakitIlceId": 16684
+  },
+  {
+    "ad": "ATINA",
+    "adYerel": "ATINA",
+    "vakitIlceId": 16685
+  },
+  {
+    "ad": "ISKECE(xanthi)",
+    "adYerel": "ISKECE(xanthi)",
+    "vakitIlceId": 16686
+  }
+]

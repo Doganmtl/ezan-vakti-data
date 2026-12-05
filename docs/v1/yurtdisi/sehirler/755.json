@@ -1,0 +1,47 @@
+[
+  {
+    "ad": "RIGA",
+    "adYerel": "RIGA",
+    "vakitIlceId": 15170
+  },
+  {
+    "ad": "LIEPAJA",
+    "adYerel": "LIEPAJA",
+    "vakitIlceId": 15171
+  },
+  {
+    "ad": "VENTSPILS",
+    "adYerel": "VENTSPILS",
+    "vakitIlceId": 15172
+  },
+  {
+    "ad": "JELGAVA",
+    "adYerel": "JELGAVA",
+    "vakitIlceId": 15173
+  },
+  {
+    "ad": "TUKUMS",
+    "adYerel": "TUKUMS",
+    "vakitIlceId": 15174
+  },
+  {
+    "ad": "VALDEMARPILS",
+    "adYerel": "VALDEMARPILS",
+    "vakitIlceId": 15175
+  },
+  {
+    "ad": "OGRE",
+    "adYerel": "OGRE",
+    "vakitIlceId": 15176
+  },
+  {
+    "ad": "DAUGAVPILS",
+    "adYerel": "DAUGAVPILS",
+    "vakitIlceId": 15177
+  },
+  {
+    "ad": "RUJIENA",
+    "adYerel": "RUJIENA",
+    "vakitIlceId": 15178
+  }
+]

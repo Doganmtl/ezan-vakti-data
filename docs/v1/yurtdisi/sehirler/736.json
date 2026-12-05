@@ -1,0 +1,717 @@
+[
+  {
+    "ad": "ICHINOMIYA",
+    "adYerel": "ICHINOMIYA",
+    "vakitIlceId": 14699
+  },
+  {
+    "ad": "MATSUZAKA",
+    "adYerel": "MATSUZAKA",
+    "vakitIlceId": 14700
+  },
+  {
+    "ad": "OGAKI",
+    "adYerel": "OGAKI",
+    "vakitIlceId": 14701
+  },
+  {
+    "ad": "SETO",
+    "adYerel": "SETO",
+    "vakitIlceId": 14702
+  },
+  {
+    "ad": "TSU",
+    "adYerel": "TSU",
+    "vakitIlceId": 14703
+  },
+  {
+    "ad": "NARA",
+    "adYerel": "NARA",
+    "vakitIlceId": 14704
+  },
+  {
+    "ad": "OTSU",
+    "adYerel": "OTSU",
+    "vakitIlceId": 14705
+  },
+  {
+    "ad": "SAKAI",
+    "adYerel": "SAKAI",
+    "vakitIlceId": 14706
+  },
+  {
+    "ad": "ADACHI-KU",
+    "adYerel": "ADACHI-KU",
+    "vakitIlceId": 14707
+  },
+  {
+    "ad": "AGEO",
+    "adYerel": "AGEO",
+    "vakitIlceId": 14708
+  },
+  {
+    "ad": "FUNABASHI",
+    "adYerel": "FUNABASHI",
+    "vakitIlceId": 14709
+  },
+  {
+    "ad": "NERIMA-KU",
+    "adYerel": "NERIMA-KU",
+    "vakitIlceId": 14710
+  },
+  {
+    "ad": "SETAGAYA-KU",
+    "adYerel": "SETAGAYA-KU",
+    "vakitIlceId": 14711
+  },
+  {
+    "ad": "YAMAGATA",
+    "adYerel": "YAMAGATA",
+    "vakitIlceId": 14712
+  },
+  {
+    "ad": "KITAKYUSHU",
+    "adYerel": "KITAKYUSHU",
+    "vakitIlceId": 14713
+  },
+  {
+    "ad": "KAWASAKI",
+    "adYerel": "KAWASAKI",
+    "vakitIlceId": 14714
+  },
+  {
+    "ad": "KOBE",
+    "adYerel": "KOBE",
+    "vakitIlceId": 14715
+  },
+  {
+    "ad": "TOYOTA (AICHI)",
+    "adYerel": "TOYOTA (AICHI)",
+    "vakitIlceId": 14716
+  },
+  {
+    "ad": "ABIKO",
+    "adYerel": "ABIKO",
+    "vakitIlceId": 14717
+  },
+  {
+    "ad": "AKASHI",
+    "adYerel": "AKASHI",
+    "vakitIlceId": 14718
+  },
+  {
+    "ad": "AKITA",
+    "adYerel": "AKITA",
+    "vakitIlceId": 14719
+  },
+  {
+    "ad": "ANJO",
+    "adYerel": "ANJO",
+    "vakitIlceId": 14720
+  },
+  {
+    "ad": "AOMORI",
+    "adYerel": "AOMORI",
+    "vakitIlceId": 14721
+  },
+  {
+    "ad": "OYAMA",
+    "adYerel": "OYAMA",
+    "vakitIlceId": 14722
+  },
+  {
+    "ad": "ASAHIKAWA",
+    "adYerel": "ASAHIKAWA",
+    "vakitIlceId": 14723
+  },
+  {
+    "ad": "ASHIKAGA",
+    "adYerel": "ASHIKAGA",
+    "vakitIlceId": 14724
+  },
+  {
+    "ad": "TEINE-KU",
+    "adYerel": "TEINE-KU",
+    "vakitIlceId": 14725
+  },
+  {
+    "ad": "FUJIEDA",
+    "adYerel": "FUJIEDA",
+    "vakitIlceId": 14726
+  },
+  {
+    "ad": "ATSUGI",
+    "adYerel": "ATSUGI",
+    "vakitIlceId": 14727
+  },
+  {
+    "ad": "BEPPU",
+    "adYerel": "BEPPU",
+    "vakitIlceId": 14728
+  },
+  {
+    "ad": "CHIBA",
+    "adYerel": "CHIBA",
+    "vakitIlceId": 14729
+  },
+  {
+    "ad": "YAIZU",
+    "adYerel": "YAIZU",
+    "vakitIlceId": 14730
+  },
+  {
+    "ad": "NAHA",
+    "adYerel": "NAHA",
+    "vakitIlceId": 14731
+  },
+  {
+    "ad": "URASOE",
+    "adYerel": "URASOE",
+    "vakitIlceId": 14732
+  },
+  {
+    "ad": "TOYOHASHI",
+    "adYerel": "TOYOHASHI",
+    "vakitIlceId": 14733
+  },
+  {
+    "ad": "EBETSU",
+    "adYerel": "EBETSU",
+    "vakitIlceId": 14734
+  },
+  {
+    "ad": "FUJI",
+    "adYerel": "FUJI",
+    "vakitIlceId": 14735
+  },
+  {
+    "ad": "FUJINOMIYA",
+    "adYerel": "FUJINOMIYA",
+    "vakitIlceId": 14736
+  },
+  {
+    "ad": "FUJISAWA",
+    "adYerel": "FUJISAWA",
+    "vakitIlceId": 14737
+  },
+  {
+    "ad": "FUKUE",
+    "adYerel": "FUKUE",
+    "vakitIlceId": 14739
+  },
+  {
+    "ad": "FUKUI",
+    "adYerel": "FUKUI",
+    "vakitIlceId": 14740
+  },
+  {
+    "ad": "OKINAWA",
+    "adYerel": "OKINAWA",
+    "vakitIlceId": 14741
+  },
+  {
+    "ad": "KUMAGAYA",
+    "adYerel": "KUMAGAYA",
+    "vakitIlceId": 14742
+  },
+  {
+    "ad": "FUKAYA",
+    "adYerel": "FUKAYA",
+    "vakitIlceId": 14743
+  },
+  {
+    "ad": "HACHIOJI",
+    "adYerel": "HACHIOJI",
+    "vakitIlceId": 14744
+  },
+  {
+    "ad": "HADANO",
+    "adYerel": "HADANO",
+    "vakitIlceId": 14745
+  },
+  {
+    "ad": "HAKODATE",
+    "adYerel": "HAKODATE",
+    "vakitIlceId": 14746
+  },
+  {
+    "ad": "HAMAMATSU",
+    "adYerel": "HAMAMATSU",
+    "vakitIlceId": 14747
+  },
+  {
+    "ad": "HANDA",
+    "adYerel": "HANDA",
+    "vakitIlceId": 14748
+  },
+  {
+    "ad": "HIGASHIMURAYAMA",
+    "adYerel": "HIGASHIMURAYAMA",
+    "vakitIlceId": 14749
+  },
+  {
+    "ad": "HIGASHIOSAKA",
+    "adYerel": "HIGASHIOSAKA",
+    "vakitIlceId": 14750
+  },
+  {
+    "ad": "HIKONE",
+    "adYerel": "HIKONE",
+    "vakitIlceId": 14751
+  },
+  {
+    "ad": "HIMERJI",
+    "adYerel": "HIMERJI",
+    "vakitIlceId": 14752
+  },
+  {
+    "ad": "HINO",
+    "adYerel": "HINO",
+    "vakitIlceId": 14753
+  },
+  {
+    "ad": "HIRARA",
+    "adYerel": "HIRARA",
+    "vakitIlceId": 14754
+  },
+  {
+    "ad": "HIRATSUKA",
+    "adYerel": "HIRATSUKA",
+    "vakitIlceId": 14755
+  },
+  {
+    "ad": "HITACHI",
+    "adYerel": "HITACHI",
+    "vakitIlceId": 14756
+  },
+  {
+    "ad": "ICHIHARA",
+    "adYerel": "ICHIHARA",
+    "vakitIlceId": 14757
+  },
+  {
+    "ad": "IMABARI",
+    "adYerel": "IMABARI",
+    "vakitIlceId": 14758
+  },
+  {
+    "ad": "ISESAKI",
+    "adYerel": "ISESAKI",
+    "vakitIlceId": 14759
+  },
+  {
+    "ad": "IWAKUNI",
+    "adYerel": "IWAKUNI",
+    "vakitIlceId": 14760
+  },
+  {
+    "ad": "KAGOSHIMA",
+    "adYerel": "KAGOSHIMA",
+    "vakitIlceId": 14761
+  },
+  {
+    "ad": "KASHIWA",
+    "adYerel": "KASHIWA",
+    "vakitIlceId": 14762
+  },
+  {
+    "ad": "KASUGAI",
+    "adYerel": "KASUGAI",
+    "vakitIlceId": 14763
+  },
+  {
+    "ad": "KAWAGOE",
+    "adYerel": "KAWAGOE",
+    "vakitIlceId": 14764
+  },
+  {
+    "ad": "KANAZAWA",
+    "adYerel": "KANAZAWA",
+    "vakitIlceId": 14765
+  },
+  {
+    "ad": "KIRYU",
+    "adYerel": "KIRYU",
+    "vakitIlceId": 14766
+  },
+  {
+    "ad": "KISARAZU",
+    "adYerel": "KISARAZU",
+    "vakitIlceId": 14767
+  },
+  {
+    "ad": "KOCHI",
+    "adYerel": "KOCHI",
+    "vakitIlceId": 14768
+  },
+  {
+    "ad": "KOFU",
+    "adYerel": "KOFU",
+    "vakitIlceId": 14769
+  },
+  {
+    "ad": "KOMAKI",
+    "adYerel": "KOMAKI",
+    "vakitIlceId": 14770
+  },
+  {
+    "ad": "KOMATSU",
+    "adYerel": "KOMATSU",
+    "vakitIlceId": 14771
+  },
+  {
+    "ad": "TAMA",
+    "adYerel": "TAMA",
+    "vakitIlceId": 14772
+  },
+  {
+    "ad": "KUMAMOTO",
+    "adYerel": "KUMAMOTO",
+    "vakitIlceId": 14773
+  },
+  {
+    "ad": "KURASHIKI",
+    "adYerel": "KURASHIKI",
+    "vakitIlceId": 14774
+  },
+  {
+    "ad": "KURE",
+    "adYerel": "KURE",
+    "vakitIlceId": 14775
+  },
+  {
+    "ad": "KURUME",
+    "adYerel": "KURUME",
+    "vakitIlceId": 14776
+  },
+  {
+    "ad": "KUSATSU",
+    "adYerel": "KUSATSU",
+    "vakitIlceId": 14777
+  },
+  {
+    "ad": "KUSHIRO",
+    "adYerel": "KUSHIRO",
+    "vakitIlceId": 14778
+  },
+  {
+    "ad": "MAEBASHI",
+    "adYerel": "MAEBASHI",
+    "vakitIlceId": 14779
+  },
+  {
+    "ad": "MATSUE",
+    "adYerel": "MATSUE",
+    "vakitIlceId": 14780
+  },
+  {
+    "ad": "MATSUMOTO",
+    "adYerel": "MATSUMOTO",
+    "vakitIlceId": 14781
+  },
+  {
+    "ad": "MATSUYAMA",
+    "adYerel": "MATSUYAMA",
+    "vakitIlceId": 14782
+  },
+  {
+    "ad": "MISHIMA",
+    "adYerel": "MISHIMA",
+    "vakitIlceId": 14783
+  },
+  {
+    "ad": "MITO",
+    "adYerel": "MITO",
+    "vakitIlceId": 14784
+  },
+  {
+    "ad": "MIYAZAKI",
+    "adYerel": "MIYAZAKI",
+    "vakitIlceId": 14785
+  },
+  {
+    "ad": "MORIOKA",
+    "adYerel": "MORIOKA",
+    "vakitIlceId": 14786
+  },
+  {
+    "ad": "NAGAOKA",
+    "adYerel": "NAGAOKA",
+    "vakitIlceId": 14787
+  },
+  {
+    "ad": "NAGAREYAMA",
+    "adYerel": "NAGAREYAMA",
+    "vakitIlceId": 14788
+  },
+  {
+    "ad": "NAGASAKI",
+    "adYerel": "NAGASAKI",
+    "vakitIlceId": 14789
+  },
+  {
+    "ad": "NAGATA-KU",
+    "adYerel": "NAGATA-KU",
+    "vakitIlceId": 14790
+  },
+  {
+    "ad": "NAZE",
+    "adYerel": "NAZE",
+    "vakitIlceId": 14791
+  },
+  {
+    "ad": "NOBEOKA",
+    "adYerel": "NOBEOKA",
+    "vakitIlceId": 14792
+  },
+  {
+    "ad": "NUMAZU",
+    "adYerel": "NUMAZU",
+    "vakitIlceId": 14793
+  },
+  {
+    "ad": "OBIHIRO",
+    "adYerel": "OBIHIRO",
+    "vakitIlceId": 14794
+  },
+  {
+    "ad": "ODAWARA",
+    "adYerel": "ODAWARA",
+    "vakitIlceId": 14795
+  },
+  {
+    "ad": "OITA",
+    "adYerel": "OITA",
+    "vakitIlceId": 14796
+  },
+  {
+    "ad": "OKAYAMA",
+    "adYerel": "OKAYAMA",
+    "vakitIlceId": 14797
+  },
+  {
+    "ad": "OKAZAKI",
+    "adYerel": "OKAZAKI",
+    "vakitIlceId": 14798
+  },
+  {
+    "ad": "SAITAMA",
+    "adYerel": "SAITAMA",
+    "vakitIlceId": 14799
+  },
+  {
+    "ad": "OMUTA",
+    "adYerel": "OMUTA",
+    "vakitIlceId": 14800
+  },
+  {
+    "ad": "OTA (gunma-ken)",
+    "adYerel": "OTA (gunma-ken)",
+    "vakitIlceId": 14801
+  },
+  {
+    "ad": "SANDA",
+    "adYerel": "SANDA",
+    "vakitIlceId": 14802
+  },
+  {
+    "ad": "SASEBO",
+    "adYerel": "SASEBO",
+    "vakitIlceId": 14803
+  },
+  {
+    "ad": "SAYAMA",
+    "adYerel": "SAYAMA",
+    "vakitIlceId": 14804
+  },
+  {
+    "ad": "SHIZUOKA",
+    "adYerel": "SHIZUOKA",
+    "vakitIlceId": 14805
+  },
+  {
+    "ad": "SOKA",
+    "adYerel": "SOKA",
+    "vakitIlceId": 14806
+  },
+  {
+    "ad": "SUZUKA",
+    "adYerel": "SUZUKA",
+    "vakitIlceId": 14807
+  },
+  {
+    "ad": "TACHIKAWA",
+    "adYerel": "TACHIKAWA",
+    "vakitIlceId": 14808
+  },
+  {
+    "ad": "TAJIMI",
+    "adYerel": "TAJIMI",
+    "vakitIlceId": 14809
+  },
+  {
+    "ad": "TAKAMATSU",
+    "adYerel": "TAKAMATSU",
+    "vakitIlceId": 14810
+  },
+  {
+    "ad": "TAKAOKA",
+    "adYerel": "TAKAOKA",
+    "vakitIlceId": 14811
+  },
+  {
+    "ad": "TAKASAKI",
+    "adYerel": "TAKASAKI",
+    "vakitIlceId": 14812
+  },
+  {
+    "ad": "TOKOROZAWA",
+    "adYerel": "TOKOROZAWA",
+    "vakitIlceId": 14813
+  },
+  {
+    "ad": "TOKUSHIMA",
+    "adYerel": "TOKUSHIMA",
+    "vakitIlceId": 14814
+  },
+  {
+    "ad": "TOTTORI",
+    "adYerel": "TOTTORI",
+    "vakitIlceId": 14815
+  },
+  {
+    "ad": "TOYAMA",
+    "adYerel": "TOYAMA",
+    "vakitIlceId": 14816
+  },
+  {
+    "ad": "TOYAKAWA",
+    "adYerel": "TOYAKAWA",
+    "vakitIlceId": 14817
+  },
+  {
+    "ad": "TSUKUBA",
+    "adYerel": "TSUKUBA",
+    "vakitIlceId": 14818
+  },
+  {
+    "ad": "TSURUOKA",
+    "adYerel": "TSURUOKA",
+    "vakitIlceId": 14819
+  },
+  {
+    "ad": "UTSUNOMIYA",
+    "adYerel": "UTSUNOMIYA",
+    "vakitIlceId": 14820
+  },
+  {
+    "ad": "AIZUWAKAMATSU",
+    "adYerel": "AIZUWAKAMATSU",
+    "vakitIlceId": 14821
+  },
+  {
+    "ad": "WAKAYAMA",
+    "adYerel": "WAKAYAMA",
+    "vakitIlceId": 14822
+  },
+  {
+    "ad": "YAMAGUCHI",
+    "adYerel": "YAMAGUCHI",
+    "vakitIlceId": 14823
+  },
+  {
+    "ad": "YAO",
+    "adYerel": "YAO",
+    "vakitIlceId": 14824
+  },
+  {
+    "ad": "YOKKAICHI",
+    "adYerel": "YOKKAICHI",
+    "vakitIlceId": 14825
+  },
+  {
+    "ad": "YOKOSUKA",
+    "adYerel": "YOKOSUKA",
+    "vakitIlceId": 14826
+  },
+  {
+    "ad": "NAGOYA",
+    "adYerel": "NAGOYA",
+    "vakitIlceId": 14827
+  },
+  {
+    "ad": "KYOTO",
+    "adYerel": "KYOTO",
+    "vakitIlceId": 14828
+  },
+  {
+    "ad": "NIIGATA",
+    "adYerel": "NIIGATA",
+    "vakitIlceId": 14829
+  },
+  {
+    "ad": "KASHIWAZAKI",
+    "adYerel": "KASHIWAZAKI",
+    "vakitIlceId": 14830
+  },
+  {
+    "ad": "FUKUSHIMA",
+    "adYerel": "FUKUSHIMA",
+    "vakitIlceId": 14831
+  },
+  {
+    "ad": "GIFU",
+    "adYerel": "GIFU",
+    "vakitIlceId": 14832
+  },
+  {
+    "ad": "TOKYO",
+    "adYerel": "TOKYO",
+    "vakitIlceId": 14833
+  },
+  {
+    "ad": "FUKUOKA",
+    "adYerel": "FUKUOKA",
+    "vakitIlceId": 14834
+  },
+  {
+    "ad": "YOKOHOMA",
+    "adYerel": "YOKOHOMA",
+    "vakitIlceId": 14835
+  },
+  {
+    "ad": "SHIZUKI",
+    "adYerel": "SHIZUKI",
+    "vakitIlceId": 14836
+  },
+  {
+    "ad": "SAPPORO",
+    "adYerel": "SAPPORO",
+    "vakitIlceId": 14837
+  },
+  {
+    "ad": "NAGANO",
+    "adYerel": "NAGANO",
+    "vakitIlceId": 14838
+  },
+  {
+    "ad": "OSAKA(gifu)",
+    "adYerel": "OSAKA(gifu)",
+    "vakitIlceId": 14839
+  },
+  {
+    "ad": "OSAKA",
+    "adYerel": "OSAKA",
+    "vakitIlceId": 14840
+  },
+  {
+    "ad": "SENDAI",
+    "adYerel": "SENDAI",
+    "vakitIlceId": 14841
+  },
+  {
+    "ad": "HIROSIMA",
+    "adYerel": "HIROSIMA",
+    "vakitIlceId": 14842
+  }
+]

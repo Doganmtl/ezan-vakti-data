@@ -1,0 +1,42 @@
+[
+  {
+    "ad": "CARLOW",
+    "adYerel": "CARLOW",
+    "vakitIlceId": 14205
+  },
+  {
+    "ad": "DUNDALK",
+    "adYerel": "DUNDALK",
+    "vakitIlceId": 14206
+  },
+  {
+    "ad": "GALWAY",
+    "adYerel": "GALWAY",
+    "vakitIlceId": 14207
+  },
+  {
+    "ad": "TRALEE",
+    "adYerel": "TRALEE",
+    "vakitIlceId": 14208
+  },
+  {
+    "ad": "ATHLONE",
+    "adYerel": "ATHLONE",
+    "vakitIlceId": 14209
+  },
+  {
+    "ad": "DUBLIN",
+    "adYerel": "DUBLIN",
+    "vakitIlceId": 14210
+  },
+  {
+    "ad": "LIMERIC",
+    "adYerel": "LIMERIC",
+    "vakitIlceId": 14211
+  },
+  {
+    "ad": "CORK",
+    "adYerel": "CORK",
+    "vakitIlceId": 14212
+  }
+]

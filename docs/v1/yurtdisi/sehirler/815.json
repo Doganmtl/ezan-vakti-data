@@ -1,0 +1,37 @@
+[
+  {
+    "ad": "COLOMBO",
+    "adYerel": "COLOMBO",
+    "vakitIlceId": 16278
+  },
+  {
+    "ad": "JAFFNA",
+    "adYerel": "JAFFNA",
+    "vakitIlceId": 16279
+  },
+  {
+    "ad": "KANDY",
+    "adYerel": "KANDY",
+    "vakitIlceId": 16280
+  },
+  {
+    "ad": "SRI JAYAWARDENEPURA",
+    "adYerel": "SRI JAYAWARDENEPURA",
+    "vakitIlceId": 16281
+  },
+  {
+    "ad": "MORATUWA",
+    "adYerel": "MORATUWA",
+    "vakitIlceId": 16282
+  },
+  {
+    "ad": "MATARA",
+    "adYerel": "MATARA",
+    "vakitIlceId": 16283
+  },
+  {
+    "ad": "TRINCOMALEE",
+    "adYerel": "TRINCOMALEE",
+    "vakitIlceId": 16284
+  }
+]

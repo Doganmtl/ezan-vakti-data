@@ -1,0 +1,337 @@
+[
+  {
+    "ad": "ERDENET",
+    "adYerel": "ERDENET",
+    "vakitIlceId": 15475
+  },
+  {
+    "ad": "SUHBAATAR",
+    "adYerel": "SUHBAATAR",
+    "vakitIlceId": 15476
+  },
+  {
+    "ad": "BAYAN ULGII",
+    "adYerel": "BAYAN ULGII",
+    "vakitIlceId": 15477
+  },
+  {
+    "ad": "BAYANNUUR(Olgiy)",
+    "adYerel": "BAYANNUUR(Olgiy)",
+    "vakitIlceId": 15478
+  },
+  {
+    "ad": "BILUU",
+    "adYerel": "BILUU",
+    "vakitIlceId": 15479
+  },
+  {
+    "ad": "BELEU",
+    "adYerel": "BELEU",
+    "vakitIlceId": 15480
+  },
+  {
+    "ad": "BORO BURGAASA",
+    "adYerel": "BORO BURGAASA",
+    "vakitIlceId": 15481
+  },
+  {
+    "ad": "BUGA (Olgiy)",
+    "adYerel": "BUGA (Olgiy)",
+    "vakitIlceId": 15482
+  },
+  {
+    "ad": "BUGAT (Olgiy)",
+    "adYerel": "BUGAT (Olgiy)",
+    "vakitIlceId": 15483
+  },
+  {
+    "ad": "HOHTOLGOY",
+    "adYerel": "HOHTOLGOY",
+    "vakitIlceId": 15484
+  },
+  {
+    "ad": "HOSHOOT (Olgiy)",
+    "adYerel": "HOSHOOT (Olgiy)",
+    "vakitIlceId": 15485
+  },
+  {
+    "ad": "HOVD (DUND-US)",
+    "adYerel": "HOVD (DUND-US)",
+    "vakitIlceId": 15486
+  },
+  {
+    "ad": "KHOILIK",
+    "adYerel": "KHOILIK",
+    "vakitIlceId": 15487
+  },
+  {
+    "ad": "NAMIR",
+    "adYerel": "NAMIR",
+    "vakitIlceId": 15488
+  },
+  {
+    "ad": "OYGOR",
+    "adYerel": "OYGOR",
+    "vakitIlceId": 15489
+  },
+  {
+    "ad": "SOOG",
+    "adYerel": "SOOG",
+    "vakitIlceId": 15490
+  },
+  {
+    "ad": "TARHATAY",
+    "adYerel": "TARHATAY",
+    "vakitIlceId": 15491
+  },
+  {
+    "ad": "TSENGEL",
+    "adYerel": "TSENGEL",
+    "vakitIlceId": 15492
+  },
+  {
+    "ad": "TSAGAANTUNGI",
+    "adYerel": "TSAGAANTUNGI",
+    "vakitIlceId": 15493
+  },
+  {
+    "ad": "UUJIM",
+    "adYerel": "UUJIM",
+    "vakitIlceId": 15494
+  },
+  {
+    "ad": "ULIAST",
+    "adYerel": "ULIAST",
+    "vakitIlceId": 15495
+  },
+  {
+    "ad": "AR-ASGAT",
+    "adYerel": "AR-ASGAT",
+    "vakitIlceId": 15496
+  },
+  {
+    "ad": "ALTANBULAG (Ulan Batur)",
+    "adYerel": "ALTANBULAG (Ulan Batur)",
+    "vakitIlceId": 15497
+  },
+  {
+    "ad": "BAYANDELGER(Ulan Batur)",
+    "adYerel": "BAYANDELGER(Ulan Batur)",
+    "vakitIlceId": 15498
+  },
+  {
+    "ad": "BAYANGOL(Ulan Batur)",
+    "adYerel": "BAYANGOL(Ulan Batur)",
+    "vakitIlceId": 15499
+  },
+  {
+    "ad": "BORNUUR",
+    "adYerel": "BORNUUR",
+    "vakitIlceId": 15500
+  },
+  {
+    "ad": "BULAG(Ulan Batur)",
+    "adYerel": "BULAG(Ulan Batur)",
+    "vakitIlceId": 15501
+  },
+  {
+    "ad": "DUND-URT",
+    "adYerel": "DUND-URT",
+    "vakitIlceId": 15502
+  },
+  {
+    "ad": "D.U.BAYSHING",
+    "adYerel": "D.U.BAYSHING",
+    "vakitIlceId": 15503
+  },
+  {
+    "ad": "DZUUNHARAA",
+    "adYerel": "DZUUNHARAA",
+    "vakitIlceId": 15504
+  },
+  {
+    "ad": "DZUUNMOD(Ulan Batur)",
+    "adYerel": "DZUUNMOD(Ulan Batur)",
+    "vakitIlceId": 15505
+  },
+  {
+    "ad": "IHSUUJ",
+    "adYerel": "IHSUUJ",
+    "vakitIlceId": 15506
+  },
+  {
+    "ad": "JARGALANT(Ulan Batur)",
+    "adYerel": "JARGALANT(Ulan Batur)",
+    "vakitIlceId": 15507
+  },
+  {
+    "ad": "LUN(Ulan Batur)",
+    "adYerel": "LUN(Ulan Batur)",
+    "vakitIlceId": 15508
+  },
+  {
+    "ad": "BATSUMBER",
+    "adYerel": "BATSUMBER",
+    "vakitIlceId": 15509
+  },
+  {
+    "ad": "NARST",
+    "adYerel": "NARST",
+    "vakitIlceId": 15511
+  },
+  {
+    "ad": "ALTAY (BAYAN OLGEY)",
+    "adYerel": "ALTAY (BAYAN OLGEY)",
+    "vakitIlceId": 15512
+  },
+  {
+    "ad": "DELUUN",
+    "adYerel": "DELUUN",
+    "vakitIlceId": 15513
+  },
+  {
+    "ad": "BULGAN (BAYAN OLGIY)",
+    "adYerel": "BULGAN (BAYAN OLGIY)",
+    "vakitIlceId": 15514
+  },
+  {
+    "ad": "ULAANGOM",
+    "adYerel": "ULAANGOM",
+    "vakitIlceId": 15515
+  },
+  {
+    "ad": "TARYALAN",
+    "adYerel": "TARYALAN",
+    "vakitIlceId": 15516
+  },
+  {
+    "ad": "HOVD",
+    "adYerel": "HOVD",
+    "vakitIlceId": 15517
+  },
+  {
+    "ad": "UYENC",
+    "adYerel": "UYENC",
+    "vakitIlceId": 15518
+  },
+  {
+    "ad": "BULGAN (HOVD)",
+    "adYerel": "BULGAN (HOVD)",
+    "vakitIlceId": 15519
+  },
+  {
+    "ad": "ULYASTAY",
+    "adYerel": "ULYASTAY",
+    "vakitIlceId": 15520
+  },
+  {
+    "ad": "ALTAY (GOVI ALTAY)",
+    "adYerel": "ALTAY (GOVI ALTAY)",
+    "vakitIlceId": 15521
+  },
+  {
+    "ad": "BAYANHONGOR",
+    "adYerel": "BAYANHONGOR",
+    "vakitIlceId": 15522
+  },
+  {
+    "ad": "ARVAYHEER",
+    "adYerel": "ARVAYHEER",
+    "vakitIlceId": 15523
+  },
+  {
+    "ad": "TSETSERLEG",
+    "adYerel": "TSETSERLEG",
+    "vakitIlceId": 15524
+  },
+  {
+    "ad": "HARHORIN",
+    "adYerel": "HARHORIN",
+    "vakitIlceId": 15525
+  },
+  {
+    "ad": "SARINGOL",
+    "adYerel": "SARINGOL",
+    "vakitIlceId": 15527
+  },
+  {
+    "ad": "ALTANBULAG",
+    "adYerel": "ALTANBULAG",
+    "vakitIlceId": 15529
+  },
+  {
+    "ad": "BARUUN URT",
+    "adYerel": "BARUUN URT",
+    "vakitIlceId": 15530
+  },
+  {
+    "ad": "ZAMIIN UUD",
+    "adYerel": "ZAMIIN UUD",
+    "vakitIlceId": 15531
+  },
+  {
+    "ad": "DARHAN",
+    "adYerel": "DARHAN",
+    "vakitIlceId": 15532
+  },
+  {
+    "ad": "NALAYH",
+    "adYerel": "NALAYH",
+    "vakitIlceId": 15533
+  },
+  {
+    "ad": "ULAN BATOR",
+    "adYerel": "ULAN BATOR",
+    "vakitIlceId": 15534
+  },
+  {
+    "ad": "JIBHALANTA",
+    "adYerel": "JIBHALANTA",
+    "vakitIlceId": 15535
+  },
+  {
+    "ad": "JIRGALANT",
+    "adYerel": "JIRGALANT",
+    "vakitIlceId": 15536
+  },
+  {
+    "ad": "AK-ARAL",
+    "adYerel": "AK-ARAL",
+    "vakitIlceId": 20130
+  },
+  {
+    "ad": "TUNKHEL(SELENGE)",
+    "adYerel": "TUNKHEL(SELENGE)",
+    "vakitIlceId": 22186
+  },
+  {
+    "ad": "ULZIT(ÖNDÖRHAAN)",
+    "adYerel": "ULZIT(ÖNDÖRHAAN)",
+    "vakitIlceId": 22187
+  },
+  {
+    "ad": "DALANZADGAD",
+    "adYerel": "DALANZADGAD",
+    "vakitIlceId": 33281
+  },
+  {
+    "ad": "OYU TOLGOI MADENI",
+    "adYerel": "OYU TOLGOI MADENI",
+    "vakitIlceId": 33349
+  },
+  {
+    "ad": "NOGONNUUR",
+    "adYerel": "NOGONNUUR",
+    "vakitIlceId": 33413
+  },
+  {
+    "ad": "UNDURKHAAN",
+    "adYerel": "UNDURKHAAN",
+    "vakitIlceId": 33414
+  },
+  {
+    "ad": "MANDAL",
+    "adYerel": "MANDAL",
+    "vakitIlceId": 33415
+  }
+]
