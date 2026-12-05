@@ -1,0 +1,52 @@
+[
+  {
+    "ad": "TALLINN",
+    "adYerel": "TALLINN",
+    "vakitIlceId": 12785
+  },
+  {
+    "ad": "JOGEVA",
+    "adYerel": "JOGEVA",
+    "vakitIlceId": 12786
+  },
+  {
+    "ad": "KURESSAARE",
+    "adYerel": "KURESSAARE",
+    "vakitIlceId": 12787
+  },
+  {
+    "ad": "PARNU",
+    "adYerel": "PARNU",
+    "vakitIlceId": 12788
+  },
+  {
+    "ad": "RAKVERE",
+    "adYerel": "RAKVERE",
+    "vakitIlceId": 12789
+  },
+  {
+    "ad": "VORU",
+    "adYerel": "VORU",
+    "vakitIlceId": 12790
+  },
+  {
+    "ad": "TAPA",
+    "adYerel": "TAPA",
+    "vakitIlceId": 12791
+  },
+  {
+    "ad": "TARTU",
+    "adYerel": "TARTU",
+    "vakitIlceId": 12792
+  },
+  {
+    "ad": "VILJANDI",
+    "adYerel": "VILJANDI",
+    "vakitIlceId": 12793
+  },
+  {
+    "ad": "POLVA",
+    "adYerel": "POLVA",
+    "vakitIlceId": 12794
+  }
+]

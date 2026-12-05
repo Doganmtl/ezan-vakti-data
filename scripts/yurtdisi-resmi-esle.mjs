@@ -9,7 +9,9 @@ import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import readline from "node:readline";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { admin1Parse, citiesParse, resmiKatalogUret, resmiKatalogDogrula, alternatifAdSatiriParse, alternatifAdlarIndeksle, kktcKuzeyMi, adSozluguDogrula } from "./resmi/yurtdisi-resmi-esle-motor.mjs";
+import { admin1Parse, citiesParse, resmiKatalogUret, resmiKatalogDogrula, alternatifAdSatiriParse, alternatifAdlarIndeksle, kktcKuzeyMi, adSozluguDogrula, yerelDiller } from "./resmi/yurtdisi-resmi-esle-motor.mjs";
+import { ulkeKapsamiUygula, kapsamIsoKumesi } from "./resmi/yurtdisi-ulke-kapsam.mjs";
+import { ulkeEslemeDogrula } from "./resmi/yurtdisi-ulke-esleme.mjs";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SUNUCU = "https://download.geonames.org/export/dump/";
@@ -17,19 +19,23 @@ const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
 const jsonOku = async (p) => JSON.parse(await fs.readFile(p, "utf8"));
 /** Diyanet ad sözlüğü (ekzonim/tarihî ad/yazım → GeoNames kimliği), gerekçeli redler ve yerel ad düzeltmeleri. */
 export const AD_SOZLUGU = "config/yurtdisi-ad-sozlugu.json";
+/** 207 Diyanet ülkesinin ISO/GeoNames kapsamı (scripts/yurtdisi-ulke-esleme-uret.mjs ile üretilir). */
+export const ULKE_ESLEME = "config/yurtdisi-ulke-esleme.json";
 
+/** Diyanet ham kataloğu (docs/v1/yurtdisi): eşleme tablosundaki ülkelerin tamamı (207). */
 export async function diyanetYerelOku(repo = REPO) {
-  const faz1 = await jsonOku(path.join(repo, "scripts/yurtdisi-faz1-ulkeler.json"));
+  const esleme = await jsonOku(path.join(repo, ULKE_ESLEME));
+  ulkeEslemeDogrula(esleme);
   const eyaletler = [], sehirler = [], iz = crypto.createHash("sha256");
   const oku = async (rel) => { const b = await fs.readFile(path.join(repo, rel)); iz.update(rel + "\n").update(b); return JSON.parse(b.toString("utf8")); };
-  for (const u of [...faz1.ulkeler].sort((a, b) => a.countryId - b.countryId)) {
+  for (const u of [...esleme.ulkeler].sort((a, b) => a.countryId - b.countryId)) {
     const es = await oku(`docs/v1/yurtdisi/eyaletler/${u.countryId}.json`);
     for (const e of es) {
       eyaletler.push({ ...e, countryId: u.countryId });
       for (const s of await oku(`docs/v1/yurtdisi/sehirler/${e.id}.json`)) sehirler.push({ ...s, stateId: e.id });
     }
   }
-  return { faz1, diyanetVerisi: { eyaletler, sehirler }, girdiSha256: iz.digest("hex") };
+  return { esleme, diyanetVerisi: { eyaletler, sehirler }, girdiSha256: iz.digest("hex") };
 }
 
 function crc32(b) {
@@ -156,25 +162,30 @@ export async function uret(argv = process.argv.slice(2)) {
   const [adminHam, sehirHam, sehir500Ham, yerel] = await Promise.all([fs.readFile(path.join(dizin, "admin1CodesASCII.txt")), fs.readFile(path.join(dizin, "cities5000.txt")),
     fs.readFile(path.join(dizin, "cities500.txt")), diyanetYerelOku()]);
   const adSozlugu = adSozluguDogrula(await jsonOku(path.join(REPO, AD_SOZLUGU)));
-  const isoSet = new Set(yerel.faz1.ulkeler.map((u) => u.iso2));
-  const geonamesAdmin1 = admin1Parse(utf8(adminHam));
+  const isoSet = kapsamIsoKumesi(yerel.esleme);
   // PPLX (şehir bölümü) yalnız Diyanet çapa koordinatı olarak tutulur; motor kullanıcı listesinden dışlar.
-  const geonamesSehirler = citiesParse(utf8(sehirHam), isoSet, { semtDahil: true });
-  const geonamesSehirlerIkincil = citiesParse(utf8(sehir500Ham), isoSet, { semtDahil: true });
-  // alternateNamesV2: yalnız 21 ülkenin admin1 + kullanıcıya gösterilecek şehir kimlikleri (KKTC: kuzey cities500) akışla süzülür.
-  const idSet = new Set([...geonamesAdmin1.filter((a) => isoSet.has(a.iso2)).map((a) => a.geonameId), ...geonamesSehirler.map((s) => s.geonameId),
+  // Ülke kapsamı (Kırım/Ukrayna admin1 ayrımı, IL.WE → Filistin, Kudüs = GeoNames 281184) motordan önce uygulanır.
+  const kapsam = ulkeKapsamiUygula(yerel.esleme, { admin1: admin1Parse(utf8(adminHam)).filter((a) => isoSet.has(a.iso2)),
+    sehirler: citiesParse(utf8(sehirHam), isoSet, { semtDahil: true }), ikincil: citiesParse(utf8(sehir500Ham), isoSet, { semtDahil: true }) });
+  const { geonamesAdmin1, geonamesSehirler, geonamesSehirlerIkincil } = kapsam;
+  // alternateNamesV2: yalnız yerel dil kuralı olan ülkelerin (yerelDiller; Faz 1'in 21 ülkesi) admin1 + kullanıcıya gösterilecek
+  // şehir kimlikleri (KKTC: kuzey cities500) akışla süzülür; diğer ülkelerde yerel ad GeoNames adıdır (motor kuralı).
+  const yerelDilli = (iso2) => yerelDiller(iso2).length > 0;
+  const idSet = new Set([...geonamesAdmin1.filter((a) => yerelDilli(a.iso2)).map((a) => a.geonameId), ...geonamesSehirler.filter((s) => yerelDilli(s.iso2)).map((s) => s.geonameId),
     ...geonamesSehirlerIkincil.filter((s) => s.iso2 === "CY" && kktcKuzeyMi(s)).map((s) => s.geonameId)]);
   const altKayitlar = [];
   const altZip = path.join(dizin, "alternateNamesV2.zip");
   await zipSatirlari(altZip, "alternateNamesV2.txt", (satir) => { if (satir) { const k = alternatifAdSatiriParse(satir, idSet); if (k) altKayitlar.push(k); } });
   const yerelAdlar = alternatifAdlarIndeksle(altKayitlar);
-  const katalog = resmiKatalogUret({ faz1Ulkeler: yerel.faz1, diyanetVerisi: yerel.diyanetVerisi, geonamesAdmin1, geonamesSehirler, geonamesSehirlerIkincil, yerelAdlar, adSozlugu });
+  const katalog = kapsam.geriCevir(resmiKatalogUret({ faz1Ulkeler: kapsam.motorUlkeleri, diyanetVerisi: yerel.diyanetVerisi, geonamesAdmin1, geonamesSehirler, geonamesSehirlerIkincil, yerelAdlar, adSozlugu }));
   katalog.meta.kaynaklar = { geonames: { ad: "GeoNames", url: "https://www.geonames.org/", lisans: "CC-BY-4.0", lisansUrl: "https://creativecommons.org/licenses/by/4.0/",
     atif: "GeoNames coğrafi verisinden idari katalog türetilmiş ve yerel Diyanet kimlikleriyle eşlenmiştir. Değişiklikler: NFC ad sunumu, filtreleme ve coğrafi eşleme. GeoNames doğruluk/tamlık garantisi vermez.",
     belgeler: ["admin1CodesASCII.txt", "cities5000.zip", "cities500.zip", "alternateNamesV2.zip"].map((ad) => ({ ad, url: SUNUCU + ad })), admin1Sha256: sha(adminHam), cities5000TxtSha256: sha(sehirHam),
     cities500TxtSha256: sha(sehir500Ham), alternateNamesV2ZipSha256: await dosyaSha(altZip), alternatifAdKaydi: altKayitlar.length },
     diyanet: { tur: "yerel-katalog", girdiSha256: yerel.girdiSha256, canliIstek: 0 },
     adSozlugu: { dosya: AD_SOZLUGU, capa: adSozlugu.capa.length, reddet: adSozlugu.reddet.length, yerelAd: adSozlugu.yerelAd.length } };
+  katalog.meta.ulkeKapsami = { dosya: ULKE_ESLEME, ulkeSayisi: katalog.ulkeler.length,
+    not: "207 Diyanet ülkesi. Kırım (29) = GeoNames UA.11 + UA.20, Ukrayna (40) bunlar hariç; Filistin (204) = PS + IL.WE (PS.WE eyaletine katılır); İsrail (205) IL.WE ve Kudüs hariç; Kudüs (206) = yalnız GeoNames 281184 (iso2 yok, tek eyalet şehrin kendisi); Ascension (213) = SH.01. Siyasi sınır süzgeçleri kullanıcı onaylıdır (Aralık 2026). Yerel dil kuralı (alternateNamesV2) Faz 1'in 21 ülkesinde; diğer ülkelerde adYerel GeoNames adıdır." };
   katalog.meta.ortam = { node: process.versions.node, icu: process.versions.icu, tzdata: process.versions.tz };
   katalog.meta.toplam = Object.fromEntries(["resmiEyalet", "resmiSehir", "diyanetSehir", "capalananDiyanet", "capalananIkincil", "capalananSozluk", "capalananTolerans", "dogrudan", "yakinKonum", "eslesmeyen"].map((k) => [k, katalog.meta.istatistikler.reduce((n, u) => n + u[k], 0)]));
   Object.assign(katalog.meta, resmiKatalogDogrula(katalog, yerel.diyanetVerisi));

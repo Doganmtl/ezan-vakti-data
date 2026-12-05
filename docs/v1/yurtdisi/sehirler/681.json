@@ -1,0 +1,207 @@
+[
+  {
+    "ad": "BRNO",
+    "adYerel": "BRNO",
+    "vakitIlceId": 12304
+  },
+  {
+    "ad": "KARLOVY VARY",
+    "adYerel": "KARLOVY VARY",
+    "vakitIlceId": 12305
+  },
+  {
+    "ad": "LOUNY",
+    "adYerel": "LOUNY",
+    "vakitIlceId": 12307
+  },
+  {
+    "ad": "NERATOVICE",
+    "adYerel": "NERATOVICE",
+    "vakitIlceId": 12308
+  },
+  {
+    "ad": "NYMBURK",
+    "adYerel": "NYMBURK",
+    "vakitIlceId": 12309
+  },
+  {
+    "ad": "RICANY (SK)",
+    "adYerel": "RICANY (SK)",
+    "vakitIlceId": 12310
+  },
+  {
+    "ad": "ROZTOKY (P)",
+    "adYerel": "ROZTOKY (P)",
+    "vakitIlceId": 12311
+  },
+  {
+    "ad": "PODEBRADY",
+    "adYerel": "PODEBRADY",
+    "vakitIlceId": 12312
+  },
+  {
+    "ad": "SLANY",
+    "adYerel": "SLANY",
+    "vakitIlceId": 12313
+  },
+  {
+    "ad": "ZAPY",
+    "adYerel": "ZAPY",
+    "vakitIlceId": 12314
+  },
+  {
+    "ad": "PRAG",
+    "adYerel": "PRAG",
+    "vakitIlceId": 12315
+  },
+  {
+    "ad": "BLANSKO",
+    "adYerel": "BLANSKO",
+    "vakitIlceId": 12316
+  },
+  {
+    "ad": "CESKE BUDEJOVICE",
+    "adYerel": "CESKE BUDEJOVICE",
+    "vakitIlceId": 12317
+  },
+  {
+    "ad": "CHEB",
+    "adYerel": "CHEB",
+    "vakitIlceId": 12318
+  },
+  {
+    "ad": "DECIN",
+    "adYerel": "DECIN",
+    "vakitIlceId": 12319
+  },
+  {
+    "ad": "FRYDEK-MISTEK",
+    "adYerel": "FRYDEK-MISTEK",
+    "vakitIlceId": 12320
+  },
+  {
+    "ad": "HRADEC KRALOVE",
+    "adYerel": "HRADEC KRALOVE",
+    "vakitIlceId": 12321
+  },
+  {
+    "ad": "NOVY JICIN",
+    "adYerel": "NOVY JICIN",
+    "vakitIlceId": 12322
+  },
+  {
+    "ad": "JIHLAVA",
+    "adYerel": "JIHLAVA",
+    "vakitIlceId": 12323
+  },
+  {
+    "ad": "KLADNO",
+    "adYerel": "KLADNO",
+    "vakitIlceId": 12324
+  },
+  {
+    "ad": "KLATOVY",
+    "adYerel": "KLATOVY",
+    "vakitIlceId": 12325
+  },
+  {
+    "ad": "KRNOV",
+    "adYerel": "KRNOV",
+    "vakitIlceId": 12326
+  },
+  {
+    "ad": "MLADA BOLESLAV",
+    "adYerel": "MLADA BOLESLAV",
+    "vakitIlceId": 12327
+  },
+  {
+    "ad": "MOST",
+    "adYerel": "MOST",
+    "vakitIlceId": 12328
+  },
+  {
+    "ad": "NACHOD",
+    "adYerel": "NACHOD",
+    "vakitIlceId": 12329
+  },
+  {
+    "ad": "OLOMOUC",
+    "adYerel": "OLOMOUC",
+    "vakitIlceId": 12330
+  },
+  {
+    "ad": "OPAVA",
+    "adYerel": "OPAVA",
+    "vakitIlceId": 12331
+  },
+  {
+    "ad": "OSTRAVA",
+    "adYerel": "OSTRAVA",
+    "vakitIlceId": 12332
+  },
+  {
+    "ad": "PARDUBICE",
+    "adYerel": "PARDUBICE",
+    "vakitIlceId": 12333
+  },
+  {
+    "ad": "PRIBRAM",
+    "adYerel": "PRIBRAM",
+    "vakitIlceId": 12334
+  },
+  {
+    "ad": "PLZEN",
+    "adYerel": "PLZEN",
+    "vakitIlceId": 12335
+  },
+  {
+    "ad": "TABOR",
+    "adYerel": "TABOR",
+    "vakitIlceId": 12336
+  },
+  {
+    "ad": "TEPLICE",
+    "adYerel": "TEPLICE",
+    "vakitIlceId": 12337
+  },
+  {
+    "ad": "USTI NAD LABEM",
+    "adYerel": "USTI NAD LABEM",
+    "vakitIlceId": 12338
+  },
+  {
+    "ad": "ZNOJMO",
+    "adYerel": "ZNOJMO",
+    "vakitIlceId": 12339
+  },
+  {
+    "ad": "KOPRIVNICE",
+    "adYerel": "KOPRIVNICE",
+    "vakitIlceId": 12340
+  },
+  {
+    "ad": "TRINEC",
+    "adYerel": "TRINEC",
+    "vakitIlceId": 12341
+  },
+  {
+    "ad": "HAVIROV",
+    "adYerel": "HAVIROV",
+    "vakitIlceId": 12342
+  },
+  {
+    "ad": "ZLIN",
+    "adYerel": "ZLIN",
+    "vakitIlceId": 12343
+  },
+  {
+    "ad": "LIBEREC",
+    "adYerel": "LIBEREC",
+    "vakitIlceId": 12344
+  },
+  {
+    "ad": "BENESOV",
+    "adYerel": "BENESOV",
+    "vakitIlceId": 17837
+  }
+]

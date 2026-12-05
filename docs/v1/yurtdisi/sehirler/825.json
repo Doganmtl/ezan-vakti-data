@@ -1,0 +1,52 @@
+[
+  {
+    "ad": "HSIN-CHU",
+    "adYerel": "HSIN-CHU",
+    "vakitIlceId": 16362
+  },
+  {
+    "ad": "TAICHUNG",
+    "adYerel": "TAICHUNG",
+    "vakitIlceId": 16363
+  },
+  {
+    "ad": "TAIPEI",
+    "adYerel": "TAIPEI",
+    "vakitIlceId": 16364
+  },
+  {
+    "ad": "CHIAYI",
+    "adYerel": "CHIAYI",
+    "vakitIlceId": 16365
+  },
+  {
+    "ad": "CHU-NAN",
+    "adYerel": "CHU-NAN",
+    "vakitIlceId": 16366
+  },
+  {
+    "ad": "HUA-LIEN",
+    "adYerel": "HUA-LIEN",
+    "vakitIlceId": 16367
+  },
+  {
+    "ad": "KAOHSIUNG",
+    "adYerel": "KAOHSIUNG",
+    "vakitIlceId": 16368
+  },
+  {
+    "ad": "PANCHIAO",
+    "adYerel": "PANCHIAO",
+    "vakitIlceId": 16369
+  },
+  {
+    "ad": "PINGTUNG",
+    "adYerel": "PINGTUNG",
+    "vakitIlceId": 16370
+  },
+  {
+    "ad": "TAINAN",
+    "adYerel": "TAINAN",
+    "vakitIlceId": 16371
+  }
+]

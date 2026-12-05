@@ -1,0 +1,397 @@
+[
+  {
+    "ad": "ALCHEVSK",
+    "adYerel": "ALCHEVSK",
+    "vakitIlceId": 16422
+  },
+  {
+    "ad": "KRAMATORSK",
+    "adYerel": "KRAMATORSK",
+    "vakitIlceId": 16423
+  },
+  {
+    "ad": "KOSTANTINOVKA (Donetsk)",
+    "adYerel": "KOSTANTINOVKA (Donetsk)",
+    "vakitIlceId": 16424
+  },
+  {
+    "ad": "BOGODUKLOV",
+    "adYerel": "BOGODUKLOV",
+    "vakitIlceId": 16425
+  },
+  {
+    "ad": "CHUGUVEY",
+    "adYerel": "CHUGUVEY",
+    "vakitIlceId": 16426
+  },
+  {
+    "ad": "DERGACHI",
+    "adYerel": "DERGACHI",
+    "vakitIlceId": 16427
+  },
+  {
+    "ad": "LYUBOTIN",
+    "adYerel": "LYUBOTIN",
+    "vakitIlceId": 16428
+  },
+  {
+    "ad": "MEREFA",
+    "adYerel": "MEREFA",
+    "vakitIlceId": 16429
+  },
+  {
+    "ad": "MURAFA",
+    "adYerel": "MURAFA",
+    "vakitIlceId": 16430
+  },
+  {
+    "ad": "PECHENEGI",
+    "adYerel": "PECHENEGI",
+    "vakitIlceId": 16431
+  },
+  {
+    "ad": "VALKI",
+    "adYerel": "VALKI",
+    "vakitIlceId": 16432
+  },
+  {
+    "ad": "ZMIYEV",
+    "adYerel": "ZMIYEV",
+    "vakitIlceId": 16433
+  },
+  {
+    "ad": "BEREZAN (Kiev)",
+    "adYerel": "BEREZAN (Kiev)",
+    "vakitIlceId": 16434
+  },
+  {
+    "ad": "BORISPOL",
+    "adYerel": "BORISPOL",
+    "vakitIlceId": 16435
+  },
+  {
+    "ad": "BOYARKA",
+    "adYerel": "BOYARKA",
+    "vakitIlceId": 16436
+  },
+  {
+    "ad": "BROVARY",
+    "adYerel": "BROVARY",
+    "vakitIlceId": 16437
+  },
+  {
+    "ad": "DYMER",
+    "adYerel": "DYMER",
+    "vakitIlceId": 16438
+  },
+  {
+    "ad": "FASTOV",
+    "adYerel": "FASTOV",
+    "vakitIlceId": 16439
+  },
+  {
+    "ad": "GOGOLEV",
+    "adYerel": "GOGOLEV",
+    "vakitIlceId": 16440
+  },
+  {
+    "ad": "IRPEN",
+    "adYerel": "IRPEN",
+    "vakitIlceId": 16441
+  },
+  {
+    "ad": "MAKAROV",
+    "adYerel": "MAKAROV",
+    "vakitIlceId": 16442
+  },
+  {
+    "ad": "OBUKHOV",
+    "adYerel": "OBUKHOV",
+    "vakitIlceId": 16443
+  },
+  {
+    "ad": "VASILKOV",
+    "adYerel": "VASILKOV",
+    "vakitIlceId": 16444
+  },
+  {
+    "ad": "VELIKAYA DYMERKA",
+    "adYerel": "VELIKAYA DYMERKA",
+    "vakitIlceId": 16445
+  },
+  {
+    "ad": "VORONKOV",
+    "adYerel": "VORONKOV",
+    "vakitIlceId": 16446
+  },
+  {
+    "ad": "ZGUROVKA",
+    "adYerel": "ZGUROVKA",
+    "vakitIlceId": 16447
+  },
+  {
+    "ad": "MARIUPOL",
+    "adYerel": "MARIUPOL",
+    "vakitIlceId": 16449
+  },
+  {
+    "ad": "DNIPROPETROVSK",
+    "adYerel": "DNIPROPETROVSK",
+    "vakitIlceId": 16450
+  },
+  {
+    "ad": "LVIV",
+    "adYerel": "LVIV",
+    "vakitIlceId": 16451
+  },
+  {
+    "ad": "ZAPOROJIE",
+    "adYerel": "ZAPOROJIE",
+    "vakitIlceId": 16452
+  },
+  {
+    "ad": "CHERKASY",
+    "adYerel": "CHERKASY",
+    "vakitIlceId": 16454
+  },
+  {
+    "ad": "CHERNIVTSI",
+    "adYerel": "CHERNIVTSI",
+    "vakitIlceId": 16455
+  },
+  {
+    "ad": "LUTSK",
+    "adYerel": "LUTSK",
+    "vakitIlceId": 16456
+  },
+  {
+    "ad": "UMAN",
+    "adYerel": "UMAN",
+    "vakitIlceId": 16457
+  },
+  {
+    "ad": "ZHYTOMYR",
+    "adYerel": "ZHYTOMYR",
+    "vakitIlceId": 16458
+  },
+  {
+    "ad": "MAKEYEVKA",
+    "adYerel": "MAKEYEVKA",
+    "vakitIlceId": 16459
+  },
+  {
+    "ad": "SVERDLOVSK",
+    "adYerel": "SVERDLOVSK",
+    "vakitIlceId": 16460
+  },
+  {
+    "ad": "POLTAVA",
+    "adYerel": "POLTAVA",
+    "vakitIlceId": 16461
+  },
+  {
+    "ad": "DERDYCHIV",
+    "adYerel": "DERDYCHIV",
+    "vakitIlceId": 16462
+  },
+  {
+    "ad": "RIVNE",
+    "adYerel": "RIVNE",
+    "vakitIlceId": 16463
+  },
+  {
+    "ad": "VINNYTSYA",
+    "adYerel": "VINNYTSYA",
+    "vakitIlceId": 16464
+  },
+  {
+    "ad": "BILA TSERKVA",
+    "adYerel": "BILA TSERKVA",
+    "vakitIlceId": 16465
+  },
+  {
+    "ad": "TERNOPIL",
+    "adYerel": "TERNOPIL",
+    "vakitIlceId": 16466
+  },
+  {
+    "ad": "UZHHOROD",
+    "adYerel": "UZHHOROD",
+    "vakitIlceId": 16467
+  },
+  {
+    "ad": "CHERNIHIN",
+    "adYerel": "CHERNIHIN",
+    "vakitIlceId": 16468
+  },
+  {
+    "ad": "KONOTOP",
+    "adYerel": "KONOTOP",
+    "vakitIlceId": 16469
+  },
+  {
+    "ad": "SHOSTKA",
+    "adYerel": "SHOSTKA",
+    "vakitIlceId": 16470
+  },
+  {
+    "ad": "NIZHYN",
+    "adYerel": "NIZHYN",
+    "vakitIlceId": 16471
+  },
+  {
+    "ad": "SUMY",
+    "adYerel": "SUMY",
+    "vakitIlceId": 16472
+  },
+  {
+    "ad": "KREMENCHUK",
+    "adYerel": "KREMENCHUK",
+    "vakitIlceId": 16473
+  },
+  {
+    "ad": "OLEKSANDRIYA",
+    "adYerel": "OLEKSANDRIYA",
+    "vakitIlceId": 16474
+  },
+  {
+    "ad": "KROVOHRAD",
+    "adYerel": "KROVOHRAD",
+    "vakitIlceId": 16475
+  },
+  {
+    "ad": "KRYVYY RIH",
+    "adYerel": "KRYVYY RIH",
+    "vakitIlceId": 16476
+  },
+  {
+    "ad": "ZAPORIZHZHYA",
+    "adYerel": "ZAPORIZHZHYA",
+    "vakitIlceId": 16477
+  },
+  {
+    "ad": "NIKOPOL",
+    "adYerel": "NIKOPOL",
+    "vakitIlceId": 16478
+  },
+  {
+    "ad": "MELITOPOL",
+    "adYerel": "MELITOPOL",
+    "vakitIlceId": 16479
+  },
+  {
+    "ad": "BERDYANSK",
+    "adYerel": "BERDYANSK",
+    "vakitIlceId": 16480
+  },
+  {
+    "ad": "MYKOLAYIV",
+    "adYerel": "MYKOLAYIV",
+    "vakitIlceId": 16481
+  },
+  {
+    "ad": "YENAKIYEVO",
+    "adYerel": "YENAKIYEVO",
+    "vakitIlceId": 16482
+  },
+  {
+    "ad": "HORLIVKA",
+    "adYerel": "HORLIVKA",
+    "vakitIlceId": 16483
+  },
+  {
+    "ad": "STAKHANOV",
+    "adYerel": "STAKHANOV",
+    "vakitIlceId": 16484
+  },
+  {
+    "ad": "LISICHANSK",
+    "adYerel": "LISICHANSK",
+    "vakitIlceId": 16485
+  },
+  {
+    "ad": "SYEVERODONETSK",
+    "adYerel": "SYEVERODONETSK",
+    "vakitIlceId": 16486
+  },
+  {
+    "ad": "LUHANSK",
+    "adYerel": "LUHANSK",
+    "vakitIlceId": 16487
+  },
+  {
+    "ad": "KRANSNYY LUCH",
+    "adYerel": "KRANSNYY LUCH",
+    "vakitIlceId": 16488
+  },
+  {
+    "ad": "KIROVOHRAD",
+    "adYerel": "KIROVOHRAD",
+    "vakitIlceId": 16489
+  },
+  {
+    "ad": "IVANO FRANKIVSK",
+    "adYerel": "IVANO FRANKIVSK",
+    "vakitIlceId": 16490
+  },
+  {
+    "ad": "KAMYANETS PODILSKYY",
+    "adYerel": "KAMYANETS PODILSKYY",
+    "vakitIlceId": 16491
+  },
+  {
+    "ad": "DONETSK",
+    "adYerel": "DONETSK",
+    "vakitIlceId": 16492
+  },
+  {
+    "ad": "ODESSA",
+    "adYerel": "ODESSA",
+    "vakitIlceId": 16493
+  },
+  {
+    "ad": "RENI",
+    "adYerel": "RENI",
+    "vakitIlceId": 16494
+  },
+  {
+    "ad": "IZMAYIL",
+    "adYerel": "IZMAYIL",
+    "vakitIlceId": 16495
+  },
+  {
+    "ad": "KILIYA",
+    "adYerel": "KILIYA",
+    "vakitIlceId": 16496
+  },
+  {
+    "ad": "KHARKHOV",
+    "adYerel": "KHARKHOV",
+    "vakitIlceId": 16497
+  },
+  {
+    "ad": "KIEV",
+    "adYerel": "KIEV",
+    "vakitIlceId": 16498
+  },
+  {
+    "ad": "KHERSON",
+    "adYerel": "KHERSON",
+    "vakitIlceId": 16499
+  },
+  {
+    "ad": "HMELNİTSKİ",
+    "adYerel": "HMELNİTSKİ",
+    "vakitIlceId": 16712
+  },
+  {
+    "ad": "HENİCHESK",
+    "adYerel": "HENİCHESK",
+    "vakitIlceId": 16753
+  },
+  {
+    "ad": "BELGOROD-DNESTROVSKI",
+    "adYerel": "BELGOROD-DNESTROVSKI",
+    "vakitIlceId": 17813
+  }
+]

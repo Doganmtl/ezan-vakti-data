@@ -1,0 +1,817 @@
+[
+  {
+    "ad": "ARAJACU",
+    "adYerel": "ARAJACU",
+    "vakitIlceId": 12039
+  },
+  {
+    "ad": "ARACATUBA",
+    "adYerel": "ARACATUBA",
+    "vakitIlceId": 12040
+  },
+  {
+    "ad": "ARARAQUARA",
+    "adYerel": "ARARAQUARA",
+    "vakitIlceId": 12041
+  },
+  {
+    "ad": "BAGE",
+    "adYerel": "BAGE",
+    "vakitIlceId": 12042
+  },
+  {
+    "ad": "BARBACENA",
+    "adYerel": "BARBACENA",
+    "vakitIlceId": 12043
+  },
+  {
+    "ad": "BARRA DO CORDA",
+    "adYerel": "BARRA DO CORDA",
+    "vakitIlceId": 12044
+  },
+  {
+    "ad": "BARREIRAS (Bahia)",
+    "adYerel": "BARREIRAS (Bahia)",
+    "vakitIlceId": 12045
+  },
+  {
+    "ad": "BAURU",
+    "adYerel": "BAURU",
+    "vakitIlceId": 12046
+  },
+  {
+    "ad": "BELEM",
+    "adYerel": "BELEM",
+    "vakitIlceId": 12047
+  },
+  {
+    "ad": "BELO HORIZONTE",
+    "adYerel": "BELO HORIZONTE",
+    "vakitIlceId": 12048
+  },
+  {
+    "ad": "BOA VISTA",
+    "adYerel": "BOA VISTA",
+    "vakitIlceId": 12049
+  },
+  {
+    "ad": "BRAGANCA PAULISTA",
+    "adYerel": "BRAGANCA PAULISTA",
+    "vakitIlceId": 12050
+  },
+  {
+    "ad": "CAMPINA GRANDE",
+    "adYerel": "CAMPINA GRANDE",
+    "vakitIlceId": 12051
+  },
+  {
+    "ad": "CAMPINAS",
+    "adYerel": "CAMPINAS",
+    "vakitIlceId": 12052
+  },
+  {
+    "ad": "CAMPO GRANDE",
+    "adYerel": "CAMPO GRANDE",
+    "vakitIlceId": 12053
+  },
+  {
+    "ad": "CAMPOS DO JORDAO",
+    "adYerel": "CAMPOS DO JORDAO",
+    "vakitIlceId": 12054
+  },
+  {
+    "ad": "CASCAVEL (Parana)",
+    "adYerel": "CASCAVEL (Parana)",
+    "vakitIlceId": 12055
+  },
+  {
+    "ad": "CATALAO (Goias)",
+    "adYerel": "CATALAO (Goias)",
+    "vakitIlceId": 12056
+  },
+  {
+    "ad": "CAXIAS DO SUL",
+    "adYerel": "CAXIAS DO SUL",
+    "vakitIlceId": 12057
+  },
+  {
+    "ad": "CRICIUMA",
+    "adYerel": "CRICIUMA",
+    "vakitIlceId": 12058
+  },
+  {
+    "ad": "CUIABA",
+    "adYerel": "CUIABA",
+    "vakitIlceId": 12059
+  },
+  {
+    "ad": "CURITIBA",
+    "adYerel": "CURITIBA",
+    "vakitIlceId": 12060
+  },
+  {
+    "ad": "DIVINOPOLIS",
+    "adYerel": "DIVINOPOLIS",
+    "vakitIlceId": 12061
+  },
+  {
+    "ad": "FLORIANOPOLIS",
+    "adYerel": "FLORIANOPOLIS",
+    "vakitIlceId": 12062
+  },
+  {
+    "ad": "GARANHUNS",
+    "adYerel": "GARANHUNS",
+    "vakitIlceId": 12063
+  },
+  {
+    "ad": "GOIANIA",
+    "adYerel": "GOIANIA",
+    "vakitIlceId": 12064
+  },
+  {
+    "ad": "GUARATINGUETA",
+    "adYerel": "GUARATINGUETA",
+    "vakitIlceId": 12065
+  },
+  {
+    "ad": "IBIRITE (Minas..)",
+    "adYerel": "IBIRITE (Minas..)",
+    "vakitIlceId": 12066
+  },
+  {
+    "ad": "ILHEUS",
+    "adYerel": "ILHEUS",
+    "vakitIlceId": 12067
+  },
+  {
+    "ad": "ITAPETININGA",
+    "adYerel": "ITAPETININGA",
+    "vakitIlceId": 12069
+  },
+  {
+    "ad": "ITATIBA",
+    "adYerel": "ITATIBA",
+    "vakitIlceId": 12070
+  },
+  {
+    "ad": "JOAO PESSOA",
+    "adYerel": "JOAO PESSOA",
+    "vakitIlceId": 12071
+  },
+  {
+    "ad": "JOINVILLE",
+    "adYerel": "JOINVILLE",
+    "vakitIlceId": 12072
+  },
+  {
+    "ad": "JUIZ DE FORA",
+    "adYerel": "JUIZ DE FORA",
+    "vakitIlceId": 12073
+  },
+  {
+    "ad": "JUNDIAI",
+    "adYerel": "JUNDIAI",
+    "vakitIlceId": 12074
+  },
+  {
+    "ad": "LIMEIRA",
+    "adYerel": "LIMEIRA",
+    "vakitIlceId": 12075
+  },
+  {
+    "ad": "LONDRINA",
+    "adYerel": "LONDRINA",
+    "vakitIlceId": 12076
+  },
+  {
+    "ad": "MACAPA",
+    "adYerel": "MACAPA",
+    "vakitIlceId": 12077
+  },
+  {
+    "ad": "MACEIO",
+    "adYerel": "MACEIO",
+    "vakitIlceId": 12078
+  },
+  {
+    "ad": "MANAUS",
+    "adYerel": "MANAUS",
+    "vakitIlceId": 12079
+  },
+  {
+    "ad": "MARINGA",
+    "adYerel": "MARINGA",
+    "vakitIlceId": 12080
+  },
+  {
+    "ad": "NOVO HANBURGO",
+    "adYerel": "NOVO HANBURGO",
+    "vakitIlceId": 12081
+  },
+  {
+    "ad": "MONTENEGRO (R.G.S.)",
+    "adYerel": "MONTENEGRO (R.G.S.)",
+    "vakitIlceId": 12082
+  },
+  {
+    "ad": "NATAL",
+    "adYerel": "NATAL",
+    "vakitIlceId": 12083
+  },
+  {
+    "ad": "NEPOMUCENO (M.G)",
+    "adYerel": "NEPOMUCENO (M.G)",
+    "vakitIlceId": 12084
+  },
+  {
+    "ad": "NOVA LIMA (M.G)",
+    "adYerel": "NOVA LIMA (M.G)",
+    "vakitIlceId": 12085
+  },
+  {
+    "ad": "NOVA IGUACU",
+    "adYerel": "NOVA IGUACU",
+    "vakitIlceId": 12086
+  },
+  {
+    "ad": "PALMAS",
+    "adYerel": "PALMAS",
+    "vakitIlceId": 12087
+  },
+  {
+    "ad": "PARNAIBA",
+    "adYerel": "PARNAIBA",
+    "vakitIlceId": 12088
+  },
+  {
+    "ad": "PASSO FUNDO",
+    "adYerel": "PASSO FUNDO",
+    "vakitIlceId": 12089
+  },
+  {
+    "ad": "PELOTAS",
+    "adYerel": "PELOTAS",
+    "vakitIlceId": 12090
+  },
+  {
+    "ad": "PETROPOLIS",
+    "adYerel": "PETROPOLIS",
+    "vakitIlceId": 12091
+  },
+  {
+    "ad": "PIRACICABA",
+    "adYerel": "PIRACICABA",
+    "vakitIlceId": 12092
+  },
+  {
+    "ad": "PIRAPORA",
+    "adYerel": "PIRAPORA",
+    "vakitIlceId": 12093
+  },
+  {
+    "ad": "PIRASSUNUNGA",
+    "adYerel": "PIRASSUNUNGA",
+    "vakitIlceId": 12094
+  },
+  {
+    "ad": "PLANALTINA",
+    "adYerel": "PLANALTINA",
+    "vakitIlceId": 12095
+  },
+  {
+    "ad": "PORTO NACIONAL",
+    "adYerel": "PORTO NACIONAL",
+    "vakitIlceId": 12096
+  },
+  {
+    "ad": "PORTO VELHO",
+    "adYerel": "PORTO VELHO",
+    "vakitIlceId": 12097
+  },
+  {
+    "ad": "RIBEIRAO PIRES",
+    "adYerel": "RIBEIRAO PIRES",
+    "vakitIlceId": 12098
+  },
+  {
+    "ad": "RIBEIRAO PRETO",
+    "adYerel": "RIBEIRAO PRETO",
+    "vakitIlceId": 12099
+  },
+  {
+    "ad": "RIO BRANCO",
+    "adYerel": "RIO BRANCO",
+    "vakitIlceId": 12100
+  },
+  {
+    "ad": "SALVADOR",
+    "adYerel": "SALVADOR",
+    "vakitIlceId": 12101
+  },
+  {
+    "ad": "SANTA CRUZ DO SUL",
+    "adYerel": "SANTA CRUZ DO SUL",
+    "vakitIlceId": 12102
+  },
+  {
+    "ad": "SANTAREM",
+    "adYerel": "SANTAREM",
+    "vakitIlceId": 12103
+  },
+  {
+    "ad": "SANTO ANGELO",
+    "adYerel": "SANTO ANGELO",
+    "vakitIlceId": 12104
+  },
+  {
+    "ad": "SANTOS",
+    "adYerel": "SANTOS",
+    "vakitIlceId": 12105
+  },
+  {
+    "ad": "SAO CARLOS (Sao Poulo)",
+    "adYerel": "SAO CARLOS (Sao Poulo)",
+    "vakitIlceId": 12106
+  },
+  {
+    "ad": "SAO JOSE DA LAJE",
+    "adYerel": "SAO JOSE DA LAJE",
+    "vakitIlceId": 12107
+  },
+  {
+    "ad": "SAO JOSE",
+    "adYerel": "SAO JOSE",
+    "vakitIlceId": 12108
+  },
+  {
+    "ad": "SAO JOSE DOS PINHAIS",
+    "adYerel": "SAO JOSE DOS PINHAIS",
+    "vakitIlceId": 12109
+  },
+  {
+    "ad": "SAO LEOPOLDO",
+    "adYerel": "SAO LEOPOLDO",
+    "vakitIlceId": 12110
+  },
+  {
+    "ad": "SAO LUIS (Maranhao)",
+    "adYerel": "SAO LUIS (Maranhao)",
+    "vakitIlceId": 12111
+  },
+  {
+    "ad": "SAO MIGUEL DOS CAMPOS",
+    "adYerel": "SAO MIGUEL DOS CAMPOS",
+    "vakitIlceId": 12112
+  },
+  {
+    "ad": "SAO SEBASTIAO (Alogora)",
+    "adYerel": "SAO SEBASTIAO (Alogora)",
+    "vakitIlceId": 12113
+  },
+  {
+    "ad": "SETE LAGOAS (M.GoroIs)",
+    "adYerel": "SETE LAGOAS (M.GoroIs)",
+    "vakitIlceId": 12114
+  },
+  {
+    "ad": "SOBRAL (Cearal)",
+    "adYerel": "SOBRAL (Cearal)",
+    "vakitIlceId": 12115
+  },
+  {
+    "ad": "TANGARA DA SERRA (M.G.)",
+    "adYerel": "TANGARA DA SERRA (M.G.)",
+    "vakitIlceId": 12116
+  },
+  {
+    "ad": "TAUBATE",
+    "adYerel": "TAUBATE",
+    "vakitIlceId": 12117
+  },
+  {
+    "ad": "TERESOPOLIS (R.D.J.)",
+    "adYerel": "TERESOPOLIS (R.D.J.)",
+    "vakitIlceId": 12118
+  },
+  {
+    "ad": "SAO JOSE DO RIO PRETO",
+    "adYerel": "SAO JOSE DO RIO PRETO",
+    "vakitIlceId": 12119
+  },
+  {
+    "ad": "TRES LAGOAS (M.G.D.S.)",
+    "adYerel": "TRES LAGOAS (M.G.D.S.)",
+    "vakitIlceId": 12120
+  },
+  {
+    "ad": "UBERABA",
+    "adYerel": "UBERABA",
+    "vakitIlceId": 12121
+  },
+  {
+    "ad": "UBERLANDIA",
+    "adYerel": "UBERLANDIA",
+    "vakitIlceId": 12122
+  },
+  {
+    "ad": "UNIAO DA VITORIA",
+    "adYerel": "UNIAO DA VITORIA",
+    "vakitIlceId": 12123
+  },
+  {
+    "ad": "VALINHOS",
+    "adYerel": "VALINHOS",
+    "vakitIlceId": 12124
+  },
+  {
+    "ad": "VICOSA",
+    "adYerel": "VICOSA",
+    "vakitIlceId": 12125
+  },
+  {
+    "ad": "VITORIA",
+    "adYerel": "VITORIA",
+    "vakitIlceId": 12126
+  },
+  {
+    "ad": "VOLTA REDONDA (R.J.)",
+    "adYerel": "VOLTA REDONDA (R.J.)",
+    "vakitIlceId": 12127
+  },
+  {
+    "ad": "CRUZEIRO DO SUL (ACRE)",
+    "adYerel": "CRUZEIRO DO SUL (ACRE)",
+    "vakitIlceId": 12128
+  },
+  {
+    "ad": "TARAUACA",
+    "adYerel": "TARAUACA",
+    "vakitIlceId": 12129
+  },
+  {
+    "ad": "SENA MADUREIRA",
+    "adYerel": "SENA MADUREIRA",
+    "vakitIlceId": 12130
+  },
+  {
+    "ad": "RIO LARGO",
+    "adYerel": "RIO LARGO",
+    "vakitIlceId": 12131
+  },
+  {
+    "ad": "PILAR (A)",
+    "adYerel": "PILAR (A)",
+    "vakitIlceId": 12132
+  },
+  {
+    "ad": "ATALAIA",
+    "adYerel": "ATALAIA",
+    "vakitIlceId": 12133
+  },
+  {
+    "ad": "MURICI (A)",
+    "adYerel": "MURICI (A)",
+    "vakitIlceId": 12134
+  },
+  {
+    "ad": "SAO LUIS DO QUITUNDE",
+    "adYerel": "SAO LUIS DO QUITUNDE",
+    "vakitIlceId": 12135
+  },
+  {
+    "ad": "MATRIZ DE CAMARAJIBE",
+    "adYerel": "MATRIZ DE CAMARAJIBE",
+    "vakitIlceId": 12136
+  },
+  {
+    "ad": "UNIAO DOS PALMARES",
+    "adYerel": "UNIAO DOS PALMARES",
+    "vakitIlceId": 12137
+  },
+  {
+    "ad": "PALMEIRA DOS INDIOS",
+    "adYerel": "PALMEIRA DOS INDIOS",
+    "vakitIlceId": 12138
+  },
+  {
+    "ad": "IGACI",
+    "adYerel": "IGACI",
+    "vakitIlceId": 12139
+  },
+  {
+    "ad": "APARECIDA DE GOIANIA",
+    "adYerel": "APARECIDA DE GOIANIA",
+    "vakitIlceId": 12140
+  },
+  {
+    "ad": "ITABUNA",
+    "adYerel": "ITABUNA",
+    "vakitIlceId": 12141
+  },
+  {
+    "ad": "JEQUIE (B)",
+    "adYerel": "JEQUIE (B)",
+    "vakitIlceId": 12142
+  },
+  {
+    "ad": "SANTA BARBARA D OESTE",
+    "adYerel": "SANTA BARBARA D OESTE",
+    "vakitIlceId": 12143
+  },
+  {
+    "ad": "AMERICANA",
+    "adYerel": "AMERICANA",
+    "vakitIlceId": 12144
+  },
+  {
+    "ad": "SUMARE",
+    "adYerel": "SUMARE",
+    "vakitIlceId": 12145
+  },
+  {
+    "ad": "RIO CLARO (S.P.)",
+    "adYerel": "RIO CLARO (S.P.)",
+    "vakitIlceId": 12146
+  },
+  {
+    "ad": "SAPUCAIA DO SUL",
+    "adYerel": "SAPUCAIA DO SUL",
+    "vakitIlceId": 12147
+  },
+  {
+    "ad": "GRAVATAI",
+    "adYerel": "GRAVATAI",
+    "vakitIlceId": 12148
+  },
+  {
+    "ad": "VIAMAO",
+    "adYerel": "VIAMAO",
+    "vakitIlceId": 12149
+  },
+  {
+    "ad": "PARNAMIRIM",
+    "adYerel": "PARNAMIRIM",
+    "vakitIlceId": 12150
+  },
+  {
+    "ad": "QUEIMADOS (R.J.)",
+    "adYerel": "QUEIMADOS (R.J.)",
+    "vakitIlceId": 12151
+  },
+  {
+    "ad": "ITAGUAI",
+    "adYerel": "ITAGUAI",
+    "vakitIlceId": 12152
+  },
+  {
+    "ad": "NILOPOLIS",
+    "adYerel": "NILOPOLIS",
+    "vakitIlceId": 12153
+  },
+  {
+    "ad": "GUARUJA (S.P.)",
+    "adYerel": "GUARUJA (S.P.)",
+    "vakitIlceId": 12154
+  },
+  {
+    "ad": "SAO VICENTE (S.P.)",
+    "adYerel": "SAO VICENTE (S.P.)",
+    "vakitIlceId": 12155
+  },
+  {
+    "ad": "PRAIA GRANDE (S.P.)",
+    "adYerel": "PRAIA GRANDE (S.P.)",
+    "vakitIlceId": 12156
+  },
+  {
+    "ad": "CANOAS (R.G.S.)",
+    "adYerel": "CANOAS (R.G.S.)",
+    "vakitIlceId": 12157
+  },
+  {
+    "ad": "VILA VELHA (E.S.)",
+    "adYerel": "VILA VELHA (E.S.)",
+    "vakitIlceId": 12158
+  },
+  {
+    "ad": "CARIACICA",
+    "adYerel": "CARIACICA",
+    "vakitIlceId": 12159
+  },
+  {
+    "ad": "BARRA MANSA",
+    "adYerel": "BARRA MANSA",
+    "vakitIlceId": 12160
+  },
+  {
+    "ad": "SANTANA DO IPANEMA",
+    "adYerel": "SANTANA DO IPANEMA",
+    "vakitIlceId": 12161
+  },
+  {
+    "ad": "MATA GRANDE",
+    "adYerel": "MATA GRANDE",
+    "vakitIlceId": 12162
+  },
+  {
+    "ad": "INAJA",
+    "adYerel": "INAJA",
+    "vakitIlceId": 12163
+  },
+  {
+    "ad": "DELMIRO GOUVEIA",
+    "adYerel": "DELMIRO GOUVEIA",
+    "vakitIlceId": 12164
+  },
+  {
+    "ad": "PAO DE ACUCAR (A)",
+    "adYerel": "PAO DE ACUCAR (A)",
+    "vakitIlceId": 12165
+  },
+  {
+    "ad": "TRAIPU",
+    "adYerel": "TRAIPU",
+    "vakitIlceId": 12166
+  },
+  {
+    "ad": "PENEDO",
+    "adYerel": "PENEDO",
+    "vakitIlceId": 12167
+  },
+  {
+    "ad": "CORURIPE",
+    "adYerel": "CORURIPE",
+    "vakitIlceId": 12168
+  },
+  {
+    "ad": "SANTANA (A)",
+    "adYerel": "SANTANA (A)",
+    "vakitIlceId": 12169
+  },
+  {
+    "ad": "LARANJAL DO JARI",
+    "adYerel": "LARANJAL DO JARI",
+    "vakitIlceId": 12170
+  },
+  {
+    "ad": "MANACAPURU",
+    "adYerel": "MANACAPURU",
+    "vakitIlceId": 12171
+  },
+  {
+    "ad": "MAUES",
+    "adYerel": "MAUES",
+    "vakitIlceId": 12172
+  },
+  {
+    "ad": "COARI (A)",
+    "adYerel": "COARI (A)",
+    "vakitIlceId": 12173
+  },
+  {
+    "ad": "TAPAUA",
+    "adYerel": "TAPAUA",
+    "vakitIlceId": 12174
+  },
+  {
+    "ad": "MANICORE",
+    "adYerel": "MANICORE",
+    "vakitIlceId": 12175
+  },
+  {
+    "ad": "ABA ETETUBA",
+    "adYerel": "ABA ETETUBA",
+    "vakitIlceId": 12176
+  },
+  {
+    "ad": "BARCARENA",
+    "adYerel": "BARCARENA",
+    "vakitIlceId": 12177
+  },
+  {
+    "ad": "VENDA NOVA",
+    "adYerel": "VENDA NOVA",
+    "vakitIlceId": 12178
+  },
+  {
+    "ad": "CONTAGEM",
+    "adYerel": "CONTAGEM",
+    "vakitIlceId": 12179
+  },
+  {
+    "ad": "BETIM",
+    "adYerel": "BETIM",
+    "vakitIlceId": 12180
+  },
+  {
+    "ad": "RIBEIRAO DAS NEVES",
+    "adYerel": "RIBEIRAO DAS NEVES",
+    "vakitIlceId": 12181
+  },
+  {
+    "ad": "SANTA LUZIA (M.G.)",
+    "adYerel": "SANTA LUZIA (M.G.)",
+    "vakitIlceId": 12182
+  },
+  {
+    "ad": "INDAIATUBA",
+    "adYerel": "INDAIATUBA",
+    "vakitIlceId": 12183
+  },
+  {
+    "ad": "ATIBAIA",
+    "adYerel": "ATIBAIA",
+    "vakitIlceId": 12184
+  },
+  {
+    "ad": "PINDAMONHANGABA",
+    "adYerel": "PINDAMONHANGABA",
+    "vakitIlceId": 12185
+  },
+  {
+    "ad": "TOLEDO",
+    "adYerel": "TOLEDO",
+    "vakitIlceId": 12186
+  },
+  {
+    "ad": "CANELA (R.G.S.)",
+    "adYerel": "CANELA (R.G.S.)",
+    "vakitIlceId": 12187
+  },
+  {
+    "ad": "GRAMADO (R.G.S.)",
+    "adYerel": "GRAMADO (R.G.S.)",
+    "vakitIlceId": 12188
+  },
+  {
+    "ad": "GARIBALDI (R.G.S.)",
+    "adYerel": "GARIBALDI (R.G.S.)",
+    "vakitIlceId": 12189
+  },
+  {
+    "ad": "BENTO GONCALVES",
+    "adYerel": "BENTO GONCALVES",
+    "vakitIlceId": 12190
+  },
+  {
+    "ad": "ARARANGUA",
+    "adYerel": "ARARANGUA",
+    "vakitIlceId": 12191
+  },
+  {
+    "ad": "VARZEA GRANDE (M.G)",
+    "adYerel": "VARZEA GRANDE (M.G)",
+    "vakitIlceId": 12192
+  },
+  {
+    "ad": "COLOMBO (P)",
+    "adYerel": "COLOMBO (P)",
+    "vakitIlceId": 12193
+  },
+  {
+    "ad": "BREZILYA",
+    "adYerel": "BREZILYA",
+    "vakitIlceId": 12194
+  },
+  {
+    "ad": "PORTO ALEGRE (R.G.S.)",
+    "adYerel": "PORTO ALEGRE (R.G.S.)",
+    "vakitIlceId": 12195
+  },
+  {
+    "ad": "RIO DE JANEIRO",
+    "adYerel": "RIO DE JANEIRO",
+    "vakitIlceId": 12196
+  },
+  {
+    "ad": "SAO PAULO (S.P.)",
+    "adYerel": "SAO PAULO (S.P.)",
+    "vakitIlceId": 12197
+  },
+  {
+    "ad": "RECIFE (P)",
+    "adYerel": "RECIFE (P)",
+    "vakitIlceId": 12198
+  },
+  {
+    "ad": "TERESINA",
+    "adYerel": "TERESINA",
+    "vakitIlceId": 12199
+  },
+  {
+    "ad": "FORTALEZA",
+    "adYerel": "FORTALEZA",
+    "vakitIlceId": 12200
+  },
+  {
+    "ad": "FOZ DE IGUACU",
+    "adYerel": "FOZ DE IGUACU",
+    "vakitIlceId": 12201
+  },
+  {
+    "ad": "SANTA RITA DO S.",
+    "adYerel": "SANTA RITA DO S.",
+    "vakitIlceId": 12202
+  }
+]

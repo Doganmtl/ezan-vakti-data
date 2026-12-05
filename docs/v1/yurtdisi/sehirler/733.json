@@ -1,0 +1,722 @@
+[
+  {
+    "ad": "TREVISO",
+    "adYerel": "TREVISO",
+    "vakitIlceId": 14552
+  },
+  {
+    "ad": "CAGLIARI",
+    "adYerel": "CAGLIARI",
+    "vakitIlceId": 14553
+  },
+  {
+    "ad": "SIENA",
+    "adYerel": "SIENA",
+    "vakitIlceId": 14554
+  },
+  {
+    "ad": "MERANO",
+    "adYerel": "MERANO",
+    "vakitIlceId": 14555
+  },
+  {
+    "ad": "LATINA",
+    "adYerel": "LATINA",
+    "vakitIlceId": 14556
+  },
+  {
+    "ad": "AREZZO",
+    "adYerel": "AREZZO",
+    "vakitIlceId": 14557
+  },
+  {
+    "ad": "MESSINA",
+    "adYerel": "MESSINA",
+    "vakitIlceId": 14558
+  },
+  {
+    "ad": "REGGIO DI CALABRIA",
+    "adYerel": "REGGIO DI CALABRIA",
+    "vakitIlceId": 14559
+  },
+  {
+    "ad": "PORDENONE",
+    "adYerel": "PORDENONE",
+    "vakitIlceId": 14560
+  },
+  {
+    "ad": "ANCONA",
+    "adYerel": "ANCONA",
+    "vakitIlceId": 14561
+  },
+  {
+    "ad": "TARANTO",
+    "adYerel": "TARANTO",
+    "vakitIlceId": 14562
+  },
+  {
+    "ad": "GENOVA",
+    "adYerel": "GENOVA",
+    "vakitIlceId": 14563
+  },
+  {
+    "ad": "FABRIANO",
+    "adYerel": "FABRIANO",
+    "vakitIlceId": 14564
+  },
+  {
+    "ad": "GALLARATE",
+    "adYerel": "GALLARATE",
+    "vakitIlceId": 14565
+  },
+  {
+    "ad": "MONZA",
+    "adYerel": "MONZA",
+    "vakitIlceId": 14566
+  },
+  {
+    "ad": "VIGEVANO",
+    "adYerel": "VIGEVANO",
+    "vakitIlceId": 14567
+  },
+  {
+    "ad": "CANTU",
+    "adYerel": "CANTU",
+    "vakitIlceId": 14568
+  },
+  {
+    "ad": "ERBA",
+    "adYerel": "ERBA",
+    "vakitIlceId": 14569
+  },
+  {
+    "ad": "MALNATE",
+    "adYerel": "MALNATE",
+    "vakitIlceId": 14570
+  },
+  {
+    "ad": "VILLA GUARDIA",
+    "adYerel": "VILLA GUARDIA",
+    "vakitIlceId": 14571
+  },
+  {
+    "ad": "ALASSIO",
+    "adYerel": "ALASSIO",
+    "vakitIlceId": 14572
+  },
+  {
+    "ad": "DIANO MARINA",
+    "adYerel": "DIANO MARINA",
+    "vakitIlceId": 14573
+  },
+  {
+    "ad": "MARINA D ANDORA",
+    "adYerel": "MARINA D ANDORA",
+    "vakitIlceId": 14574
+  },
+  {
+    "ad": "VENTIMIGLIA",
+    "adYerel": "VENTIMIGLIA",
+    "vakitIlceId": 14575
+  },
+  {
+    "ad": "FORMIGINE",
+    "adYerel": "FORMIGINE",
+    "vakitIlceId": 14576
+  },
+  {
+    "ad": "SASSUOLO",
+    "adYerel": "SASSUOLO",
+    "vakitIlceId": 14577
+  },
+  {
+    "ad": "VENEDIK",
+    "adYerel": "VENEDIK",
+    "vakitIlceId": 14578
+  },
+  {
+    "ad": "LECCO",
+    "adYerel": "LECCO",
+    "vakitIlceId": 14579
+  },
+  {
+    "ad": "FLORENCE",
+    "adYerel": "FLORENCE",
+    "vakitIlceId": 14580
+  },
+  {
+    "ad": "RIMINI",
+    "adYerel": "RIMINI",
+    "vakitIlceId": 14581
+  },
+  {
+    "ad": "BRESCIA",
+    "adYerel": "BRESCIA",
+    "vakitIlceId": 14582
+  },
+  {
+    "ad": "TRIESTE",
+    "adYerel": "TRIESTE",
+    "vakitIlceId": 14583
+  },
+  {
+    "ad": "BARI",
+    "adYerel": "BARI",
+    "vakitIlceId": 14584
+  },
+  {
+    "ad": "BELLUNO",
+    "adYerel": "BELLUNO",
+    "vakitIlceId": 14585
+  },
+  {
+    "ad": "MILANO",
+    "adYerel": "MILANO",
+    "vakitIlceId": 14586
+  },
+  {
+    "ad": "GHEDI",
+    "adYerel": "GHEDI",
+    "vakitIlceId": 14587
+  },
+  {
+    "ad": "ROMA",
+    "adYerel": "ROMA",
+    "vakitIlceId": 14588
+  },
+  {
+    "ad": "NAPOLI",
+    "adYerel": "NAPOLI",
+    "vakitIlceId": 14589
+  },
+  {
+    "ad": "TORINO",
+    "adYerel": "TORINO",
+    "vakitIlceId": 14590
+  },
+  {
+    "ad": "RIETI",
+    "adYerel": "RIETI",
+    "vakitIlceId": 14591
+  },
+  {
+    "ad": "PERUGIA",
+    "adYerel": "PERUGIA",
+    "vakitIlceId": 14592
+  },
+  {
+    "ad": "TERNI",
+    "adYerel": "TERNI",
+    "vakitIlceId": 14593
+  },
+  {
+    "ad": "AUGUSTA",
+    "adYerel": "AUGUSTA",
+    "vakitIlceId": 14594
+  },
+  {
+    "ad": "CODIGORO",
+    "adYerel": "CODIGORO",
+    "vakitIlceId": 14595
+  },
+  {
+    "ad": "AGRIGENTO",
+    "adYerel": "AGRIGENTO",
+    "vakitIlceId": 14596
+  },
+  {
+    "ad": "ALBA",
+    "adYerel": "ALBA",
+    "vakitIlceId": 14597
+  },
+  {
+    "ad": "ALBENGA",
+    "adYerel": "ALBENGA",
+    "vakitIlceId": 14598
+  },
+  {
+    "ad": "ALGHERO",
+    "adYerel": "ALGHERO",
+    "vakitIlceId": 14599
+  },
+  {
+    "ad": "AOSTA",
+    "adYerel": "AOSTA",
+    "vakitIlceId": 14600
+  },
+  {
+    "ad": "AVELLINO",
+    "adYerel": "AVELLINO",
+    "vakitIlceId": 14601
+  },
+  {
+    "ad": "BASSANO DEL GRAPPA",
+    "adYerel": "BASSANO DEL GRAPPA",
+    "vakitIlceId": 14602
+  },
+  {
+    "ad": "BERGAMO",
+    "adYerel": "BERGAMO",
+    "vakitIlceId": 14603
+  },
+  {
+    "ad": "BIELLA",
+    "adYerel": "BIELLA",
+    "vakitIlceId": 14604
+  },
+  {
+    "ad": "BOLZANO BOZEN",
+    "adYerel": "BOLZANO BOZEN",
+    "vakitIlceId": 14605
+  },
+  {
+    "ad": "CALTANISSETTA",
+    "adYerel": "CALTANISSETTA",
+    "vakitIlceId": 14606
+  },
+  {
+    "ad": "CAMPOBASSO",
+    "adYerel": "CAMPOBASSO",
+    "vakitIlceId": 14607
+  },
+  {
+    "ad": "CASERTA",
+    "adYerel": "CASERTA",
+    "vakitIlceId": 14608
+  },
+  {
+    "ad": "CASTELFRANCO VENETO",
+    "adYerel": "CASTELFRANCO VENETO",
+    "vakitIlceId": 14609
+  },
+  {
+    "ad": "CASTELVETRANO",
+    "adYerel": "CASTELVETRANO",
+    "vakitIlceId": 14610
+  },
+  {
+    "ad": "CATANIA",
+    "adYerel": "CATANIA",
+    "vakitIlceId": 14611
+  },
+  {
+    "ad": "CATANZARO",
+    "adYerel": "CATANZARO",
+    "vakitIlceId": 14612
+  },
+  {
+    "ad": "CECINA",
+    "adYerel": "CECINA",
+    "vakitIlceId": 14613
+  },
+  {
+    "ad": "CESENA",
+    "adYerel": "CESENA",
+    "vakitIlceId": 14614
+  },
+  {
+    "ad": "CHIETI",
+    "adYerel": "CHIETI",
+    "vakitIlceId": 14615
+  },
+  {
+    "ad": "CIVITAVECCHIA",
+    "adYerel": "CIVITAVECCHIA",
+    "vakitIlceId": 14616
+  },
+  {
+    "ad": "CONEGLIANO",
+    "adYerel": "CONEGLIANO",
+    "vakitIlceId": 14617
+  },
+  {
+    "ad": "CONVERSANO",
+    "adYerel": "CONVERSANO",
+    "vakitIlceId": 14618
+  },
+  {
+    "ad": "COSENZA",
+    "adYerel": "COSENZA",
+    "vakitIlceId": 14619
+  },
+  {
+    "ad": "CREMONA",
+    "adYerel": "CREMONA",
+    "vakitIlceId": 14620
+  },
+  {
+    "ad": "CROTONE",
+    "adYerel": "CROTONE",
+    "vakitIlceId": 14621
+  },
+  {
+    "ad": "CUNEO",
+    "adYerel": "CUNEO",
+    "vakitIlceId": 14622
+  },
+  {
+    "ad": "ENNA",
+    "adYerel": "ENNA",
+    "vakitIlceId": 14623
+  },
+  {
+    "ad": "FERMO",
+    "adYerel": "FERMO",
+    "vakitIlceId": 14624
+  },
+  {
+    "ad": "FERRARA",
+    "adYerel": "FERRARA",
+    "vakitIlceId": 14625
+  },
+  {
+    "ad": "FOGGIA",
+    "adYerel": "FOGGIA",
+    "vakitIlceId": 14626
+  },
+  {
+    "ad": "FOLIGNO",
+    "adYerel": "FOLIGNO",
+    "vakitIlceId": 14627
+  },
+  {
+    "ad": "FOLLONICA",
+    "adYerel": "FOLLONICA",
+    "vakitIlceId": 14628
+  },
+  {
+    "ad": "FORLI",
+    "adYerel": "FORLI",
+    "vakitIlceId": 14629
+  },
+  {
+    "ad": "FROSINONE",
+    "adYerel": "FROSINONE",
+    "vakitIlceId": 14630
+  },
+  {
+    "ad": "GAETA",
+    "adYerel": "GAETA",
+    "vakitIlceId": 14631
+  },
+  {
+    "ad": "GROSSETO",
+    "adYerel": "GROSSETO",
+    "vakitIlceId": 14632
+  },
+  {
+    "ad": "IMOLA",
+    "adYerel": "IMOLA",
+    "vakitIlceId": 14633
+  },
+  {
+    "ad": "IMPERIA",
+    "adYerel": "IMPERIA",
+    "vakitIlceId": 14634
+  },
+  {
+    "ad": "IVREA",
+    "adYerel": "IVREA",
+    "vakitIlceId": 14635
+  },
+  {
+    "ad": "JESI",
+    "adYerel": "JESI",
+    "vakitIlceId": 14636
+  },
+  {
+    "ad": "L AQUILA",
+    "adYerel": "L AQUILA",
+    "vakitIlceId": 14637
+  },
+  {
+    "ad": "LA SPEZIA",
+    "adYerel": "LA SPEZIA",
+    "vakitIlceId": 14638
+  },
+  {
+    "ad": "LIVORNO",
+    "adYerel": "LIVORNO",
+    "vakitIlceId": 14639
+  },
+  {
+    "ad": "LECCE",
+    "adYerel": "LECCE",
+    "vakitIlceId": 14640
+  },
+  {
+    "ad": "LUCCA",
+    "adYerel": "LUCCA",
+    "vakitIlceId": 14641
+  },
+  {
+    "ad": "MACERATA",
+    "adYerel": "MACERATA",
+    "vakitIlceId": 14642
+  },
+  {
+    "ad": "MANTUA",
+    "adYerel": "MANTUA",
+    "vakitIlceId": 14643
+  },
+  {
+    "ad": "MASSA",
+    "adYerel": "MASSA",
+    "vakitIlceId": 14644
+  },
+  {
+    "ad": "MATERA",
+    "adYerel": "MATERA",
+    "vakitIlceId": 14645
+  },
+  {
+    "ad": "MILAZZO",
+    "adYerel": "MILAZZO",
+    "vakitIlceId": 14646
+  },
+  {
+    "ad": "MONOPOLI",
+    "adYerel": "MONOPOLI",
+    "vakitIlceId": 14647
+  },
+  {
+    "ad": "NOVARA",
+    "adYerel": "NOVARA",
+    "vakitIlceId": 14648
+  },
+  {
+    "ad": "NUORO",
+    "adYerel": "NUORO",
+    "vakitIlceId": 14649
+  },
+  {
+    "ad": "OLBIA",
+    "adYerel": "OLBIA",
+    "vakitIlceId": 14650
+  },
+  {
+    "ad": "ORISTANO",
+    "adYerel": "ORISTANO",
+    "vakitIlceId": 14651
+  },
+  {
+    "ad": "OSIMO",
+    "adYerel": "OSIMO",
+    "vakitIlceId": 14652
+  },
+  {
+    "ad": "PESARO",
+    "adYerel": "PESARO",
+    "vakitIlceId": 14653
+  },
+  {
+    "ad": "PESCARA",
+    "adYerel": "PESCARA",
+    "vakitIlceId": 14654
+  },
+  {
+    "ad": "PIACENZA",
+    "adYerel": "PIACENZA",
+    "vakitIlceId": 14655
+  },
+  {
+    "ad": "PINEROLO",
+    "adYerel": "PINEROLO",
+    "vakitIlceId": 14656
+  },
+  {
+    "ad": "POTENZA",
+    "adYerel": "POTENZA",
+    "vakitIlceId": 14657
+  },
+  {
+    "ad": "PUTIGNANO",
+    "adYerel": "PUTIGNANO",
+    "vakitIlceId": 14658
+  },
+  {
+    "ad": "RAVENNA",
+    "adYerel": "RAVENNA",
+    "vakitIlceId": 14659
+  },
+  {
+    "ad": "REGGIO EMILIA",
+    "adYerel": "REGGIO EMILIA",
+    "vakitIlceId": 14660
+  },
+  {
+    "ad": "RIBERA",
+    "adYerel": "RIBERA",
+    "vakitIlceId": 14661
+  },
+  {
+    "ad": "ROVIGO",
+    "adYerel": "ROVIGO",
+    "vakitIlceId": 14662
+  },
+  {
+    "ad": "SALERNO",
+    "adYerel": "SALERNO",
+    "vakitIlceId": 14663
+  },
+  {
+    "ad": "SAN BENEDETTO DEL TRONTO",
+    "adYerel": "SAN BENEDETTO DEL TRONTO",
+    "vakitIlceId": 14664
+  },
+  {
+    "ad": "SAN REMO",
+    "adYerel": "SAN REMO",
+    "vakitIlceId": 14665
+  },
+  {
+    "ad": "SASSARI",
+    "adYerel": "SASSARI",
+    "vakitIlceId": 14666
+  },
+  {
+    "ad": "SAVONA",
+    "adYerel": "SAVONA",
+    "vakitIlceId": 14667
+  },
+  {
+    "ad": "SYRACUSE",
+    "adYerel": "SYRACUSE",
+    "vakitIlceId": 14668
+  },
+  {
+    "ad": "SESTRI LEVANTE",
+    "adYerel": "SESTRI LEVANTE",
+    "vakitIlceId": 14669
+  },
+  {
+    "ad": "SONDRIO",
+    "adYerel": "SONDRIO",
+    "vakitIlceId": 14670
+  },
+  {
+    "ad": "SPOLETO",
+    "adYerel": "SPOLETO",
+    "vakitIlceId": 14671
+  },
+  {
+    "ad": "TRAPANI",
+    "adYerel": "TRAPANI",
+    "vakitIlceId": 14672
+  },
+  {
+    "ad": "TRENTO",
+    "adYerel": "TRENTO",
+    "vakitIlceId": 14673
+  },
+  {
+    "ad": "UDINE",
+    "adYerel": "UDINE",
+    "vakitIlceId": 14674
+  },
+  {
+    "ad": "VALENZA",
+    "adYerel": "VALENZA",
+    "vakitIlceId": 14675
+  },
+  {
+    "ad": "VARESE",
+    "adYerel": "VARESE",
+    "vakitIlceId": 14676
+  },
+  {
+    "ad": "VERBANIA",
+    "adYerel": "VERBANIA",
+    "vakitIlceId": 14677
+  },
+  {
+    "ad": "VIBO VALENTIA",
+    "adYerel": "VIBO VALENTIA",
+    "vakitIlceId": 14678
+  },
+  {
+    "ad": "VITERBO",
+    "adYerel": "VITERBO",
+    "vakitIlceId": 14679
+  },
+  {
+    "ad": "VOGHERA",
+    "adYerel": "VOGHERA",
+    "vakitIlceId": 14680
+  },
+  {
+    "ad": "COMERIO",
+    "adYerel": "COMERIO",
+    "vakitIlceId": 14681
+  },
+  {
+    "ad": "MODENA",
+    "adYerel": "MODENA",
+    "vakitIlceId": 14682
+  },
+  {
+    "ad": "MURAVERA",
+    "adYerel": "MURAVERA",
+    "vakitIlceId": 14683
+  },
+  {
+    "ad": "VERONA",
+    "adYerel": "VERONA",
+    "vakitIlceId": 14684
+  },
+  {
+    "ad": "PARMA",
+    "adYerel": "PARMA",
+    "vakitIlceId": 14685
+  },
+  {
+    "ad": "COMO",
+    "adYerel": "COMO",
+    "vakitIlceId": 14686
+  },
+  {
+    "ad": "VIAREGGIO",
+    "adYerel": "VIAREGGIO",
+    "vakitIlceId": 14687
+  },
+  {
+    "ad": "VILLAPUTZU",
+    "adYerel": "VILLAPUTZU",
+    "vakitIlceId": 14688
+  },
+  {
+    "ad": "VICENZA",
+    "adYerel": "VICENZA",
+    "vakitIlceId": 14689
+  },
+  {
+    "ad": "PADOVA",
+    "adYerel": "PADOVA",
+    "vakitIlceId": 14690
+  },
+  {
+    "ad": "BOLOGNA",
+    "adYerel": "BOLOGNA",
+    "vakitIlceId": 14691
+  },
+  {
+    "ad": "PISA",
+    "adYerel": "PISA",
+    "vakitIlceId": 14692
+  },
+  {
+    "ad": "PALERMO",
+    "adYerel": "PALERMO",
+    "vakitIlceId": 14693
+  },
+  {
+    "ad": "BRINDISI",
+    "adYerel": "BRINDISI",
+    "vakitIlceId": 17863
+  },
+  {
+    "ad": "ACQUI TERME",
+    "adYerel": "ACQUI TERME",
+    "vakitIlceId": 20095
+  }
+]

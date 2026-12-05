@@ -567,7 +567,7 @@ export function resmiKatalogUret({ faz1Ulkeler, diyanetVerisi, geonamesAdmin1, g
   const ozelYerel = new Map(adSozlugu.yerelAd.map((k) => [k.geonameId, k.adYerel]));
   const kullanilanOzel = new Set();
   const yerelAdKaynaklari = { tercihli: 0, "yerel-dil": 0, "diyanet-dogrulanmis": 0, duzeltme: 0, "geonames-ad": 0 };
-  const eyaletler = {}, sehirler = {}, istatistikler = [], tumKomsu = [];
+  const eyaletler = {}, sehirler = {}, istatistikler = [], tumDusurulen = [];
   for (const u of ulkeler) {
     const kktc = u.iso2 === "CY";
     // KKTC kullanıcı listesi: cities5000 İskele/Geçitkale gibi kuzey ilçe merkezlerini içermediği için yalnız CY'de kuzey-süzülmüş cities500.
@@ -617,10 +617,18 @@ export function resmiKatalogUret({ faz1Ulkeler, diyanetVerisi, geonamesAdmin1, g
         mesafeKm: Math.round(esleme.mesafe * 1000) / 1000 } :
         { ...kayit, eslesti: false, sebep: kayit.eyaletId === null ? "admin1-yok" : "ayni-tz-dst-mesafede-capa-yok" };
     }).sort((a, b) => (a.eyaletId ?? Infinity) - (b.eyaletId ?? Infinity) || sirala(a.ad, b.ad) || a.id - b.id);
-    const ss = sehirler[u.countryId];
-    const komsu = komsuIhlalleri(ss.map((s) => ({ ...s, countryId: u.countryId })), eslesmeyenDiyanet, (s) => {
+    const komsu = komsuIhlalleri(sehirler[u.countryId].map((s) => ({ ...s, countryId: u.countryId })), eslesmeyenDiyanet, (s) => {
       const k = kaynakSatir.get(s.id); return [s.ad, s.adYerel, k.adAscii, ...k.alternatifler]; });
-    tumKomsu.push(...komsu);
+    // Komşu kapısı fail-closed: kendi Diyanet kaydı çapasız kalan büyük şehir komşu çapanın vaktini almaz; eşleşmesiz kalır
+    // (sözlükle kendi kaydına çapalanana kadar). Sayaç komsuDusurulen; kapı (komsuIhlali) bu şehirler için 0 olur.
+    const komsuIdler = new Set(komsu.map((k) => k.sehirId));
+    sehirler[u.countryId] = sehirler[u.countryId].map((s) => {
+      if (!komsuIdler.has(s.id)) return s;
+      const { vakitIlceId, eslemeYontemi, capaGeonameId, mesafeKm, ...kayit } = s;
+      return { ...kayit, eslesti: false, sebep: "kendi-diyanet-kaydi-capasiz" };
+    });
+    const ss = sehirler[u.countryId];
+    tumDusurulen.push(...komsu);
     istatistikler.push({ countryId: u.countryId, iso2: u.iso2, ad: nfcAd(u.ad), resmiEyalet: admin.length, resmiSehir: ss.length,
       diyanetSehir: tumSeh.filter((s) => s.countryId === u.countryId).length, capalananDiyanet: ulkeCapalari.length,
       capalananIkincil: ulkeCapalari.filter((c) => c.capaKaynagi === "cities500").length,
@@ -628,13 +636,13 @@ export function resmiKatalogUret({ faz1Ulkeler, diyanetVerisi, geonamesAdmin1, g
       capalananTolerans: ulkeCapalari.filter((c) => c.eslemeSeviyesi === 6).length,
       dogrudan: ss.filter((s) => s.eslemeYontemi === "dogrudan").length, yakinKonum: ss.filter((s) => s.eslemeYontemi === "yakin-konum").length,
       eslesmeyen: ss.filter((s) => !s.eslesti).length, caprazTzIhlali: 0, maksMesafeKm: Math.max(0, ...ss.map((s) => s.mesafeKm ?? 0)),
-      admin1Eksik: ss.filter((s) => s.eyaletId === null).length, komsuIhlali: komsu.length });
+      admin1Eksik: ss.filter((s) => s.eyaletId === null).length, komsuIhlali: 0, komsuDusurulen: komsuIdler.size });
   }
   const ozelFazla = [...ozelYerel.keys()].filter((id) => !kullanilanOzel.has(id));
   if (ozelFazla.length) throw Error(`Yerel ad düzeltmesi katalogda olmayan kimliğe: ${ozelFazla.join(", ")}`);
   const katalog = { ulkeler: ulkeler.map((u) => ({ id: u.countryId, iso2: u.iso2, ad: nfcAd(u.ad), adYerel: nfcAd(u.adYerel ?? u.ad) })), eyaletler, sehirler,
-    meta: { surum: 1, yil, azamiMesafeKm, caprazTzIhlali: 0, kirikIdSayisi: 0, kktcGuneyIhlali: 0, komsuIhlali: tumKomsu.length, bozukAdSayisi: 0, istatistikler, yerelAdKaynaklari, capalar, eslesmeyenDiyanet,
-      ...(tumKomsu.length ? { komsuIhlalleri: tumKomsu } : {}),
+    meta: { surum: 1, yil, azamiMesafeKm, caprazTzIhlali: 0, kirikIdSayisi: 0, kktcGuneyIhlali: 0, komsuIhlali: 0, komsuDusurulen: new Set(tumDusurulen.map((k) => k.sehirId)).size, bozukAdSayisi: 0, istatistikler, yerelAdKaynaklari, capalar, eslesmeyenDiyanet,
+      ...(tumDusurulen.length ? { komsuDusurulenler: tumDusurulen } : {}),
       kapsam: "Kullanıcı listesi GeoNames cities5000 (nüfusu >5000 veya PPLA) ve admin1CodesASCII; KKTC (countryId=1) için kuzey-süzülmüş cities500. cities500 diğer ülkelerde yalnız Diyanet çapa koordinatı havuzudur (cities5000'de eşleşmeyen kayıtlar; ülke düzeyinde yalnız tekil aday). Semt/tarihî/terk edilmiş yerleşimler (PPLX, PPLH, PPLQ, PPLW), arrondissement/Kreis bölümleri, GeoNames düzeltme notları, sayım bölgeleri, yol/metro kayıtları ve ülke dışı kayıtlar (GB Dhekelia, CH Vaduz) kullanıcı listesine girmez; PPLX yalnız Diyanet semt kaydının çapa koordinatı olarak kullanılır. Bütün yerleşimlerin/hukuken resmî sicilin tamamı değildir.",
       adlar: "ad: GeoNames name alanı (NFC; AZ'de ǝ→ə). adYerel: config/yurtdisi-ad-sozlugu.json gerekçeli düzeltmesi; yoksa alternateNamesV2'den ülkenin (CH/BE/CA-QC için bölgenin) resmî yerel dilinde isPreferredName=1, tarihi/argo/süresi bitmiş olmayan ad (İngilizce ülkelerde GeoNames adı korunur); yoksa İngilizce dışı yerel dilde tekilleşen ad (hareke/aksan eşdeğerleri ve idari ekli biçimler tek ada iner); AZ'de ə içeren ad; KKTC'de Diyanet adıyla doğrulanan alternatif ad; son çare GeoNames name. Başka yerleşimin adı ve kısaltmalı biçimler yerel ad olamaz. Unicode NFC.",
       eslemeSiniri: "Ad/eyalet/nüfus tabanlı çapa koordinatları aday eşlemedir; yakın konum aynı tz/DST olsa da namaz vakitlerinin birebir doğruluğunu kanıtlamaz. Diyanet ad sözlüğü (ekzonim/tarihî ad/yazım) GeoNames kimliğine sabitlenir; yazım toleransı (Damerau-Levenshtein ≤ 2) yalnız aynı eyalet + aynı IANA tz + tek aday ile uygulanır. Vakit üretilmez; mevcut üretim katalogları değiştirilmez.",

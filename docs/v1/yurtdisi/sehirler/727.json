@@ -1,0 +1,212 @@
+[
+  {
+    "ad": "SHIRAZ",
+    "adYerel": "SHIRAZ",
+    "vakitIlceId": 14172
+  },
+  {
+    "ad": "KERMAN",
+    "adYerel": "KERMAN",
+    "vakitIlceId": 14173
+  },
+  {
+    "ad": "KERMANSHAH",
+    "adYerel": "KERMANSHAH",
+    "vakitIlceId": 14174
+  },
+  {
+    "ad": "MASHHAD",
+    "adYerel": "MASHHAD",
+    "vakitIlceId": 14175
+  },
+  {
+    "ad": "AHVAZ",
+    "adYerel": "AHVAZ",
+    "vakitIlceId": 14176
+  },
+  {
+    "ad": "TAHRAN",
+    "adYerel": "TAHRAN",
+    "vakitIlceId": 14177
+  },
+  {
+    "ad": "TABRIZ",
+    "adYerel": "TABRIZ",
+    "vakitIlceId": 14178
+  },
+  {
+    "ad": "REZAIYEH",
+    "adYerel": "REZAIYEH",
+    "vakitIlceId": 14179
+  },
+  {
+    "ad": "ARAK",
+    "adYerel": "ARAK",
+    "vakitIlceId": 14180
+  },
+  {
+    "ad": "BOJNURD",
+    "adYerel": "BOJNURD",
+    "vakitIlceId": 14181
+  },
+  {
+    "ad": "GORGAN",
+    "adYerel": "GORGAN",
+    "vakitIlceId": 14182
+  },
+  {
+    "ad": "BABOL",
+    "adYerel": "BABOL",
+    "vakitIlceId": 14183
+  },
+  {
+    "ad": "RAJAISHAHR",
+    "adYerel": "RAJAISHAHR",
+    "vakitIlceId": 14184
+  },
+  {
+    "ad": "AMOL",
+    "adYerel": "AMOL",
+    "vakitIlceId": 14185
+  },
+  {
+    "ad": "KARAJ",
+    "adYerel": "KARAJ",
+    "vakitIlceId": 14186
+  },
+  {
+    "ad": "QAEMSHAHR",
+    "adYerel": "QAEMSHAHR",
+    "vakitIlceId": 14187
+  },
+  {
+    "ad": "QAZVIN",
+    "adYerel": "QAZVIN",
+    "vakitIlceId": 14188
+  },
+  {
+    "ad": "URMIA",
+    "adYerel": "URMIA",
+    "vakitIlceId": 14189
+  },
+  {
+    "ad": "RASHT",
+    "adYerel": "RASHT",
+    "vakitIlceId": 14190
+  },
+  {
+    "ad": "ZAHEDAN",
+    "adYerel": "ZAHEDAN",
+    "vakitIlceId": 14191
+  },
+  {
+    "ad": "ZANJAN",
+    "adYerel": "ZANJAN",
+    "vakitIlceId": 14192
+  },
+  {
+    "ad": "MARAGHEH",
+    "adYerel": "MARAGHEH",
+    "vakitIlceId": 14193
+  },
+  {
+    "ad": "ARDABIL",
+    "adYerel": "ARDABIL",
+    "vakitIlceId": 14194
+  },
+  {
+    "ad": "KHVOY",
+    "adYerel": "KHVOY",
+    "vakitIlceId": 14195
+  },
+  {
+    "ad": "SANANDAJ",
+    "adYerel": "SANANDAJ",
+    "vakitIlceId": 14196
+  },
+  {
+    "ad": "HAMADAN",
+    "adYerel": "HAMADAN",
+    "vakitIlceId": 14197
+  },
+  {
+    "ad": "MALAYER",
+    "adYerel": "MALAYER",
+    "vakitIlceId": 14198
+  },
+  {
+    "ad": "BORUJERD",
+    "adYerel": "BORUJERD",
+    "vakitIlceId": 14199
+  },
+  {
+    "ad": "HURREMABAD",
+    "adYerel": "HURREMABAD",
+    "vakitIlceId": 14200
+  },
+  {
+    "ad": "ILAM",
+    "adYerel": "ILAM",
+    "vakitIlceId": 14201
+  },
+  {
+    "ad": "DEZFUL",
+    "adYerel": "DEZFUL",
+    "vakitIlceId": 14202
+  },
+  {
+    "ad": "ISFEHAN",
+    "adYerel": "ISFEHAN",
+    "vakitIlceId": 14203
+  },
+  {
+    "ad": "YAZD",
+    "adYerel": "YAZD",
+    "vakitIlceId": 14204
+  },
+  {
+    "ad": "BANE",
+    "adYerel": "BANE",
+    "vakitIlceId": 16778
+  },
+  {
+    "ad": "BİCAR",
+    "adYerel": "BİCAR",
+    "vakitIlceId": 16779
+  },
+  {
+    "ad": "DIVANDARE",
+    "adYerel": "DIVANDARE",
+    "vakitIlceId": 16780
+  },
+  {
+    "ad": "GORVE",
+    "adYerel": "GORVE",
+    "vakitIlceId": 16781
+  },
+  {
+    "ad": "KAMYARAN",
+    "adYerel": "KAMYARAN",
+    "vakitIlceId": 16782
+  },
+  {
+    "ad": "SAKKIZ",
+    "adYerel": "SAKKIZ",
+    "vakitIlceId": 16783
+  },
+  {
+    "ad": "MERIVAN",
+    "adYerel": "MERIVAN",
+    "vakitIlceId": 16790
+  },
+  {
+    "ad": "MEHABAD",
+    "adYerel": "MEHABAD",
+    "vakitIlceId": 16791
+  },
+  {
+    "ad": "AZIZABAD",
+    "adYerel": "AZIZABAD",
+    "vakitIlceId": 17812
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "ad": "MOMBASA",
+    "adYerel": "MOMBASA",
+    "vakitIlceId": 15010
+  },
+  {
+    "ad": "ELDORET",
+    "adYerel": "ELDORET",
+    "vakitIlceId": 15011
+  },
+  {
+    "ad": "KISUMU",
+    "adYerel": "KISUMU",
+    "vakitIlceId": 15012
+  },
+  {
+    "ad": "MACHAKOS",
+    "adYerel": "MACHAKOS",
+    "vakitIlceId": 15013
+  },
+  {
+    "ad": "NAKURU",
+    "adYerel": "NAKURU",
+    "vakitIlceId": 15014
+  },
+  {
+    "ad": "NAIROBI",
+    "adYerel": "NAIROBI",
+    "vakitIlceId": 15015
+  }
+]

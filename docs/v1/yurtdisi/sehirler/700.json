@@ -1,0 +1,27 @@
+[
+  {
+    "ad": "ABIDJAN",
+    "adYerel": "ABIDJAN",
+    "vakitIlceId": 12822
+  },
+  {
+    "ad": "YAMOUSSOUKRO",
+    "adYerel": "YAMOUSSOUKRO",
+    "vakitIlceId": 12823
+  },
+  {
+    "ad": "DALOA",
+    "adYerel": "DALOA",
+    "vakitIlceId": 12824
+  },
+  {
+    "ad": "BOUAKE",
+    "adYerel": "BOUAKE",
+    "vakitIlceId": 12825
+  },
+  {
+    "ad": "KORHOGO",
+    "adYerel": "KORHOGO",
+    "vakitIlceId": 12826
+  }
+]

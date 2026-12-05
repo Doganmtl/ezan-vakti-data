@@ -1,0 +1,477 @@
+[
+  {
+    "ad": "MEXICO CITY",
+    "adYerel": "MEXICO CITY",
+    "vakitIlceId": 15357
+  },
+  {
+    "ad": "CANCUN",
+    "adYerel": "CANCUN",
+    "vakitIlceId": 15358
+  },
+  {
+    "ad": "ACAMBARO",
+    "adYerel": "ACAMBARO",
+    "vakitIlceId": 15359
+  },
+  {
+    "ad": "ACAPULCO",
+    "adYerel": "ACAPULCO",
+    "vakitIlceId": 15360
+  },
+  {
+    "ad": "AGUA PRIETA",
+    "adYerel": "AGUA PRIETA",
+    "vakitIlceId": 15361
+  },
+  {
+    "ad": "AGUASCALIENTES",
+    "adYerel": "AGUASCALIENTES",
+    "vakitIlceId": 15362
+  },
+  {
+    "ad": "ARANDAS",
+    "adYerel": "ARANDAS",
+    "vakitIlceId": 15363
+  },
+  {
+    "ad": "ALAMOS",
+    "adYerel": "ALAMOS",
+    "vakitIlceId": 15364
+  },
+  {
+    "ad": "ALLENDE",
+    "adYerel": "ALLENDE",
+    "vakitIlceId": 15365
+  },
+  {
+    "ad": "APATZINGEN",
+    "adYerel": "APATZINGEN",
+    "vakitIlceId": 15366
+  },
+  {
+    "ad": "PENJAMO",
+    "adYerel": "PENJAMO",
+    "vakitIlceId": 15367
+  },
+  {
+    "ad": "ATLIXCO",
+    "adYerel": "ATLIXCO",
+    "vakitIlceId": 15368
+  },
+  {
+    "ad": "BOCA DEL RIO",
+    "adYerel": "BOCA DEL RIO",
+    "vakitIlceId": 15369
+  },
+  {
+    "ad": "CAMPECHE",
+    "adYerel": "CAMPECHE",
+    "vakitIlceId": 15370
+  },
+  {
+    "ad": "CELAYA",
+    "adYerel": "CELAYA",
+    "vakitIlceId": 15371
+  },
+  {
+    "ad": "CHETUMAL",
+    "adYerel": "CHETUMAL",
+    "vakitIlceId": 15372
+  },
+  {
+    "ad": "CHIHUAHUA",
+    "adYerel": "CHIHUAHUA",
+    "vakitIlceId": 15373
+  },
+  {
+    "ad": "CHILPANCINGO",
+    "adYerel": "CHILPANCINGO",
+    "vakitIlceId": 15374
+  },
+  {
+    "ad": "CIUDAD ACUNA",
+    "adYerel": "CIUDAD ACUNA",
+    "vakitIlceId": 15375
+  },
+  {
+    "ad": "CIUDAD DEL CARMEN",
+    "adYerel": "CIUDAD DEL CARMEN",
+    "vakitIlceId": 15376
+  },
+  {
+    "ad": "CIUDAD JUAREZ",
+    "adYerel": "CIUDAD JUAREZ",
+    "vakitIlceId": 15377
+  },
+  {
+    "ad": "CIUDAD LERDO",
+    "adYerel": "CIUDAD LERDO",
+    "vakitIlceId": 15378
+  },
+  {
+    "ad": "CIUDAD MADERO",
+    "adYerel": "CIUDAD MADERO",
+    "vakitIlceId": 15379
+  },
+  {
+    "ad": "CIUDAD OBREGON",
+    "adYerel": "CIUDAD OBREGON",
+    "vakitIlceId": 15380
+  },
+  {
+    "ad": "CIUDAD VICTORIA",
+    "adYerel": "CIUDAD VICTORIA",
+    "vakitIlceId": 15381
+  },
+  {
+    "ad": "COLIMA",
+    "adYerel": "COLIMA",
+    "vakitIlceId": 15382
+  },
+  {
+    "ad": "CORDOBA",
+    "adYerel": "CORDOBA",
+    "vakitIlceId": 15383
+  },
+  {
+    "ad": "NAVOLATO",
+    "adYerel": "NAVOLATO",
+    "vakitIlceId": 15384
+  },
+  {
+    "ad": "CUAUTLA",
+    "adYerel": "CUAUTLA",
+    "vakitIlceId": 15385
+  },
+  {
+    "ad": "CULIACAN",
+    "adYerel": "CULIACAN",
+    "vakitIlceId": 15386
+  },
+  {
+    "ad": "CIUDAD DELICIAS",
+    "adYerel": "CIUDAD DELICIAS",
+    "vakitIlceId": 15387
+  },
+  {
+    "ad": "DURANGO",
+    "adYerel": "DURANGO",
+    "vakitIlceId": 15388
+  },
+  {
+    "ad": "ENSENADA",
+    "adYerel": "ENSENADA",
+    "vakitIlceId": 15389
+  },
+  {
+    "ad": "GOMEZ PALACIO",
+    "adYerel": "GOMEZ PALACIO",
+    "vakitIlceId": 15390
+  },
+  {
+    "ad": "GUADALAJARA",
+    "adYerel": "GUADALAJARA",
+    "vakitIlceId": 15391
+  },
+  {
+    "ad": "GUANAJUATA",
+    "adYerel": "GUANAJUATA",
+    "vakitIlceId": 15392
+  },
+  {
+    "ad": "GUAYMAS",
+    "adYerel": "GUAYMAS",
+    "vakitIlceId": 15393
+  },
+  {
+    "ad": "HERMOSILLO",
+    "adYerel": "HERMOSILLO",
+    "vakitIlceId": 15394
+  },
+  {
+    "ad": "CIUDAD HIDALGO",
+    "adYerel": "CIUDAD HIDALGO",
+    "vakitIlceId": 15395
+  },
+  {
+    "ad": "IRAPUATO",
+    "adYerel": "IRAPUATO",
+    "vakitIlceId": 15396
+  },
+  {
+    "ad": "HERQUICA ZITACUARO",
+    "adYerel": "HERQUICA ZITACUARO",
+    "vakitIlceId": 15397
+  },
+  {
+    "ad": "JALAPA",
+    "adYerel": "JALAPA",
+    "vakitIlceId": 15398
+  },
+  {
+    "ad": "LA PAZ",
+    "adYerel": "LA PAZ",
+    "vakitIlceId": 15399
+  },
+  {
+    "ad": "LAGOS DE MORENO",
+    "adYerel": "LAGOS DE MORENO",
+    "vakitIlceId": 15400
+  },
+  {
+    "ad": "LEON",
+    "adYerel": "LEON",
+    "vakitIlceId": 15401
+  },
+  {
+    "ad": "LOS MOCHIS",
+    "adYerel": "LOS MOCHIS",
+    "vakitIlceId": 15402
+  },
+  {
+    "ad": "MANZANILLO",
+    "adYerel": "MANZANILLO",
+    "vakitIlceId": 15403
+  },
+  {
+    "ad": "MERIDA",
+    "adYerel": "MERIDA",
+    "vakitIlceId": 15404
+  },
+  {
+    "ad": "MATAMOROS",
+    "adYerel": "MATAMOROS",
+    "vakitIlceId": 15405
+  },
+  {
+    "ad": "MAZATLAN",
+    "adYerel": "MAZATLAN",
+    "vakitIlceId": 15406
+  },
+  {
+    "ad": "METEPEC",
+    "adYerel": "METEPEC",
+    "vakitIlceId": 15407
+  },
+  {
+    "ad": "MEXICALI",
+    "adYerel": "MEXICALI",
+    "vakitIlceId": 15408
+  },
+  {
+    "ad": "MONCLOVA",
+    "adYerel": "MONCLOVA",
+    "vakitIlceId": 15409
+  },
+  {
+    "ad": "MONTERREY",
+    "adYerel": "MONTERREY",
+    "vakitIlceId": 15410
+  },
+  {
+    "ad": "MORELIA",
+    "adYerel": "MORELIA",
+    "vakitIlceId": 15411
+  },
+  {
+    "ad": "NAVOJOA",
+    "adYerel": "NAVOJOA",
+    "vakitIlceId": 15412
+  },
+  {
+    "ad": "NOGALES",
+    "adYerel": "NOGALES",
+    "vakitIlceId": 15413
+  },
+  {
+    "ad": "NUEVO LAREDO",
+    "adYerel": "NUEVO LAREDO",
+    "vakitIlceId": 15414
+  },
+  {
+    "ad": "OAXACA",
+    "adYerel": "OAXACA",
+    "vakitIlceId": 15415
+  },
+  {
+    "ad": "ORIZABA",
+    "adYerel": "ORIZABA",
+    "vakitIlceId": 15416
+  },
+  {
+    "ad": "PACHUCA",
+    "adYerel": "PACHUCA",
+    "vakitIlceId": 15417
+  },
+  {
+    "ad": "HIDALGO DEL PARRAL",
+    "adYerel": "HIDALGO DEL PARRAL",
+    "vakitIlceId": 15418
+  },
+  {
+    "ad": "PUEBLA",
+    "adYerel": "PUEBLA",
+    "vakitIlceId": 15419
+  },
+  {
+    "ad": "PUERTO VALLARTA",
+    "adYerel": "PUERTO VALLARTA",
+    "vakitIlceId": 15420
+  },
+  {
+    "ad": "REYNOSA",
+    "adYerel": "REYNOSA",
+    "vakitIlceId": 15421
+  },
+  {
+    "ad": "SALAMANCA",
+    "adYerel": "SALAMANCA",
+    "vakitIlceId": 15422
+  },
+  {
+    "ad": "SALTILLO",
+    "adYerel": "SALTILLO",
+    "vakitIlceId": 15423
+  },
+  {
+    "ad": "SAN CRISTOBAL DE LAS CASAS",
+    "adYerel": "SAN CRISTOBAL DE LAS CASAS",
+    "vakitIlceId": 15424
+  },
+  {
+    "ad": "SAN JUAN DEL RIO",
+    "adYerel": "SAN JUAN DEL RIO",
+    "vakitIlceId": 15425
+  },
+  {
+    "ad": "SAN LUIS POTOSI",
+    "adYerel": "SAN LUIS POTOSI",
+    "vakitIlceId": 15426
+  },
+  {
+    "ad": "SAN LUIS RIO COLORADO",
+    "adYerel": "SAN LUIS RIO COLORADO",
+    "vakitIlceId": 15427
+  },
+  {
+    "ad": "SAN MIGUEL DE ALLENDE",
+    "adYerel": "SAN MIGUEL DE ALLENDE",
+    "vakitIlceId": 15428
+  },
+  {
+    "ad": "TAMPICO",
+    "adYerel": "TAMPICO",
+    "vakitIlceId": 15429
+  },
+  {
+    "ad": "TAXCO",
+    "adYerel": "TAXCO",
+    "vakitIlceId": 15430
+  },
+  {
+    "ad": "TEPATITLAN DE MORE LOS",
+    "adYerel": "TEPATITLAN DE MORE LOS",
+    "vakitIlceId": 15431
+  },
+  {
+    "ad": "TEPIC",
+    "adYerel": "TEPIC",
+    "vakitIlceId": 15432
+  },
+  {
+    "ad": "TIJUANA",
+    "adYerel": "TIJUANA",
+    "vakitIlceId": 15433
+  },
+  {
+    "ad": "TOLUCA",
+    "adYerel": "TOLUCA",
+    "vakitIlceId": 15434
+  },
+  {
+    "ad": "TORREON",
+    "adYerel": "TORREON",
+    "vakitIlceId": 15435
+  },
+  {
+    "ad": "TULANCINGO",
+    "adYerel": "TULANCINGO",
+    "vakitIlceId": 15436
+  },
+  {
+    "ad": "TUXTLA GUTIERREZ",
+    "adYerel": "TUXTLA GUTIERREZ",
+    "vakitIlceId": 15437
+  },
+  {
+    "ad": "URUAPAN DEL PROGRESO",
+    "adYerel": "URUAPAN DEL PROGRESO",
+    "vakitIlceId": 15438
+  },
+  {
+    "ad": "VALLE DE SANTIAGO",
+    "adYerel": "VALLE DE SANTIAGO",
+    "vakitIlceId": 15439
+  },
+  {
+    "ad": "CIUDAD VALLES",
+    "adYerel": "CIUDAD VALLES",
+    "vakitIlceId": 15440
+  },
+  {
+    "ad": "VERACRUZ",
+    "adYerel": "VERACRUZ",
+    "vakitIlceId": 15441
+  },
+  {
+    "ad": "VILLAHERMOSA",
+    "adYerel": "VILLAHERMOSA",
+    "vakitIlceId": 15442
+  },
+  {
+    "ad": "XALAPA ( JALAPA )",
+    "adYerel": "XALAPA ( JALAPA )",
+    "vakitIlceId": 15443
+  },
+  {
+    "ad": "ZACATECAS",
+    "adYerel": "ZACATECAS",
+    "vakitIlceId": 15444
+  },
+  {
+    "ad": "ZAPOPAN",
+    "adYerel": "ZAPOPAN",
+    "vakitIlceId": 15445
+  },
+  {
+    "ad": "TLAJOMULCO DE ZUNIGA",
+    "adYerel": "TLAJOMULCO DE ZUNIGA",
+    "vakitIlceId": 15446
+  },
+  {
+    "ad": "TONALA",
+    "adYerel": "TONALA",
+    "vakitIlceId": 15447
+  },
+  {
+    "ad": "SAN MARTIN TEX. D.L.",
+    "adYerel": "SAN MARTIN TEX. D.L.",
+    "vakitIlceId": 15448
+  },
+  {
+    "ad": "QUERATARO",
+    "adYerel": "QUERATARO",
+    "vakitIlceId": 15449
+  },
+  {
+    "ad": "PLAYA DEL CARMEN",
+    "adYerel": "PLAYA DEL CARMEN",
+    "vakitIlceId": 15450
+  },
+  {
+    "ad": "CUERNAVACA",
+    "adYerel": "CUERNAVACA",
+    "vakitIlceId": 15451
+  }
+]

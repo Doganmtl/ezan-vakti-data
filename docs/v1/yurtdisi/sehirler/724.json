@@ -1,0 +1,27 @@
+[
+  {
+    "ad": "ABERDEEN",
+    "adYerel": "ABERDEEN",
+    "vakitIlceId": 13999
+  },
+  {
+    "ad": "KOWLOON",
+    "adYerel": "KOWLOON",
+    "vakitIlceId": 14000
+  },
+  {
+    "ad": "HONG KONG",
+    "adYerel": "HONG KONG",
+    "vakitIlceId": 14001
+  },
+  {
+    "ad": "LAMMA ADASI",
+    "adYerel": "LAMMA ADASI",
+    "vakitIlceId": 14002
+  },
+  {
+    "ad": "VICTORIA",
+    "adYerel": "VICTORIA",
+    "vakitIlceId": 14003
+  }
+]

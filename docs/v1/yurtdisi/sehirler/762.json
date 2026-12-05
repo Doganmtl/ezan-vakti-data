@@ -1,0 +1,167 @@
+[
+  {
+    "ad": "DEBRECEN",
+    "adYerel": "DEBRECEN",
+    "vakitIlceId": 15235
+  },
+  {
+    "ad": "GYOR",
+    "adYerel": "GYOR",
+    "vakitIlceId": 15236
+  },
+  {
+    "ad": "MISKOLC",
+    "adYerel": "MISKOLC",
+    "vakitIlceId": 15237
+  },
+  {
+    "ad": "KECSKEMET",
+    "adYerel": "KECSKEMET",
+    "vakitIlceId": 15238
+  },
+  {
+    "ad": "ALBERTIRSA",
+    "adYerel": "ALBERTIRSA",
+    "vakitIlceId": 15239
+  },
+  {
+    "ad": "CEGLED",
+    "adYerel": "CEGLED",
+    "vakitIlceId": 15240
+  },
+  {
+    "ad": "ERD",
+    "adYerel": "ERD",
+    "vakitIlceId": 15241
+  },
+  {
+    "ad": "GODOLLO",
+    "adYerel": "GODOLLO",
+    "vakitIlceId": 15242
+  },
+  {
+    "ad": "HATVAN",
+    "adYerel": "HATVAN",
+    "vakitIlceId": 15243
+  },
+  {
+    "ad": "MONOR",
+    "adYerel": "MONOR",
+    "vakitIlceId": 15244
+  },
+  {
+    "ad": "OROSZLANY",
+    "adYerel": "OROSZLANY",
+    "vakitIlceId": 15245
+  },
+  {
+    "ad": "PILIS",
+    "adYerel": "PILIS",
+    "vakitIlceId": 15246
+  },
+  {
+    "ad": "TATA",
+    "adYerel": "TATA",
+    "vakitIlceId": 15247
+  },
+  {
+    "ad": "TATABANYA",
+    "adYerel": "TATABANYA",
+    "vakitIlceId": 15248
+  },
+  {
+    "ad": "TURA",
+    "adYerel": "TURA",
+    "vakitIlceId": 15249
+  },
+  {
+    "ad": "DUNAUJVAROS",
+    "adYerel": "DUNAUJVAROS",
+    "vakitIlceId": 15250
+  },
+  {
+    "ad": "EGER",
+    "adYerel": "EGER",
+    "vakitIlceId": 15251
+  },
+  {
+    "ad": "ESZTERGOM",
+    "adYerel": "ESZTERGOM",
+    "vakitIlceId": 15252
+  },
+  {
+    "ad": "HODMEZOVASARHELY",
+    "adYerel": "HODMEZOVASARHELY",
+    "vakitIlceId": 15253
+  },
+  {
+    "ad": "JASZBERENY",
+    "adYerel": "JASZBERENY",
+    "vakitIlceId": 15254
+  },
+  {
+    "ad": "NAGYKOROS",
+    "adYerel": "NAGYKOROS",
+    "vakitIlceId": 15255
+  },
+  {
+    "ad": "NYIREGYHAZA",
+    "adYerel": "NYIREGYHAZA",
+    "vakitIlceId": 15256
+  },
+  {
+    "ad": "PASZTO NAGYKANIZSA",
+    "adYerel": "PASZTO NAGYKANIZSA",
+    "vakitIlceId": 15257
+  },
+  {
+    "ad": "PECS",
+    "adYerel": "PECS",
+    "vakitIlceId": 15258
+  },
+  {
+    "ad": "SIOFOK",
+    "adYerel": "SIOFOK",
+    "vakitIlceId": 15259
+  },
+  {
+    "ad": "SZEKESFEHERVAR",
+    "adYerel": "SZEKESFEHERVAR",
+    "vakitIlceId": 15260
+  },
+  {
+    "ad": "SZEKSZARD",
+    "adYerel": "SZEKSZARD",
+    "vakitIlceId": 15261
+  },
+  {
+    "ad": "SZOLNOK",
+    "adYerel": "SZOLNOK",
+    "vakitIlceId": 15262
+  },
+  {
+    "ad": "SZOMBATHELY",
+    "adYerel": "SZOMBATHELY",
+    "vakitIlceId": 15263
+  },
+  {
+    "ad": "ZALAEGERSZEG",
+    "adYerel": "ZALAEGERSZEG",
+    "vakitIlceId": 15264
+  },
+  {
+    "ad": "SOPRON",
+    "adYerel": "SOPRON",
+    "vakitIlceId": 15265
+  },
+  {
+    "ad": "SZEGED",
+    "adYerel": "SZEGED",
+    "vakitIlceId": 15266
+  },
+  {
+    "ad": "BUDAPESTE",
+    "adYerel": "BUDAPESTE",
+    "vakitIlceId": 15267
+  }
+]

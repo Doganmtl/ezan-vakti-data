@@ -1,0 +1,357 @@
+[
+  {
+    "ad": "HAMEENKYLA (Helsinki)",
+    "adYerel": "HAMEENKYLA (Helsinki)",
+    "vakitIlceId": 12873
+  },
+  {
+    "ad": "KIRKKONUMMI",
+    "adYerel": "KIRKKONUMMI",
+    "vakitIlceId": 12874
+  },
+  {
+    "ad": "NUMMELA (Helsinki)",
+    "adYerel": "NUMMELA (Helsinki)",
+    "vakitIlceId": 12875
+  },
+  {
+    "ad": "SEUTULA",
+    "adYerel": "SEUTULA",
+    "vakitIlceId": 12876
+  },
+  {
+    "ad": "SIPOO",
+    "adYerel": "SIPOO",
+    "vakitIlceId": 12877
+  },
+  {
+    "ad": "TUUSULA",
+    "adYerel": "TUUSULA",
+    "vakitIlceId": 12878
+  },
+  {
+    "ad": "HEINOLA",
+    "adYerel": "HEINOLA",
+    "vakitIlceId": 12879
+  },
+  {
+    "ad": "HOLLOLA",
+    "adYerel": "HOLLOLA",
+    "vakitIlceId": 12880
+  },
+  {
+    "ad": "IMATRA",
+    "adYerel": "IMATRA",
+    "vakitIlceId": 12881
+  },
+  {
+    "ad": "LUUMAKI",
+    "adYerel": "LUUMAKI",
+    "vakitIlceId": 12882
+  },
+  {
+    "ad": "NASTOLA",
+    "adYerel": "NASTOLA",
+    "vakitIlceId": 12883
+  },
+  {
+    "ad": "VALKEALA",
+    "adYerel": "VALKEALA",
+    "vakitIlceId": 12884
+  },
+  {
+    "ad": "HAMEENKYRO",
+    "adYerel": "HAMEENKYRO",
+    "vakitIlceId": 12885
+  },
+  {
+    "ad": "HAUHO",
+    "adYerel": "HAUHO",
+    "vakitIlceId": 12886
+  },
+  {
+    "ad": "LEMPAALA",
+    "adYerel": "LEMPAALA",
+    "vakitIlceId": 12887
+  },
+  {
+    "ad": "KANGASALA",
+    "adYerel": "KANGASALA",
+    "vakitIlceId": 12888
+  },
+  {
+    "ad": "ORIVESI",
+    "adYerel": "ORIVESI",
+    "vakitIlceId": 12889
+  },
+  {
+    "ad": "VAMMALA",
+    "adYerel": "VAMMALA",
+    "vakitIlceId": 12890
+  },
+  {
+    "ad": "YLOJARVI",
+    "adYerel": "YLOJARVI",
+    "vakitIlceId": 12891
+  },
+  {
+    "ad": "HOUTSKAR",
+    "adYerel": "HOUTSKAR",
+    "vakitIlceId": 12892
+  },
+  {
+    "ad": "KAARINA",
+    "adYerel": "KAARINA",
+    "vakitIlceId": 12893
+  },
+  {
+    "ad": "KOSKI (Turku)",
+    "adYerel": "KOSKI (Turku)",
+    "vakitIlceId": 12894
+  },
+  {
+    "ad": "KUSTAVI",
+    "adYerel": "KUSTAVI",
+    "vakitIlceId": 12895
+  },
+  {
+    "ad": "LAITILA",
+    "adYerel": "LAITILA",
+    "vakitIlceId": 12896
+  },
+  {
+    "ad": "NAANTALI",
+    "adYerel": "NAANTALI",
+    "vakitIlceId": 12897
+  },
+  {
+    "ad": "NAUVO",
+    "adYerel": "NAUVO",
+    "vakitIlceId": 12898
+  },
+  {
+    "ad": "PARGAS",
+    "adYerel": "PARGAS",
+    "vakitIlceId": 12899
+  },
+  {
+    "ad": "RAISIO",
+    "adYerel": "RAISIO",
+    "vakitIlceId": 12900
+  },
+  {
+    "ad": "SAUVO",
+    "adYerel": "SAUVO",
+    "vakitIlceId": 12901
+  },
+  {
+    "ad": "VANTAA",
+    "adYerel": "VANTAA",
+    "vakitIlceId": 12902
+  },
+  {
+    "ad": "KARKKILA",
+    "adYerel": "KARKKILA",
+    "vakitIlceId": 12903
+  },
+  {
+    "ad": "KERAVA",
+    "adYerel": "KERAVA",
+    "vakitIlceId": 12904
+  },
+  {
+    "ad": "HAMEENLINNA",
+    "adYerel": "HAMEENLINNA",
+    "vakitIlceId": 12905
+  },
+  {
+    "ad": "HYVINKAA",
+    "adYerel": "HYVINKAA",
+    "vakitIlceId": 12906
+  },
+  {
+    "ad": "IISALMI",
+    "adYerel": "IISALMI",
+    "vakitIlceId": 12907
+  },
+  {
+    "ad": "JARVENPAA",
+    "adYerel": "JARVENPAA",
+    "vakitIlceId": 12909
+  },
+  {
+    "ad": "JOENSUU",
+    "adYerel": "JOENSUU",
+    "vakitIlceId": 12910
+  },
+  {
+    "ad": "KEMI",
+    "adYerel": "KEMI",
+    "vakitIlceId": 12911
+  },
+  {
+    "ad": "KOKKOLA",
+    "adYerel": "KOKKOLA",
+    "vakitIlceId": 12912
+  },
+  {
+    "ad": "KOTKA",
+    "adYerel": "KOTKA",
+    "vakitIlceId": 12913
+  },
+  {
+    "ad": "KOUVOLA",
+    "adYerel": "KOUVOLA",
+    "vakitIlceId": 12914
+  },
+  {
+    "ad": "LAPPEENRANTA",
+    "adYerel": "LAPPEENRANTA",
+    "vakitIlceId": 12915
+  },
+  {
+    "ad": "MARIEHAMN",
+    "adYerel": "MARIEHAMN",
+    "vakitIlceId": 12916
+  },
+  {
+    "ad": "MIKKELI",
+    "adYerel": "MIKKELI",
+    "vakitIlceId": 12917
+  },
+  {
+    "ad": "NOKIA",
+    "adYerel": "NOKIA",
+    "vakitIlceId": 12918
+  },
+  {
+    "ad": "OULU",
+    "adYerel": "OULU",
+    "vakitIlceId": 12919
+  },
+  {
+    "ad": "RAAHE",
+    "adYerel": "RAAHE",
+    "vakitIlceId": 12920
+  },
+  {
+    "ad": "RAUMA",
+    "adYerel": "RAUMA",
+    "vakitIlceId": 12921
+  },
+  {
+    "ad": "RIIHIMAKI",
+    "adYerel": "RIIHIMAKI",
+    "vakitIlceId": 12922
+  },
+  {
+    "ad": "ROVANIEMI",
+    "adYerel": "ROVANIEMI",
+    "vakitIlceId": 12923
+  },
+  {
+    "ad": "SALO",
+    "adYerel": "SALO",
+    "vakitIlceId": 12924
+  },
+  {
+    "ad": "TORNIO",
+    "adYerel": "TORNIO",
+    "vakitIlceId": 12925
+  },
+  {
+    "ad": "VALKEAKOSKI",
+    "adYerel": "VALKEAKOSKI",
+    "vakitIlceId": 12926
+  },
+  {
+    "ad": "VARKAUS",
+    "adYerel": "VARKAUS",
+    "vakitIlceId": 12927
+  },
+  {
+    "ad": "TAMPERE",
+    "adYerel": "TAMPERE",
+    "vakitIlceId": 12928
+  },
+  {
+    "ad": "HELSINKI",
+    "adYerel": "HELSINKI",
+    "vakitIlceId": 12929
+  },
+  {
+    "ad": "SEINAJOKI",
+    "adYerel": "SEINAJOKI",
+    "vakitIlceId": 12930
+  },
+  {
+    "ad": "KUOPIO",
+    "adYerel": "KUOPIO",
+    "vakitIlceId": 12931
+  },
+  {
+    "ad": "PARIKKALA",
+    "adYerel": "PARIKKALA",
+    "vakitIlceId": 12932
+  },
+  {
+    "ad": "JYVASKYLA(YVSK)",
+    "adYerel": "JYVASKYLA(YVSK)",
+    "vakitIlceId": 12933
+  },
+  {
+    "ad": "KAAJANI",
+    "adYerel": "KAAJANI",
+    "vakitIlceId": 12934
+  },
+  {
+    "ad": "KANGASNIEMI",
+    "adYerel": "KANGASNIEMI",
+    "vakitIlceId": 12935
+  },
+  {
+    "ad": "LAHTI",
+    "adYerel": "LAHTI",
+    "vakitIlceId": 12936
+  },
+  {
+    "ad": "VAASA",
+    "adYerel": "VAASA",
+    "vakitIlceId": 12937
+  },
+  {
+    "ad": "PORI",
+    "adYerel": "PORI",
+    "vakitIlceId": 12938
+  },
+  {
+    "ad": "PORVOO",
+    "adYerel": "PORVOO",
+    "vakitIlceId": 12939
+  },
+  {
+    "ad": "LOHJA",
+    "adYerel": "LOHJA",
+    "vakitIlceId": 12940
+  },
+  {
+    "ad": "ESPOO",
+    "adYerel": "ESPOO",
+    "vakitIlceId": 12941
+  },
+  {
+    "ad": "KARTTULA",
+    "adYerel": "KARTTULA",
+    "vakitIlceId": 12942
+  },
+  {
+    "ad": "TURKU",
+    "adYerel": "TURKU",
+    "vakitIlceId": 12943
+  },
+  {
+    "ad": "POSIO",
+    "adYerel": "POSIO",
+    "vakitIlceId": 33346
+  }
+]

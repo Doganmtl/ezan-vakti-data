@@ -42,6 +42,12 @@ Kullanıcı bu görevde origin/main tabanlı feat/yurtdisi-faz1b-resmi-esleme ye
 
 Dogan, salt-okunur /plan'ı onaylayarak yurtdisi-vakitler.yml için günde 4 zamanlanmış canlı çalışmayı (01:47, 12:07, 14:53, 20:29 UTC; her biri en çok 100 yer, 110 HTTP tavanı) açtı. Ortak `veri-guncelleme` concurrency grubu korunur; çalışmalar sıfırdan giriş yapar, refresh token saklanmaz, bu yüzden token rotation ve kota-defteri çakışması yoktur. Reddedilen yer kalıcı olarak yeniden istenmez: vakit-meta.json'a eklemeli `karantina` (id, kod, ilkRed, sonRed, deneme, sonrakiDeneme) ve `karantinaSayisi`; doğrulama redleri 30/90/180 gün, geçici HTTP redleri 7 gün sonra yeniden denenir, başarı kaydı siler. Sayaçlar kesişimsiz: toplamHedef = taze + karantinaSayisi + bekleyen (gun alanına göre); hazir ayrı (geçerli dosya). Durduran hatalar (kota, yetki, ağ) karantinaya yazılmaz. Elle tetikleme varsayılanı kuru kalır.
 
+## 5 Aralık 2026 — 207 ülke resmî katalog ve siyasi sınır onayı
+
+Dogan, 29 (Kırım), 40 (Ukrayna), 108 (Tayvan), 204 (Filistin), 205 (İsrail) ve 206 (Kudüs) kayıtlarının GeoNames süzgeçlerini onayladı; `onayGerekli` işareti kaldırıldı. ISO kodunu paylaşan ya da kodu olmayan ülkeler motor içinde ISO kullanıcı atamalı iç kodla (QM…) işlenir, çıktıda gerçek koda döner; Kudüs'ün iso2'si null ve tek eyaleti şehrin kendisidir (GeoNames 281184), IL.WE yerleşimleri Filistin'in PS.WE eyaletine katılır.
+Komşu kapısı (kendi Diyanet kaydı olan ≥10.000 nüfuslu şehir komşu çapaya bağlanamaz) artık üretimi durdurmak yerine o şehri eşleşmesiz bırakır (`kendi-diyanet-kaydi-capasiz`, meta.komsuDusurulen); yanlış vakit göstermek yerine vakit yok bilgisi verilir. Kapı sayacı 0 kalmak zorundadır; düşürülen şehirler sözlükle kendi kaydına çapalanınca geri gelir.
+Yerel dil (alternateNamesV2) kuralı yalnız Faz 1'in 21 ülkesindedir; diğer ülkelerde adYerel GeoNames adıdır (Latin harf). Yeni dil eklemek ayrı karar ve bozuk ad kapısı incelemesi gerektirir.
+
 ## 5 Aralık 2026 — Yasal metinler v0.9.9'a kadar değişmez
 
 Dogan'ın kararı: mağazada eski sürüm kullananlar varken canlı gizlilik ve kullanım koşulları metni erken değiştirilmez. Bu dalda dört yasal dosya origin/main hâlindedir; eMushaf'ı kaldıran, sürümü artırılmış yasal güncelleme v0.9.9 yayınıyla yapılır. Bu yüzden `grep -ri emushaf docs/` şimdilik yalnız bu dört dosyada sonuç verir.
