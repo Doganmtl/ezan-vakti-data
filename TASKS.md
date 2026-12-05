@@ -1,5 +1,11 @@
 # Görev listesi — data
 
+## 6 Aralık 2026 — BR/CN ulke-nufus çapa denetimi
+
+- Owner: Claude Code; dal: `fix/br-cn-capa-denetimi` (main 1fa3f7e). Canlı API yok, workflow tetiklenmedi.
+- [x] 332 BR/CN ulke-nufus çapası tarandı; 1 bariz yanlış (12546 QUXIAN ( SICHUAN )) sözlükle düzeltildi.
+- Açık: 12430 BAOSHAN, 12405 YUANJIANG, 12537 QINGLONG belirsiz; ilk canlı çekimde TABAN verirse sözlüğe alınmalı.
+
 ## 6 Aralık 2026 — Yurt dışı vakit Run #5 çıkış 2 / TABAN çapaları (yerel commit)
 
 - Owner: Claude Code; dal: `codex/yurtdisi-kismi-basari-capa` (origin/main 58d53b4 tabanlı); yalnız yerel commit — push, PR, merge, canlı Diyanet API, workflow yok.

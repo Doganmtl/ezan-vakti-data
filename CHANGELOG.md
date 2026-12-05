@@ -1,5 +1,11 @@
 # Değişiklik günlüğü
 
+## 2026-12-06 — BR/CN ulke-nufus çapa denetimi
+- 332 çapa (BR 139, CN 193) çevrimdışı tarandı: parantezli eyalet ipucu ↔ GeoNames admin1, Diyanet adı ↔ çapa adı/alternatif adlar, daha büyük adaş, Diyanet kimlik komşuları ve PPLX/nüfussuz çapa kontrolleri.
+- Bariz yanlış 1: 12546 QUXIAN ( SICHUAN ) Quzhou (Zhejiang) yerine Qujiang (Qu ilçesi, Sichuan) çapasına alındı (≈48 dk boylam farkı). Diğer ipuçlu kayıtların tamamı eyaletle tutarlı.
+- Belirsiz, değiştirilmedi (yanlışsa TABAN kapısı karantinaya alır): 12430 BAOSHAN (Şanghay ilçesi / Yunnan), 12405 YUANJIANG (Yunnan / Hunan), 12537 QINGLONG (Chongqing / Hebei / Guizhou).
+- Katalog: çapalı 7.064, sözlük 166, eşleşmeyen 2.557; tüm kapılar 0. vakit-meta değişmedi.
+
 ## 2026-12-06 — Yurt dışı vakit Run #5 çıkış 2 ve TABAN çapa düzeltmesi (yerel commit)
 - Run 47565015924 (#5): 100 seçilen, 96 yazılan, 4 TABAN reddi; yayın adımı çalıştı (58d53b4 Data snapshot: yurtdisi-vakit), veri ve karantina kaybı yok. Kırmızı sonuç yalnız çıkış 2'den.
 - yurtdisi-vakitler.yml: çekim adımı çıkış 2'yi (kısmi başarı) uyarıyla başarılı sayar; çıkış 1 adımı yine başarısız kılar. Yayın koşulu değişmedi.
