@@ -1071,6 +1071,76 @@
    "geonameId": 787456,
    "tur": "ekzonim",
    "not": "Rahovec"
+  },
+  {
+   "iso2": "BR",
+   "diyanet": "VICOSA",
+   "geonameId": 3385109,
+   "tur": "ayni-ad",
+   "not": "Viçosa (Alagoas); Diyanet verisi Alagoas boylamına (−36,24) oturuyor, Minas Gerais Viçosa çapası 30 dk TABAN reddi verdi (Run 47565015924, 12125)"
+  },
+  {
+   "iso2": "BR",
+   "diyanet": "SAO PAULO (S.P.)",
+   "geonameId": 3448439,
+   "tur": "ayni-ad",
+   "not": "São Paulo (SP) şehri; ad eşlemesi Ibarama (RS) yerleşimine düşmüştü"
+  },
+  {
+   "iso2": "BR",
+   "diyanet": "PORTO ALEGRE (R.G.S.)",
+   "geonameId": 3452925,
+   "tur": "ayni-ad",
+   "not": "Porto Alegre (RS) şehri; ad eşlemesi Porto Alegre do Piauí yerleşimine düşmüştü"
+  },
+  {
+   "iso2": "BR",
+   "diyanet": "RIO CLARO (S.P.)",
+   "geonameId": 3451234,
+   "tur": "ayni-ad",
+   "not": "Rio Claro (SP); ad eşlemesi Jaupaci (GO) yerleşimine düşmüştü"
+  },
+  {
+   "iso2": "BR",
+   "diyanet": "CRUZEIRO DO SUL (ACRE)",
+   "geonameId": 3664464,
+   "tur": "ayni-ad",
+   "not": "Cruzeiro do Sul (Acre); ad eşlemesi Paraná adaşına düşmüştü"
+  },
+  {
+   "iso2": "BR",
+   "diyanet": "MONTENEGRO (R.G.S.)",
+   "geonameId": 3456826,
+   "tur": "ayni-ad",
+   "not": "Montenegro (RS); ad eşlemesi Monte Negro (Rondônia) yerleşimine düşmüştü"
+  },
+  {
+   "iso2": "BR",
+   "diyanet": "PILAR (A)",
+   "geonameId": 3392126,
+   "tur": "ayni-ad",
+   "not": "Pilar (Alagoas); komşu kayıtlar Alagoas, ad eşlemesi Pilar de Goiás yerleşimine düşmüştü"
+  },
+  {
+   "iso2": "CN",
+   "diyanet": "LINJIANG",
+   "geonameId": 2036069,
+   "tur": "ayni-ad",
+   "not": "Linjiang (Jilin); Diyanet verisi Jilin boylamına (126,9) oturuyor, Chongqing Linjiang çapası 75 dk TABAN reddi verdi (Run 47565015924, 12511)"
+  },
+  {
+   "iso2": "CN",
+   "diyanet": "LISHI ( SHANXI )",
+   "geonameId": 1803255,
+   "tur": "ayni-ad",
+   "not": "Lishi (Lüliang, Shanxi); adda eyalet açık, Chongqing Lishi çapası 15 dk TABAN reddi verdi (Run 47565015924, 12514)"
+  },
+  {
+   "iso2": "CN",
+   "diyanet": "LAIWU",
+   "geonameId": 1804591,
+   "tur": "ayni-ad",
+   "not": "Laiwu (Shandong); ad eşlemesi Shantou yerleşimine düşmüştü"
   }
  ],
  "reddet": [
@@ -1223,6 +1293,11 @@
    "iso2": "DE",
    "diyanet": "PFAFFENHAFEN ADI",
    "sebep": "Pfaffenhofen an der Ilm Bavyera'dadır; Diyanet kaydı Kuzey Ren-Vestfalya eyaletinde (eyalet uyumsuz)"
+  },
+  {
+   "iso2": "BR",
+   "diyanet": "VENDA NOVA",
+   "sebep": "Diyanet verisi Belo Horizonte boylamına (≈−43,95; BH semti Venda Nova) oturuyor; GeoNames havuzunda bu semt yok, Venda Nova do Imigrante (ES) çapası 15 dk TABAN reddi verdi (Run 47565015924, 12178). BH/Contagem çapaları kullanıcıyı zaten kapsıyor"
   }
  ],
  "yerelAd": [

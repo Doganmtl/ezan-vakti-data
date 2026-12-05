@@ -1,5 +1,13 @@
 # Değişiklik günlüğü
 
+## 2026-12-06 — Yurt dışı vakit Run #5 çıkış 2 ve TABAN çapa düzeltmesi (yerel commit)
+- Run 47565015924 (#5): 100 seçilen, 96 yazılan, 4 TABAN reddi; yayın adımı çalıştı (58d53b4 Data snapshot: yurtdisi-vakit), veri ve karantina kaybı yok. Kırmızı sonuç yalnız çıkış 2'den.
+- yurtdisi-vakitler.yml: çekim adımı çıkış 2'yi (kısmi başarı) uyarıyla başarılı sayar; çıkış 1 adımı yine başarısız kılar. Yayın koşulu değişmedi.
+- Kök neden bizim çapa eşlememiz (Diyanet verisi değil): 12125 VICOSA → Viçosa AL (30 dk), 12511 LINJIANG → Linjiang JL (75 dk), 12514 LISHI ( SHANXI ) → Lishi SX (15 dk) sözlükle düzeltildi; 12178 VENDA NOVA (Belo Horizonte semti, GeoNames'te yok, −15 dk) gerekçeli reddet.
+- Aynı nedenli 7 açık yanlış çapa da sözlükle düzeltildi: SAO PAULO (S.P.), PORTO ALEGRE (R.G.S.), RIO CLARO (S.P.), CRUZEIRO DO SUL (ACRE), MONTENEGRO (R.G.S.), PILAR (A), LAIWU.
+- Katalog: çapalı Diyanet 7.065 → 7.064, doğrudan 6.388, yakın konum 54.606, eşleşmeyen 2.556 (yanlış çapaya bağlı Rondônia/Piauí/Goiás şehirleri artık başka şehrin vaktini almıyor); tüm kapılar 0.
+- Yeni `scripts/yurtdisi-vakit-meta-yenile.mjs` (0 HTTP): katalog değişince vakit-meta sayımlarını yeniler; 4 karantina kaydı düşürüldü (toplamHedef 7.064, taze 196, bekleyen 6.868).
+
 ## 2026-12-05 — 207 ülke resmî yurt dışı kataloğu (yerel commit)
 - Resmî katalog (docs/v1/yurtdisi/resmi) 21 ülkeden 207 ülkeye çıktı: 3.570 eyalet, 63.550 şehir; çapalı Diyanet 7.065 / 7.739 (önce 3.828 / 4.164). Faz 1 dosyaları ve mevcut 3.828 çapa değişmedi.
 - Siyasi sınır kayıtları (Kırım, Ukrayna, Tayvan, Filistin, İsrail, Kudüs) kullanıcı onaylı; `onayGerekli` kaldırıldı. Kudüs ülke kaydında iso2 yoktur (null).
