@@ -1,73 +1,13 @@
 {
  "surum": 1,
- "gun": "2026-12-04",
- "toplam": 178,
+ "gun": "2026-12-05",
+ "toplam": 0,
  "calismalar": [
   {
-   "calisma": "47213603640",
+   "calisma": "47452455408",
    "uc": "DateRange",
    "istek": 0,
-   "zaman": "2026-12-03T22:06:19.001Z"
-  },
-  {
-   "calisma": "47239716166",
-   "uc": "DailyContent",
-   "istek": 3,
-   "zaman": "2026-12-04T00:59:12.509Z"
-  },
-  {
-   "calisma": "47266960819",
-   "uc": "Monthly",
-   "istek": 32,
-   "zaman": "2026-12-04T04:31:48.657Z"
-  },
-  {
-   "calisma": "47274517468",
-   "uc": "DailyContent",
-   "istek": 3,
-   "zaman": "2026-12-04T05:32:44.905Z"
-  },
-  {
-   "calisma": "47325962714",
-   "uc": "DateRange",
-   "istek": 0,
-   "zaman": "2026-12-04T11:32:16.013Z"
-  },
-  {
-   "calisma": "47333644734",
-   "uc": "YurtdisiKatalog",
-   "istek": 5,
-   "zaman": "2026-12-04T12:23:31.250Z"
-  },
-  {
-   "calisma": "47343255147",
-   "uc": "YurtdisiKatalog",
-   "istek": 122,
-   "zaman": "2026-12-04T13:24:42.690Z"
-  },
-  {
-   "calisma": "47355313184",
-   "uc": "DailyContent",
-   "istek": 3,
-   "zaman": "2026-12-04T14:35:19.755Z"
-  },
-  {
-   "calisma": "47370676458",
-   "uc": "DateRange",
-   "istek": 0,
-   "zaman": "2026-12-04T15:59:24.489Z"
-  },
-  {
-   "calisma": "47398015110",
-   "uc": "YurtdisiDateRange",
-   "istek": 5,
-   "zaman": "2026-12-04T18:29:17.664Z"
-  },
-  {
-   "calisma": "47423685667",
-   "uc": "YurtdisiDateRange",
-   "istek": 5,
-   "zaman": "2026-12-04T20:58:08.638Z"
+   "zaman": "2026-12-05T00:11:54.757Z"
   }
  ]
 }
