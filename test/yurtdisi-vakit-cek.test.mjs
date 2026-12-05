@@ -376,7 +376,17 @@ test("CLI --kuru-calis gerçek yerel katalogda 0 HTTP isteğiyle 3.828 çapalı 
   const { stdout } = await calistir(process.execPath, ["scripts/yurtdisi-vakit-cek.mjs", "--kuru-calis", "--cikti-dizini", path.join(dir, "bos")], { env });
   assert.match(stdout, /toplam hedef 3828, aday 3828, bu çalışmada seçilecek 50/);
   assert.match(stdout, /HTTP isteği: 0/);
-  assert.match(stdout, /Kapsam dışı \(lat\/lon\/tz çapası yok, çekilmez\): 336/);
+  // Kapsam dışı = yerel katalogdaki toplam şehir − çapalı hedef; katalog turları şehir ekledikçe değişir, sabit yazılmaz.
+  const kat = "docs/v1/yurtdisi";
+  let toplamSehir = 0;
+  for (const u of await oku(path.join(kat, "ulkeler.json"))) {
+    let eyaletler;
+    try { eyaletler = await oku(path.join(kat, "eyaletler", `${u.id}.json`)); } catch { continue; }
+    for (const e of eyaletler) { try { toplamSehir += (await oku(path.join(kat, "sehirler", `${e.id}.json`))).length; } catch { /* şehir dosyası yok */ } }
+  }
+  const capaliHedef = Number(stdout.match(/toplam hedef (\d+)/)[1]);
+  assert.ok(toplamSehir >= capaliHedef);
+  assert.match(stdout, new RegExp(`Kapsam dışı \\(lat/lon/tz çapası yok, çekilmez\\): ${toplamSehir - capaliHedef}\\n`));
   assert.match(stdout, /Aktif karantinada \(bu çalışmada istenmez\): 0/);
   assert.equal((stdout.match(/^\s+\d+\. \d+ /gm) ?? []).length, 10);
   await assert.rejects(fs.access(path.join(dir, "bos")));
