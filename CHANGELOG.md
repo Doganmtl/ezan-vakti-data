@@ -1,5 +1,12 @@
 # Değişiklik günlüğü
 
+## 2026-12-05 — Yurt dışı tüm dünya temizliği ve eMushaf kaldırma (yerel commit)
+- Üçüncü taraf ayna (eMushaf) bağlantıları, yedek kaynak metinleri ve varsayılan URL'ler scripts/test/docs/workflow'dan kaldırıldı; varsayılan kaynak resmî API, SOURCE_URL yalnız loopback test sunucusu.
+- 207 ülke: ulkeler-tumu.json, --yalniz-ulkeler bayrağı, kapsam=tumu düzeltmesi, toplu uçlar varsayılan kapalı; ISO 3166-1/CLDR/yerel ad eşleme tablosu (config/yurtdisi-ulke-esleme.json).
+- Eşleme motoru: çöp/semt filtresi, GeoNames kimliğine sabit ad sözlüğü (config/yurtdisi-ad-sozlugu.json), sıkı DL ≤ 2 toleransı, Arapça/Arnavutça/Azerbaycanca/Almanca yerel ad düzeltmeleri, KKTC 6 resmî ilçe.
+- Yeni yayın kapıları: bozuk ad, komşu ihlali, BG/MK alfabe; 21 ülke yeniden üretildi (çapa 3.691 → 3.839/4.164, sözlük 146, tüm kapılar 0). Vakit hedefi 3.839'a çıktı; vakit-meta.json toplamHedef/bekleyen yeni katalogla yeniden hesaplandı (100 mevcut dosyanın hiçbiri yetim değil).
+- Canlı API, push, PR, merge, CI yok.
+
 ## 2026-12-04 — Yurt dışı D24 kademeli cron ve karantina
 - yurtdisi-vakitler.yml günde 4 zamanlanmış canlı çalışma (01:47, 12:07, 14:53, 20:29 UTC; 100 yer, ≤110 HTTP), elle varsayılan kuru, timeout 30 dk.
 - vakit-meta.json eklemeli karantina/geri çekilme (30/90/180 gün doğrulama, 7 gün HTTP); kalıcı red artık her çalışmada istenmez ve dilimi doldurmaz.

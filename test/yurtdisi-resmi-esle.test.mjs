@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { kompaktAnahtar, admin1Parse, citiesParse, diyanetCapalariniKoordinatla, yakinCapaBul, resmiKatalogUret, resmiKatalogDogrula,
-  yerelDiller, yerelAdSec, alternatifAdSatiriParse, alternatifAdlarIndeksle, kktcKuzeyMi, diyanetAdVaryantlari } from "../scripts/resmi/yurtdisi-resmi-esle-motor.mjs";
+  yerelDiller, yerelAdSec, alternatifAdSatiriParse, alternatifAdlarIndeksle, kktcKuzeyMi, diyanetAdVaryantlari, KKTC_ILCELER, azYazim, bozukAdMi, copAdMi,
+  kisaltmaAc, damerauLevenshtein, adSozluguDogrula, BOS_SOZLUK, toleransliCapalar, komsuIhlalleri, adAnahtari, arapcaSade } from "../scripts/resmi/yurtdisi-resmi-esle-motor.mjs";
 import os from "node:os";
 import zlib from "node:zlib";
 import { dstImzasi } from "../scripts/resmi/yurtdisi-katalog.mjs";
@@ -94,7 +95,7 @@ test("aynı tz/DST içindeki yakın şehir bağlanır; eşleşmeyen admin1 uydur
   const k = uret(ss);
   assert.equal(k.sehirler[15].find((s) => s.id === 2).eslemeYontemi, "yakin-konum");
   assert.equal(k.sehirler[15].find((s) => s.id === 3).sebep, "admin1-yok");
-  assert.deepEqual(resmiKatalogDogrula(k, diyanet()), { caprazTzIhlali: 0, kirikIdSayisi: 0, kktcGuneyIhlali: 0 });
+  assert.deepEqual(resmiKatalogDogrula(k, diyanet()), { caprazTzIhlali: 0, kirikIdSayisi: 0, kktcGuneyIhlali: 0, bozukAdSayisi: 0, komsuIhlali: 0 });
 });
 
 test("fail-closed: kırık vakitIlceId, çapraz tz ve bozulmuş DST imzası reddedilir", () => {
@@ -134,7 +135,7 @@ test("üretilen 21 ülke kataloğu: gerçek yerel kimlik, NFC, çapa, tz/DST, me
   assert.equal(meta.capalar.length + meta.eslesmeyenDiyanet.length, 4164);
   assert.equal(meta.kaynaklar.geonames.lisans, "CC-BY-4.0");
   assert.equal(meta.kaynaklar.diyanet.canliIstek, 0);
-  assert.deepEqual(resmiKatalogDogrula({ ulkeler, eyaletler, sehirler, meta }, diyanetVerisi), { caprazTzIhlali: 0, kirikIdSayisi: 0, kktcGuneyIhlali: 0 });
+  assert.deepEqual(resmiKatalogDogrula({ ulkeler, eyaletler, sehirler, meta }, diyanetVerisi), { caprazTzIhlali: 0, kirikIdSayisi: 0, kktcGuneyIhlali: 0, bozukAdSayisi: 0, komsuIhlali: 0 });
   assert.equal(meta.caprazTzIhlali, 0); assert.equal(meta.kirikIdSayisi, 0);
   for (const u of ulkeler) {
     for (const e of eyaletler[u.id]) { assert.equal(e.ad, e.ad.normalize("NFC")); assert.equal(e.adYerel, e.adYerel.normalize("NFC")); assert.ok(e.adYerel.trim()); }
@@ -227,13 +228,17 @@ test("KKTC sınırı (fail-closed): Limassol/Larnaca/Paphos/Paralimni/Ayia Napa 
   const adlar = k.sehirler[1].map((s) => s.ad);
   for (const guney of ["Limassol", "Larnaca", "Paphos", "Paralímni", "Derýneia"]) assert.ok(!adlar.includes(guney), guney);
   assert.deepEqual(adlar.sort(), ["Famagusta", "Kyrenia", "Pérgamos"]);
-  assert.deepEqual(k.eyaletler[1].map((e) => e.kod).sort(), ["CY.01", "CY.02"].concat(k.eyaletler[1].some((e) => e.kod === "CY.04") ? ["CY.04"] : []).sort());
-  assert.ok(k.eyaletler[1].every((e) => !["CY.03", "CY.05", "CY.06"].includes(e.kod)));
+  // Eyaletler KKTC'nin 6 resmî ilçesidir; yerleşimler ilçeye GeoNames kimliğiyle atanır (Pérgamos/Beyarmudu → Gazimağusa).
+  assert.deepEqual(k.eyaletler[1].map((e) => e.adYerel).sort(), ["Gazimağusa", "Girne", "Güzelyurt", "Lefke", "Lefkoşa", "İskele"].sort());
+  assert.ok(k.eyaletler[1].every((e) => /^KKTC\.[A-Z]+$/.test(e.kod)));
   const pergamos = k.sehirler[1].find((s) => s.ad === "Pérgamos");
-  assert.equal(pergamos.admin1Kodu, "CY.01"); assert.equal(pergamos.admin1Kaynak, "CY.03");
+  assert.equal(pergamos.eyaletId, 146617); assert.equal(pergamos.admin1Kodu, "CY.03"); assert.ok(!("admin1Kaynak" in pergamos));
+  assert.equal(k.sehirler[1].find((s) => s.ad === "Kyrenia").eyaletId, 146412);
   assert.ok(k.meta.capalar.every((c) => !["LIMASOL", "LARNAKA", "BAF"].includes(c.diyanetAd)));
   assert.deepEqual(k.meta.eslesmeyenDiyanet.filter((e) => e.sebep === "kktc-guney-dislandi").map((e) => e.ad).sort(), ["BAF", "LARNAKA", "LIMASOL"]);
-  assert.deepEqual(resmiKatalogDogrula(k, cyDiyanet()), { caprazTzIhlali: 0, kirikIdSayisi: 0, kktcGuneyIhlali: 0 });
+  assert.deepEqual(resmiKatalogDogrula(k, cyDiyanet()), { caprazTzIhlali: 0, kirikIdSayisi: 0, kktcGuneyIhlali: 0, bozukAdSayisi: 0, komsuIhlali: 0 });
+  const ilceDisi = structuredClone(k); ilceDisi.sehirler[1].find((s) => s.ad === "Kyrenia").eyaletId = 146617;
+  assert.throws(() => resmiKatalogDogrula(ilceDisi, cyDiyanet()), /kktcGuneyIhlali=1/);
   // Dışarıdan enjekte edilen güney yerleşimi doğrulama kapısında reddedilir.
   const bozuk = structuredClone(k);
   bozuk.sehirler[1].push({ id: 146384, ad: "Limassol", adYerel: "Limasol", eyaletId: 146615, admin1Kodu: "CY.05", lat: 34.684, lon: 33.038, tz: "Asia/Nicosia", nufus: 1, eslesti: false, sebep: "x" });
@@ -276,10 +281,163 @@ test("üretilen katalog: yerel NFC adlar (München, Bayern, Wien, Nordrhein-West
   const cyAdlar = cyS.flatMap((s) => [s.ad, s.adYerel]).join("|");
   for (const guney of [/Limass?ol/i, /Larna[ck]a/i, /Paphos|Pafos|\bBaf\b/i, /Paral[ií]mni/i, /Ayia Napa|Agia Napa/i, /Protaras/i]) assert.doesNotMatch(cyAdlar, guney);
   for (const id of [146384, 146400, 146214, 146209]) assert.equal(bul(cyS, id), undefined);
-  assert.ok(cyE.every((e) => !["CY.03", "CY.05", "CY.06"].includes(e.kod)));
-  assert.ok(cyS.every((s) => kktcKuzeyMi({ geonameId: s.id, ad: s.ad, adAscii: s.adYerel, lat: s.lat, lon: s.lon, admin1: (s.admin1Kaynak ?? s.admin1Kodu).slice(3) })));
+  assert.equal(cyE.length, 6);
+  assert.ok(cyS.every((s) => kktcKuzeyMi({ geonameId: s.id, ad: s.ad, adAscii: s.adYerel, lat: s.lat, lon: s.lon, admin1: s.admin1Kodu.slice(3) })));
+  assert.deepEqual(cyE.map((e) => e.adYerel).sort(), KKTC_ILCELER.map((e) => e.ad).sort());
   for (const ad of ["Girne", "Gazimağusa", "Güzelyurt", "İskele", "Lefke", "Lefkoşa"]) assert.ok(cyS.some((s) => s.adYerel === ad), ad);
   assert.ok(meta.capalar.filter((c) => c.countryId === 1).every((c) => !["LIMASOL", "LARNAKA", "BAF", "PILE"].includes(c.diyanetAd)));
   assert.equal(meta.caprazTzIhlali, 0); assert.equal(meta.kirikIdSayisi, 0); assert.equal(meta.kktcGuneyIhlali, 0);
   assert.ok(meta.toplam.capalananDiyanet > 3210);
+});
+
+// ---- Tüm dünya temizliği: çöp/semt filtresi, ad sözlüğü, yazım toleransı, yayın kapıları ----
+const satirKod = (o, kod) => satir(o).split("\t").map((x, i) => i === 7 ? kod : x).join("\t");
+
+test("çöp/semt filtresi: PPLX/PPLH/PPLQ/PPLW, düzeltme notu, Ct/Highway/WMATA, arrondissement/Kreis ve ülke dışı kayıt dışlanır", () => {
+  const metin = [satirKod({ id: 1, ad: "Altstadt" }, "PPLX"), satirKod({ id: 2, ad: "Old Fort" }, "PPLH"), satirKod({ id: 3, ad: "Ruin" }, "PPLQ"), satirKod({ id: 4, ad: "Lost" }, "PPLW"),
+    satir({ id: 5, ad: "Leeds DUPLICATE OF 2644688" }), satir({ id: 6, ad: "Ct 0003" }), satir({ id: 7, ad: "Highway 17" }), satir({ id: 8, ad: "Metro WMATA Station" }),
+    satir({ id: 9, ad: "Dhekelia" }), satir({ id: 10, ad: "Vaduz", iso2: "CH" }), satir({ id: 11, ad: "Paris 05 Panthéon", iso2: "FR" }), satir({ id: 12, ad: "Seen (Kreis 3)", iso2: "CH" }),
+    satir({ id: 13, ad: "City of Milford (balance)", iso2: "US" }), satir({ id: 14, ad: "Townsville (historical)", iso2: "US" }), satir({ id: 15, ad: "Leeds" })].join("\n");
+  assert.deepEqual(citiesParse(metin, new Set(["GB", "CH", "FR", "US"])).map((s) => s.geonameId), [15]);
+  // Çapa havuzu: yalnız PPLX (Diyanet semt kaydının koordinatı) tutulur; kullanıcı listesine girmez.
+  assert.deepEqual(citiesParse(metin, new Set(["GB", "CH", "FR", "US"]), { semtDahil: true }).map((s) => s.geonameId), [1, 15]);
+  const semtli = citiesParse([satir({ id: 1, ad: "Big Town", nufus: 50000 }), satirKod({ id: 2, ad: "Old Quarter", lat: 52.481, nufus: 9000 }, "PPLX")].join("\n"), null, { semtDahil: true });
+  const k = resmiKatalogUret({ faz1Ulkeler: [ulke], diyanetVerisi: diyanet("OLD QUARTER"), geonamesAdmin1: adm(), geonamesSehirler: semtli });
+  assert.equal(k.meta.capalar[0].geonameId, 2);
+  assert.deepEqual(k.sehirler[15].map((s) => [s.id, s.eslemeYontemi]), [[1, "yakin-konum"]]);
+  assert.equal(copAdMi("Street"), false); // Somerset'teki Street kasabası çöp değildir
+  assert.equal(copAdMi("Marseille 13eme"), true);
+});
+
+test("ad karakter kapısı: AZ ǝ→ə, NFC, tamamı büyük harf, görünmez yön karakteri ve çöp kalıbı bozuk sayılır", () => {
+  assert.equal(azYazim("Lǝnkǝran"), "Lənkəran");
+  assert.equal(citiesParse(satir({ ad: "Yevlǝx", iso2: "AZ", tz: "Asia/Baku" }), new Set(["AZ"]))[0].ad, "Yevləx");
+  for (const ad of ["Lǝnkǝran", "MUNCHEN", "Mu\u0308nchen", "منطقة الرياض\u200E", "", "Ct 12"]) assert.equal(bozukAdMi(ad), true, JSON.stringify(ad));
+  for (const ad of ["München", "Lənkəran", "UK", "NY City", "منطقة الرياض", "Sofia"]) assert.equal(bozukAdMi(ad), false, ad);
+  assert.equal(alternatifAdSatiriParse(alt(1, 108411, "ar", "منطقة الرياض\u200E", { tercih: "1" })).ad, "منطقة الرياض");
+});
+
+test("Diyanet kısaltmaları ve Damerau-Levenshtein", () => {
+  assert.equal(kisaltmaAc("LAUF A.D.PEGNITZ"), "LAUF an der PEGNITZ");
+  assert.equal(kisaltmaAc("ROTHENBURG O.D.TAUBER"), "ROTHENBURG ob der TAUBER");
+  assert.equal(kisaltmaAc("ALTDORF B. NURNBERG"), "ALTDORF bei NURNBERG");
+  assert.equal(kisaltmaAc("HORB-NECKAR"), "HORB am NECKAR");
+  assert.equal(kisaltmaAc("CLICHY S/BOIS"), "CLICHY sous BOIS");
+  assert.equal(kisaltmaAc("POTSDAM"), null);
+  assert.equal(damerauLevenshtein("postdam", "potsdam"), 1); // komşu harf yer değiştirmesi tek işlem
+  assert.equal(damerauLevenshtein("jacksonvillee", "jacksonville"), 1);
+  assert.equal(damerauLevenshtein("abcdef", "uvwxyz", 2), 3); // erken çıkış: azami + 1
+});
+
+test("ad sözlüğü yapı doğrulaması: tür, gerekçe, tekrar ve bozuk yerel ad reddedilir", () => {
+  assert.equal(adSozluguDogrula(BOS_SOZLUK), BOS_SOZLUK);
+  const capa = (o = {}) => ({ surum: 1, capa: [{ iso2: "AE", diyanet: "DUBAYI", geonameId: 292223, tur: "ekzonim", ...o }], reddet: [], yerelAd: [] });
+  assert.ok(adSozluguDogrula(capa()));
+  assert.throws(() => adSozluguDogrula(capa({ tur: "tahmin" })), /çapası/);
+  assert.throws(() => adSozluguDogrula(capa({ iso2: "ARE" })), /kaydı/);
+  assert.throws(() => adSozluguDogrula({ ...capa(), reddet: [{ iso2: "AE", diyanet: "DUBAYI", sebep: "x" }] }), /tekrarlı/);
+  assert.throws(() => adSozluguDogrula({ ...BOS_SOZLUK, reddet: [{ iso2: "DK", diyanet: "HORSENS (Aalborg)", sebep: " " }] }), /gerekçesiz/);
+  assert.throws(() => adSozluguDogrula({ ...BOS_SOZLUK, yerelAd: [{ geonameId: 584649, adYerel: "YEVLAX", gerekce: "x" }] }), /yerel ad/);
+  assert.throws(() => adSozluguDogrula({ ...BOS_SOZLUK, yerelAd: [{ geonameId: 584649, adYerel: "Yevlax", gerekce: "" }] }), /yerel ad/);
+  assert.throws(() => adSozluguDogrula({ surum: 2, capa: [], reddet: [], yerelAd: [] }), /geçersiz ad sözlüğü/);
+});
+
+test("ad sözlüğü üretimde: ekzonim çapası kimliğe sabitlenir, red komşu kapısından muaftır, bilinmeyen anahtar ve kimlik fail-closed", () => {
+  const ss = citiesParse([satir({ id: 11, ad: "Plymouth", lat: 50.37, lon: -4.14, nufus: 260000 }), satir({ id: 12, ad: "Plympton", lat: 50.39, lon: -4.05, nufus: 30000 })].join("\n"));
+  const d = { eyaletler: [{ id: 20, ad: "ENGLAND", countryId: 15, iso2: "GB" }], sehirler: [
+    { ad: "PLYMMOUTH", stateId: 20, countryId: 15, iso2: "GB", vakitIlceId: 501 }, { ad: "PLYMPTON ST MAURICE", stateId: 20, countryId: 15, iso2: "GB", vakitIlceId: 502 }] };
+  const sozluk = { surum: 1, capa: [{ iso2: "GB", diyanet: "PLYMMOUTH", geonameId: 11, tur: "yazim" }], reddet: [{ iso2: "GB", diyanet: "PLYMPTON ST MAURICE", sebep: "semt" }], yerelAd: [{ geonameId: 12, adYerel: "Plympton", gerekce: "test" }] };
+  const k = resmiKatalogUret({ faz1Ulkeler: [ulke], diyanetVerisi: d, geonamesAdmin1: adm(), geonamesSehirler: ss, adSozlugu: sozluk });
+  const c = k.meta.capalar.find((x) => x.vakitIlceId === 501);
+  assert.equal(c.geonameId, 11); assert.equal(c.capaYontemi, "sozluk-yazim"); assert.equal(c.eslemeSeviyesi, 0);
+  assert.equal(k.meta.eslesmeyenDiyanet[0].sebep, "sozluk-red");
+  assert.equal(k.sehirler[15].find((s) => s.id === 12).adYerel, "Plympton");
+  assert.equal(k.meta.istatistikler[0].capalananSozluk, 1);
+  assert.throws(() => resmiKatalogUret({ faz1Ulkeler: [ulke], diyanetVerisi: d, geonamesAdmin1: adm(), geonamesSehirler: ss,
+    adSozlugu: { ...sozluk, capa: [{ iso2: "GB", diyanet: "PLYMMOUTH", geonameId: 999, tur: "yazim" }] } }), /havuzunda yok/);
+  assert.throws(() => resmiKatalogUret({ faz1Ulkeler: [ulke], diyanetVerisi: d, geonamesAdmin1: adm(), geonamesSehirler: ss,
+    adSozlugu: { ...sozluk, capa: [...sozluk.capa, { iso2: "GB", diyanet: "NOWHERE", geonameId: 11, tur: "yazim" }] } }), /NOWHERE|eşleşmeyen sözlük|kullanılmayan/i);
+  assert.throws(() => resmiKatalogUret({ faz1Ulkeler: [ulke], diyanetVerisi: d, geonamesAdmin1: adm(), geonamesSehirler: ss,
+    adSozlugu: { ...sozluk, yerelAd: [{ geonameId: 77, adYerel: "Yok", gerekce: "test" }] } }), /katalogda olmayan/);
+});
+
+test("yazım toleransı (DL ≤ 2): aynı eyalet admin1 + aynı tz + tek aday; farklı tz, çoklu aday ve kısa adda çapa yok", () => {
+  const capa = (id, admin1 = "07", tz = "Europe/Berlin") => ({ stateId: 7, geonameId: id, admin1, tz, vakitIlceId: id });
+  const capalar = [capa(1), capa(2), capa(3)];
+  const havuz = (satirlar) => citiesParse(satirlar.join("\n"), new Set(["DE"]));
+  const e = (ad, vakitIlceId = 900) => ({ countryId: 13, iso2: "DE", stateId: 7, vakitIlceId, ad, sebep: "ad-eslesmesi-yok" });
+  const de = (o) => satir({ iso2: "DE", admin1: "07", tz: "Europe/Berlin", ...o });
+  const tek = toleransliCapalar({ eslesmeyenler: [e("CLOPENBURG")], capalar, havuzlar: [["cities5000", havuz([de({ id: 50, ad: "Cloppenburg" })])]] });
+  assert.equal(tek.capalar.length, 1); assert.equal(tek.capalar[0].geonameId, 50); assert.equal(tek.capalar[0].eslemeSeviyesi, 6);
+  // Başka admin1 (eyalet çoğunluğu 07) ve başka tz reddedilir
+  assert.equal(toleransliCapalar({ eslesmeyenler: [e("CLOPENBURG")], capalar, havuzlar: [["cities5000", havuz([de({ id: 50, ad: "Cloppenburg", admin1: "06" })])]] }).capalar.length, 0);
+  assert.equal(toleransliCapalar({ eslesmeyenler: [e("CLOPENBURG")], capalar, havuzlar: [["cities5000", havuz([de({ id: 50, ad: "Cloppenburg", tz: "Europe/Busingen" })])]] }).capalar.length, 0);
+  // Eşit mesafede iki aday: belirsiz
+  const iki = toleransliCapalar({ eslesmeyenler: [e("WAYNESBRO")], capalar, havuzlar: [["cities5000", havuz([de({ id: 51, ad: "Waynesboro" }), de({ id: 52, ad: "Waynesbrou" })])]] });
+  assert.equal(iki.capalar.length, 0); assert.equal(iki.eslesmeyenler[0].sebep, "tolerans-belirsiz");
+  // Kısa ad (<6) ve 8 harften kısa adda 2 düzenleme: çapa yok
+  assert.equal(toleransliCapalar({ eslesmeyenler: [e("HOVEL")], capalar, havuzlar: [["cities5000", havuz([de({ id: 53, ad: "Hövel" })])]] }).capalar.length, 0);
+  assert.equal(toleransliCapalar({ eslesmeyenler: [e("FINDORF")], capalar, havuzlar: [["cities5000", havuz([de({ id: 54, ad: "Fitdorph" })])]] }).capalar.length, 0);
+  // Kesik kısaltma öneki: GARMISCH-PART. → Garmisch-Partenkirchen
+  const kesik = toleransliCapalar({ eslesmeyenler: [e("GARMISCH-PART.")], capalar, havuzlar: [["cities5000", havuz([de({ id: 55, ad: "Garmisch-Partenkirchen" })])]] });
+  assert.equal(kesik.capalar[0]?.geonameId, 55);
+  // Zaten çapalı kimlik tekrar çapalanmaz
+  assert.equal(toleransliCapalar({ eslesmeyenler: [e("CLOPENBURG")], capalar: [...capalar, capa(50)], havuzlar: [["cities5000", havuz([de({ id: 50, ad: "Cloppenburg" })])]] }).capalar.length, 0);
+});
+
+test("komşu kapısı: kendi Diyanet kaydı olan büyük şehir komşuya bağlanırsa ihlal; küçük yer ve muaf sebepler sayılmaz", () => {
+  const s = (o) => ({ id: 1, ad: "Potsdam", adYerel: "Potsdam", countryId: 13, eslemeYontemi: "yakin-konum", nufus: 180000, vakitIlceId: 5, ...o });
+  const e = (o) => ({ countryId: 13, ad: "POSTDAM", vakitIlceId: 9, sebep: "ad-eslesmesi-yok", ...o });
+  const adlar = (x) => [x.ad, x.adYerel];
+  assert.equal(komsuIhlalleri([s()], [e()], adlar).length, 1);
+  assert.equal(komsuIhlalleri([s({ nufus: 9000 })], [e()], adlar).length, 0);
+  assert.equal(komsuIhlalleri([s({ eslemeYontemi: "dogrudan" })], [e()], adlar).length, 0);
+  assert.equal(komsuIhlalleri([s()], [e({ sebep: "sozluk-red" })], adlar).length, 0);
+  assert.equal(komsuIhlalleri([s()], [e({ countryId: 21 })], adlar).length, 0);
+});
+
+test("yerel ad: Latin dışı (Arapça) aday boş kompakt anahtarla elenmez; hareke sadeleşir; BG/MK Kiril aday Latin listede seçilmez", () => {
+  assert.equal(adAnahtari("Jeddah"), "jeddah"); assert.ok(adAnahtari("جدة")); assert.ok(adAnahtari("София"));
+  const ar = [{ id: 1, dil: "ar", ad: "جدة", tercih: false, kisa: false }, { id: 2, dil: "ar", ad: "جدّة", tercih: false, kisa: false }];
+  assert.deepEqual(yerelAdSec({ ad: "Jeddah", adlar: ar, diller: ["ar"], iso2: "SA", geonameId: 105343, digerAdlar: new Map() }), { ad: "جدة", kaynak: "yerel-dil" });
+  assert.equal(yerelAdSec({ ad: "Ras Al Khaimah", adlar: [{ id: 3, dil: "ar", ad: "رَأْس ٱلْخَيْمَة", tercih: true, kisa: false }], diller: ["ar"], iso2: "AE" }).ad, "رأس الخيمة");
+  assert.equal(arapcaSade("إِمَـارَة ٱلْفُجَيْرَة"), "إمارة الفجيرة");
+  assert.equal(arapcaSade("ٲبو عريش"), "أبو عريش");
+  const bg = [{ id: 4, dil: "bg", ad: "София", tercih: true, kisa: false }];
+  assert.deepEqual(yerelAdSec({ ad: "Sofia", adlar: bg, diller: ["bg"], iso2: "BG" }), { ad: "Sofia", kaynak: "geonames-ad" });
+  assert.equal(citiesParse(satir({ ad: "Арачиново", ascii: "Arachinovo", iso2: "MK", tz: "Europe/Skopje" }), new Set(["MK"]))[0].ad, "Arachinovo");
+  // Başka yerleşimin adı yerel ad olamaz (Yevlax için hatalı "Gəncə")
+  const diger = new Map([[adAnahtari("Gəncə"), new Set([587084])]]);
+  assert.equal(yerelAdSec({ ad: "Yevlakh", adlar: [{ id: 5, dil: "az", ad: "Gəncə", tercih: true, kisa: false }], diller: ["az"], iso2: "AZ", geonameId: 584649, digerAdlar: diger }).ad, "Yevlakh");
+  assert.deepEqual(yerelAdSec({ ad: "Yevlakh", adlar: [], diller: ["az"], iso2: "AZ", ozel: "Yevlax" }), { ad: "Yevlax", kaynak: "duzeltme" });
+});
+
+test("üretilen katalog: kullanıcı listesindeki ekzonim/yazım/tarihî ad kayıtları doğru şehre çapalı, yerel adlar düzgün, çöp satır 0", async () => {
+  const out = "docs/v1/yurtdisi/resmi";
+  const oku = async (rel) => JSON.parse(await fs.readFile(path.join(out, rel), "utf8"));
+  const meta = await oku("meta.json"), ulkeler = await oku("ulkeler.json");
+  const capa = (ad) => meta.capalar.find((c) => c.diyanetAd === ad);
+  for (const [ad, geonameId] of [["DUBAYI", 292223], ["JACKSONVILLEE", 4160021], ["QUEBECK", 6325494], ["POSTDAM", 2852458], ["PLYMMOUTH", 2640194],
+    ["İPEK", 787157], ["YAKOVA", 791646], ["ISLIMYELI(Sliven)", 727079], ["DOBRUCA (Tolbukhin)", 726418], ["ESKIZAGRA", 726848], ["FREDRICKSTAD", 3156529]]) {
+    assert.equal(capa(ad)?.geonameId, geonameId, ad);
+  }
+  assert.equal(meta.toplam.capalananSozluk >= 100, true);
+  const sehir = async (cid, id) => (await oku(`sehirler/${cid}.json`)).find((s) => s.id === id);
+  const eyalet = async (cid, id) => (await oku(`eyaletler/${cid}.json`)).find((e) => e.id === id);
+  assert.equal((await sehir(93, 292223)).adYerel, "دبي");
+  assert.equal((await sehir(18, 787157)).adYerel, "Pejë"); assert.equal((await sehir(18, 791646)).adYerel, "Gjakovë");
+  assert.equal((await sehir(18, 786714)).adYerel, "Prishtinë"); assert.equal((await sehir(18, 784759)).adYerel, "Ferizaj");
+  assert.equal((await sehir(44, 727079)).adYerel, "Sliven"); assert.equal((await sehir(5, 584649)).adYerel, "Yevlax");
+  assert.equal((await eyalet(13, 2862926)).adYerel, "Niedersachsen");
+  assert.equal((await sehir(33, 5373492)).adYerel, "Jurupa Valley");
+  assert.equal((await sehir(64, 105343)).adYerel, "جدة");
+  assert.deepEqual((await oku("eyaletler/1.json")).map((e) => e.adYerel).sort(), ["Gazimağusa", "Girne", "Güzelyurt", "Lefke", "Lefkoşa", "İskele"].sort());
+  let cop = 0, kiril = 0;
+  for (const u of ulkeler) for (const x of [...await oku(`eyaletler/${u.id}.json`), ...await oku(`sehirler/${u.id}.json`)]) {
+    if (bozukAdMi(x.ad) || bozukAdMi(x.adYerel)) cop++;
+    if (["BG", "MK"].includes(u.iso2) && /\p{Script=Cyrillic}/u.test(x.ad + x.adYerel)) kiril++;
+  }
+  assert.equal(cop, 0); assert.equal(kiril, 0);
+  assert.equal(meta.bozukAdSayisi, 0); assert.equal(meta.komsuIhlali, 0);
+  assert.ok(meta.eslesmeyenDiyanet.some((e) => e.ad === "VADUZ" && e.sebep === "ulke-disi"));
 });

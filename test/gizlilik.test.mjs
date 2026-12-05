@@ -28,8 +28,8 @@ function validatePage(page, ids, version) {
   assert.doesNotMatch(page, /\[YAYIN TARİHİ\]|\[\.\.\.\]|\[…\]/);
 }
 function validateArchives(a, b) {
-  assert.equal(sha(a), "eaa6047dd92e6c25d873d1d600158b7aaecbcaac1a6e8f3af99eb311fd4d3ceb");
-  assert.equal(sha(b), "c29e9ebfbd5c7cdeb3fa8d70e0351092c57a2f5093cbb675c489c5abad70f97c");
+  assert.equal(sha(a), "bd4ed737d7dbbc556d64986ceb1901a5b3f2eddcd2275d0e6b257ab31e444e19");
+  assert.equal(sha(b), "96c6969b266344e85aa99f0c76aca1d116c79d6e9a62802932a0b2462ef97fe6");
   assert.match(a, /Arşiv: Bu, 19 Kasım 2026 tarihli 1\.0 sürümüdür/);
   assert.match(a, /noindex/); assert.match(b, /noindex/);
   assert.match(b, /Sürüm 2\.0\.0/);

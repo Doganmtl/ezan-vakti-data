@@ -21,9 +21,12 @@ test("kapsamiCoz ve secenekleriCoz: varsayılanlar, CLI bayrakları ve hata kont
   assert.equal(kapsamiCoz(["--kapsam=faz1"], { KAPSAM: "tumu" }), "faz1");
   assert.throws(() => kapsamiCoz(["--kapsam=gecersiz"], {}), /geçersiz --kapsam/);
 
-  assert.deepEqual(secenekleriCoz([], {}), { kapsam: "faz1", enFazlaIstek: 250, zorla: false });
-  assert.deepEqual(secenekleriCoz(["--kapsam=tumu", "--enFazlaIstek=40", "--zorla"], {}), { kapsam: "tumu", enFazlaIstek: 40, zorla: true });
-  assert.deepEqual(secenekleriCoz([], { EN_FAZLA_ISTEK: "75", ZORLA: "evet" }), { kapsam: "faz1", enFazlaIstek: 75, zorla: true });
+  const yok = { zorla: false, yalnizUlkeler: false, toplu: false };
+  assert.deepEqual(secenekleriCoz([], {}), { kapsam: "faz1", enFazlaIstek: 250, ...yok });
+  assert.deepEqual(secenekleriCoz(["--kapsam=tumu", "--enFazlaIstek=40", "--zorla"], {}), { kapsam: "tumu", enFazlaIstek: 40, ...yok, zorla: true });
+  assert.deepEqual(secenekleriCoz([], { EN_FAZLA_ISTEK: "75", ZORLA: "evet" }), { kapsam: "faz1", enFazlaIstek: 75, ...yok, zorla: true });
+  assert.deepEqual(secenekleriCoz(["--yalniz-ulkeler"], {}), { kapsam: "faz1", enFazlaIstek: 250, ...yok, yalnizUlkeler: true });
+  assert.deepEqual(secenekleriCoz([], { YALNIZ_ULKELER: "evet", TOPLU: "evet" }), { kapsam: "faz1", enFazlaIstek: 250, ...yok, yalnizUlkeler: true, toplu: true });
   assert.throws(() => secenekleriCoz(["--enFazlaIstek=0"], {}), /geçersiz --enFazlaIstek/);
 });
 
@@ -79,8 +82,10 @@ test("yurtdisiKatalogCalistir (toplu 3 istek): tam dosya üretimi, Türkiye (id=
   };
 
   const simdi = "2026-12-04T12:00:00.000Z";
-  const r = await yurtdisiKatalogCalistir({ istemci, outDir: dir, kapsam: "faz1", faz1Listesi: FAZ1, simdi });
+  const r = await yurtdisiKatalogCalistir({ istemci, outDir: dir, kapsam: "faz1", faz1Listesi: FAZ1, simdi, toplu: true });
   assert.deepEqual(cagrilar, ["ulkeler", "tumEyaletler", "tumSehirler"]);
+  const tumu = JSON.parse(await fs.readFile(path.join(dir, "ulkeler-tumu.json"), "utf8"));
+  assert.deepEqual(tumu.ulkeler.map((u) => u.id), [13, 33, 999]);
   assert.equal(r.meta.yontem, "toplu");
   assert.equal(r.meta.istekSayisi, 3);
   assert.equal(r.meta.tamamlandi, true);
@@ -132,6 +137,7 @@ test("yurtdisiKatalogCalistir (üst kimliksiz GetAllStates/GetAllCities): otomat
   assert.equal(r.meta.sehirSayisi, 1);
   assert.equal(r.meta.tamamlandi, true);
   assert.equal(cagrilar.some((c) => c.includes("999") || c.includes('"countryId":2')), false);
+  assert.equal(cagrilar.some((c) => c.startsWith("tum")), false, "toplu uçlar --toplu olmadan çağrılmaz");
 
   const sehirler = JSON.parse(await fs.readFile(path.join(dir, "sehirler/1501.json"), "utf8"));
   assert.equal(sehirler[0].ad, "Zürich");
@@ -161,20 +167,20 @@ test("resumable + --enFazlaIstek: bütçe dolunca mevcut veriyi kaydeder, ikinci
     },
   });
 
-  // 1. Tur: bütçe = 5 -> ulkeler(1) + tumEyaletler(2) + tumSehirler(3) + iller:13(4) + ilceler:854(5) -> ABD (33) kalır!
+  // 1. Tur: bütçe = 3 -> ulkeler(1) + iller:13(2) + ilceler:854(3) -> ABD (33) kalır (toplu uçlar varsayılan kapalı).
   const r1 = await yurtdisiKatalogCalistir({
     istemci: mockApi(tur1Cagrilar),
     outDir: dir,
     kapsam: "faz1",
     faz1Listesi: FAZ1,
-    enFazlaIstek: 5,
+    enFazlaIstek: 3,
     simdi: "2026-12-04T12:00:00.000Z",
   });
   assert.equal(r1.meta.tamamlandi, false);
   assert.equal(r1.meta.kalanUlke, 1);
   assert.equal(r1.meta.eyaletSayisi, 1);
   assert.equal(r1.meta.sehirSayisi, 1);
-  assert.equal(tur1Cagrilar.length, 5);
+  assert.equal(tur1Cagrilar.length, 3);
 
   // 2. Tur: diskteki ulkeler.json + eyaletler/13.json + sehirler/854.json tekrar istenmeden yalnız ABD çekilir (2 istek)!
   const tur2Cagrilar = [];
@@ -192,6 +198,58 @@ test("resumable + --enFazlaIstek: bütçe dolunca mevcut veriyi kaydeder, ikinci
   assert.equal(r2.meta.kalanEyalet, 0);
   assert.equal(r2.meta.eyaletSayisi, 2);
   assert.equal(r2.meta.sehirSayisi, 2);
+});
+
+const ESLEME = JSON.parse(await fs.readFile("config/yurtdisi-ulke-esleme.json", "utf8")).ulkeler;
+const TUMU = JSON.parse(await fs.readFile("docs/v1/yurtdisi/ulkeler-tumu.json", "utf8"));
+
+test("kapsam=tumu: diskte yalnız 21 ülkelik ulkeler.json varken tam liste sayılmaz, 1 Place/Countries isteği atılır", async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "yd-katalog-tumu-"));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  await fs.writeFile(path.join(dir, "ulkeler.json"), JSON.stringify([{ id: 13, ad: "Almanya", adYerel: "ALMANYA", iso2: "DE" }]));
+  const cagrilar = [];
+  const istemci = { async getir(uc, p = {}) {
+    cagrilar.push(`${uc}:${JSON.stringify(p)}`);
+    if (uc === "ulkeler") return [{ id: 13, name: "ALMANYA" }, { id: 7, name: "MACARISTAN" }];
+    if (uc === "iller") return [{ id: p.countryId * 100, name: "Eyalet" }];
+    if (uc === "ilceler") return [{ id: p.stateId * 10, name: "Şehir" }];
+    throw Error(uc);
+  } };
+  const r = await yurtdisiKatalogCalistir({ istemci, outDir: dir, kapsam: "tumu", faz1Listesi: FAZ1, ulkeEsleme: ESLEME, simdi: "2026-12-05T10:00:00.000Z" });
+  assert.deepEqual(cagrilar, ["ulkeler:{}", 'iller:{"countryId":13}', 'ilceler:{"stateId":1300}', 'iller:{"countryId":7}', 'ilceler:{"stateId":700}']);
+  assert.equal(r.meta.ulkeSayisi, 2);
+  const ulkeler = JSON.parse(await fs.readFile(path.join(dir, "ulkeler.json"), "utf8"));
+  assert.deepEqual(ulkeler.map((u) => [u.id, u.iso2, u.ad]), [[7, "HU", "Macaristan"], [13, "DE", "Almanya"]]);
+  const tumu = JSON.parse(await fs.readFile(path.join(dir, "ulkeler-tumu.json"), "utf8"));
+  assert.equal(tumu.ulkeSayisi, 2);
+});
+
+test("ulkeler-tumu.json diskteyse kapsam=tumu 0 Place/Countries isteğiyle tüm ülkelere geçer (207 ülke, ISO eşlemesi)", async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "yd-katalog-tumu-disk-"));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  await fs.writeFile(path.join(dir, "ulkeler-tumu.json"), JSON.stringify(TUMU));
+  const cagrilar = [];
+  const istemci = { async getir(uc, p = {}) { cagrilar.push(uc); if (uc === "iller") return [{ id: 100000 + p.countryId, name: "E" }]; if (uc === "ilceler") return [{ id: p.stateId * 10, name: "S" }]; throw Error(uc); } };
+  const r = await yurtdisiKatalogCalistir({ istemci, outDir: dir, kapsam: "tumu", faz1Listesi: FAZ1, ulkeEsleme: ESLEME, enFazlaIstek: 4, simdi: "2026-12-05T10:00:00.000Z" });
+  assert.deepEqual(cagrilar, ["iller", "ilceler", "iller", "ilceler"]);
+  assert.equal(r.meta.kalanUlke, 207 - 2);
+  const ulkeler = JSON.parse(await fs.readFile(path.join(dir, "ulkeler.json"), "utf8"));
+  assert.equal(ulkeler.length, 207);
+  assert.equal(ulkeler.filter((u) => !u.iso2).map((u) => u.id).join(), "206"); // yalnız Kudüs'ün ISO kodu yok
+});
+
+test("--yalniz-ulkeler: tam 1 Place/Countries isteği, yalnız ulkeler-tumu.json yazılır (ulkeler/meta değişmez)", async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "yd-katalog-yalniz-"));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  await fs.writeFile(path.join(dir, "ulkeler-tumu.json"), JSON.stringify(TUMU));
+  const cagrilar = [];
+  const istemci = { async getir(uc) { cagrilar.push(uc); if (uc === "ulkeler") return [{ id: 2, name: "TURKIYE" }, { id: 13, name: "ALMANYA" }, { id: 21, name: "FRANSA" }]; throw Error(uc); } };
+  const r = await yurtdisiKatalogCalistir({ istemci, outDir: dir, kapsam: "tumu", faz1Listesi: FAZ1, ulkeEsleme: ESLEME, yalnizUlkeler: true, simdi: "2026-12-05T10:00:00.000Z" });
+  assert.deepEqual(cagrilar, ["ulkeler"]);
+  assert.equal(r.meta.yontem, "yalniz-ulkeler");
+  assert.deepEqual((await fs.readdir(dir)).sort(), ["ulkeler-tumu.json"]);
+  const tumu = JSON.parse(await fs.readFile(path.join(dir, "ulkeler-tumu.json"), "utf8"));
+  assert.deepEqual(tumu.ulkeler, [{ id: 13, ad: "ALMANYA" }, { id: 21, ad: "FRANSA" }]);
 });
 
 test("yayin-dogrula.mjs (fail-closed): eyaletSayisi=0 veya sehirSayisi=0 ise yurtdisi-katalog yayınını reddeder", async (t) => {

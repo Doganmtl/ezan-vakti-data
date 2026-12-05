@@ -16,6 +16,11 @@ on:
         description: "Bu çalışmada atılacak en fazla Place API isteği (kaldığı yerden devam destekli)"
         required: false
         default: "250"
+      yalniz_ulkeler:
+        description: "Yalnız Diyanet ülke listesini yenile (1 Place/Countries isteği, ulkeler-tumu.json); eyalet/şehir isteği yok"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -51,6 +56,7 @@ jobs:
         env:
           KAPSAM: ${{ inputs.kapsam || 'faz1' }}
           EN_FAZLA_ISTEK: ${{ inputs.en_fazla_istek || '250' }}
+          YALNIZ_ULKELER: ${{ inputs.yalniz_ulkeler && 'evet' || 'hayir' }}
           RESMI_TOPLAM_ISTEK_SINIRI: "270"
           GUNLUK_ISTEK_TAVANI: "yok"
           AWQAT_DEFTER: .defter/awqat.json

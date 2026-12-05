@@ -1,4 +1,4 @@
-// Eşleme tablosu tutarlılığı: her v1 ilçesi bir kayda sahip; emushaf/resmi kimlikleri tekil.
+// Eşleme tablosu tutarlılığı: her v1 ilçesi bir kayda sahip; v1/resmi kimlikleri tekil.
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -6,8 +6,8 @@ export function eslesmeDogrula(tablo, v1Ilceler) {
   if (tablo?.surum !== 1 || typeof tablo.ilceler !== "object") throw Error("geçersiz eşleme tablosu");
   const res = new Set(), em = new Set();
   for (const [k, x] of Object.entries(tablo.ilceler)) {
-    if (!/^\d+$/.test(k) || !Number.isSafeInteger(x.ilId) || !Number.isSafeInteger(x.emushaf)) throw Error("geçersiz eşleme kaydı: " + k);
-    if (em.has(x.emushaf)) throw Error("tekrarlanan emushaf kimliği: " + x.emushaf); em.add(x.emushaf);
+    if (!/^\d+$/.test(k) || !Number.isSafeInteger(x.ilId) || !Number.isSafeInteger(x.v1)) throw Error("geçersiz eşleme kaydı: " + k);
+    if (em.has(x.v1)) throw Error("tekrarlanan v1 kimliği: " + x.v1); em.add(x.v1);
     if (x.resmi !== null) {
       if (!Number.isSafeInteger(x.resmi) || x.resmi <= 0) throw Error("geçersiz resmi kimlik: " + k);
       if (res.has(x.resmi)) throw Error("tekrarlanan resmi kimlik: " + x.resmi); res.add(x.resmi);

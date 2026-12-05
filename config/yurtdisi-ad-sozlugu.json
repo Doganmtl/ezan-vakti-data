@@ -1,0 +1,1344 @@
+{
+ "surum": 1,
+ "aciklama": "Diyanet yurt dışı şehir adları için elle doğrulanmış sözlük. capa: Diyanet ham adı (ülke + kompakt anahtar) → GeoNames geonameId (ekzonim/yazim/tarihi/ayni-ad). reddet: elle çapalanmayan kayıtlar ve gerekçe. yerelAd: GeoNames'in yanlış ya da İngilizce yerel adının gerekçeli düzeltmesi.",
+ "capa": [
+  {
+   "iso2": "AE",
+   "diyanet": "DUBAYI",
+   "geonameId": 292223,
+   "tur": "ekzonim",
+   "not": "Türkçe Dubai"
+  },
+  {
+   "iso2": "US",
+   "diyanet": "JACKSONVILLEE",
+   "geonameId": 4160021,
+   "tur": "yazim",
+   "not": "Jacksonville, Florida"
+  },
+  {
+   "iso2": "US",
+   "diyanet": "BURLINGNAME",
+   "geonameId": 5331920,
+   "tur": "yazim",
+   "not": "Burlingame, California"
+  },
+  {
+   "iso2": "US",
+   "diyanet": "PETELUMA",
+   "geonameId": 5382232,
+   "tur": "yazim",
+   "not": "Petaluma, California"
+  },
+  {
+   "iso2": "US",
+   "diyanet": "STIRLING HEIGHTS",
+   "geonameId": 5011148,
+   "tur": "yazim",
+   "not": "Sterling Heights, Michigan"
+  },
+  {
+   "iso2": "US",
+   "diyanet": "EANTONTOWN",
+   "geonameId": 5097482,
+   "tur": "yazim",
+   "not": "Eatontown, New Jersey"
+  },
+  {
+   "iso2": "US",
+   "diyanet": "GROVA CITY",
+   "geonameId": 4513409,
+   "tur": "yazim",
+   "not": "Grove City, Ohio"
+  },
+  {
+   "iso2": "US",
+   "diyanet": "WAYNESBRO",
+   "geonameId": 4792522,
+   "tur": "yazim",
+   "not": "Waynesboro, Virginia"
+  },
+  {
+   "iso2": "US",
+   "diyanet": "PARSIPPANY-TROY HILLS",
+   "geonameId": 5102427,
+   "tur": "ayni-ad",
+   "not": "Parsippany-Troy Hills kasabası; GeoNames yerleşimi Parsippany"
+  },
+  {
+   "iso2": "CA",
+   "diyanet": "QUEBECK",
+   "geonameId": 6325494,
+   "tur": "yazim",
+   "not": "Québec (şehir)"
+  },
+  {
+   "iso2": "CA",
+   "diyanet": "VALLEYFIELD",
+   "geonameId": 6139289,
+   "tur": "ayni-ad",
+   "not": "Salaberry-de-Valleyfield"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "POSTDAM",
+   "geonameId": 2852458,
+   "tur": "yazim"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "BERGISH-GLADBACH",
+   "geonameId": 2950349,
+   "tur": "yazim"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "CLOPENBURG",
+   "geonameId": 2939969,
+   "tur": "yazim"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "FRIEDBERG (BAVARIA)",
+   "geonameId": 2924803,
+   "tur": "ayni-ad",
+   "not": "Bavyera"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "FRIEDBERG (HESSEN)",
+   "geonameId": 2924802,
+   "tur": "ayni-ad",
+   "not": "Hessen"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "FRIEDRECHSDROF",
+   "geonameId": 2924625,
+   "tur": "yazim",
+   "not": "Friedrichsdorf, Hessen"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "BABENHAUSEN/BAVAIRA",
+   "geonameId": 2953771,
+   "tur": "ayni-ad",
+   "not": "Bavyera"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "BABENHAUSEN/HESSEN",
+   "geonameId": 2953770,
+   "tur": "ayni-ad",
+   "not": "Hessen"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "SENDEN(Bavaria)",
+   "geonameId": 2833080,
+   "tur": "ayni-ad",
+   "not": "Bavyera"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "SENDEN(NRW)",
+   "geonameId": 2833079,
+   "tur": "ayni-ad",
+   "not": "Kuzey Ren-Vestfalya"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "BORKEN (HESSEN)",
+   "geonameId": 2946230,
+   "tur": "ayni-ad",
+   "not": "Hessen"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "OELSNITZ (CHEMNITZ)",
+   "geonameId": 2857918,
+   "tur": "ayni-ad",
+   "not": "Oelsnitz/Erzgeb., Chemnitz yakını"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "LINDAU (BAVARIA)",
+   "geonameId": 2877550,
+   "tur": "ayni-ad",
+   "not": "Lindau (Bodensee)"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "RATHENOV",
+   "geonameId": 2850213,
+   "tur": "yazim"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "JUTERBORG",
+   "geonameId": 2894394,
+   "tur": "yazim",
+   "not": "Jüterbog"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "FALKENSE",
+   "geonameId": 2927930,
+   "tur": "yazim"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "FORCHEIM",
+   "geonameId": 2925910,
+   "tur": "yazim",
+   "not": "Forchheim"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "WEILERWIST",
+   "geonameId": 2812522,
+   "tur": "yazim",
+   "not": "Weilerswist"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "KIRHHEIM AM NECKAR",
+   "geonameId": 2890482,
+   "tur": "yazim"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "ROTHENBURG O.D.TAUBER",
+   "geonameId": 2844056,
+   "tur": "yazim",
+   "not": "ob der Tauber kısaltması"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "LAUF A.D.PEGNITZ",
+   "geonameId": 2880144,
+   "tur": "yazim",
+   "not": "an der Pegnitz kısaltması"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "WEISSENBURG IN BAYER",
+   "geonameId": 2811909,
+   "tur": "yazim",
+   "not": "Weißenburg in Bayern (kesik)"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "ELSFETH",
+   "geonameId": 2930726,
+   "tur": "yazim",
+   "not": "Elsfleth"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "STRASSFURT",
+   "geonameId": 2829422,
+   "tur": "yazim",
+   "not": "Staßfurt"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "QUIERSCHEID",
+   "geonameId": 2851337,
+   "tur": "yazim",
+   "not": "Quierschied"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "SULZBACH-ROSEMBERG",
+   "geonameId": 2824801,
+   "tur": "yazim"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "IHRLESTEIN",
+   "geonameId": 2896613,
+   "tur": "yazim",
+   "not": "Ihrlerstein"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "KONIGHOFEN IM GRABFELD",
+   "geonameId": 2885829,
+   "tur": "ayni-ad",
+   "not": "Bad Königshofen im Grabfeld"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "BUDLESDORF",
+   "geonameId": 2942093,
+   "tur": "yazim",
+   "not": "Büdelsdorf"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "HEILSBRON",
+   "geonameId": 2907488,
+   "tur": "yazim",
+   "not": "Heilsbronn"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "WEISENTHURM",
+   "geonameId": 2811837,
+   "tur": "yazim",
+   "not": "Weißenthurm"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "ALTDORF B. NURNBERG",
+   "geonameId": 2958024,
+   "tur": "yazim",
+   "not": "bei Nürnberg kısaltması"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "WAGING SEE",
+   "geonameId": 2815484,
+   "tur": "yazim",
+   "not": "Waging am See"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "HORB-NECKAR",
+   "geonameId": 2899101,
+   "tur": "yazim",
+   "not": "Horb am Neckar"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "GARMISCH-PART.",
+   "geonameId": 2922530,
+   "tur": "yazim",
+   "not": "Garmisch-Partenkirchen (kesik)"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "VILLINGEN-SCHWEN.",
+   "geonameId": 2817220,
+   "tur": "yazim",
+   "not": "Villingen-Schwenningen (kesik)"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "ST.WENDEL",
+   "geonameId": 2841463,
+   "tur": "yazim",
+   "not": "Sankt Wendel"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "ST.INGBERT",
+   "geonameId": 2841590,
+   "tur": "yazim",
+   "not": "Sankt Ingbert"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "NEUSTADT A.D. WEINSTRASSE",
+   "geonameId": 2864054,
+   "tur": "yazim",
+   "not": "Neustadt an der Weinstraße"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "AROLSEN",
+   "geonameId": 2955421,
+   "tur": "ayni-ad",
+   "not": "Bad Arolsen"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "BUCHOLZ IN DER N.",
+   "geonameId": 2942323,
+   "tur": "yazim",
+   "not": "Buchholz in der Nordheide"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "HEPPENHEIM A.D.BERG.",
+   "geonameId": 2906268,
+   "tur": "yazim",
+   "not": "Heppenheim an der Bergstraße"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "NEUMARKT IN DER OBER",
+   "geonameId": 2864549,
+   "tur": "yazim",
+   "not": "Neumarkt in der Oberpfalz (kesik)"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "LOHR A.M.",
+   "geonameId": 2876147,
+   "tur": "yazim",
+   "not": "Lohr am Main"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "WERNE A.D.LIPPE",
+   "geonameId": 2810833,
+   "tur": "ayni-ad",
+   "not": "Werne"
+  },
+  {
+   "iso2": "AT",
+   "diyanet": "S.VALENTIN (LINZ)",
+   "geonameId": 2766365,
+   "tur": "yazim",
+   "not": "Sankt Valentin"
+  },
+  {
+   "iso2": "AT",
+   "diyanet": "NEUMARKT AM WALLARSEE",
+   "geonameId": 2770727,
+   "tur": "yazim",
+   "not": "Neumarkt am Wallersee"
+  },
+  {
+   "iso2": "AT",
+   "diyanet": "ST. JOHAN IN TIROL",
+   "geonameId": 2766636,
+   "tur": "yazim",
+   "not": "Sankt Johann in Tirol"
+  },
+  {
+   "iso2": "AT",
+   "diyanet": "ST. JOHAN IN PONGAU",
+   "geonameId": 2766643,
+   "tur": "yazim",
+   "not": "Sankt Johann im Pongau"
+  },
+  {
+   "iso2": "AT",
+   "diyanet": "ST. VEIT DER GLAN",
+   "geonameId": 2766359,
+   "tur": "yazim",
+   "not": "Sankt Veit an der Glan"
+  },
+  {
+   "iso2": "AT",
+   "diyanet": "HAINBURG A.D.D.",
+   "geonameId": 2776988,
+   "tur": "yazim",
+   "not": "Hainburg an der Donau"
+  },
+  {
+   "iso2": "AU",
+   "diyanet": "EMERALD (Q)",
+   "geonameId": 2167426,
+   "tur": "ayni-ad",
+   "not": "Queensland"
+  },
+  {
+   "iso2": "AU",
+   "diyanet": "MARYBOROUGH (V)",
+   "geonameId": 2158561,
+   "tur": "ayni-ad",
+   "not": "Victoria"
+  },
+  {
+   "iso2": "AU",
+   "diyanet": "MARYBOROUGH (Q)",
+   "geonameId": 2158562,
+   "tur": "ayni-ad",
+   "not": "Queensland"
+  },
+  {
+   "iso2": "AU",
+   "diyanet": "HAMILTON ( V )",
+   "geonameId": 2164025,
+   "tur": "ayni-ad",
+   "not": "Victoria"
+  },
+  {
+   "iso2": "AU",
+   "diyanet": "SALISBURY(SA)",
+   "geonameId": 2062013,
+   "tur": "ayni-ad",
+   "not": "Güney Avustralya"
+  },
+  {
+   "iso2": "AU",
+   "diyanet": "SPRINGWOOD (Q)",
+   "geonameId": 7302625,
+   "tur": "ayni-ad",
+   "not": "Springwood, Queensland (semt; yalnız çapa koordinatı)"
+  },
+  {
+   "iso2": "AU",
+   "diyanet": "BAYSWATER (Perth)",
+   "geonameId": 8349270,
+   "tur": "ayni-ad",
+   "not": "Bayswater, Batı Avustralya (semt; yalnız çapa koordinatı)"
+  },
+  {
+   "iso2": "AU",
+   "diyanet": "TORQUAY (Q)",
+   "geonameId": 2146219,
+   "tur": "ayni-ad",
+   "not": "Torquay, Queensland (semt; yalnız çapa koordinatı)"
+  },
+  {
+   "iso2": "AT",
+   "diyanet": "SANKT MARTIN (O)",
+   "geonameId": 2766525,
+   "tur": "ayni-ad",
+   "not": "Sankt Martin, Yukarı Avusturya (Linz semti; yalnız çapa koordinatı)"
+  },
+  {
+   "iso2": "AU",
+   "diyanet": "MILLECENT",
+   "geonameId": 2157652,
+   "tur": "yazim",
+   "not": "Millicent"
+  },
+  {
+   "iso2": "AU",
+   "diyanet": "ALICE SPRING",
+   "geonameId": 2077895,
+   "tur": "yazim",
+   "not": "Alice Springs"
+  },
+  {
+   "iso2": "AZ",
+   "diyanet": "XANKANDI",
+   "geonameId": 146970,
+   "tur": "yazim",
+   "not": "Xankəndi"
+  },
+  {
+   "iso2": "AZ",
+   "diyanet": "KACMAZ",
+   "geonameId": 584717,
+   "tur": "yazim",
+   "not": "Xaçmaz"
+  },
+  {
+   "iso2": "AZ",
+   "diyanet": "LENKERAN",
+   "geonameId": 147622,
+   "tur": "yazim",
+   "not": "Lənkəran"
+  },
+  {
+   "iso2": "AZ",
+   "diyanet": "CEBRAYIL",
+   "geonameId": 148141,
+   "tur": "yazim",
+   "not": "Cəbrayıl"
+  },
+  {
+   "iso2": "AZ",
+   "diyanet": "ALI BAYRANLI",
+   "geonameId": 148565,
+   "tur": "tarihi",
+   "not": "Əli Bayramlı, 2008'den beri Şirvan"
+  },
+  {
+   "iso2": "AZ",
+   "diyanet": "KELBECER RAYONU",
+   "geonameId": 586268,
+   "tur": "yazim",
+   "not": "Kəlbəcər (rayon merkezi)"
+  },
+  {
+   "iso2": "BE",
+   "diyanet": "RIXENSARD",
+   "geonameId": 2787989,
+   "tur": "yazim",
+   "not": "Rixensart"
+  },
+  {
+   "iso2": "BE",
+   "diyanet": "OODELEM",
+   "geonameId": 2789948,
+   "tur": "yazim",
+   "not": "Oedelem"
+  },
+  {
+   "iso2": "BE",
+   "diyanet": "ST. NIKLAAS",
+   "geonameId": 2786578,
+   "tur": "yazim",
+   "not": "Sint-Niklaas"
+  },
+  {
+   "iso2": "BE",
+   "diyanet": "TIELT(FB)",
+   "geonameId": 2785477,
+   "tur": "ayni-ad",
+   "not": "Flaman Brabantı Tielt(-Winge)"
+  },
+  {
+   "iso2": "BA",
+   "diyanet": "BOZANSKI PETROVAC",
+   "geonameId": 3203646,
+   "tur": "yazim",
+   "not": "Bosanski Petrovac"
+  },
+  {
+   "iso2": "BG",
+   "diyanet": "DIMITROVORAD",
+   "geonameId": 732263,
+   "tur": "yazim",
+   "not": "Dimitrovgrad"
+  },
+  {
+   "iso2": "BG",
+   "diyanet": "DOBRUCA (Tolbukhin)",
+   "geonameId": 726418,
+   "tur": "tarihi",
+   "not": "Dobriç (Pazarcık); Tolbuhin 1949-1990"
+  },
+  {
+   "iso2": "BG",
+   "diyanet": "ISLIMYELI(Sliven)",
+   "geonameId": 727079,
+   "tur": "tarihi",
+   "not": "İslimye = Sliven"
+  },
+  {
+   "iso2": "BG",
+   "diyanet": "ESKIZAGRA",
+   "geonameId": 726848,
+   "tur": "tarihi",
+   "not": "Eski Zağra = Stara Zagora"
+  },
+  {
+   "iso2": "BG",
+   "diyanet": "ESKICUMA",
+   "geonameId": 726174,
+   "tur": "tarihi",
+   "not": "Eski Cuma = Targovishte"
+  },
+  {
+   "iso2": "DK",
+   "diyanet": "VORDINGBORD",
+   "geonameId": 2610020,
+   "tur": "yazim",
+   "not": "Vordingborg"
+  },
+  {
+   "iso2": "DK",
+   "diyanet": "HORSENS (Vejle)",
+   "geonameId": 2619771,
+   "tur": "ayni-ad",
+   "not": "Horsens şehri"
+  },
+  {
+   "iso2": "FR",
+   "diyanet": "PITHIIVIERS",
+   "geonameId": 2987003,
+   "tur": "yazim"
+  },
+  {
+   "iso2": "FR",
+   "diyanet": "HAZERBROUCK",
+   "geonameId": 3013619,
+   "tur": "yazim",
+   "not": "Hazebrouck"
+  },
+  {
+   "iso2": "FR",
+   "diyanet": "RIVE DE GIERS",
+   "geonameId": 2983408,
+   "tur": "yazim",
+   "not": "Rive-de-Gier"
+  },
+  {
+   "iso2": "FR",
+   "diyanet": "PORTE LES VALENCE",
+   "geonameId": 2985987,
+   "tur": "yazim",
+   "not": "Portes-lès-Valence"
+  },
+  {
+   "iso2": "FR",
+   "diyanet": "LE PEAGE DE ROUSSILLION",
+   "geonameId": 3002988,
+   "tur": "yazim",
+   "not": "Le Péage-de-Roussillon"
+  },
+  {
+   "iso2": "FR",
+   "diyanet": "VERSAILES",
+   "geonameId": 2969679,
+   "tur": "yazim",
+   "not": "Versailles"
+  },
+  {
+   "iso2": "FR",
+   "diyanet": "CLICHY S/BOIS",
+   "geonameId": 3024596,
+   "tur": "yazim",
+   "not": "Clichy-sous-Bois"
+  },
+  {
+   "iso2": "FR",
+   "diyanet": "LA TESTE-DE-RUCH",
+   "geonameId": 3006283,
+   "tur": "yazim",
+   "not": "La Teste-de-Buch"
+  },
+  {
+   "iso2": "FR",
+   "diyanet": "ST. GERMAIN LES ARPAJ",
+   "geonameId": 2979755,
+   "tur": "yazim",
+   "not": "Saint-Germain-lès-Arpajon (kesik)"
+  },
+  {
+   "iso2": "FR",
+   "diyanet": "SAINT BANNET LE CHATEAU",
+   "geonameId": 2981325,
+   "tur": "yazim",
+   "not": "Saint-Bonnet-le-Château"
+  },
+  {
+   "iso2": "FR",
+   "diyanet": "CORBEIL-ESSONES",
+   "geonameId": 3023763,
+   "tur": "yazim",
+   "not": "Corbeil-Essonnes"
+  },
+  {
+   "iso2": "FR",
+   "diyanet": "FLERS (O)",
+   "geonameId": 3018339,
+   "tur": "ayni-ad",
+   "not": "Flers, Orne"
+  },
+  {
+   "iso2": "FR",
+   "diyanet": "ST. GERMAIN DU JOUX",
+   "geonameId": 2979834,
+   "tur": "yazim",
+   "not": "Saint-Germain-de-Joux"
+  },
+  {
+   "iso2": "FR",
+   "diyanet": "STE.SIGOLENE",
+   "geonameId": 2980328,
+   "tur": "yazim",
+   "not": "Sainte-Sigolène"
+  },
+  {
+   "iso2": "GB",
+   "diyanet": "PLYMMOUTH",
+   "geonameId": 2640194,
+   "tur": "yazim",
+   "not": "Plymouth"
+  },
+  {
+   "iso2": "GB",
+   "diyanet": "TUNBRIDGE WELS",
+   "geonameId": 2639022,
+   "tur": "yazim",
+   "not": "Royal Tunbridge Wells"
+  },
+  {
+   "iso2": "GB",
+   "diyanet": "ROTTERHAM",
+   "geonameId": 2639093,
+   "tur": "yazim",
+   "not": "Rotherham"
+  },
+  {
+   "iso2": "GB",
+   "diyanet": "HENLEY ON THEM.",
+   "geonameId": 2647101,
+   "tur": "yazim",
+   "not": "Henley-on-Thames"
+  },
+  {
+   "iso2": "MK",
+   "diyanet": "NEGOTINO (Kavadarci)",
+   "geonameId": 787716,
+   "tur": "ayni-ad",
+   "not": "Negotino belediyesi (Kavadarci yakını)"
+  },
+  {
+   "iso2": "MK",
+   "diyanet": "NEGOTINO (Gostivar)",
+   "geonameId": 787715,
+   "tur": "ayni-ad",
+   "not": "Negotino, Vrapçişte belediyesi (Gostivar yakını)"
+  },
+  {
+   "iso2": "NL",
+   "diyanet": "KROMMONIE",
+   "geonameId": 2752240,
+   "tur": "yazim",
+   "not": "Krommenie"
+  },
+  {
+   "iso2": "NL",
+   "diyanet": "ZEEVOLDE",
+   "geonameId": 2743997,
+   "tur": "yazim",
+   "not": "Zeewolde"
+  },
+  {
+   "iso2": "NL",
+   "diyanet": "KRIMPEN AN DEN USSEL",
+   "geonameId": 2752264,
+   "tur": "yazim",
+   "not": "Krimpen aan den IJssel"
+  },
+  {
+   "iso2": "NL",
+   "diyanet": "CAPELLE AAN DEN LJSSEL",
+   "geonameId": 2758012,
+   "tur": "yazim",
+   "not": "Capelle aan den IJssel"
+  },
+  {
+   "iso2": "NL",
+   "diyanet": "HENGELO (overijssel)",
+   "geonameId": 2754394,
+   "tur": "ayni-ad",
+   "not": "Hengelo, Overijssel"
+  },
+  {
+   "iso2": "NO",
+   "diyanet": "FREDRICKSTAD",
+   "geonameId": 3156529,
+   "tur": "yazim",
+   "not": "Fredrikstad"
+  },
+  {
+   "iso2": "NO",
+   "diyanet": "SØRUMSADN",
+   "geonameId": 3137390,
+   "tur": "yazim",
+   "not": "Sørumsand"
+  },
+  {
+   "iso2": "SE",
+   "diyanet": "STAFFANSTROP",
+   "geonameId": 2674649,
+   "tur": "yazim",
+   "not": "Staffanstorp"
+  },
+  {
+   "iso2": "SE",
+   "diyanet": "JAKOBSERG (S)",
+   "geonameId": 2703396,
+   "tur": "yazim",
+   "not": "Jakobsberg"
+  },
+  {
+   "iso2": "SE",
+   "diyanet": "KARLSHAMM",
+   "geonameId": 2701727,
+   "tur": "yazim",
+   "not": "Karlshamn"
+  },
+  {
+   "iso2": "SE",
+   "diyanet": "FLIPSTAD",
+   "geonameId": 2715081,
+   "tur": "yazim",
+   "not": "Filipstad"
+  },
+  {
+   "iso2": "SE",
+   "diyanet": "SKANOR",
+   "geonameId": 3336568,
+   "tur": "ayni-ad",
+   "not": "Skanör med Falsterbo"
+  },
+  {
+   "iso2": "CH",
+   "diyanet": "RAPPERSWILL (SG)",
+   "geonameId": 2659099,
+   "tur": "yazim",
+   "not": "Rapperswil"
+  },
+  {
+   "iso2": "CH",
+   "diyanet": "BUCHS (A)",
+   "geonameId": 2661348,
+   "tur": "ayni-ad",
+   "not": "Aargau"
+  },
+  {
+   "iso2": "CH",
+   "diyanet": "REINACH (A)",
+   "geonameId": 2659076,
+   "tur": "ayni-ad",
+   "not": "Aargau"
+  },
+  {
+   "iso2": "CH",
+   "diyanet": "WOHLEN (B)",
+   "geonameId": 2657964,
+   "tur": "ayni-ad",
+   "not": "Wohlen bei Bern"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "HAGEN (Ruhr Valley)",
+   "geonameId": 2912621,
+   "tur": "ayni-ad",
+   "not": "Hagen, Kuzey Ren-Vestfalya"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "HALLE (NRW)",
+   "geonameId": 2911520,
+   "tur": "ayni-ad",
+   "not": "Halle (Westf.)"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "NEUNKIRCHEN (SIEGERLAND)",
+   "geonameId": 2864425,
+   "tur": "ayni-ad",
+   "not": "Neunkirchen, Siegen-Wittgenstein"
+  },
+  {
+   "iso2": "FR",
+   "diyanet": "ROCHEFORT (P)",
+   "geonameId": 2983276,
+   "tur": "ayni-ad",
+   "not": "Rochefort, Charente-Maritime"
+  },
+  {
+   "iso2": "FR",
+   "diyanet": "FONTAINE (RA)",
+   "geonameId": 3018095,
+   "tur": "ayni-ad",
+   "not": "Fontaine, Isère"
+  },
+  {
+   "iso2": "FR",
+   "diyanet": "VALENCE(DROME)",
+   "geonameId": 2971053,
+   "tur": "ayni-ad",
+   "not": "Valence, Drôme"
+  },
+  {
+   "iso2": "FR",
+   "diyanet": "ST. OMAR (P)",
+   "geonameId": 2977845,
+   "tur": "yazim",
+   "not": "Saint-Omer, Pas-de-Calais"
+  },
+  {
+   "iso2": "US",
+   "diyanet": "GAINESVILLE(GA)",
+   "geonameId": 4196586,
+   "tur": "ayni-ad",
+   "not": "Gainesville, Georgia"
+  },
+  {
+   "iso2": "CH",
+   "diyanet": "MURI (B)",
+   "geonameId": 2659532,
+   "tur": "ayni-ad",
+   "not": "Muri bei Bern"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "WASSERBURG AM BODENS",
+   "geonameId": 2813756,
+   "tur": "yazim",
+   "not": "Wasserburg (Bodensee), kesik ad"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "ISERNHAGEN F.B.",
+   "geonameId": 2895664,
+   "tur": "yazim",
+   "not": "Isernhagen Farster Bauerschaft"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "GINSHEIM",
+   "geonameId": 2920329,
+   "tur": "ayni-ad",
+   "not": "Ginsheim-Gustavsburg"
+  },
+  {
+   "iso2": "BE",
+   "diyanet": "ALLEUD",
+   "geonameId": 2801154,
+   "tur": "ayni-ad",
+   "not": "Braine-l'Alleud"
+  },
+  {
+   "iso2": "NL",
+   "diyanet": "EBERGEN",
+   "geonameId": 2756295,
+   "tur": "yazim",
+   "not": "Eibergen"
+  },
+  {
+   "iso2": "CH",
+   "diyanet": "ITTINGEN",
+   "geonameId": 6424338,
+   "tur": "yazim",
+   "not": "Ittigen (Bern)"
+  },
+  {
+   "iso2": "XK",
+   "diyanet": "İPEK",
+   "geonameId": 787157,
+   "tur": "ekzonim",
+   "not": "Pejë"
+  },
+  {
+   "iso2": "XK",
+   "diyanet": "YAKOVA",
+   "geonameId": 791646,
+   "tur": "ekzonim",
+   "not": "Gjakovë"
+  },
+  {
+   "iso2": "XK",
+   "diyanet": "LİPYAN",
+   "geonameId": 788652,
+   "tur": "ekzonim",
+   "not": "Lipjan"
+  },
+  {
+   "iso2": "XK",
+   "diyanet": "RAHOFÇA",
+   "geonameId": 787456,
+   "tur": "ekzonim",
+   "not": "Rahovec"
+  }
+ ],
+ "reddet": [
+  {
+   "iso2": "AT",
+   "diyanet": "HAUZENDORF (K)",
+   "sebep": "Karintiya'daki Hauzendorf köyü havuzda yok; tolerans önerisi Hafendorf (Steiermark) farklı yer"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "DURLACH",
+   "sebep": "Karlsruhe-Durlach semti havuzda yok; yazım toleransının önerdiği Durbach farklı yer"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "SCHWANINGEN",
+   "sebep": "Stühlingen-Schwaningen köyü havuzda yok; tolerans önerisi Schwenningen farklı yer"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "INNINGEN",
+   "sebep": "Augsburg-Inningen semti havuzda yok; tolerans önerisi Insingen farklı yer"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "LIPBACH",
+   "sebep": "Kaynak ad belirsiz; tolerans önerisi Limbach doğrulanamadı"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "STEDERDORF (PEINE)",
+   "sebep": "Peine-Stederdorf semti havuzda yok; tolerans önerisi Stedesdorf (Doğu Frizya) farklı yer"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "OBERADEN",
+   "sebep": "Bergkamen-Oberaden semti havuzda yok; tolerans önerisi Opladen farklı yer"
+  },
+  {
+   "iso2": "AU",
+   "diyanet": "REDCLIFFE",
+   "sebep": "Queensland ve Batı Avustralya'da iki Redcliffe var (farklı tz); Diyanet kaydı eyalet taşımıyor, havuzda yalnız Perth semti"
+  },
+  {
+   "iso2": "AU",
+   "diyanet": "MONDORAH",
+   "sebep": "Kuzey Toprakları kaydı; tolerans önerisi Mandurah (Batı Avustralya) farklı yer"
+  },
+  {
+   "iso2": "NL",
+   "diyanet": "NIEUWLEUSEN",
+   "sebep": "Nieuwleusen havuzda yok; tolerans önerisi Leusden-Zuid farklı yer"
+  },
+  {
+   "iso2": "NO",
+   "diyanet": "NEDSTRAND",
+   "sebep": "Nedstrand köyü havuzda yok; tolerans önerisi Stryn farklı yer"
+  },
+  {
+   "iso2": "NL",
+   "diyanet": "OUD-HEUSDEN",
+   "sebep": "Oud-Heusden havuzda yok; tolerans önerisi Opheusden farklı yer"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "AUERBACH (H)",
+   "sebep": "Hessen'deki Auerbach Bensheim'ın semtidir ve havuzda yok; havuzdaki Auerbach adayları Saksonya/Bavyera'da (eyalet uyumsuz)"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "WICKEDE (DORT.)",
+   "sebep": "Dortmund-Wickede semti havuzda yok; Wickede (Ruhr) ayrı belediyedir"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "HASSEL",
+   "sebep": "Gelsenkirchen-Hassel semti havuzda yok; ayrı belediye değil"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "STEELE",
+   "sebep": "Essen-Steele semti havuzda yok; tolerans önerisi Stelle (Aşağı Saksonya) farklı yer"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "RONSDORF",
+   "sebep": "Wuppertal-Ronsdorf semti havuzda yok; Roßdorf farklı yer"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "EBINGEN",
+   "sebep": "Albstadt-Ebingen semti havuzda yok; Eningen farklı yer"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "FRANKENBERG /EDER",
+   "sebep": "Frankenberg (Eder) FRANKENBERG kaydıyla zaten çapalı; ikinci çapa açılmaz"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "OLSNITZ",
+   "sebep": "Oelsnitz adayları Saksonya'da; Diyanet kaydı Bavyera eyaletinde (eyalet uyumsuz)"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "EBRACH (Wurzburg)",
+   "sebep": "Ebrach havuzda yok; Erbach adayları başka eyalette"
+  },
+  {
+   "iso2": "US",
+   "diyanet": "GALENA",
+   "sebep": "Alaska'daki Galena köyü havuzda yok; diğer Galena'lar başka eyalette"
+  },
+  {
+   "iso2": "US",
+   "diyanet": "BROOKLYN (Cattaraugus)",
+   "sebep": "Cattaraugus County'de Brooklyn yerleşimi havuzda yok; New York şehrindeki Brooklyn ile karıştırılmaz"
+  },
+  {
+   "iso2": "DK",
+   "diyanet": "HORSENS (Aalborg)",
+   "sebep": "Aalborg yakınındaki Horsens köyü GeoNames havuzunda yok; tek aday Vejle bölgesindeki Horsens şehri (HORSENS (Vejle) kaydına ait)"
+  },
+  {
+   "iso2": "BG",
+   "diyanet": "TIRGOVISTE",
+   "sebep": "ESKICUMA kaydıyla aynı şehir (Targovishte); ikinci çapa açılmaz"
+  },
+  {
+   "iso2": "BG",
+   "diyanet": "MESTANLI (Montana)",
+   "sebep": "Mestanlı tarihte Momçilgrad'ın adıdır, Diyanet notu Montana diyor; çelişkili kayıt elle çapalanmaz"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "FAURSTENFELDBRUCK",
+   "sebep": "Fürstenfeldbruck başka bir Diyanet kaydıyla zaten çapalı; ikinci çapa açılmaz"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "LINDAU (LS)",
+   "sebep": "Aşağı Saksonya'daki Lindau köyü havuzda yok; tek aday Bavyera'daki Lindau (yanlış eyalet)"
+  },
+  {
+   "iso2": "DE",
+   "diyanet": "PFAFFENHAFEN ADI",
+   "sebep": "Pfaffenhofen an der Ilm Bavyera'dadır; Diyanet kaydı Kuzey Ren-Vestfalya eyaletinde (eyalet uyumsuz)"
+  }
+ ],
+ "yerelAd": [
+  {
+   "geonameId": 584649,
+   "adYerel": "Yevlax",
+   "gerekce": "GeoNames az adı başka şehrin adı (Gəncə); resmî Azerbaycanca ad Yevlax"
+  },
+  {
+   "geonameId": 2862926,
+   "adYerel": "Niedersachsen",
+   "gerekce": "Aşağı Saksonya'nın resmî Almanca adı (Lower Saxony İngilizce)"
+  },
+  {
+   "geonameId": 784759,
+   "adYerel": "Ferizaj",
+   "gerekce": "Kosova resmî Arnavutça adı (GeoNames tercihli 'Ferezaj' yazım hatası)"
+  },
+  {
+   "geonameId": 786714,
+   "adYerel": "Prishtinë",
+   "gerekce": "Kosova resmî Arnavutça adı (belirli biçim)"
+  },
+  {
+   "geonameId": 10096138,
+   "adYerel": "Ferizaj",
+   "gerekce": "Kosova ilçe (bölge) resmî Arnavutça adı"
+  },
+  {
+   "geonameId": 10096859,
+   "adYerel": "Gjakovë",
+   "gerekce": "Kosova bölge resmî Arnavutça adı"
+  },
+  {
+   "geonameId": 10097357,
+   "adYerel": "Gjilan",
+   "gerekce": "Kosova bölge resmî Arnavutça adı"
+  },
+  {
+   "geonameId": 10097358,
+   "adYerel": "Mitrovicë",
+   "gerekce": "Kosova bölge resmî Arnavutça adı"
+  },
+  {
+   "geonameId": 10097359,
+   "adYerel": "Pejë",
+   "gerekce": "Kosova bölge resmî Arnavutça adı"
+  },
+  {
+   "geonameId": 10097360,
+   "adYerel": "Prishtinë",
+   "gerekce": "Kosova bölge resmî Arnavutça adı"
+  },
+  {
+   "geonameId": 10097361,
+   "adYerel": "Prizren",
+   "gerekce": "Kosova bölge resmî Arnavutça adı"
+  },
+  {
+   "geonameId": 587081,
+   "adYerel": "Bakı",
+   "gerekce": "Azerbaycan bölgesi resmî Azerbaycanca adı (GeoNames ASCII 'Baki')"
+  },
+  {
+   "geonameId": 148449,
+   "adYerel": "Xocalı",
+   "gerekce": "Azerbaycan rayonu resmî Azerbaycanca adı (GeoNames İngilizce 'Khojaly')"
+  },
+  {
+   "geonameId": 409417,
+   "adYerel": "Şirvan",
+   "gerekce": "Azerbaycan şehir bölgesi resmî Azerbaycanca adı (GeoNames İngilizce 'Shirvan')"
+  },
+  {
+   "geonameId": 147163,
+   "adYerel": "Şuşa",
+   "gerekce": "Azerbaycan rayonu resmî Azerbaycanca adı (GeoNames İngilizce 'Shusha')"
+  },
+  {
+   "geonameId": 105298,
+   "adYerel": "منطقة جازان",
+   "gerekce": "Suudi Arabistan bölgesi resmî Arapça adı (GeoNames'te tekil Arapça aday yok)"
+  },
+  {
+   "geonameId": 104514,
+   "adYerel": "منطقة مكة المكرمة",
+   "gerekce": "Suudi Arabistan bölgesi resmî Arapça adı"
+  },
+  {
+   "geonameId": 292224,
+   "adYerel": "إمارة دبي",
+   "gerekce": "BAE emirliği resmî Arapça adı"
+  },
+  {
+   "geonameId": 107968,
+   "adYerel": "الطائف",
+   "gerekce": "Taif resmî Arapça adı"
+  },
+  {
+   "geonameId": 109436,
+   "adYerel": "الجبيل",
+   "gerekce": "Cübeyl resmî Arapça adı"
+  },
+  {
+   "geonameId": 109380,
+   "adYerel": "الخفجي",
+   "gerekce": "Hafci resmî Arapça adı"
+  },
+  {
+   "geonameId": 103035,
+   "adYerel": "رابغ",
+   "gerekce": "Rabiğ resmî Arapça adı"
+  },
+  {
+   "geonameId": 102891,
+   "adYerel": "رأس تنورة",
+   "gerekce": "Ras Tanura resmî Arapça adı"
+  },
+  {
+   "geonameId": 787456,
+   "adYerel": "Rahovec",
+   "gerekce": "Kosova resmî Arnavutça adı (GeoNames Sırpça 'Orahovac')"
+  },
+  {
+   "geonameId": 790701,
+   "adYerel": "Drenas",
+   "gerekce": "Kosova resmî Arnavutça adı (eski Gllogoc; GeoNames Sırpça 'Glogovac')"
+  },
+  {
+   "geonameId": 789228,
+   "adYerel": "Fushë Kosovë",
+   "gerekce": "Kosova resmî Arnavutça adı (GeoNames Sırpça 'Kosovo Polje')"
+  },
+  {
+   "geonameId": 785238,
+   "adYerel": "Suharekë",
+   "gerekce": "Kosova resmî Arnavutça adı (GeoNames Sırpça 'Suva Reka')"
+  },
+  {
+   "geonameId": 789227,
+   "adYerel": "Kamenicë",
+   "gerekce": "Kosova resmî Arnavutça adı"
+  },
+  {
+   "geonameId": 789721,
+   "adYerel": "Kaçanik",
+   "gerekce": "Kosova resmî Arnavutça adı (GeoNames Sırpça 'Kačanik')"
+  },
+  {
+   "geonameId": 786950,
+   "adYerel": "Podujevë",
+   "gerekce": "Kosova resmî Arnavutça adı (GeoNames 'Podjevë' yazım hatası)"
+  },
+  {
+   "geonameId": 788187,
+   "adYerel": "Mamushë",
+   "gerekce": "Kosova resmî Arnavutça adı"
+  },
+  {
+   "geonameId": 783770,
+   "adYerel": "Zveçan",
+   "gerekce": "Kosova resmî Arnavutça adı (GeoNames Sırpça 'Zvečan')"
+  },
+  {
+   "geonameId": 146842,
+   "adYerel": "Güvercinlik",
+   "gerekce": "KKTC resmî Türkçe adı"
+  },
+  {
+   "geonameId": 146386,
+   "adYerel": "Ziyamet",
+   "gerekce": "KKTC resmî Türkçe adı"
+  },
+  {
+   "geonameId": 146638,
+   "adYerel": "Tuzla",
+   "gerekce": "KKTC resmî Türkçe adı"
+  }
+ ]
+}

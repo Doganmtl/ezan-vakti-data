@@ -26,8 +26,8 @@ async function setup(t,{kotaKullanim=0,kotaHak=1000,kotaYanit=null}={}){
  await new Promise(ok=>server.listen(0,"127.0.0.1",ok));
  t.after(async()=>{server.closeAllConnections();await new Promise(ok=>server.close(ok));await fs.rm(dir,{recursive:true,force:true});});
  const url="http://127.0.0.1:"+server.address().port,table=path.join(dir,"tablo.json");
- const writeTable=async mapped=>fs.writeFile(table,JSON.stringify({surum:1,ilceler:Object.fromEntries(Array.from({length:81},(_,i)=>[1001+i,{ilId:i+1,emushaf:1001+i,resmi:mapped(1001+i)?5001+i:null,dogrulama:mapped(1001+i)?{tarih:"2026-11-27"}:null}]))}));
- const base={...process.env,OUT_DIR:out,TODAY:today,DELAY_MS:"0",RETRY_BASE_MS:"1",REQUEST_TIMEOUT_MS:"2000",SOURCE_URL:url};
+ const writeTable=async mapped=>fs.writeFile(table,JSON.stringify({surum:1,ilceler:Object.fromEntries(Array.from({length:81},(_,i)=>[1001+i,{ilId:i+1,v1:1001+i,resmi:mapped(1001+i)?5001+i:null,dogrulama:mapped(1001+i)?{tarih:"2026-11-27"}:null}]))}));
+ const base={...process.env,OUT_DIR:out,TODAY:today,DELAY_MS:"0",RETRY_BASE_MS:"1",REQUEST_TIMEOUT_MS:"2000",SOURCE_URL:url,VERI_KAYNAGI:"ayna"};
  const resmi={VERI_KAYNAGI:"resmi",RESMI_KAYNAK_ONAYI:"evet",RESMI_TOPLAM_ISTEK_SINIRI:"200",AWQAT_BASE_URL:url,AWQAT_EMAIL:"e@x.invalid",AWQAT_PASSWORD:"pw",ESLESME_TABLOSU:table,AWQAT_TEST_HIZLI:"1"};
  const run=(env={})=>exec(process.execPath,["scripts/guncelle.mjs"],{timeout:30000,env:{...base,...env}});
  return {dir,out,hits,run,resmi,writeTable,setMode:x=>mode=x};
