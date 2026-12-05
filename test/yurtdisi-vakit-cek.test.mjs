@@ -440,7 +440,10 @@ test("yurtdisi-vakitler.yml: 4/gün D24 cron (canlı, 100 yer), elle varsayılan
   assert.match(s, /KOTA_DEFTERI_ZORUNLU: evet/); assert.match(s, /AWQAT_DEFTER: \.defter\/awqat\.json/); assert.match(s, /AWQAT_KOTA_DEFTERI: \.defter\/awqat-kota\.json/);
   const adimlar = s.split(/\n      - /);
   const gizli = adimlar.filter((a) => /secrets\./.test(a));
-  assert.equal(gizli.length, 1); assert.ok(gizli[0].includes("run: node scripts/yurtdisi-vakit-cek.mjs"));
+  assert.equal(gizli.length, 1); assert.ok(gizli[0].includes("\n          node scripts/yurtdisi-vakit-cek.mjs\n"));
+  // Çıkış 2 (kısmi başarı: geçerliler yazıldı, redler karantinada) uyarıyla başarılı; diğer kodlar aynen geçer.
+  assert.match(gizli[0], /set \+e\n\s+node scripts\/yurtdisi-vakit-cek\.mjs\n\s+kod=\$\?\n/);
+  assert.match(gizli[0], /if \[ "\$kod" -eq 2 \]; then\n\s+echo "::warning [^\n]+\n\s+exit 0\n\s+fi\n\s+exit "\$kod"/);
   const pos = (x) => { const i = s.indexOf(x); assert.ok(i >= 0, x); return i; };
   assert.ok(pos("node --test test/*.test.mjs") < pos("defter-dali.sh al") && pos("defter-dali.sh al") < pos("node scripts/yurtdisi-vakit-cek.mjs")
     && pos("node scripts/yurtdisi-vakit-cek.mjs") < pos("defter-dali.sh kaydet") && pos("defter-dali.sh kaydet") < pos("publish-data.sh yurtdisi-vakit"));
@@ -685,4 +688,25 @@ test("yayin-dogrula.mjs yurtdisi-vakit: karantina katalog içinde olmalı, saya�
   await boz((b) => { delete b.gun; delete b.karantina; delete b.karantinaSayisi; b.bekleyen = 1; }, /vakit-meta\.gun required/);
   await fs.writeFile(mf, asil); g("add", mf);
   assert.match(dogrula(), /staged snapshot validated/);
+});
+
+test("yurtdisi-vakit-meta-yenile: 0 HTTP, depodaki vakit-meta katalogla tutarlı (idempotent), karantina düşürme ve argümanlar", async (t) => {
+  const { metaYenile, argumanlar } = await import("../scripts/yurtdisi-vakit-meta-yenile.mjs");
+  assert.deepEqual(argumanlar(["--karantina-dus", "12125,12511"]), { dizin: "docs/v1/yurtdisi", karantinaDus: [12125, 12511] });
+  assert.throws(() => argumanlar(["--karantina-dus", "x"]), /geçersiz/); assert.throws(() => argumanlar(["--bilinmeyen"]), /bilinmeyen/);
+  const dir = await geciciDizin(t, "yd-meta-yenile-");
+  await fs.cp("docs/v1/yurtdisi", dir, { recursive: true });
+  const once = await fs.readFile(path.join(dir, "vakit-meta.json"), "utf8");
+  const r = await metaYenile({ dizin: dir });
+  assert.equal(await fs.readFile(path.join(dir, "vakit-meta.json"), "utf8"), once, "depodaki vakit-meta.json katalogla güncel değil: scripts/yurtdisi-vakit-meta-yenile.mjs çalıştır");
+  assert.deepEqual(r.dusenKarantina, []);
+  // Katalog dışına çıkan hedefin karantina kaydı otomatik, elle verilen kayıt --karantina-dus ile düşer; sayımlar tutarlı kalır.
+  const m = JSON.parse(once); const id = (await M.hedefleriOku(dir))[0].vakitIlceId;
+  m.karantina = [{ id: 99999999, kod: "TABAN", ilkRed: m.gun, sonRed: m.gun, deneme: 1, sonrakiDeneme: gunEkle(m.gun, 30) },
+    { id, kod: "TABAN", ilkRed: m.gun, sonRed: m.gun, deneme: 1, sonrakiDeneme: gunEkle(m.gun, 30) }].sort((x, y) => x.id - y.id);
+  await fs.writeFile(path.join(dir, "vakit-meta.json"), JSON.stringify(m, null, 1) + "\n");
+  const r2 = await metaYenile({ dizin: dir, karantinaDus: [id] });
+  assert.deepEqual(r2.dusenKarantina, [id, 99999999].sort((a, b) => a - b));
+  const y = JSON.parse(await fs.readFile(path.join(dir, "vakit-meta.json"), "utf8"));
+  assert.deepEqual(y.karantina, []); assert.equal(y.taze + y.karantinaSayisi + y.bekleyen, y.toplamHedef);
 });

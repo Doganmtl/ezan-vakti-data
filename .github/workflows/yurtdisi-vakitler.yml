@@ -75,7 +75,18 @@ jobs:
           KOTA_DEFTERI_ZORUNLU: evet
           AWQAT_EMAIL: ${{ secrets.AWQAT_EMAIL }}
           AWQAT_PASSWORD: ${{ secrets.AWQAT_PASSWORD }}
-        run: node scripts/yurtdisi-vakit-cek.mjs
+        # Çıkış 2 = kısmi başarı (geçerliler yazıldı, reddedilenler karantinada): uyarıyla başarılı sayılır, çalışma kırmızı olmaz.
+        # Çıkış 1 (kimlik/ağ/ön koşul) adımı yine başarısız kılar; yayın adımı her iki durumda da yazılanları yayınlar.
+        run: |
+          set +e
+          node scripts/yurtdisi-vakit-cek.mjs
+          kod=$?
+          echo "cikis=$kod" >> "$GITHUB_OUTPUT"
+          if [ "$kod" -eq 2 ]; then
+            echo "::warning title=Yurt dışı vakit kısmi başarı::Reddedilen hedefler vakit-meta karantinasına alındı; geçerli dosyalar yayınlanacak (çıkış 2)."
+            exit 0
+          fi
+          exit "$kod"
 
       # Başarısız ya da yarım çalışmanın istekleri de deftere yazılır (kuru çalışmada defter alınmadı).
       - name: Defteri kaydet
