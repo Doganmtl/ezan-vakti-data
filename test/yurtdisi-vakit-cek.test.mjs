@@ -701,12 +701,16 @@ test("yurtdisi-vakit-meta-yenile: 0 HTTP, depodaki vakit-meta katalogla tutarlı
   assert.equal(await fs.readFile(path.join(dir, "vakit-meta.json"), "utf8"), once, "depodaki vakit-meta.json katalogla güncel değil: scripts/yurtdisi-vakit-meta-yenile.mjs çalıştır");
   assert.deepEqual(r.dusenKarantina, []);
   // Katalog dışına çıkan hedefin karantina kaydı otomatik, elle verilen kayıt --karantina-dus ile düşer; sayımlar tutarlı kalır.
-  const m = JSON.parse(once); const id = (await M.hedefleriOku(dir))[0].vakitIlceId;
-  m.karantina = [{ id: 99999999, kod: "TABAN", ilkRed: m.gun, sonRed: m.gun, deneme: 1, sonrakiDeneme: gunEkle(m.gun, 30) },
-    { id, kod: "TABAN", ilkRed: m.gun, sonRed: m.gun, deneme: 1, sonrakiDeneme: gunEkle(m.gun, 30) }].sort((x, y) => x.id - y.id);
+  // Üretimdeki karantina kayıtları korunur (karantinaSayisi onlara dayanır); test hedefi karantinada olmayan ilk geçerli
+  // hedeften dinamik seçilir ve iki test kaydı mevcut kayıtlara eklenir.
+  const m = JSON.parse(once); const mevcut = m.karantina; const karantinadaki = new Set(mevcut.map((k) => k.id));
+  const id = (await M.hedefleriOku(dir)).map((h) => h.vakitIlceId).find((x) => !karantinadaki.has(x));
+  assert.ok(Number.isSafeInteger(id), "karantinada olmayan geçerli hedef bulunamadı");
+  const kayit = (kid) => ({ id: kid, kod: "TABAN", ilkRed: m.gun, sonRed: m.gun, deneme: 1, sonrakiDeneme: gunEkle(m.gun, 30) });
+  m.karantina = [...mevcut, kayit(99999999), kayit(id)].sort((x, y) => x.id - y.id);
   await fs.writeFile(path.join(dir, "vakit-meta.json"), JSON.stringify(m, null, 1) + "\n");
   const r2 = await metaYenile({ dizin: dir, karantinaDus: [id] });
   assert.deepEqual(r2.dusenKarantina, [id, 99999999].sort((a, b) => a - b));
   const y = JSON.parse(await fs.readFile(path.join(dir, "vakit-meta.json"), "utf8"));
-  assert.deepEqual(y.karantina, []); assert.equal(y.taze + y.karantinaSayisi + y.bekleyen, y.toplamHedef);
+  assert.deepEqual(y.karantina, mevcut); assert.equal(y.taze + y.karantinaSayisi + y.bekleyen, y.toplamHedef);
 });
