@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-05T07:31:34.710Z",
+ "guncelleme": "2026-12-06T07:19:43.598Z",
  "kaynak": {
   "gunluk": "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
   "hutbe": "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü (ayna: github.com/Strekeos/turkce-hutbe-api)"
@@ -468,6 +468,22 @@
    },
    "dua": {
     "m": "Tevazuyu, diğergamlığı, sevgiyi, hayırda yarışmayı ve cömertliği bizlere lütfeyle Allah’ım.",
+    "k": ""
+   }
+  },
+  {
+   "t": "2026-12-06",
+   "g": 340,
+   "ayet": {
+    "m": "Allah'ın izni olmaksızın hiçbir musibet başa gelmez. Kim Allah'a inanırsa, Allah onun kalbini doğruya iletir. Allah her şeyi hakkıyla bilendir.",
+    "k": "(Tegâbün, 64/11)"
+   },
+   "hadis": {
+    "m": "Müslüman olan, kendisine yeteri kadar rızık verilen, Allah’ın kendisine verdiği nimete kanâat eden kimse şüphesiz kurtuluşa ermiştir.",
+    "k": "(Müslim, \"Zekât\", 125; Tirmizî,\" Zühd\",35; İbni Mâce, \"Zühd\", 9)."
+   },
+   "dua": {
+    "m": "Bizlere hayırlı işler, helâl ve bereketli kazançlar nasip eyle Allah'ım.",
     "k": ""
    }
   }
