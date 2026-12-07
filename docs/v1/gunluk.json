@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-06T07:19:43.598Z",
+ "guncelleme": "2026-12-07T07:53:47.314Z",
  "kaynak": {
   "gunluk": "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
   "hutbe": "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü (ayna: github.com/Strekeos/turkce-hutbe-api)"
@@ -484,6 +484,22 @@
    },
    "dua": {
     "m": "Bizlere hayırlı işler, helâl ve bereketli kazançlar nasip eyle Allah'ım.",
+    "k": ""
+   }
+  },
+  {
+   "t": "2026-12-07",
+   "g": 341,
+   "ayet": {
+    "m": "Allah'a itaat edin, peygambere de itaat edin. Eğer yüz çevirirseniz, bilin ki elçimize düşen sadece apaçık bir tebliğdir.",
+    "k": "(Tegâbün, 64/12)"
+   },
+   "hadis": {
+    "m": "Müslüman, bir ağaç diker, o ağaçtan insan, hayvan veya kuş istifade ederse bu, kıyamet gününe kadar o kimse için sadaka olur.",
+    "k": "(Müslim, \"Müsâkât\", 10.)"
+   },
+   "dua": {
+    "m": "Yuvalarımıza, aile ocağımıza mutluluk, huzur ve saadetler ihsan eyle Allah'ım.",
     "k": ""
    }
   }
