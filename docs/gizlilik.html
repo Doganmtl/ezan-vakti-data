@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Ezan Vakti — Gizlilik Politikası</title>
-<meta name="description" content="Ezan Vakti Android ve iOS uygulamalarının gizlilik politikası (sürüm 2.1.0).">
+<meta name="description" content="Ezan Vakti Android ve iOS uygulamalarının gizlilik politikası (sürüm 2.2.0).">
 <style>
 :root{--bg:#ffffff;--fg:#1b1f2e;--muted:#4f566b;--line:#dfe3ec;--soft:#f3f5f9;--accent:#0a6b57;--note:#e8f4f0}
 @media (prefers-color-scheme:dark){:root{--bg:#11141c;--fg:#e7eaf1;--muted:#b4bacb;--line:#2c3242;--soft:#1a1f2b;--accent:#5fd1b4;--note:#16302a}}
@@ -22,7 +22,8 @@ h3{font-size:1.05rem;margin:1.4rem 0 .4rem}
 .ozet{background:var(--note);border:1px solid var(--line);border-radius:12px;padding:1rem 1.25rem;margin:1.5rem 0}
 .ozet h2{border:0;margin-top:0;padding-top:0}
 nav{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:1rem 1.25rem;margin:1.5rem 0}
-nav ol{margin:.25rem 0 0;padding-left:1.4rem;columns:2 16rem;column-gap:2rem}
+nav ol,nav ul{margin:.25rem 0 0;padding-left:1.4rem;columns:2 16rem;column-gap:2rem}
+nav ul{margin-top:.5rem;padding-top:.5rem;border-top:1px solid var(--line)}
 nav li{margin:.15rem 0;break-inside:avoid}
 ul,ol{padding-left:1.4rem}li{margin:.3rem 0}
 .tablo{overflow-x:auto;margin:.75rem 0}
@@ -31,7 +32,8 @@ th,td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical
 th{background:var(--soft);font-weight:600}
 .kucuk{color:var(--muted);font-size:.92rem}
 footer{margin-top:3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:1rem}
-@media print{:root{--bg:#fff;--fg:#000;--muted:#333;--line:#999;--soft:#fff;--note:#fff;--accent:#000}nav{display:none}a{color:#000}a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em}h2{break-after:avoid}table,tr{break-inside:avoid}main{max-width:none;padding:0}}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:0.9rem/1.6 ui-monospace,monospace}p,li{overflow-wrap:anywhere}
+@media print{:root{--bg:#fff;--fg:#000;--muted:#333;--line:#999;--soft:#fff;--note:#fff;--accent:#000}nav{display:none}a{color:#000}h2{break-after:avoid}table,tr{break-inside:avoid}main{max-width:none;padding:0}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
@@ -39,18 +41,19 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem;border-top:1px solid v
 <main id="icerik">
 <header>
 <h1>Ezan Vakti Gizlilik Politikası</h1>
-<p class="meta">Sürüm 2.1.0 · Yürürlük tarihi: <span id="yururluk">2 Aralık 2026</span>. Önceki metin: <a href="gizlilik-v2.html">2.0.0 arşivi</a> · <a href="gizlilik-v1.html">1.0 arşivi</a></p>
+<p class="meta">Sürüm 2.2.0 · Durum: <strong>Yürürlükte</strong> · Hazırlanma tarihi: 7 Aralık 2026 · Yürürlük tarihi: <span id="yururluk">8 Aralık 2026</span>. Önceki metin: <a href="gizlilik-v2-1.html">2.1.0 arşivi (2 Aralık 2026)</a>.</p>
 </header>
 
 <section class="ozet" aria-labelledby="ozet">
 <h2 id="ozet">Kısa özet</h2>
 <ul>
-<li>Hesap yok. Adınız, e-posta adresiniz veya telefon numaranız istenmez.</li>
-<li>Reklam, analiz, çökme raporlama ve kullanıcı takibi yok. Çerez kullanılmaz.</li>
-<li>Namaz takibi, kaza namazı, oruç, zikir ve favori kayıtlarınız <strong>cihazınızda</strong> tutulur; geliştiriciye gönderilmez. İşletim sistemi yedekleri ve sizin başlattığınız paylaşımlar aşağıda açıklanmıştır.</li>
-<li>Konum izni isteğe bağlıdır. Koordinatınız geliştiriciye gönderilmez. Yer adı için işletim sistemi hizmetleri, veri indirmek için seçtiğiniz yerin kodu kullanılır.</li>
-<li>Vakitler GitHub Pages veri deposundan veya eMushaf yedek hizmetinden alınır; mobil uygulama Awqat Salah API’sine doğrudan bağlanmaz.</li>
-<li>Kayıtlarınızı uygulama içinden istediğiniz zaman silebilirsiniz: Ayarlar › Gizlilik ve Veri Yönetimi.</li>
+<li>Ezan Vakti, üyelik veya kullanıcı hesabı gerektirmeyen, kişisel veri işlemeyi asgari düzeyde tutan bağımsız bir mobil uygulamadır.</li>
+<li>Reklam, analiz, kullanıcı profilleme, çerez ve pazarlama amaçlı takip sistemi bulunmaz.</li>
+<li>Namaz, kaza namazı, oruç, tesbihat, zikir ve favori kayıtlarınız <strong>cihazınızdaki yerel depolama alanında</strong> tutulur; geliştiriciye ait sunuculara aktarılmaz. İşletim sistemi yedekleri ve kendi başlattığınız paylaşımlar aşağıda ayrıca açıklanmıştır.</li>
+<li>Konum izni isteğe bağlıdır. Koordinatınız geliştiriciye gönderilmez; yer adı çözümlemesinde işletim sistemi hizmetleri, vakit verisi indirmede ise yalnız seçtiğiniz yerleşimin kodu kullanılır.</li>
+<li>Namaz vakitleri ve yerleşim dizinleri yalnızca veri barındırma ve dağıtım altyapısı üzerinden sunulur; mobil uygulama üçüncü taraf hesaplama servislerine bağlanmaz.</li>
+<li>Uygulama içi geri bildirim formunda ad, soyad, telefon numarası, e-posta adresi, kimlik bilgisi, konum veya kalıcı cihaz kimliği istenmez. Yanıt gerektiren destek ve yasal başvurular kendi e-posta uygulamanız aracılığıyla iletilir.</li>
+<li>Yerel kayıtlarınızı uygulama içinden istediğiniz zaman silebilirsiniz: Ayarlar › Gizlilik ve Veri Yönetimi.</li>
 </ul>
 </section>
 
@@ -89,270 +92,271 @@ footer{margin-top:3rem;color:var(--muted);font-size:.9rem;border-top:1px solid v
 <li><a href="#iletisim">İletişim</a></li>
 <li><a href="#degerlendirme">Uygulama değerlendirme sistemi</a></li>
 <li><a href="#paylasim">İçerik paylaşımı</a></li>
-<li><a href="#kosullar">Kullanım Koşulları</a></li>
+<li><a href="#kosullar">Kullanıcı Sözleşmesi ve Kullanım Koşulları</a></li>
 </ol>
 </nav>
 
 <h2 id="amac">1. Amaç ve kapsam</h2>
-<p>Bu politika, "Ezan Vakti" mobil uygulamasının Android ve iOS sürümlerinde ("Uygulama") hangi bilgilerin, hangi amaçla, nerede ve ne kadar süre işlendiğini açıklar. Uygulamanın ana ekran widget'larını, iOS Live Activities ve Dynamic Island özelliklerini ve Android canlı bildirimlerini de kapsar. Uygulama içinden açtığınız üçüncü taraf internet sitelerinin kendi gizlilik politikaları geçerlidir.</p>
+<p>Bu Gizlilik Politikası, Ezan Vakti mobil uygulamasının Android ve iOS sürümlerinde (&quot;Uygulama&quot;) hangi bilgilerin, hangi amaçla, hangi hukuki dayanakla, nerede ve ne kadar süreyle işlendiğini açıklar. Uygulamanın ana ekran widget bileşenlerini, iOS Live Activities ve Dynamic Island görünümlerini, Android canlı bildirimlerini, destek iletişimini ve isteğe bağlı uygulama içi geri bildirim kanalını kapsar. Bu metin bir aydınlatma belgesidir; Uygulamayı indirmek veya kullanmak açık rıza beyanı yerine geçmez. Kullanıcının kendi isteğiyle açtığı dış internet sayfalarında ilgili kuruluşların kendi gizlilik kuralları uygulanır.</p>
 
 <h2 id="sorumlu">2. Veri sorumlusu</h2>
-<p>Uygulamanın geliştiricisi Ali Doğan Mutlu’dur. Geliştirici; destek taleplerini yanıtlama, kendisine ulaşan değerlendirmeleri ele alma ve kendi belirlediği uygulama veri işlemleri bakımından veri sorumluluğunu, ilgili mevzuatın kapsamı ve işlemin amaç/araçları üzerinden değerlendirir. Yerel kayda uzaktan erişememesi, tek başına bütün veri sorumluluğunu ortadan kaldırmaz.</p>
-<p>Google, Apple, GitHub ve diğer alıcıların kendi hesap, güvenlik ve hizmet işlemleri ile geliştirici adına yapılabilecek işlemler birbirinden ayrılır (madde 18). İletişim: <a href="mailto:doganmutlu.apps@outlook.com">doganmutlu.apps@outlook.com</a>.</p>
+<p>Uygulamanın geliştiricisi bireysel geliştirici Ali Doğan Mutlu’dur. Geliştirici; kendisine iletilen destek ve hak başvurularını sonuçlandırma, uygulama içi geri bildirim kayıtlarını değerlendirme, uygulama mağazaları üzerinden erişilebilen kullanıcı yorumlarını inceleme ve kendi belirlediği uygulama veri işleme süreçleri bakımından 6698 sayılı Kişisel Verilerin Korunması Kanunu (&quot;KVKK&quot;) ile uygulanabildiği ölçüde Avrupa Birliği Genel Veri Koruma Tüzüğü (&quot;GDPR&quot;) çerçevesinde veri sorumlusu yükümlülüklerini gözetir.</p>
+<p>Üçüncü taraf altyapı, işletim sistemi, uygulama mağazası ve e-posta sağlayıcılarının kendi amaçlarıyla yürüttükleri teknik bağlantı, güvenlik ve hesap işlemleri ile geliştirici adına yürütülen barındırma işlemleri birbirinden ayrılır (<a href="#ucuncu">madde 18</a>). İletişim: <a href="mailto:doganmutlu.apps@outlook.com">doganmutlu.apps@outlook.com</a>.</p>
 
 <h2 id="ilkeler">3. Temel gizlilik ilkeleri</h2>
 <ul>
-<li><strong>Cihazda işleme:</strong> Kişisel kayıtlar telefonunuzda tutulur. Geliştiriciye ait ibadet kayıtlarını yükleyen bir kullanıcı veri sunucusu yoktur; destek e-postası ve mağazadan erişilebilen bilgiler ayrıca açıklanır.</li>
-<li><strong>Veri en aza indirme:</strong> Vakit ve içerik isteklerinde yer kodları ve teknik bağlantı bilgileri kullanılır. Konum hizmetleri, mağaza değerlendirmesi, destek ve sizin başlattığınız paylaşımların kapsamı ayrıca açıklanır.</li>
-<li><strong>İsteğe bağlılık:</strong> Konum ve bildirim izinleri isteğe bağlıdır; vermediğinizde yerinizi elle seçebilirsiniz.</li>
-<li><strong>Kontrol sizde:</strong> Kayıtlarınızı uygulama içinden tür tür veya tamamen silebilirsiniz.</li>
-<li><strong>Satış ve pazarlama yok:</strong> Bilgileriniz satılmaz, kiralanmaz, pazarlama veya profilleme için kullanılmaz.</li>
+<li><strong>Hesapsız ve yerel öncelikli yapı:</strong> Uygulamayı kullanmak için üyelik açılmaz; kişisel ibadet ve tercih kayıtları cihazınızda saklanır.</li>
+<li><strong>Veri minimizasyonu:</strong> Vakit ve içerik güncellemelerinde yalnız seçili yerleşimin kodu kullanılır; uygulama içi geri bildirim formunda kimlik, iletişim veya konum bilgisi istenmez.</li>
+<li><strong>Aydınlatma ve açık rıza ayrımı:</strong> Aydınlatma yükümlülüğü, sözleşmenin kabulü ve açık rıza birbirine karıştırılmaz; kanunen açık rıza gerektiren hiçbir işlem genel uygulama kullanımından varsayılmaz.</li>
+<li><strong>Şeffaflık ve gerçekçilik:</strong> Kişisel verilerin hiçbir koşulda işlenmediğine veya tüm ağ ve platform akışlarının mutlak anonim olduğuna ilişkin doğrulanmamış taahhütler verilmez.</li>
+<li><strong>Satış ve profilleme yasağı:</strong> Verileriniz üçüncü kişilere satılmaz, kiralanmaz, reklam hedeflemesi veya kullanıcı profilleme amacıyla işlenmez.</li>
 </ul>
 
 <h2 id="islenen">4. İşlenen kişisel veriler</h2>
 <ul>
-<li><strong>Konum:</strong> İzin verirseniz yerinizi bulmak, seyahat önerisi ve kıble için cihazda kullanılır. Yer adı çözümlemesinde işletim sisteminin konum hizmetine koordinat veya aradığınız yer adı iletilebilir (madde 7).</li>
-<li><strong>Seçili ve kayıtlı yerler:</strong> Ad, ülke/il/ilçe kodu ve kıble için kullanılan koordinatlar cihazda saklanır. Liste ve vakit isteklerinde ilgili yer kodu sunucu adresine eklenir.</li>
-<li><strong>İbadet kayıtları:</strong> Namaz/tesbihat, kaza namazı ve oruç, zikir ve favoriler yerel depolamadadır (madde 8–11).</li>
-<li><strong>Ayarlar:</strong> Bildirim, görünüm, takvim ve benzeri tercihler cihazdadır.</li>
-<li><strong>Değerlendirme istemi kayıtları:</strong> Açılış sayısı, kullanılan günler ve son istem günü, istemi seyrek göstermek için cihazda tutulur; uygulamanın analiz sunucusuna gönderilmez (madde 31).</li>
-<li><strong>Destek iletişimi:</strong> Siz gönderirseniz e-posta adresi, mesaj, uygulama sürümü ve ülke bilgisi geliştiricinin posta kutusuna ulaşır (madde 20).</li>
-<li><strong>Teknik bağlantı bilgileri:</strong> Veri hizmetleri IP adresini, istek adresini, zamanını ve teknik istemci bilgilerini bağlantının gereği olarak görebilir. Geliştirici kullanıcı bazında bir erişim günlüğü veya profil oluşturmaz; sağlayıcıların kendi kayıtları kendi politikalarına tabidir (madde 17–18).</li>
-<li><strong>Paylaştığınız içerik ve mağaza değerlendirmesi:</strong> Yalnız sizin seçtiğiniz alıcı uygulamaya veya ilgili mağazaya iletilir (madde 31–32).</li>
+<li><strong>Konum bilgisi:</strong> Konum izni vermeniz hâlinde yerleşiminizi belirlemek, seyahat uyarısı sunmak ve kıble açısını hesaplamak amacıyla cihaz üzerinde kullanılır. Yer adı çözümlemesi sırasında işletim sisteminin konum hizmetine koordinat veya aranan yerleşim adı iletilebilir (<a href="#konum">madde 7</a>).</li>
+<li><strong>Seçili ve kayıtlı yerleşimler:</strong> Yerleşim adı, yerleşim kodu ve kıble hesabında kullanılan koordinat değerleri cihazda tutulur; vakit ve dizin indirme isteklerinde yalnız seçili yerleşimin kodu kullanılır.</li>
+<li><strong>İbadet ve takip kayıtları:</strong> Namaz, kaza namazı, oruç, tesbihat, zikir ve favori kayıtları yalnız cihazdaki yerel uygulama alanında saklanır (<a href="#dini">madde 8</a>–<a href="#yedek">11</a>).</li>
+<li><strong>Tercihler ve değerlendirme sayaçları:</strong> Bildirim, görünüm, yazı boyutu ve takvim ayarları ile mağaza değerlendirme penceresini seyrek göstermek için tutulan açılış ve kullanım günü sayaçları yalnız cihazda saklanır (<a href="#degerlendirme">madde 31</a>).</li>
+<li><strong>Geri bildirim ve destek iletişimi:</strong> İsteğe bağlı uygulama içi geri bildirim formunu kullandığınızda yalnızca seçtiğiniz bildirim kategorisi, yazdığınız mesaj ve dört temel uygulama bağlam alanı (platform, uygulama sürümü, işletim sistemi sürümü ve arayüz dili) iletilir; ad, e-posta, telefon, ülke veya konum bilgisi gönderilmez. Yanıt gerektiren destek veya hak başvurusu için kendi e-posta uygulamanız üzerinden ileti gönderdiğinizde ise gönderen e-posta adresiniz ve mesaj içeriğiniz geliştiricinin e-posta kutusuna ulaşır (<a href="#geribildirim">madde 20</a>).</li>
+<li><strong>Teknik bağlantı ve geçici güvenlik verileri:</strong> İnternet üzerinden veri alınan veya geri bildirim iletilen sunucu altyapılarında IP adresi, istek zamanı ve standart bağlantı üstbilgileri iletişimin teknik gereği olarak işlenebilir. Ayrıca uygulama içi geri bildirim hizmetinde, veri tabanına ham IP adresi veya doğrudan kimlik bilgisi kaydedilmeksizin yalnızca mükerrer gönderimi, otomatik kötüye kullanımı ve silinen kayıtların teknik kurtarma süreçlerinde yeniden oluşmasını önlemeye yönelik doğrudan kimlik bilgisi içermeyen kısa süreli geçici güvenlik kayıtları işlenir; hukuken doğrulanmamış mutlak anonimlik iddiasında bulunulmaz ve geliştirici kullanıcı bazında erişim profili oluşturmaz (<a href="#internet">madde 17</a>–<a href="#sure">22</a>).</li>
+<li><strong>Paylaşım ve mağaza değerlendirmeleri:</strong> Paylaş düğmesiyle seçtiğiniz metinler yalnız belirlediğiniz alıcı uygulamaya, mağaza puan ve yorumlarınız ise ilgili uygulama mağazasına iletilir (<a href="#degerlendirme">madde 31</a>–<a href="#paylasim">32</a>).</li>
 </ul>
 
 <h2 id="toplanmayan">5. Toplanmayan kişisel veriler</h2>
-<p>Uygulama hesap oluşturmanızı istemez; kimlik numarası, ödeme bilgisi, rehber, fotoğraf arşivi, mikrofon, kamera, takvim, sağlık verisi, reklam kimliği veya kalıcı cihaz kimliği okumaz. Destek için kendiniz e-posta gönderirseniz adresiniz ve mesajda paylaştığınız bilgiler geliştiriciye ulaşır. Mağazaya yazdığınız değerlendirme mağazanın kurallarına tabidir. Arka planda konum alınmaz. Uygulamada uygulama içi satın alma ve üyelik yoktur.</p>
+<p>Uygulama hesap oluşturmanızı istemez; kimlik numarası, ödeme bilgisi, rehber, fotoğraf arşivi, mikrofon, kamera, takvim, sağlık verisi, reklam kimliği veya kalıcı cihaz kimliği okumaz. Destek için kendiniz e-posta gönderirseniz adresiniz ve mesajda paylaştığınız bilgiler geliştiriciye ulaşır. Mağazaya yazdığınız değerlendirme mağazanın kurallarına tabidir. Arka planda konum alınmaz. Uygulamada uygulama içi satın alma ve üyelik yoktur. Uygulama içi satın alma ve üyelik planlamalarındaki değişikliklerin hakları uygulamanın geliştiricisine aittir.</p>
 
 <h2 id="amaclar">6. İşleme amaçları ve hukuki dayanaklar</h2>
-<p>Aşağıdaki eşleştirme; veri kategorisini, amacı, yöntemi, hukuki şartı ve alıcıyı birlikte açıklar. Hukuki şartlar işlemin gerçek kapsamına göre uygulanır; bu politika, işletim sistemi izni veya genel kullanım koşulları açık rızanın yerine geçmez. Özel nitelikli verilerde 8. madde ve yurt dışı işlemlerde 24. madde ayrıca geçerlidir.</p><h3>Seçili/kayıtlı yer ve olağan ayarlar</h3>
-<p><strong>Amaç:</strong> Vakitleri, kıbleyi ve seçtiğiniz görünüm/bildirim tercihlerini sağlamak.</p>
-<p><strong>Toplama/işleme yöntemi:</strong> Elle yer/tercih seçimi veya konumdan bulunan yerin kaydedilmesi; yerel dosya ve tercihler.</p>
-<p><strong>Hukuki şart:</strong> Talep edilen işlev için nesnel olarak gerekli olağan veriler bakımından KVKK m.5/2-c ve GDPR m.6/1-b. Bir işlemi koşullara yazmak onu kendiliğinden zorunlu yapmaz.</p>
-<p><strong>Alıcı kategorileri:</strong> Yerel kayıt için geliştiriciye yükleme yok; sorgu kodları veri sağlayıcısına, etkin yedekler madde 11’deki hizmetlere.</p><h3>Otomatik konum ve yer adı çözümlemesi</h3>
-<p><strong>Amaç:</strong> Konumumu bul ve seyahat önerisi gibi isteğe bağlı işlevler; kıble için konum belirleme.</p>
-<p><strong>Toplama/işleme yöntemi:</strong> İşletim sistemi konum API’si; koordinat/yer adının Google, cihaz üreticisi veya Apple’ın yer adı hizmetine iletilmesi.</p>
-<p><strong>Hukuki şart:</strong> KVKK m.5 ve GDPR m.6 kapsamında ayrı bir işleme şartı gerekir. Açık rızaya dayanılacak işlem için KVKK m.5/1, GDPR m.6/1-a ve m.7’deki şartlar aranır; cihaz izni tek başına bu şartların karşılandığı beyanı değildir (madde 7).</p>
-<p><strong>Alıcı kategorileri:</strong> Konum/yer adı hizmeti sağlayıcısı; koordinat geliştiriciye yüklenmez.</p><h3>Kıble sensörü</h3>
-<p><strong>Amaç:</strong> Seçili yer için pusula yönünü göstermek.</p>
-<p><strong>Toplama/işleme yöntemi:</strong> Cihaz sensöründen anlık okuma; sensör geçmişi tutulmaz.</p>
-<p><strong>Hukuki şart:</strong> Kişiyle ilişkilendirilebilen olağan veri işleniyorsa talep edilen pusula işlevi için gerekli ölçüde KVKK m.5/2-c ve GDPR m.6/1-b; kişisel veri oluşturmayan tekil sensör değeri bu kapsamla karıştırılmaz.</p>
-<p><strong>Alıcı kategorileri:</strong> Sensör verisinin uygulama tarafından ağ alıcısı yoktur.</p><h3>İbadet takibi ve dinî tercihi ortaya koyabilen favoriler</h3>
-<p><strong>Amaç:</strong> Namaz/tesbihat, kaza namazı/oruç ve zikir işlevleri; seçilen içeriğe yeniden erişim.</p>
-<p><strong>Toplama/işleme yöntemi:</strong> Kullanıcının kayıt/işaret/sayaç işlemleri; yerel depolama.</p>
-<p><strong>Hukuki şart:</strong> Dinî inancı ortaya koyan kişisel veride KVKK m.6/3 ve GDPR m.9/2’deki özel şartlardan biri gerekir; GDPR uygulanıyorsa m.6 şartı da ayrıca aranır. Sözleşmenin ifası veya meşru menfaat tek başına özel nitelikli veri için yeterli değildir. Açık rıza varsayımı yapılmaz (madde 8).</p>
-<p><strong>Alıcı kategorileri:</strong> Uygulamanın geliştiriciye yüklemesi yok; etkin sistem yedeklerinin alıcıları madde 11’dedir.</p><h3>Değerlendirme istemi sayaçları</h3>
-<p><strong>Amaç:</strong> Mağaza istemini gereksiz sıklıkta göstermemek.</p>
-<p><strong>Toplama/işleme yöntemi:</strong> Uygulama açılışı, kullanılan günler ve son istem gününün yalnız yerel kaydı.</p>
-<p><strong>Hukuki şart:</strong> Olağan veride, gereklilik ve temel haklarla denge şartı sağlanıyorsa KVKK m.5/2-f ve GDPR m.6/1-f; amaç, seyrek istemle sınırlıdır ve reklam profillemesi değildir.</p>
-<p><strong>Alıcı kategorileri:</strong> Sayaçlar için uygulamanın ağ alıcısı yoktur; sistem yedekleri ayrı.</p><h3>İçerik/vakit sorgusu ve teknik bağlantı</h3>
-<p><strong>Amaç:</strong> İstenen yerin listesi/vakitleri, içerik ve önbellek güncellemesi.</p>
-<p><strong>Toplama/işleme yöntemi:</strong> HTTPS isteği; URL’de ülke/il/ilçe kodu ve bağlantının IP/zaman/teknik istemci bilgileri.</p>
-<p><strong>Hukuki şart:</strong> Geliştiricinin hizmeti sunması için gerekli olağan işlemlerde KVKK m.5/2-c, GDPR m.6/1-b. Sağlayıcının kendi güvenlik/işletim amaçları için belirlediği işlemler onun politikasına tabidir.</p>
-<p><strong>Alıcı kategorileri:</strong> GitHub Pages veya eMushaf; kendiniz açarsanız dış site işletmecisi.</p><h3>Destek e-postası ve hak başvurusu</h3>
-<p><strong>Amaç:</strong> Sorunu yanıtlamak; gizlilik veya hak talebini sonuçlandırmak.</p>
-<p><strong>Toplama/işleme yöntemi:</strong> Kullanıcının e-posta uygulamasından göndermesi; adres, metin, eklediği belgeler, uygulama/OS sürümü, dil ve ülke.</p>
-<p><strong>Hukuki şart:</strong> Teknik destek için gerekli olağan veri: KVKK m.5/2-c ve GDPR m.6/1-b; genel geri bildirimi yanıtlama: denge şartıyla m.5/2-f ve m.6/1-f; kanuni başvuru yükümlülüğü: m.5/2-ç ve m.6/1-c; hak tesisi/korunması için gerekli kayıt: m.5/2-e ve GDPR m.6 kapsamındaki ilgili şart. İlgisiz hassas bilgi göndermek genel bir işleme izni vermez.</p>
-<p><strong>Alıcı kategorileri:</strong> Geliştirici ve e-posta barındırma/iletim sağlayıcıları; kanunen gerekirse yetkili makamlar.</p><h3>Mağazaya gönderilen puan/yorum</h3>
-<p><strong>Amaç:</strong> İsteğe bağlı değerlendirmeyi mağazada yayımlamak veya kapalı testte geri bildirmek.</p>
-<p><strong>Toplama/işleme yöntemi:</strong> Kullanıcının Google Play veya App Store arayüzünden göndermesi.</p>
-<p><strong>Hukuki şart:</strong> Mağaza kendi işlemesinin hukuki şartlarını belirler. Geliştiricinin eriştiği olağan yorumları yanıtlama/değerlendirme işlemi, gereklilik ve denge şartıyla KVKK m.5/2-f ve GDPR m.6/1-f kapsamında değerlendirilir; hassas içerikte madde 8’in şartları ayrıca geçerlidir.</p>
-<p><strong>Alıcı kategorileri:</strong> Google veya Apple; mağazanın kurallarına göre geliştirici ve kamuya açık okuyucular.</p><h3>Paylaşım içeriği</h3>
-<p><strong>Amaç:</strong> Seçtiğiniz dinî metin ve kaynağı seçtiğiniz alıcıya aktarmak.</p>
-<p><strong>Toplama/işleme yöntemi:</strong> Paylaş düğmesi ve sistem paylaşım ekranı; alıcıyı kullanıcı seçer.</p>
-<p><strong>Hukuki şart:</strong> Uygulamanın talep edilen iletimi için gerekli olağan veri işlemi bakımından KVKK m.5/2-c ve GDPR m.6/1-b; alıcının sonraki işlemesinin şartları ayrıca geçerlidir. Kişiye bağlanan dinî bilgi için madde 8’in ek şartları ortadan kalkmaz.</p>
-<p><strong>Alıcı kategorileri:</strong> Seçtiğiniz uygulama/alıcı; uygulama geliştiricisine otomatik kopya gönderilmez.</p><h3>Sistem yedeği ve cihaz aktarımı</h3>
-<p><strong>Amaç:</strong> İşletim sistemi üzerinden geri yükleme/cihaz değiştirme.</p>
-<p><strong>Toplama/işleme yöntemi:</strong> Kullanıcının işletim sistemi/hesap ayarları; uygulamanın mevcut yedek kuralları.</p>
-<p><strong>Hukuki şart:</strong> Yedek, içindeki verinin niteliğini değiştirmez: olağan veride m.5/m.6; dinî inancı ortaya koyan kayıtta KVKK m.6 ve GDPR m.9 şartları ayrıca değerlendirilir. Yedek ayarının açık olması genel hukuki rıza olarak kabul edilmez.</p>
-<p><strong>Alıcı kategorileri:</strong> Google/Apple hesabının yedek hizmeti veya kullanıcının aktarım yaptığı cihaz/bilgisayar.</p><h3>Mağazanın teknik raporları</h3>
-<p><strong>Amaç:</strong> Geliştiriciye sunulursa hataları ve performansı değerlendirmek.</p>
-<p><strong>Toplama/işleme yöntemi:</strong> Mağazanın kendi süreç ve kullanıcı ayarları; geliştiricinin mağaza raporlarına erişimi.</p>
-<p><strong>Hukuki şart:</strong> Kişisel veri içeren raporlar için geliştiricinin kendi hata giderme işlemi, gereklilik ve denge şartıyla KVKK m.5/2-f ve GDPR m.6/1-f kapsamında değerlendirilir; mağazanın toplaması kendi kurallarına tabidir.</p>
-<p><strong>Alıcı kategorileri:</strong> Google/Apple ve rapor kapsamıyla sınırlı olarak geliştirici; anonimlik garanti edilmez.</p>
+<p>Aşağıdaki tablo niteliğindeki eşleştirme; her veri işleme faaliyetinin amacını, yöntemini, somut hukuki dayanağını ve alıcı kategorisini ayrı ayrı açıklar. Bu aydınlatma metni, işletim sistemi izin penceresi veya Kullanıcı Sözleşmesi ve Kullanım Koşulları açık rıza yerine geçmez. Özel nitelikli kişisel veriler bakımından 8. madde, uluslararası aktarımlar bakımından 24. madde ayrıca dikkate alınır.</p>
+<h3>Seçili/kayıtlı yer ve olağan ayarlar</h3>
+<p><strong>Amaç:</strong> Seçilen yerleşime ait namaz vakitlerini, kıble yönünü ve görünüm/bildirim tercihlerini sunmak.</p>
+<p><strong>Toplama/işleme yöntemi:</strong> Kullanıcının listeden yaptığı seçim veya konumdan belirlenen yerleşimin yerel uygulama depolama alanına kaydedilmesi.</p>
+<p><strong>Hukuki şart:</strong> Talep edilen uygulama hizmetinin sunulması için nesnel olarak gerekli olağan veriler bakımından sözleşmenin kurulması veya ifası (KVKK m.5/2-c, GDPR m.6/1-b).</p>
+<p><strong>Alıcı kategorileri:</strong> Yerel tercih kayıtları için geliştiriciye aktarım yoktur; vakit indirme isteklerinde yerleşim kodu veri dağıtım hizmetine, etkinleştirilmiş sistem yedekleri ise madde 11 kapsamındaki yedekleme hizmetlerine iletilebilir.</p>
+<h3>Otomatik konum ve yer adı çözümlemesi</h3>
+<p><strong>Amaç:</strong> İsteğe bağlı konumdan yerleşim bulma, seyahat uyarısı ve kıble açısı hesaplama işlevlerini çalıştırmak.</p>
+<p><strong>Toplama/işleme yöntemi:</strong> İşletim sisteminin konum arayüzü üzerinden yaklaşık konum okunması ve yer adı çözümlemesi için işletim sistemi konum hizmetinin kullanılması.</p>
+<p><strong>Hukuki şart:</strong> Kullanıcının kendi başlattığı konum belirleme talebinin yerine getirilmesi ölçüsünde KVKK m.5/2-c ve GDPR m.6/1-b; ayrıca açık rıza aranan durumlarda KVKK m.5/1 ile GDPR m.6/1-a ve m.7 koşulları esas alınır. Cihaz izin penceresi teknik erişim kontrolüdür; tek başına hukuki açık rıza beyanı sayılmaz (<a href="#konum">madde 7</a>).</p>
+<p><strong>Alıcı kategorileri:</strong> Cihaz işletim sisteminin konum ve yer adı hizmeti sağlayıcısı; koordinat bilgisi geliştiriciye gönderilmez.</p>
+<h3>Kıble sensörü</h3>
+<p><strong>Amaç:</strong> Seçili yerleşim için canlı kıble pusulası yönünü göstermek.</p>
+<p><strong>Toplama/işleme yöntemi:</strong> Cihazın yönelim ve manyetik alan sensörlerinden anlık okuma yapılması; sensör geçmişinin kaydedilmemesi.</p>
+<p><strong>Hukuki şart:</strong> Kişiyle ilişkilendirilebilen olağan veri niteliği taşıdığı ölçüde talep edilen pusula işlevinin ifası (KVKK m.5/2-c, GDPR m.6/1-b).</p>
+<p><strong>Alıcı kategorileri:</strong> Sensör verisinin herhangi bir ağ alıcısı bulunmaz.</p>
+<h3>İbadet takibi ve dinî tercihi ortaya koyabilen favoriler</h3>
+<p><strong>Amaç:</strong> Namaz, tesbihat, kaza namazı, oruç ve zikir takibi ile favorilere eklenen günlük içeriklere yeniden erişim sağlamak.</p>
+<p><strong>Toplama/işleme yöntemi:</strong> Kullanıcının kendi cihazında yaptığı işaretleme ve sayaç işlemleriyle yalnızca yerel uygulama depolama alanında saklama.</p>
+<p><strong>Hukuki şart:</strong> Bu kayıtlar geliştiriciye ait sunuculara aktarılmaz ve uygulama tarafından üçüncü taraflarla paylaşılmaz. Kişiyle ilişkilendirilebilen ve dinî inancı ortaya koyan özel nitelikli kişisel veriler söz konusu olduğunda sözleşmenin ifası veya meşru menfaat tek başına hukuki dayanak oluşturmaz; uygulanabilir olduğu ölçüde KVKK m.6/3 ve GDPR m.9/2 hükümleri gözetilir ve genel uygulama kullanımından açık rıza varsayılmaz (<a href="#dini">madde 8</a>).</p>
+<p><strong>Alıcı kategorileri:</strong> Uygulama tarafından geliştiriciye veya üçüncü taraflara aktarım yapılmaz; kullanıcının etkinleştirdiği işletim sistemi yedekleri madde 11’de açıklanmıştır.</p>
+<h3>Değerlendirme istemi sayaçları</h3>
+<p><strong>Amaç:</strong> Uygulama mağazası değerlendirme penceresinin kullanıcıyı rahatsız edecek sıklıkta gösterilmesini önlemek.</p>
+<p><strong>Toplama/işleme yöntemi:</strong> Açılış sayısı, kullanılan gün sayısı ve son gösterim tarihinin yalnızca cihazda tutulması.</p>
+<p><strong>Hukuki şart:</strong> İlgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla meşru menfaat (KVKK m.5/2-f, GDPR m.6/1-f).</p>
+<p><strong>Alıcı kategorileri:</strong> Sayaç verilerinin ağ alıcısı yoktur; etkin sistem yedekleri ayrıdır.</p>
+<h3>İçerik/vakit sorgusu ve teknik bağlantı</h3>
+<p><strong>Amaç:</strong> Seçilen yerleşimin namaz vakitlerini, yerleşim listelerini, günlük içerik seçkisini ve dinî gün takvimini indirmek ve güncellemek.</p>
+<p><strong>Toplama/işleme yöntemi:</strong> Şifreli bağlantı (HTTPS) üzerinden veri barındırma ve dağıtım hizmetine yapılan salt okunur veri isteği; istekte seçili yerleşim kodunun ve standart teknik bağlantı bilgilerinin iletilmesi.</p>
+<p><strong>Hukuki şart:</strong> Talep edilen vakit ve içerik hizmetinin ifası için gerekli olağan veri işleme (KVKK m.5/2-c, GDPR m.6/1-b). Hizmet sağlayıcısının kendi ağ güvenliği ve sistem işletimi kapsamındaki kayıtları kendi politikalarına tabidir.</p>
+<p><strong>Alıcı kategorileri:</strong> GitHub Pages veya Diyanet API: kendiniz açarsanız dış site işletmecisi.</p>
+<h3>Uygulama içi geri bildirim, destek e-postası ve hak başvurusu</h3>
+<p><strong>Amaç:</strong> Kullanıcının kendi isteğiyle ilettiği hata bildirimlerini, içerik uyarılarını ve önerileri değerlendirmek, teknik inceleme yapmak ve bildirilen sorunları gidermek; geri bildirim kanalının güvenliğini ve kötüye kullanım önlemlerini sağlamak; e-posta ile iletilen destek sorularını ve yasal hak başvurularını sonuçlandırmak.</p>
+<p><strong>Toplama/işleme yöntemi:</strong> Uygulama içi geri bildirim formundan doğrudan kimlik ve iletişim bilgisi olmaksızın üçüncü taraf geri bildirim altyapısı aracılığıyla gönderim yapılması, mükerrer gönderim/kötüye kullanım/silme tutarlılığı için doğrudan kimlik bilgisi içermeyen geçici güvenlik kayıtlarının işlenmesi veya kullanıcının kendi e-posta istemcisinden geliştirici iletişim adresine e-posta göndermesi.</p>
+<p><strong>Hukuki şart:</strong> Kullanıcının başlattığı geri bildirim ve destek talebinin ele alınması bakımından KVKK m.5/2-c ve GDPR m.6/1-b; teknik sorunların incelenip giderilmesi, iletişim kanalının kötüye kullanıma karşı korunması ve geçici güvenlik kontrollerinin yürütülmesi bakımından temel haklarla dengeli meşru menfaat (KVKK m.5/2-f, GDPR m.6/1-f); kanuni başvuru yükümlülüklerinin yerine getirilmesi bakımından KVKK m.5/2-ç ve GDPR m.6/1-c; bir hakkın tesisi, kullanılması veya korunması bakımından KVKK m.5/2-e. Serbest metin alanına amaç dışı hassas veri yazılması genel işleme izni doğurmaz (<a href="#geribildirim">madde 20</a>).</p>
+<p><strong>Alıcı kategorileri:</strong> Geliştirici; uygulama içi bildirimde geri bildirim iletim ve depolama altyapısı sağlayıcısı; e-posta iletişiminde e-posta hizmet sağlayıcıları; kanunen zorunlu hâllerde yetkili kamu makamları.</p>
+<h3>Mağazaya gönderilen puan/yorum</h3>
+<p><strong>Amaç:</strong> İsteğe bağlı uygulama değerlendirmesinin ilgili mağazada yayımlanması veya test geri bildirimi olarak iletilmesi.</p>
+<p><strong>Toplama/işleme yöntemi:</strong> Kullanıcının uygulama mağazası arayüzü üzerinden kendi mağaza hesabıyla gönderim yapması.</p>
+<p><strong>Hukuki şart:</strong> Mağaza işletmecisi kendi veri işlemesinin hukuki dayanağını kendi koşullarında belirler. Geliştiricinin mağaza panelinde eriştiği olağan yorumları incelemesi ve yanıtlaması, temel haklarla denge şartıyla KVKK m.5/2-f ve GDPR m.6/1-f kapsamında yürütülür.</p>
+<p><strong>Alıcı kategorileri:</strong> İlgili uygulama mağazası sağlayıcısı, geliştirici ve açık yorumlarda mağaza ziyaretçileri.</p>
+<h3>Paylaşım içeriği</h3>
+<p><strong>Amaç:</strong> Kullanıcının seçtiği günlük dinî metni kendi belirlediği alıcı uygulamaya aktarmak.</p>
+<p><strong>Toplama/işleme yöntemi:</strong> Paylaş düğmesi aracılığıyla işletim sisteminin paylaşım ekranının açılması ve hedef alıcının kullanıcı tarafından seçilmesi.</p>
+<p><strong>Hukuki şart:</strong> Talep edilen paylaşım işleminin cihazda hazırlanması bakımından KVKK m.5/2-c ve GDPR m.6/1-b; alıcı uygulamanın sonraki veri işleme faaliyetleri kendi hukuki şartlarına tabidir.</p>
+<p><strong>Alıcı kategorileri:</strong> Kullanıcının seçtiği alıcı uygulama veya kişi; geliştiriciye kopya iletilmez.</p>
+<h3>Sistem yedeği ve cihaz aktarımı</h3>
+<p><strong>Amaç:</strong> Kullanıcının cihaz değiştirmesi veya işletim sistemi yedeğinden verilerini geri yükleyebilmesi.</p>
+<p><strong>Toplama/işleme yöntemi:</strong> Kullanıcının kendi cihaz ve bulut hesabı üzerinden etkinleştirdiği işletim sistemi yedekleme ve cihaz aktarımı mekanizmaları.</p>
+<p><strong>Hukuki şart:</strong> Yedekleme işlemi, yedeklenen verinin hukuki niteliğini değiştirmez; olağan verilerde KVKK m.5 ve GDPR m.6, özel nitelikli verilerde KVKK m.6 ve GDPR m.9 hükümleri saklıdır. Sistem yedekleme ayarının açık olması tek başına geliştiriciye verilmiş açık rıza sayılmaz.</p>
+<p><strong>Alıcı kategorileri:</strong> Kullanıcının tercih ettiği işletim sistemi bulut yedekleme hizmeti sağlayıcısı veya aktarım yapılan cihaz/bilgisayar.</p>
+<h3>Mağazanın teknik raporları</h3>
+<p><strong>Amaç:</strong> Uygulama mağazalarının geliştiriciye sunduğu çökme ve performans istatistikleriyle teknik hataları gidermek.</p>
+<p><strong>Toplama/işleme yöntemi:</strong> İşletim sistemi ve uygulama mağazası sağlayıcılarının kendi telemetri süreçleri ve kullanıcı cihaz tercihleri.</p>
+<p><strong>Hukuki şart:</strong> Geliştiriciye sunulan raporların hata giderme amacıyla incelenmesi bakımından temel haklarla dengeli meşru menfaat (KVKK m.5/2-f, GDPR m.6/1-f); mağaza sağlayıcısının kendi veri toplama süreçleri kendi gizlilik koşullarına tabidir.</p>
+<p><strong>Alıcı kategorileri:</strong> Uygulama mağazası sağlayıcısı ve rapor kapsamıyla sınırlı olarak geliştirici; tüm mağaza raporlarının mutlak anonim olduğu garanti edilmez.</p>
 
 <h2 id="konum">7. Konum bilgileri ve izinleri</h2>
-<p>Konum isteğe bağlıdır; izin vermeden yerinizi listeden seçebilirsiniz. Android yalnız yaklaşık konum ister ve Fused Location Provider kullanır. Android Geocoder, cihaza göre Google veya üreticinin sunucusuna koordinat ya da yer adı iletebilir. iOS, Uygulamayı Kullanırken izni ve kilometre düzeyi doğruluk ister; CLGeocoder ile yer adı çözümlemesinde Apple hizmeti kullanılır.</p>
-<p>Bu izin, işletim sisteminin teknik erişim denetimidir. KVKK/GDPR bakımından belirli, bilgilendirilmiş ve özgür iradeyle verilmiş rıza şartlarının kendiliğinden karşılandığı anlamına gelmez. Konum işlemesinin hukuki şartı 6. maddede ayrı gösterilir; genel kullanıma veya bütün veri kategorilerine toplu rıza çıkarılmaz.</p>
-<p>Koordinatlar geliştiriciye yüklenmez; bulunan yer cihazda saklanabilir. Seyahat önerisi uygulama açıldığında çalışır; arka plan konumu izni yoktur. Kıble sensörü anlık olarak cihazda kullanılır, sensör geçmişi yüklenmez. İzinleri cihaz ayarlarından geri alabilirsiniz; geri almak sistem hizmetlerinin veya önceki yedeklerin bütün kopyalarını kendiliğinden silmez.</p>
+<p>Konum izni tamamen isteğe bağlıdır; izin vermeden ülke, il ve ilçenizi yerleşim listesinden elle seçebilirsiniz. Konum izni verildiğinde Android sürümü yalnızca yaklaşık konum düzeyinde erişim ister; iOS sürümü yalnızca uygulama kullanılırken ve kilometre düzeyinde yaklaşık doğrulukla konum okur. Yerleşim adının çözümlenmesi sırasında cihazınız, işletim sisteminin kendi konum ve yer adı hizmetiyle iletişim kurabilir.</p>
+<p>İşletim sisteminin konum izni penceresi cihaz düzeyinde teknik bir erişim kontrolüdür; KVKK veya GDPR kapsamında her amaç için kendiliğinden açık rıza alındığı anlamına gelmez. Konum işlemesinin hukuki dayanağı 6. maddede ayrıca belirtilmiştir.</p>
+<p>Koordinat bilgileriniz geliştiriciye ait sunuculara veya geri bildirim hizmetine gönderilmez; belirlenen yerleşim yalnız cihazınızda kaydedilebilir. Seyahat uyarısı yalnız uygulama açıkken çalışır; arka planda konum takibi yapılmaz. Konum iznini cihaz ayarlarından istediğiniz an kaldırabilirsiniz.</p>
 
 <h2 id="dini">8. Dini inanç ve ibadet kayıtlarının gizliliği</h2>
-<p>Kimliği belirli veya belirlenebilir bir kişiyle ilişkilendirilebilen ve dinî inancı ortaya koyan namaz, tesbihat, kaza/oruç, zikir ve favori kayıtları KVKK m.6 ve GDPR m.9 kapsamındaki özel nitelikli veriler olarak ele alınır. Her genel dinî metin kendi başına kişisel veri değildir; kişiye bağlanan kullanım kaydı ayrıca değerlendirilir.</p>
-<p>Bu kayıtlar uygulama tarafından geliştiricinin sunucusuna yüklenmez. Yerel işleme, yedekleme ve kullanıcı tarafından seçilen paylaşım farklı işlemlerdir. Geliştiricinin kaydı uzaktan okuyamaması, işlemenin hukuki kapsamını veya sorumluluğunu tek başına ortadan kaldırmaz. Kişisel/ev içi kullanım istisnaları, geliştiricinin bütün işlemlerine otomatik olarak uygulanmış sayılmaz.</p>
-<p>Özel nitelikli veri için KVKK m.6/3 ve GDPR m.9/2 şartları dikkate alınır; sözleşme veya meşru menfaat tek başına bu ek şartın yerine geçmez. Uygulamayı kullanmak, kayıt eklemek veya cihaz izni vermek kendiliğinden açık rıza beyanı sayılmaz. Bu metinle toplu veya zorunlu bir açık rıza alınmaz.</p>
-<p>Etkin işletim sistemi yedekleri bu kayıtları da içerebilir. Şifreleme koruma tedbiridir; verinin özel niteliğini veya ayrıca gereken hukuki şartı ortadan kaldırmaz. Yedek ve bulut kopyalarını 11. maddede belirtilen hesap ayarlarından, yerel kayıtları 23. maddeden yönetebilirsiniz. Hassas kayıtları destek e-postasına eklemeyin.</p>
+<p>Namaz, kaza namazı, oruç, tesbihat, zikir ve favori kayıtları kullanıcının cihazındaki yerel uygulama depolama alanında saklanır. Bu kayıtlar geliştiriciye ait sunuculara aktarılmaz, geliştirici tarafından uzaktan görüntülenmez ve uygulama tarafından üçüncü taraflarla paylaşılmaz. Kullanıcı, kayıtlarını uygulama içerisinden istediği zaman silebilir. İşletim sisteminin kullanıcı tarafından etkinleştirilen yedekleme ve cihaz aktarımı hizmetleri bu kapsamdan ayrı olarak değerlendirilir.</p>
+<p>Uygulama paketinde yer alan genel dinî metinlerin çevrimdışı okunması tek başına kişisel veri oluşturmaz. Buna karşılık kimliği belirli veya belirlenebilir bir gerçek kişiyle ilişkilendirilebilen ve dinî inancı ortaya koyan ibadet takip kayıtları KVKK m.6 ve GDPR m.9 kapsamında özel nitelikli kişisel veri niteliğindedir. Uygulamayı kullanmak, yerel kayıt tutmak veya işletim sistemi izni vermek bu verilerin cihaz dışında işlenmesi için açık rıza beyanı sayılmaz.</p>
+<p>Kullanıcı tarafından etkinleştirilen işletim sistemi bulut yedekleri yerel uygulama kayıtlarını içerebilir; yedekleme tercihlerinizi 11. maddedeki cihaz ve hesap ayarlarından, cihaz içi kayıtlarınızı ise 23. maddedeki veri yönetimi ekranından kontrol edebilirsiniz. Geri bildirim veya destek e-postası gönderirken özel ibadet geçmişinizi paylaşmamanız gerekir; serbest metin alanlarında fark edilen amaç dışı hassas bilgiler işleme dayanağı yapılmaz ve silinir.</p>
 
 <h2 id="takip">9. Namaz, kaza namazı, oruç ve zikir takip verileri</h2>
 <ul>
-<li><strong>Namaz/tesbihat takibi:</strong> Gün ve vakit bazında namaz sonrası tesbihat işaretleri ve tesbihat rehberindeki ilerleme.</li>
-<li><strong>Kaza takibi:</strong> Sabah, öğle, ikindi, akşam, yatsı, vitir kaza namazı ve kaza orucu sayaçları.</li>
-<li><strong>Zikirmatik:</strong> Sayaç, günlük zikir sayıları, toplam zikir, zikir adı, hedef ve titreşim/ses tuşu tercihleri.</li>
-<li><strong>Favoriler:</strong> Favorilere eklediğiniz ayet, hadis, dua ve Esmaül Hüsna içeriklerinin kopyası.</li>
+<li><strong>Namaz ve tesbihat takibi:</strong> Gün ve vakit bazında namaz sonrası tesbihat işaretleri ile tesbihat rehberindeki ilerleme durumu.</li>
+<li><strong>Kaza takibi:</strong> Sabah, öğle, ikindi, akşam, yatsı ve vitir kaza namazı ile kaza orucu sayaçları.</li>
+<li><strong>Zikirmatik:</strong> Günlük ve toplam zikir sayaçları, seçilen zikir başlığı, hedef değeri ve titreşim/ses tuşu tercihleri.</li>
+<li><strong>Favoriler:</strong> Favorilere eklediğiniz günlük ayet, hadis, dua ve Esmâü’l-Hüsnâ içeriklerinin yerel işaret ve kopyaları.</li>
 </ul>
-<p>Bu kayıtlar uygulamanın yerel depolamasındadır. Kaldırma ve sistem yedeklerinin sınırları 11 ve 23. maddelerde açıklanır.</p>
+<p>Bu verilerin tamamı yalnızca cihazınızdaki yerel uygulama alanında tutulur. Uygulama kaldırma, silme ve işletim sistemi yedeklerinin sınırları 11. ve 23. maddelerde açıklanmıştır.</p>
 
 <h2 id="cihaz">10. Cihaz üzerinde veri saklama</h2>
 <ul>
-<li><strong>Android:</strong> Uygulamanın özel depolama alanı (SharedPreferences ve uygulama dosyaları); işletim sisteminin uygulama yalıtımıyla korunur. Yetkisiz erişim, değiştirilmiş cihazlar ve sistem yedekleri için mutlak güvenlik garantisi verilemez.</li>
-<li><strong>iOS:</strong> Uygulama ve widget'ların ortak kullandığı uygulama grubu alanı (UserDefaults ve dosyalar); işletim sisteminin uygulama yalıtımıyla korunur. Yetkisiz erişim, değiştirilmiş cihazlar ve sistem yedekleri için mutlak güvenlik garantisi verilemez.</li>
-<li><strong>Önbellek:</strong> İndirilen namaz vakitleri, günlük içerik ve dini günler takvimi çevrimdışı kullanım için cihazda tutulur ve yeniden indirilebilir.</li>
+<li><strong>Android yerel depolama alanı:</strong> Veriler uygulamanın işletim sistemi yalıtımıyla korunan özel uygulama depolama alanında saklanır.</li>
+<li><strong>iOS yerel depolama alanı:</strong> Veriler ana uygulama ile ana ekran widget bileşenlerinin ortak kullandığı, işletim sistemi yalıtımıyla korunan yetkili yerel uygulama alanında saklanır.</li>
+<li><strong>Çevrimdışı içerikler ve önbellek:</strong> Uygulama kurulum paketiyle gelen temel dinî içerik seçkileri ve yasal belgeler internet bağlantısı gerektirmeden cihazdan okunur; indirilen namaz vakti çizelgeleri, günlük içerik ve dinî gün takvimi çevrimdışı erişim için yerel önbellekte tutulur.</li>
 </ul>
+<p>Cihazın fiziksel güvenliği, işletim sistemi bütünlüğü değiştirilmiş (kök erişimli veya kırılmış) cihazlar ve kullanıcı tarafından açılan sistem yedekleri bakımından hiçbir yerel depolama ortamı için mutlak güvenlik garantisi verilemez.</p>
 
 <h2 id="yedek">11. İşletim sistemi yedeklemeleri ve cihazlar arası aktarım</h2>
 <ul>
-<li><strong>Android 9 ve sonrası:</strong> Uygulama verileri Google bulut yedeğine <strong>yalnız işletim sisteminin istemci tarafı şifreleme şartı sağlandığında</strong> dahil edilir; aksi hâlde Uygulama bulut yedeğine alınmaz. Cihazdan cihaza doğrudan aktarımda (kablo veya yakın aktarım) verileriniz yeni cihaza taşınabilir. Bildirim planı hiçbir yedeğe alınmaz.</li>
-<li><strong>Android 8:</strong> Bu sürümde yedeğin şifrelenmesi şart koşulamadığı için Uygulamanın bulut yedeklemesi ve cihazdan cihaza aktarımı <strong>kapalıdır</strong>. Verileriniz cihazınızda kalmaya devam eder.</li>
-<li><strong>iOS:</strong> Uygulama verileri, açıksa iCloud Yedekleme'ye ve bilgisayardaki cihaz yedeğine dahil olur. iCloud yedeklerinin uçtan uca şifrelenmesi için iPhone'unuzda "Gelişmiş Veri Koruması"nın açık olması gerekir. iCloud yedeğini Ayarlar › [adınız] › iCloud bölümünden yönetebilirsiniz.</li>
-<li>Yedekler sizin Google veya Apple hesabınızda tutulur; Geliştirici bu yedeklere erişemez. <strong>Uygulama içinden yaptığınız silme işlemi, daha önce alınmış Google, iCloud veya bilgisayar yedeklerini otomatik olarak silmez</strong>; eski bir yedekten geri yükleme yaparsanız veriler o yedekteki hâliyle geri gelebilir. Yedekleri Google hesabınızın veya iCloud'un yedekleme ayarlarından yönetebilir ve silebilirsiniz.</li>
+<li><strong>Android 9 ve üzeri sürümler:</strong> Yerel uygulama verileri, yalnızca işletim sisteminin istemci tarafı şifreleme koşulu sağlandığında kullanıcının bulut yedekleme hizmetine dahil edilir; aksi durumda bulut yedeğine alınmaz. Kullanıcının başlattığı doğrudan cihazdan cihaza aktarım işlemlerinde veriler yeni cihaza taşınabilir. Bildirim zamanlama kayıtları yedeklemeye dahil edilmez.</li>
+<li><strong>Android 8 sürümü:</strong> İstemci tarafı şifreleme koşulu bu sürümde doğrulanamadığından bulut yedeklemesi ve cihazlar arası uygulama verisi aktarımı kapalıdır; kayıtlar yalnız cihazda kalır.</li>
+<li><strong>iOS sürümleri:</strong> Cihaz ayarlarınızda etkinleştirilmiş olması hâlinde uygulama verileri işletim sisteminin bulut yedekleme hizmetine ve şifreli/yerel bilgisayar yedeklerine dahil olabilir. Bulut yedeklerinin uçtan uca şifrelenmesi, işletim sistemi hesap ayarlarınızdaki gelişmiş veri koruma seçeneğinin açık olmasına bağlıdır.</li>
+<li><strong>Yedeklerin yönetimi ve silme sınırı:</strong> İşletim sistemi yedekleri sizin kendi platform hesabınızda saklanır; Geliştirici bu yedeklere erişemez. <strong>Uygulama içinden yapılan veri silme işlemi, daha önce alınmış işletim sistemi bulut veya bilgisayar yedeklerini otomatik olarak silmez</strong>; eski bir yedekten geri yükleme yapmanız hâlinde önceki kayıtlar cihazınıza geri dönebilir. Yedeklerinizi ilgili işletim sistemi ve bulut hesabı ayarlarınızdan yönetebilir veya silebilirsiniz.</li>
 </ul>
 
 <h2 id="android">12. Android uygulama izinleri</h2>
 <div class="tablo"><table>
-<thead><tr><th scope="col">İzin</th><th scope="col">Neden</th></tr></thead>
+<thead><tr><th scope="col">İzin</th><th scope="col">Kullanım amacı</th></tr></thead>
 <tbody>
-<tr><td>Yaklaşık konum</td><td>Yerinizi ve kıble yönünü bulmak (isteğe bağlı)</td></tr>
-<tr><td>Bildirimler</td><td>Vakit girişleri, vakit öncesi ve dini gün hatırlatmaları</td></tr>
-<tr><td>Alarm ve hatırlatıcılar (tam zamanlı alarm)</td><td>Bildirimin vakit anında gösterilmesi</td></tr>
-<tr><td>Açılışta çalışma</td><td>Cihaz yeniden başladığında hatırlatmaların yeniden kurulması</td></tr>
-<tr><td>Öne çıkan bildirim (Android 16)</td><td>Canlı sayacı açarsanız, kilit ekranında ve durum çubuğunda kalan süreyi göstermek</td></tr>
-<tr><td>Titreşim</td><td>Zikirmatik titreşimi</td></tr>
-<tr><td>Rahatsız Etmeyin erişimi</td><td>Yalnız "namaz vaktinde sessize al" özelliğini açarsanız</td></tr>
-<tr><td>İnternet</td><td>Vakit ve içerik indirmek</td></tr>
+<tr><td>Yaklaşık konum</td><td>İsteğe bağlı olarak yerleşiminizi ve kıble açısını belirlemek</td></tr>
+<tr><td>Bildirimler</td><td>Vakit girişi, vakit öncesi ve dinî gün hatırlatmalarını göstermek</td></tr>
+<tr><td>Alarm ve hatırlatıcılar</td><td>Vakit bildirimlerini tam zamanında tetiklemek</td></tr>
+<tr><td>Açılışta çalışma</td><td>Cihaz yeniden başlatıldığında yerel vakit hatırlatmalarını yeniden kurmak</td></tr>
+<tr><td>Öne çıkan canlı bildirim</td><td>Canlı sayaç açıldığında kilit ekranı ve durum çubuğunda kalan süreyi göstermek</td></tr>
+<tr><td>Titreşim</td><td>Zikirmatik dokunsal geri bildirimini sağlamak</td></tr>
+<tr><td>Rahatsız Etmeyin erişimi</td><td>Yalnız namaz vaktinde sessize alma özelliğini etkinleştirdiğinizde cihaz ses durumunu yönetmek</td></tr>
+<tr><td>İnternet</td><td>Namaz vakitlerini ve güncel içerikleri indirmek; siz gönderdiğinizde uygulama içi geri bildirim iletmek</td></tr>
 </tbody></table></div>
-<p>Arka planda konum, kamera, mikrofon, rehber, dosya ve telefon izni istenmez. İzinleri cihaz ayarlarından istediğiniz zaman geri alabilirsiniz.</p>
+<p>Arka plan konumu, kamera, mikrofon, rehber, fotoğraf/dosya arşivi ve telefon görüşmesi izinleri istenmez. Verdiğiniz izinleri cihaz ayarlarından dilediğiniz zaman geri alabilirsiniz.</p>
 
 <h2 id="ios">13. iOS uygulama izinleri</h2>
 <ul>
-<li><strong>Konum (Uygulamayı Kullanırken):</strong> Yerinizi ve kıble yönünü bulmak (isteğe bağlı).</li>
-<li><strong>Bildirimler:</strong> Vakit ve hatırlatma bildirimleri; zamana duyarlı bildirim olarak gösterilebilir.</li>
-<li><strong>Arka Planda Uygulama Yenileme:</strong> Vakit verisinin ve canlı sayacın güncellenmesi. Bu işlemin zamanlaması iOS tarafından belirlenir ve garanti edilmez.</li>
+<li><strong>Konum (Uygulamayı Kullanırken):</strong> İsteğe bağlı olarak yerleşiminizi ve kıble yönünü belirlemek.</li>
+<li><strong>Bildirimler:</strong> Vakit ve hatırlatma bildirimlerini (desteklenen durumlarda zamana duyarlı bildirim olarak) göstermek.</li>
+<li><strong>Arka Planda Uygulama Yenileme:</strong> Vakit önbelleğinin, widget görünümlerinin ve canlı sayacın güncellenmesini desteklemek; yenileme sıklığı işletim sistemi tarafından belirlenir.</li>
 </ul>
-<p>Uygulama sizi uygulamalar ve siteler arasında takip etmediği için "Uygulama Takip Şeffaflığı" izni istenmez.</p>
+<p>Uygulama, kullanıcıları başka şirketlerin uygulama ve internet siteleri arasında takip etmediğinden takip şeffaflığı izni talep etmez.</p>
 
 <h2 id="bildirim">14. Bildirimler ve arka plan işlemleri</h2>
-<p>Bütün bildirimler <strong>cihazda planlanan yerel bildirimlerdir</strong>; bildirim sunucusu ve uzaktan bildirim (push) kullanılmaz. Arka plan işlemleri yalnız vakit planını yeniden kurmak, widget'ları güncellemek ve gerektiğinde vakit verisini indirmek için çalışır. Bu işlemler ibadet kayıtlarınızı yüklemez; veri indirme istekleri 17. maddede açıklanan yer kodu ve bağlantı bilgilerini içerir.</p>
+<p>Uygulamadaki bütün vakit ve hatırlatma bildirimleri <strong>cihaz üzerinde yerel olarak planlanır</strong>; uzaktan anlık bildirim (push) sunucusu kullanılmaz. Arka plan görevleri yalnızca yerel bildirim planını yenilemek, ana ekran bileşenlerini güncellemek ve gerektiğinde güncel vakit çizelgesini indirmek amacıyla çalışır; ibadet kayıtlarınızı dışarı aktarmaz ve arka planda geri bildirim göndermez.</p>
 
 <h2 id="widget">15. Widget, Live Activities ve kilit ekranı gizliliği</h2>
-<p>Widget'lar, iOS Live Activities ve Dynamic Island ile Android canlı bildirimi seçili yerin adını, namaz vakitlerini, kalan süreyi ve günlük dini içeriği gösterebilir. Bu bilgiler kilit ekranında telefonunuza bakan başka kişilerce görülebilir. Görüntü cihazdaki veriden oluşturulur. Widget ve uygulama verilerinin yenilenmesi sırasında 17. maddede açıklanan ağ istekleri yapılabilir; ibadet takip kayıtları yüklenmez. Görünmesini istemiyorsanız widget'ı kaldırabilir, canlı sayacı kapatabilir veya işletim sisteminin kilit ekranı bildirim ayarlarını değiştirebilirsiniz.</p>
+<p>Ana ekran widget bileşenleri, iOS Live Activities ve Dynamic Island görünümleri ile Android canlı bildirimi; seçili yerleşimin adını, namaz vakitlerini, sonraki vakte kalan süreyi ve günlük dinî içerik metnini gösterebilir. Kilit ekranında görüntülenen bilgiler cihaz ekranını görebilen kişilerce fark edilebilir. Bu görünümler cihazdaki yerel verilerden üretilir; ibadet takip sayaçlarınız dışarı aktarılmaz. Kilit ekranında görünmesini istemediğiniz bileşenleri uygulama veya işletim sistemi bildirim ayarlarından kapatabilirsiniz.</p>
 
 <h2 id="diyanet">16. Diyanet verileri ve dini içerik kaynakları</h2>
-<ul>
-<li>Türkiye namaz vakitleri için Diyanet İşleri Başkanlığının Awqat Salah verileri, sunucu tarafında alınarak geliştiricinin GitHub Pages veri deposunda yayımlanır. Bu toplama işleminde uygulama kullanıcılarının konumu veya ibadet kayıtları kullanılmaz. API erişim bilgileri mobil uygulamaya konulmaz.</li>
-<li>Mobil uygulama Awqat Salah API’sine doğrudan bağlanmaz. Türkiye için statik depo önceliklidir; yedek hizmet olarak ve yurt dışı yer/vakit sorgularında mevcut eMushaf hizmeti kullanılabilir.</li>
-<li>Günlük ayet, hadis, dua ve Esmâü’l-Hüsnâ, tesbihat ve dinî gün içerikleri veri deposundan alınır veya uygulamayla birlikte gelir. Metinlerin kaynağı ilgili içerikte gösterilir.</li>
-<li>Cuma hutbesi ve dinî bilgi bağlantılarını açarsanız ilgili Diyanet veya Diyanet Haber sitesine bağlantı kurulur; IP adresi ve tarayıcı bilgileri bu sitelerce işlenebilir.</li>
-</ul>
-<p>Uygulama bağımsızdır; Diyanet’in resmî uygulaması değildir. Bir kaynağın belirtilmesi, üçüncü taraf içeriği üzerinde geliştiriciye veya kullanıcıya sınırsız hak verildiği anlamına gelmez. Kaynak ve hak açıklamaları <a href="kullanim-kosullari.html#kaynaklar">Kullanım Koşulları</a> içindedir.</p>
+<p>Türkiye namaz vakitleri için Diyanet İşleri Başkanlığının Awqat Salah verileri, sunucu tarafında alınarak geliştiricinin GitHub Pages veri deposunda yayımlanır. Bu toplama işleminde uygulama kullanıcılarının konumu veya ibadet kayıtları kullanılmaz. API erişim bilgileri mobil uygulamaya konulmaz.</p>
+<p>Mobil uygulama Awqat Salah API’sine doğrudan bağlanmaz. Türkiye için statik depo önceliklidir; yedek hizmet bulunmamaktadır.</p>
+<p>Günlük ayet, hadis, dua ve Esmâü’l-Hüsnâ, tesbihat ve dinî gün içerikleri veri deposundan alınır veya uygulamayla birlikte gelir. Metinlerin kaynağı ilgili içerikte gösterilir. İlgili içerikler, uygulamanın geliştirilmesi esnasında derlenen üçüncü parti kaynaklardan oluşan bir kütüphaneden de sağlanabilir.</p>
+<p>Cuma hutbesi ve dinî bilgi bağlantılarını açarsanız ilgili Diyanet'in sağlamış olduğu bağlantılara yönlendirir; IP adresi ve tarayıcı bilgileri bu sitelerce işlenebilir.</p>
+<p>Uygulama bağımsızdır; Diyanet’in resmî uygulaması değildir. Bir kaynağın belirtilmesi, üçüncü taraf içeriği üzerinde geliştiriciye veya kullanıcıya sınırsız hak verildiği anlamına gelmez. Kaynak ve hak açıklamaları <a href="https://doganmtl.github.io/ezan-vakti-data/kullanim-kosullari.html#kaynaklar">Kullanım Koşulları</a> içindedir.</p>
 
 <h2 id="internet">17. İnternet bağlantısı ve veri hizmetleri</h2>
 <p>Uygulamanın veri istekleri HTTPS kullanır:</p>
-<ul><li><strong>doganmtl.github.io:</strong> Türkiye vakitleri, il/ilçe listeleri, günlük içerik, dinî günler ve uzaktan içerik ayarları. İlgili isteklerde yer kodu URL’de bulunabilir.</li>
-<li><strong>ezanvakti.emushaf.net:</strong> Ülke/şehir/ilçe listeleri, yurt dışı vakitleri ve yedek vakit kaynağı. Sorguya göre ülke, il veya ilçe kodu iletilir.</li></ul>
+<p>doganmtl.github.io: Türkiye vakitleri, il/ilçe listeleri, günlük içerik, dinî günler ve uzaktan içerik ayarları. İlgili isteklerde yer kodu URL’de bulunabilir.</p>
 <p>Sunucular IP adresi, istek zamanı, istek adresi ve teknik istemci bilgilerini görebilir ve kendi politikalarına göre kaydedebilir. Geliştirici ibadet kayıtlarını bu isteklere eklemez ve uygulama içinde kullanıcı bazında ağ profili oluşturmaz.</p>
-<p>Bu iki veri adresi; işletim sisteminin konum ve yedekleme hizmetlerini, mağaza değerlendirmesini, e-posta gönderimini veya sizin açtığınız dış bağlantı ve paylaşım uygulamalarını kapsayan tam bir ağ alan adı listesi değildir. Bu işlemlerin alıcıları 7, 11, 18, 20, 31 ve 32. maddelerde açıklanır.</p>
+<p>Bu veri adresi; işletim sisteminin konum ve yedekleme hizmetlerini, mağaza değerlendirmesini, e-posta gönderimini veya sizin açtığınız dış bağlantı ve paylaşım uygulamalarını kapsayan tam bir ağ alan adı listesi değildir. Bu işlemlerin alıcıları 7, 11, 18, 20, 31 ve 32. maddelerde açıklanır.</p>
 
 <h2 id="ucuncu">18. Üçüncü taraf hizmet sağlayıcıları</h2>
-<p>Alıcı olmak, her işlemde geliştiricinin veri işleyeni olmak demek değildir. Rol; hangi tarafın belirli işlemin amaç ve esas araçlarını belirlediğine ve ilgili sözleşmeye bağlıdır. Sağlayıcının kendi hesap/güvenlik amaçları ile geliştirici adına yapılan barındırma işlemleri ayrılır.</p><ul>
-<li><strong>GitHub Pages:</strong> Yer kodu, IP, istek adresi/zamanı ve teknik istemci bilgilerini veri dosyası sunumu sırasında alır. GitHub kendi kapsamındaki hizmet/güvenlik işlemlerinde veri sorumlusu rolünü açıklar; bu açıklama geliştirici ile bütün işlemler için veri işleyen sözleşmesi kurulduğu anlamına gelmez. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Gizlilik Bildirimi</a>.</li>
-<li><strong>eMushaf:</strong> Ülke/il/ilçe kodları ve teknik bağlantı bilgilerini liste/vakit hizmeti için alan üçüncü taraf hizmet işletmecisidir. Bu metin eMushaf adına bir hukuki dayanak, veri işleyen sözleşmesi veya saklama/silme garantisi vermez. Hizmet: <a href="https://ezanvakti.emushaf.net">ezanvakti.emushaf.net</a>.</li>
-<li><strong>Google ve cihaza göre konum sağlayıcısı:</strong> Konum/yer adı çözümlemesinde koordinat veya aranan ad; Google Play’de puan/yorum ve mağaza/hesap bilgileri; etkin yedekte yedek içeriği işlenebilir. Google, kendi işletim sistemi/hesap/mağaza işlemlerinin amaçlarını kendi kurallarıyla belirler. <a href="https://policies.google.com/privacy?hl=tr">Google Gizlilik Politikası</a>.</li>
-<li><strong>Apple:</strong> CLGeocoder için konum/yer adı, StoreKit/App Store değerlendirmesi ve hesap işlemleri, etkin cihaz/iCloud yedeği için yedek içeriği söz konusudur. Apple’ın kendi platform işlemleri, geliştiricinin yerel kayıt işlemlerinden ayrıdır. <a href="https://www.apple.com/tr/legal/privacy/">Apple Gizlilik Politikası</a>.</li>
-<li><strong>Microsoft Outlook ve gönderim yaptığınız posta sağlayıcısı:</strong> E-posta adresi, mesaj, ekler ve teknik gönderim bilgilerini iletir/barındırır. Geliştirici destek yazışmasının amacını ve saklama kuralını belirler; sağlayıcının hesap/güvenlik işlemleri kendi koşullarına tabidir. Bu metin, her posta işlemi için belirli bir kurumsal veri işleyen sözleşmesinin varlığını ileri sürmez. <a href="https://privacy.microsoft.com/tr-tr/privacystatement">Microsoft Gizlilik Bildirimi</a>.</li>
-<li><strong>Seçtiğiniz paylaşım uygulaması/alıcı veya dış site:</strong> Seçtiğiniz içerik ve kaynağı, kendi arayüzünde eklediğiniz bilgileri ve bağlantı verilerini ilgili işlem için alır; sonraki kullanımını kendi kuralları belirler.</li>
-<li><strong>Diyanet:</strong> Sunucu tarafı veri kaynağıdır; mobil uygulamanın ibadet kayıtlarının alıcısı değildir. Diyanet bağlantısını kendiniz açarsanız ilgili sitenin teknik bağlantı işlemesi ayrı olarak gerçekleşir.</li>
-</ul>
+<p>Alıcı olmak, her işlemde geliştiricinin veri işleyeni olmak demek değildir. Rol; hangi tarafın belirli işlemin amaç ve esas araçlarını belirlediğine ve ilgili sözleşmeye bağlıdır. Sağlayıcının kendi hesap/güvenlik amaçları ile geliştirici adına yapılan barındırma işlemleri ayrılır.</p>
+<p>GitHub Pages: Yer kodu, IP, istek adresi/zamanı ve teknik istemci bilgilerini veri dosyası sunumu sırasında alır. GitHub kendi kapsamındaki hizmet/güvenlik işlemlerinde veri sorumlusu rolünü açıklar; bu açıklama geliştirici ile bütün işlemler için veri işleyen sözleşmesi kurulduğu anlamına gelmez. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Gizlilik Bildirimi</a>.</p>
+<p>Google ve cihaza göre konum sağlayıcısı: Konum/yer adı çözümlemesinde koordinat veya aranan ad; Google Play’de puan/yorum ve mağaza/hesap bilgileri; etkin yedekte yedek içeriği işlenebilir. Google, kendi işletim sistemi/hesap/mağaza işlemlerinin amaçlarını kendi kurallarıyla belirler. <a href="https://policies.google.com/privacy?hl=tr">Google Gizlilik Politikası</a>.</p>
+<p>Apple: CLGeocoder için konum/yer adı, StoreKit/App Store değerlendirmesi ve hesap işlemleri, etkin cihaz/iCloud yedeği için yedek içeriği söz konusudur. Apple’ın kendi platform işlemleri, geliştiricinin yerel kayıt işlemlerinden ayrıdır. <a href="https://www.apple.com/tr/legal/privacy/">Apple Gizlilik Politikası</a>.</p>
+<p>Microsoft Outlook ve gönderim yaptığınız posta sağlayıcısı: E-posta adresi, mesaj, ekler ve teknik gönderim bilgilerini iletir/barındırır. Geliştirici destek yazışmasının amacını ve saklama kuralını belirler; sağlayıcının hesap/güvenlik işlemleri kendi koşullarına tabidir. Bu metin, her posta işlemi için belirli bir kurumsal veri işleyen sözleşmesinin varlığını ileri sürmez. <a href="https://privacy.microsoft.com/tr-tr/privacystatement">Microsoft Gizlilik Bildirimi</a>.</p>
+<p>Seçtiğiniz paylaşım uygulaması/alıcı veya dış site: Seçtiğiniz içerik ve kaynağı, kendi arayüzünde eklediğiniz bilgileri ve bağlantı verilerini ilgili işlem için alır; sonraki kullanımını kendi kuralları belirler.</p>
+<p>Diyanet: Sunucu tarafı veri kaynağıdır; mobil uygulamanın ibadet kayıtlarının alıcısı değildir. Diyanet bağlantısını kendiniz açarsanız ilgili sitenin teknik bağlantı işlemesi ayrı olarak gerçekleşir.</p>
 
 <h2 id="reklam">19. Reklam, analiz ve kullanıcı takibi</h2>
-<p>Uygulamada reklam, pazarlama, özel analiz veya uzaktan çökme raporlama SDK’sı yoktur; reklam kimliği okunmaz. Değerlendirme isteminin yerel sayaçları 31. maddede açıklanır ve bir analiz sunucusuna yüklenmez.</p>
-<p>Google Play ve App Store kendi süreçlerine ve kullanıcı ayarlarına göre geliştiriciye kullanım, performans, hata veya çökme raporları sunabilir. Rapora göre veri alanları ve ayrıntı düzeyi değişebilir; bütün raporların anonim olduğu veya yeniden kimlikle ilişkilendirilemeyeceği taahhüt edilmez. Geliştiriciye ulaşan kişisel veri içeren raporlar yalnız gerekli hata giderme/işletim amacı ve uygun hukuki şartlarla ele alınır.</p>
-<p>İleride reklam, abonelik, satın alma veya ek analiz sistemi sunulursa ilgili politika ve mağaza açıklamaları önceden güncellenir; uygulanabilir tercih ve izinler ayrıca ele alınır. Bunlar mevcut aktif hizmet olarak sunulmamaktadır.</p>
+<p>Uygulamada reklam gösterimi, pazarlama profillemesi, üçüncü taraf davranışsal analiz veya harici çökme izleme bileşeni bulunmaz; cihaz reklam kimliği okunmaz. Uygulamada ve web belgelerinde çerez, cihaz parmak izi veya takip betiği kullanılmaz. Mağaza değerlendirme penceresine ait yerel sayaçlar 31. maddede açıklandığı üzere cihaz dışına aktarılmaz.</p>
+<p>Uygulama mağazaları, kendi platform kuralları ve kullanıcının cihaz paylaşım tercihleri doğrultusunda geliştiriciye toplu veya teknik hata/performans raporları sunabilir. Geliştirici bu raporları yalnızca teknik sorunların giderilmesi amacıyla inceler ve doğrulanmamış mutlak anonimlik vaadinde bulunmaz.</p>
+<p>Gelecekte reklam, abonelik veya ek bir analiz özelliği planlanması hâlinde yürürlükteki yasal belgeler ve mağaza gizlilik beyanları önceden güncellenir; mevzuatın gerektirdiği açık tercih ve onay mekanizmaları kurulmadan bu tür bir veri işleme başlatılmaz.</p>
 
 <h2 id="geribildirim">20. Geri bildirim ve teknik destek</h2>
-<p>Ayarlar › Geri bildirim bölümünde yazdığınız kısa mesaj (en çok 100 karakter), uygulama sürümü, arayüz dili, işletim sistemi adı/sürümü ve ülke bilgisi (yalnız ülke; il, ilçe veya koordinat eklenmez), telefonunuzdaki e-posta uygulamasında hazır bir taslak olarak açılır. Mesaj ancak siz gönderirseniz Geliştiriciye ulaşır; göndermeden önce görebilir, düzenleyebilir veya vazgeçebilirsiniz. Gönderdiğinizde e-posta adresiniz ve mesajınız Geliştiricinin e-posta kutusunda (Microsoft Outlook) bulunur ve yalnız yanıt vermek ve Uygulamayı geliştirmek için kullanılır.</p>
+<p>Ayarlar › Geri bildirim bölümünde yazdığınız mesaj (en çok 1.000 karakter), seçtiğiniz geri bildirim kategorisi, uygulama sürümü, arayüz dili, işletim sistemi adı ve sürümü ile birlikte Cloudflare üzerinden doğrudan Geliştiriciye iletilir. Gönderilen geri bildirimlere ülke, il, ilçe, konum koordinatları, kişisel kimlik bilgileri veya ibadet kayıtları otomatik olarak eklenmez.</p>
+<p>Gönderim işlemi başarıyla tamamlandığında kullanıcıya bir referans numarası sunulur. Geri bildirimler yalnızca değerlendirme, teknik inceleme ve bildirilen sorunların giderilmesi amacıyla kullanılır. Saklanmalarına ihtiyaç kalmadığında silinir. İlgili hizmet sağlayacısının veri tutma hakları kendilerinde saklıdır.</p>
+<p>Destek amacıyla kendi tercihinizle e-posta göndermeniz hâlinde, e-posta adresiniz ve mesajınız Geliştiricinin e-posta kutusuna (Microsoft Outlook) ulaşır.</p>
 
 <h2 id="guvenlik">21. Kişisel verilerin güvenliği</h2>
 <ul>
-<li>Yerel kayıtlar işletim sisteminin uygulama yalıtımıyla korunur; iOS widget’ları yalnız uygulamanın yetkili App Group alanını paylaşır.</li>
-<li>Uygulamanın veri indirme bağlantıları HTTPS kullanır.</li>
-<li>Üretim sürümünde ibadet kayıtlarını bir analiz veya uzaktan hata günlüğü sunucusuna gönderen özellik yoktur.</li>
-<li>Awqat Salah API parolası ve erişim anahtarları mobil uygulamada bulunmaz; erişim sunucu tarafındadır.</li>
-<li>Dinî içerikten gelen dış bağlantılar HTTPS ve izin verilen Diyanet alan adlarıyla sınırlandırılır. Hakkında/yasal belgeler, mağaza ve e-posta bağlantıları kendi amaçları için ayrıca açılabilir.</li>
-</ul><p>Hiçbir sistem mutlak güvenlik sağlayamaz. Ekran kilidi, güncel işletim sistemi ve kilit ekranı görünürlük ayarlarınızı kullanmanız önerilir.</p>
+<li>Yerel kayıtlar işletim sisteminin uygulama yalıtımıyla korunur; ana ekran bileşenleri yalnızca yetkili yerel uygulama alanına erişir.</li>
+<li>Uygulamanın veri indirme ve geri bildirim iletim bağlantıları yalnızca şifreli iletişim protokolü (HTTPS) üzerinden gerçekleştirilir; şifresiz açık metin veri trafiğine izin verilmez.</li>
+<li>Geri bildirim hizmetinde veri minimizasyonu, alan doğrulaması, boyut sınırlandırması, doğrudan kimlik bilgisi içermeyen geçici güvenlik kontrolleriyle sağlanan çift gönderim ve kötüye kullanım önlemleri ile yetkisiz erişime kapalı yönetim kontrolleri uygulanır; serbest metne yanlışlıkla girilen yaygın iletişim veya numara dizileri kayıt öncesinde maskelenebilir.</li>
+<li>Üretim sürümünde yerel ibadet kayıtlarını harici bir analiz veya hata izleme sunucusuna aktaran herhangi bir mekanizma bulunmaz; sunucu tarafı kaynak veri erişim bilgileri mobil uygulamada yer almaz.</li>
+</ul>
+<p>Hiçbir bilgi sistemi veya internet iletimi mutlak güvenlik garantisi sunamaz. Cihaz ekran kilidi kullanmanız, işletim sisteminizi güncel tutmanız ve kilit ekranı bildirim görünürlüğünü kendi gizlilik tercihinize göre ayarlamanız önerilir.</p>
 
 <h2 id="sure">22. Veri saklama süreleri</h2>
 <p>Yerel kayıt ve tercihler, siz ilgili kategoriyi veya tüm verileri silene kadar cihazda tutulur. Önbellek yenilenir veya temizlenebilir; değerlendirme istemi sayaçları tüm veri silmeyle sıfırlanır. Sistem yedeklerinin ve mağazaya gönderilmiş değerlendirmelerin yönetimi ayrıdır.</p>
-<p>Destek saklama kuralı: olağan destek/geri bildirim yazışmaları, talep kapandıktan veya son esaslı yanıttan sonra en çok 12 ay tutulur. Açık talep, gerekli takip sürdüğü müddetçe saklanır. Gereksiz ekler ve amaçla ilgisiz hassas bilgiler fark edildiğinde ayıklanır. Saklama süresi dolan olağan kayıtlar en geç 30 gün içinde silinir; süreler en az üç ayda bir gözden geçirilir.</p>
+<p>Destek saklama kuralı: olağan destek/geri bildirim yazışmaları, talep kapandıktan veya son esaslı yanıttan sonra en çok 12 ay tutulur. Açık talep, gerekli takip sürdüğü müddetçe saklanır. Gereksiz ekler ve amaçla ilgisiz hassas bilgiler fark edildiğinde ayıklanır. Saklama süresi dolan olağan kayıtlar en geç 30 gün içinde silinir; süreler en az üç ayda bir gözden geçirilir. Hizmet sağlayıcısının veri tutma hakları kendilerinde saklıdır.</p>
 <p>Kanuni yükümlülük veya somut bir hakkın tesisi, kullanılması/korunması nedeniyle daha uzun saklama gerekirse yalnız gerekli kayıt, gerekçe ve ilgili sürenin gerektirdiği ölçüde korunur; süresiz genel arşiv yapılmaz. Silme talebi daha önce gelirse işleme şartı ve istisnalar değerlendirilerek 28. maddedeki sürelerde yanıt verilir.</p>
 <p>Silme, geliştiricinin yönetebildiği posta kutusu, çöp kutusu ve çalışma kopyalarını kapsar; sağlayıcının güvenlik/yedek saklaması kendi kurallarına bağlıdır. Tek bir silme komutuyla bütün sağlayıcı yedeklerinin anında silindiği garanti edilmez. Mağaza raporları, yalnız gerekli olduğu süre ve sağlayıcının erişim sınırları içinde kullanılır; destek dosyasına alınan kişisel veri kopyaları aynı saklama/değerlendirme kuralına tabidir.</p>
 <p>Sistem yedekleri, alıcıdaki paylaşımlar ve mağaza yorumlarının süresi ilgili hesap/hizmet ayarlarına bağlıdır; uygulama bunları uzaktan silemez.</p>
 
 <h2 id="silme">23. Kişisel verilerin silinmesi</h2>
-<p><strong>Ayarlar › Gizlilik ve Veri Yönetimi</strong> bölümünde namaz takip kayıtları, kaza namazı/oruç sayaçları, zikir kayıtları, favoriler, kayıtlı konumlar, önbellek veya tüm uygulama verileri için silme seçenekleri vardır. İşlem öncesi açıklama ve onay gösterilir.</p>
-<p>Kategori bazındaki silme, ekrandaki açıklamayla sınırlıdır: kayıtlı konumları silmek seçili konumu; önbelleği temizlemek seçili konumun vakitlerini; zikir kayıtlarını silmek zikir adı, hedef ve titreşim tercihini korur. Tüm verileri silmek tercihleri, seçili konumu ve değerlendirme istemi sayaçlarını da sıfırlar; planlı bildirim ve canlı sayaç kaldırılır.</p>
-<p>Uygulamada hesap bulunmadığından hesap silme süreci yoktur. Uygulama içi silme <strong>daha önce alınmış sistem yedeklerini otomatik olarak silmez</strong>. Eski yedek geri yüklenirse eski kayıtlar dönebilir. Kaldırma genellikle uygulama yerel verilerini temizler; iOS ortak uygulama grubu, widget ve sistem geri yükleme davranışına güvenmek yerine kaldırmadan önce uygulama içi tümünü sil seçeneğini kullanabilirsiniz.</p>
-<p>Mağaza değerlendirmenizi ilgili mağaza hesabından; paylaşılan kopyaları alıcı uygulamadan yönetirsiniz. Destek e-postalarınız için <a href="#iletisim">iletişime geçebilirsiniz</a>. Konum ve bildirim izinleri cihaz ayarlarından geri alınabilir.</p>
+<p><strong>Ayarlar › Gizlilik ve Veri Yönetimi</strong> ekranından namaz takip kayıtlarını, kaza namazı ve oruç sayaçlarını, zikir kayıtlarını, favorileri, kayıtlı yerleşimleri, önbelleği veya tüm yerel uygulama verilerini ayrı ayrı silebilirsiniz. Her silme işleminden önce kapsam bilgisi gösterilir ve onayınız alınır.</p>
+<p>Kategori bazlı silme yalnızca seçtiğiniz veri grubunu temizler: kayıtlı yerleşimleri silmek o an seçili yerleşimi; önbelleği temizlemek seçili yerleşimin vakitlerini; zikir kayıtlarını silmek seçili zikir başlığı, hedef ve titreşim ayarını korur. &quot;Tüm verileri sil&quot; seçeneği ise bütün yerel kayıtları, tercihleri, seçili yerleşimi ve değerlendirme sayaçlarını sıfırlar; planlanmış yerel bildirimleri ve canlı sayacı kaldırır.</p>
+<p>Uygulamada kullanıcı hesabı bulunmadığından üyelik veya hesap kapatma işlemi söz konusu değildir. Uygulama içinden yapılan silme işlemi, <strong>daha önce alınmış işletim sistemi bulut veya bilgisayar yedeklerini otomatik olarak silmez</strong> ve daha önce gönderilmiş destek e-postalarını veya uygulama içi geri bildirim kayıtlarını cihaz üzerinden uzaktan kaldırmaz.</p>
+<p>Daha önce gönderdiğiniz bir destek e-postasının veya kişisel bilgi içerdiğini düşündüğünüz bir uygulama içi geri bildirimin silinmesini talep etmek için, gönderim sonrasında verilen rastgele <strong>bildirim referans numarasını</strong> (kaydetmediyseniz yaklaşık gönderim tarihini ve konu bilgisini) belirterek gereksiz kimlik belgesi kopyası eklemeksizin <a href="#iletisim">iletişim adresimizden</a> başvurabilirsiniz. Başvurunuz 28. maddedeki usul ve süreler içinde sonuçlandırılarak aktif kayıtlardan silinir; altyapı sağlayıcısının teknik yedek ve kurtarma katmanlarına ilişkin sınırlar 22. maddede açıklandığı gibidir.</p>
 
 <h2 id="aktarim">24. Uluslararası veri aktarımı</h2>
-<p>GitHub Pages bağlantısında yer kodları ve teknik trafik; Google/Apple yer adı hizmetinde konum; destek postasında adres, mesaj ve ekler; mağaza değerlendirmesinde yazdığınız bilgi; etkin sistem yedeğinde yedek içeriği Türkiye dışındaki altyapılarda işlenebilir. Yerel ibadet kaydı geliştiricinin sunucusuna yüklenmez; bu, etkin bulut yedeklerinin ülke dışında tutulmayacağı anlamına gelmez.</p>
-<p>KVKK bakımından yurt dışı aktarımda m.5/m.6 işleme şartına ek olarak m.9’daki uygulanabilir aktarım şartı aranır. Yeterlilik kararı, uygun güvence ve yalnız koşulları varsa arızi aktarım yolları birbirinden farklıdır. Düzenli veri indirme veya posta barındırmasını sırf kullanıcı uygulamayı açtı diye arızi/açık rızalı aktarım saymayız.</p>
-<p>GDPR uygulanıyorsa Bölüm V bakımından aktarımı yapan/alıcı taraf, ülkeler, veri kapsamı ve ilgili yeterlilik veya güvence aracının uygulanabilirliği ayrıca değerlendirilir. Bir sağlayıcının genel politikasında AB standart sözleşmelerinden veya bir sertifikadan söz etmesi, geliştiricinin bu uygulamadaki her aktarımı için aynı aracın kurulmuş ve geçerli olduğunu göstermez; AB aracı da kendiliğinden KVKK m.9 aracı değildir.</p>
-<p>Bu politika; belirli bir ülke için yeterlilik kararı bulunduğu, geliştiricinin belirli sağlayıcıyla standart sözleşme imzaladığı veya Kurula bildirim yaptığı yönünde bir taahhüt içermez. Sağlayıcıların genel gizlilik bağlantıları 18. maddede; ilgili resmî çerçeve <a href="https://www.kvkk.gov.tr/Icerik/2053/Yurtdisina-Aktarim">KVKK yurt dışı aktarım açıklamasında</a> ve <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">GDPR metninde</a> yer alır.</p>
-<p>Konumu elle seçmek, işletim sistemi yedeğini kapatmak ve destek/paylaşım/değerlendirmeyi kullanmamak ilgili isteğe bağlı veri akışlarını sınırlar; bunlar geliştiricinin gerekli hukuki ve teknik tedbirlerinin yerine geçmez.</p>
+<p>Cihazınızda tutulan yerel ibadet ve takip kayıtları Geliştirici tarafından yurt içine veya yurt dışına aktarılmaz. Buna karşılık Uygulamanın yararlandığı veri barındırma ve dağıtım hizmetleri, geri bildirim iletim ve depolama hizmetleri, işletim sistemi konum/yer adı hizmetleri, uygulama mağazası hizmetleri, e-posta iletişim altyapıları ve kullanıcının kendi etkinleştirdiği bulut yedekleme hizmetleri küresel sunucu altyapıları üzerinden çalışabilmekte ve ilgili işlemler Türkiye dışındaki veri merkezlerinde gerçekleştirilebilmektedir.</p>
+<p>6698 sayılı KVKK kapsamında yurt dışına kişisel veri aktarımı içeren faaliyetlerde, Kanun’un 5. veya 6. maddesindeki işleme şartlarına ek olarak 9. maddede düzenlenen aktarım hükümleri, GDPR’ın uygulandığı durumlarda ise GDPR Bölüm V hükümleri dikkate alınır. İşbu aydınlatma metni tek başına yurt dışına aktarım hukuki dayanağı veya açık rıza beyanı teşkil etmez ve tamamlanmamış bir yeterlilik kararının, standart sözleşme sürecinin veya resmî bildirimin tamamlandığı yönünde gerçeğe aykırı herhangi bir beyan içermez.</p>
+<p>Yerleşiminizi listeden elle seçerek konum izni vermemek, işletim sistemi bulut yedeklemesini kapatmak ve isteğe bağlı geri bildirim, e-posta, değerlendirme veya paylaşım kanallarını kullanmamak yurt dışı altyapılarla temas eden veri akışlarını sınırlar; bu kullanıcı tercihleri Geliştiricinin uygulanabilir mevzuattan doğan yükümlülüklerini ortadan kaldırmaz.</p>
 
 <h2 id="cocuk">25. Çocukların gizliliği</h2>
-<p>Uygulama namaz vakitleri, kıble, takvim ve dinî içerik için genel amaçlı bir yardımcıdır; çocuklara özgü hesap, sosyal profil, sohbet veya reklam hizmeti sunmaz. Yaş ya da doğum tarihi sorulmaz ve uygulama içinde yaş doğrulaması yapılmaz. Bu nedenle kullanıcının yetişkin olduğu varsayımıyla veri işlemesi açıklanmaz.</p>
-<p>Çocuklar da uygulamaya erişebilir. Ebeveyn veya yasal temsilci konum, bildirim, kilit ekranı, yedekleme ve paylaşım ayarlarını birlikte değerlendirebilir. Yaşa bağlı bir rıza veya temsil şartı uygulanıyorsa sıradan cihaz izni, genel kullanım veya mağaza yaş derecesi bu şartın yerine geçmez.</p>
-<p>Bir çocuğa ait gereksiz kişisel bilginin destek kanalına ulaştığını fark ederseniz iletişime geçebilirsiniz. Kimlik doğrulaması yalnız gerekli ölçüde yapılır; kayıt ilgili hukuki yükümlülükler ve silme şartlarıyla değerlendirilir. Çocukların uygulanabilir mevzuattan doğan korumaları saklıdır.</p>
+<p>Uygulama; namaz vakitleri, kıble, takvim ve günlük dinî içerik takibi için genel amaçlı bir yardımcıdır; çocuklara yönelik üyelik, sosyal etkileşim, sohbet veya davranışsal reklam özelliği içermez. Uygulamada yaş veya doğum tarihi sorulmaz ve tüm kullanıcıların yetişkin olduğu varsayımına dayalı bir profilleme yapılmaz.</p>
+<p>Ebeveynler ve yasal temsilciler; çocukların kullandığı cihazlarda konum, bildirim, kilit ekranı görünürlüğü, sistem yedeklemesi ve paylaşım ayarlarını cihaz kontrolleri üzerinden yönetebilir. Yaşa bağlı geçerli rıza veya yasal temsilci onayı gerektiren bir işlemde cihaz izni bu hukuki şartın yerine geçmez. Bir çocuğa ait kişisel bilginin destek veya geri bildirim kanalları üzerinden paylaşıldığının bildirilmesi hâlinde ilgili kayıt incelenerek aktif kayıtlardan silinir (<a href="#iletisim">madde 30</a>).</p>
 
 <h2 id="kvkk">26. KVKK kapsamındaki haklarınız</h2>
-<p>6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 11. maddesi uyarınca şu haklara sahipsiniz:</p>
+<p>6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 11. maddesi uyarınca veri sorumlusuna başvurarak aşağıdaki haklara sahipsiniz:</p>
 <ul>
-<li>Kişisel verilerinizin işlenip işlenmediğini öğrenme; işlenmişse buna ilişkin bilgi isteme.</li>
-<li>İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme.</li>
-<li>Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme.</li>
-<li>Eksik veya yanlış işlenmişse düzeltilmesini isteme.</li>
-<li>Kanunda öngörülen şartlar çerçevesinde silinmesini veya yok edilmesini isteme.</li>
-<li>Düzeltme ve silme işlemlerinin aktarıldığı üçüncü kişilere bildirilmesini isteme.</li>
-<li>Münhasıran otomatik sistemlerle analiz sonucu aleyhinize bir sonuç çıkmasına itiraz etme.</li>
-<li>Kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme.</li>
+<li>Kişisel verilerinizin işlenip işlenmediğini öğrenme ve işlenmişse buna ilişkin bilgi talep etme.</li>
+<li>Kişisel verilerin işlenme amacını ve bunların amacına uygun kullanılıp kullanılmadığını öğrenme.</li>
+<li>Yurt içinde veya yurt dışında kişisel verilerin aktarıldığı üçüncü kişileri bilme.</li>
+<li>Kişisel verilerin eksik veya yanlış işlenmiş olması hâlinde bunların düzeltilmesini isteme.</li>
+<li>KVKK m.7’de öngörülen şartlar çerçevesinde kişisel verilerin silinmesini veya yok edilmesini isteme.</li>
+<li>Düzeltme, silme ve yok etme işlemlerinin kişisel verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme.</li>
+<li>İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle kişinin kendisi aleyhine bir sonucun ortaya çıkmasına itiraz etme.</li>
+<li>Kişisel verilerin kanuna aykırı olarak işlenmesi sebebiyle zarara uğraması hâlinde zararın giderilmesini talep etme.</li>
 </ul>
-<p>Cihazınızda bulunan kayıtlar Geliştiricinin erişiminde olmadığından, bunları uygulama içinden kendiniz görüntüleyebilir ve silebilirsiniz.</p>
+<p>Cihazınızda saklanan yerel kayıtlara Geliştiricinin uzaktan erişimi bulunmadığından bu kayıtları doğrudan uygulama içi veri yönetimi ekranından görüntüleyebilir ve silebilirsiniz.</p>
 
 <h2 id="gdpr">27. GDPR ve diğer mevzuat kapsamındaki haklarınız</h2>
-<p>AB GDPR veya Birleşik Krallık veri koruma mevzuatının uygulanabildiği ölçüde; erişim, düzeltme, silme, işlemeyi kısıtlama, şartları sağlandığında veri taşınabilirliği, itiraz, rızayı geri alma ve yetkili denetim makamına şikâyet haklarınız vardır. Rızayı geri alma, önceki hukuka uygun işlemleri geriye dönük etkilemez.</p>
-<p>Bulunduğunuz ülkenin mevzuatı başka haklar da tanıyabilir. Uygulama kişisel verileri satmaz ve hedefli reklam için paylaşmaz. Geliştiricinin erişmediği yerel kayıtlar uygulama içinden yönetilir; bu açıklama kanuni haklarınızı sınırlamaz.</p>
+<p>Avrupa Birliği Genel Veri Koruma Tüzüğü (GDPR) veya Birleşik Krallık veri koruma mevzuatının uygulanabildiği ölçüde; kişisel verilerinize erişme (m.15), düzeltme (m.16), silme (m.17), işlemeyi kısıtlama (m.18), şartları oluştuğunda veri taşınabilirliği (m.20), işlemeye itiraz etme (m.21), açık rızaya dayalı işlemlerde rızayı geri alma (m.7/3) ve yetkili veri koruma otoritesine şikâyette bulunma haklarına sahipsiniz. Rızanın geri alınması, geri alma öncesinde rızaya dayalı olarak gerçekleştirilen hukuka uygun işlemenin geçerliliğini etkilemez.</p>
+<p>Bulunduğunuz ülkenin emredici veri koruma mevzuatı ek haklar tanıyabilir. Uygulama kişisel verileri satmaz ve davranışsal reklamcılık amacıyla paylaşmaz.</p>
 
 <h2 id="basvuru">28. Başvuru ve şikâyet yolları</h2>
-<p>Gizlilik hakkında genel iletişim adresi <a href="mailto:doganmutlu.apps@outlook.com">doganmutlu.apps@outlook.com</a>’dur. Genel bir destek e-postası göndermek, KVKK’daki bütün resmî başvuru şartlarının kendiliğinden karşılandığı anlamına gelmez.</p>
-<p>KVKK başvurusunda <a href="https://www.kvkk.gov.tr/Icerik/4109/Veri-Sorumlusuna-Basvuru-Usul-ve-Esaslari-Hakkinda-Teblig-Resmi-Gazetede-yayinlanmistir">Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ</a> m.5’teki usuller geçerlidir: yazılı başvuru; KEP, güvenli elektronik imza veya mobil imza; daha önce veri sorumlusuna bildirilmiş ve sisteminde kayıtlı elektronik posta adresi; ya da bu amaçla geliştirilmiş yazılım/uygulama. Mevcut uygulama ayrı bir KVKK başvuru portalı sunmaz. Yazılı başvurunun teslim bilgisi ve kullanılacak kanalın teyidi için iletişim adresinden bilgi alabilirsiniz; doğrulanmamış bir KEP veya teslim adresi kullanılmamalıdır.</p>
-<p>Tebliğe uygun başvuruda ad/soyad; yazılı başvuruda imza; Türkiye Cumhuriyeti vatandaşları için T.C. kimlik numarası, yabancılar için uyruk ve pasaport veya varsa kimlik numarası; tebligata esas yerleşim/iş yeri adresi; varsa bildirim e-postası, telefon/faks ve talep konusu bulunur. İlgili bilgi/belgeler eklenir. Bu hüküm herkesten kimlik belgesi fotokopisi veya özel ibadet geçmişi istendiği anlamına gelmez; yalnız gerekli veri, uygun ve teyit edilmiş kanalla alınmalıdır.</p>
-<p>KVKK kapsamındaki başvurular en kısa sürede, niteliğine göre en geç 30 gün içinde sonuçlandırılır. Kural olarak ücretsizdir; ayrıca maliyet varsa yalnız Kurul tarifesinin izin verdiği ücret uygulanabilir. Ret, yetersiz yanıt veya süresinde yanıt verilmemesinde; cevabı öğrenmeden itibaren 30, her halde başvuru tarihinden itibaren 60 gün içinde Kurula şikâyet yolu vardır. <a href="https://www.kvkk.gov.tr/Icerik/2063/Sikayet-Hakki">Resmî şikâyet açıklaması</a>.</p>
-<p>GDPR kapsamındaki taleplerde KVKK’ya özgü kimlik numarası/form şartı otomatik olarak aranmaz. Makul kimlik şüphesi varsa gerekli ek bilgi istenebilir; talepler gereksiz gecikme olmadan ve kural olarak bir ay içinde yanıtlanır. Karmaşıklık veya talep sayısı nedeniyle gerekli olduğunda en fazla iki ay ek süre kullanılabilir; ilk ay içinde uzatma ve nedeni bildirilir. Yetkili veri koruma otoritesine şikâyet hakkınız saklıdır.</p>
+<p>Kişisel verilere ilişkin talepleriniz ve bildirim referans numarasıyla yapacağınız silme başvurularınız için iletişim adresimiz <a href="mailto:doganmutlu.apps@outlook.com">doganmutlu.apps@outlook.com</a>’dur. Tek yönlü ve doğrudan kimlik bilgisi içermeyen uygulama içi geri bildirim formu yanıt adresi içermediğinden resmî hak başvurusu kanalı olarak kullanılmamalıdır.</p>
+<p>KVKK kapsamındaki resmî başvurularda Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ hükümleri uygulanır. Tebliğ uyarınca başvurularda ad, soyad, yazılı başvuruda imza, Türkiye Cumhuriyeti vatandaşları için T.C. kimlik numarası (yabancılar için uyruk ve pasaport veya varsa kimlik numarası), tebligata esas yerleşim yeri veya iş yeri adresi, varsa bildirime esas elektronik posta adresi/telefon numarası ve talep konusu belirtilir. Yazılı tebligat adresi ve başvuru doğrulama yöntemi hakkında iletişim e-posta adresimiz üzerinden bilgi talep edebilirsiniz. Olağan destek sorularında veya referans numaralı geri bildirim silme taleplerinde kimlik belgesi fotokopisi ya da özel ibadet kaydı göndermeniz gerekmez.</p>
+<p>Usulüne uygun KVKK başvuruları talebin niteliğine göre en kısa sürede ve en geç 30 gün içinde ücretsiz olarak sonuçlandırılır (işlemin ayrıca bir maliyet gerektirmesi hâlinde yalnızca Kişisel Verileri Koruma Kurulunca belirlenen tarifedeki ücret alınabilir). Başvurunun reddedilmesi, verilen cevabın yetersiz bulunması veya süresinde başvuruya cevap verilmemesi hâllerinde; cevabı öğrendiğiniz tarihten itibaren 30 ve her hâlde başvuru tarihinden itibaren 60 gün içinde Kişisel Verileri Koruma Kuruluna şikâyette bulunma hakkınız saklıdır.</p>
+<p>GDPR kapsamındaki başvurularda T.C. kimlik numarası şartı aranmaz; makul bir kimlik doğrulama tereddüdü bulunmadıkça ek belge istenmez ve başvurular kural olarak bir ay içinde (karmaşık taleplerde gerekçesi ilk ay içinde bildirilerek en fazla iki ay ek süreyle) yanıtlanır.</p>
 
 <h2 id="degisiklik">29. Politikadaki değişiklikler</h2>
-<p>Politika yeni özellikler, teknik veya mevzuat değişiklikleri için güncellenebilir. Yürürlüğe alınan sürümün tarihi açıkça gösterilir; önemli değişiklikler uygulamada veya mağaza sayfasında duyurulur.</p>
-<p>Sürüm geçmişi: 2.1.0 (2 Aralık 2026): değerlendirme, paylaşım, yedekleme ve veri yönetimi açıklamaları. <a href="gizlilik-v2.html">2.0.0 (28 Kasım 2026)</a>: Android/iOS, dinî kayıtlar, yedekleme, widget, silme ve KVKK/GDPR. <a href="gizlilik-v1.html">1.0 (19 Kasım 2026)</a>: ilk Android metni.</p>
+<p>Bu Gizlilik Politikası; sunulan özelliklerdeki, teknik hizmet kategorilerindeki veya ilgili mevzuattaki değişiklikler doğrultusunda güncellenebilir. Yürürlüğe alınan her yeni sürümün numarası ve yürürlük tarihi belgenin üst kısmında yayımlanır; kişisel veri işleme kapsamını etkileyen önemli değişiklikler uygulama içinden veya mağaza sayfası üzerinden duyurulur.</p>
+<p class="kucuk">Sürüm geçmişi: 2.2.0 (Yürürlükte — hazırlanma tarihi: 7 Aralık 2026; yürürlük tarihi: 8 Aralık 2026): Uygulama içi geri bildirim esasları, güncel veri kaynakları ve veri saklama kuralları. <a href="gizlilik-v2-1.html">2.1.0 (2 Aralık 2026, arşiv)</a>: önceki yürürlük metni.</p>
 
 <h2 id="iletisim">30. İletişim</h2>
 <p>Ali Doğan Mutlu (bireysel geliştirici)<br>E-posta: <a href="mailto:doganmutlu.apps@outlook.com">doganmutlu.apps@outlook.com</a></p>
 
 <h2 id="degerlendirme">31. Uygulama değerlendirme sistemi</h2>
-<p>Android’de Google Play In-App Review, iOS’ta StoreKit üzerinden isteğe bağlı puan/yorum istemi gösterilebilir. Göstermeye ilişkin son karar ve sıklık sınırları mağazaya aittir; değerlendirme yapmanız kullanım şartı değildir.</p>
-<p>Açılış sayısı, kullanılan günler ve son istem günü yalnız cihazda tutulur. Uygulama bu sayaçları bir analiz sunucusuna göndermez; hangi puanı verdiğinizi veya istemi tamamlayıp tamamlamadığınızı kendi yerel takip sistemiyle öğrenmez.</p>
-<p>Yazdığınız puan ve yorum Google veya Apple tarafından işlenir; mağaza profilinizle birlikte herkese açık gösterilebilir. Google Play kapalı testinde geri bildirim geliştiriciye özel olarak paylaşılabilir. Geliştirici mağazanın sunduğu değerlendirme/geri bildirimi görebilir; bu nedenle “geliştirici hiçbir değerlendirmeye erişmez” denmez.</p>
-<p>Değerlendirmeyi ilgili mağaza hesabınızdan yönetebilir veya silebilirsiniz. Uygulama içindeki verileri silmek mağazadaki değerlendirmenizi silmez. <a href="https://developer.android.com/guide/playcore/in-app-review#data-safety">Google değerlendirme veri açıklaması</a>; <a href="https://www.apple.com/tr/legal/privacy/">Apple gizlilik açıklaması</a>.</p>
+<p>Uygulama, Android ve iOS platformlarının resmi mağaza değerlendirme arayüzleri aracılığıyla isteğe bağlı puan ve yorum penceresi gösterebilir. Pencerenin gösterilip gösterilmeyeceği ilgili uygulama mağazasının kendi sıklık kurallarına tabidir; değerlendirme yapmak Uygulamayı kullanmanın ön şartı değildir.</p>
+<p>İstemin rahatsız edici sıklıkta açılmaması için tutulan açılış sayısı, kullanım günü ve son gösterim tarihi yalnızca cihazda saklanır; herhangi bir analiz sunucusuna aktarılmaz ve Uygulama verdiğiniz puanı kendi yerel kayıtlarında izlemez.</p>
+<p>Paylaştığınız puan ve yorum doğrudan ilgili uygulama mağazası sağlayıcısı tarafından kendi koşullarına göre işlenir; mağaza profilinizle birlikte herkese açık yayımlanabilir veya test geri bildirimi olarak geliştirici paneline düşebilir. Mağaza yorumlarınızı ilgili mağaza hesabınız üzerinden yönetebilir veya silebilirsiniz; uygulama içi yerel veri silme işlemi mağaza yorumlarını kaldırmaz.</p>
 
 <h2 id="paylasim">32. İçerik paylaşımı</h2>
-<p>Ayet, hadis, dua veya Esmâü’l-Hüsnâ içeriğinde Paylaş seçeneğini kullanırsanız seçili içeriğin başlığı, Arapça/Türkçe metni ve kaynak bilgisi işletim sisteminin paylaşım ekranına aktarılır. Uygulama bunu kendiliğinden göndermez; hedef uygulama ve alıcıyı siz seçersiniz.</p>
-<p>İbadet sayaçları, takip geçmişi, kayıtlı konumlar ve diğer özel kayıtlar içerik paylaşım metnine otomatik eklenmez. Alıcı uygulamada eklediğiniz bilgiler ve gönderimin devamı o uygulamanın politikalarına tabidir. Paylaşım, alıcı uygulamanın teknik davranışına göre sunucularına aktarılabilir.</p>
-<p>Alıcıdaki kopyalar uygulama içi veri silmeyle silinmez. Paylaşmadan önce metni ve alıcıyı kontrol edin. Paylaşım düğmesi, üçüncü taraf içerik için sınırsız yeniden yayın veya ticari kullanım izni vermez; ilgili hak açıklamaları Kullanım Koşulları’ndadır.</p>
+<p>Günlük ayet, hadis, dua ve Esmâü’l-Hüsnâ kartlarındaki Paylaş seçeneğini kullandığınızda yalnızca seçili içeriğin metni ve kaynak bilgisi işletim sisteminin standart paylaşım ekranına iletilir; gönderilecek uygulamayı ve alıcıyı siz belirlersiniz.</p>
+<p>Kişisel ibadet takip sayaçlarınız, kaza kayıtlarınız ve kayıtlı yerleşimleriniz paylaşım metnine eklenmez; Geliştirici paylaşılan içeriğin veya alıcının bir kopyasını almaz. Seçtiğiniz alıcı uygulamanın kendi veri işleme faaliyetleri ilgili uygulamanın gizlilik kurallarına tabidir ve gönderilmiş paylaşımlar uygulama içi veri silmeyle geri alınamaz (<a href="kullanim-kosullari.html#dini-icerik">Kullanıcı Sözleşmesi ve Kullanım Koşulları</a>).</p>
 
-<h2 id="kosullar">33. Kullanım Koşulları</h2>
-<p>Uygulamanın hizmet koşulları, bağımsız statüsü, kaynakları, telif ve lisans bildirimleri <a href="kullanim-kosullari.html">Kullanım Koşulları</a> belgesinde açıklanır. Gizlilik Politikası bu belgeden ayrı olarak kişisel veri işleme faaliyetlerini açıklar. Kullanım koşullarını kabul, ayrıca gereken açık rızanın yerine geçmez.</p>
-<p>Her iki belgenin paketle gelen kopyası uygulama içinde internet olmadan okunabilir. Belge sürümü ve yürürlük durumu metnin başında gösterilir.</p>
+<h2 id="kosullar">33. Kullanıcı Sözleşmesi ve Kullanım Koşulları</h2>
+<p>Uygulamanın hizmet kapsamı, bağımsız statüsü, T.C. Diyanet İşleri Başkanlığı kaynaklı resmî namaz vakti verileri ile üçüncü taraf eserlerden derlenen dinî içeriklerin ayrımı, geri bildirim kullanım kuralları, fikrî mülkiyet hakları, sorumluluk sınırları, tüketici hakları ve açık kaynak/yazı tipi lisans bildirimleri <a href="kullanim-kosullari.html">Kullanıcı Sözleşmesi ve Kullanım Koşulları</a> belgesinde düzenlenir. Bu Gizlilik Politikası sözleşmeden bağımsız bir aydınlatma belgesidir; sözleşme hükümlerinin kabulü, kişisel verilerin işlenmesi için kanunen ayrıca aranan açık rızanın yerine geçmez.</p>
+<p>Her iki yasal belgenin güncel metnine uygulama içerisinden çevrimdışı olarak erişilebilir; belge sürümü ve yürürlük bilgisi üst bölümde gösterilir.</p>
 
 <footer>
-<p>Ezan Vakti Gizlilik Politikası · Sürüm 2.1.0 · Bu sayfada çerez, analiz veya takip kodu yoktur.</p>
+<p>Ezan Vakti Gizlilik Politikası · Sürüm 2.2.0 (Yürürlükte) · Bu sayfada çerez, analiz veya takip kodu yoktur.</p>
 </footer>
 </main>
 </body>

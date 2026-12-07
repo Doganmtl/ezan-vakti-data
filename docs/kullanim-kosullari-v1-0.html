@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Ezan Vakti — Kullanım Koşulları (1.0.0 Arşivi)</title><meta name="robots" content="noindex"><style>
+:root{--bg:#ffffff;--fg:#1b1f2e;--muted:#4f566b;--line:#dfe3ec;--soft:#f3f5f9;--accent:#0a6b57;--note:#e8f4f0}
+@media (prefers-color-scheme:dark){:root{--bg:#11141c;--fg:#e7eaf1;--muted:#b4bacb;--line:#2c3242;--soft:#1a1f2b;--accent:#5fd1b4;--note:#16302a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:1.0625rem/1.7 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+a{color:var(--accent);text-underline-offset:.15em}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:2px}
+h1{font-size:clamp(1.6rem,4vw,2.1rem);line-height:1.25;margin:0 0 .4rem}
+h2{font-size:1.25rem;line-height:1.35;margin:2.4rem 0 .6rem;padding-top:1rem;border-top:1px solid var(--line);scroll-margin-top:1rem}
+h3{font-size:1.05rem;margin:1.4rem 0 .4rem}
+.meta{color:var(--muted);font-size:.95rem;margin:0 0 1.5rem}
+.ozet{background:var(--note);border:1px solid var(--line);border-radius:12px;padding:1rem 1.25rem;margin:1.5rem 0}
+.ozet h2{border:0;margin-top:0;padding-top:0}
+nav{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:1rem 1.25rem;margin:1.5rem 0}
+nav ol{margin:.25rem 0 0;padding-left:1.4rem;columns:2 16rem;column-gap:2rem}
+nav li{margin:.15rem 0;break-inside:avoid}
+ul,ol{padding-left:1.4rem}li{margin:.3rem 0}
+.tablo{overflow-x:auto;margin:.75rem 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+.kucuk{color:var(--muted);font-size:.92rem}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:1rem}
+@media print{:root{--bg:#fff;--fg:#000;--muted:#333;--line:#999;--soft:#fff;--note:#fff;--accent:#000}nav{display:none}a{color:#000}a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em}h2{break-after:avoid}table,tr{break-inside:avoid}main{max-width:none;padding:0}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:0.9rem/1.6 ui-monospace,monospace}p,li{overflow-wrap:anywhere}
+</style></head><body><main id="icerik"><p><strong>Arşiv: Bu sayfa 2 Aralık 2026 tarihli 1.0.0 metnini korur.</strong> <a href="kullanim-kosullari.html">Güncel belge sayfası</a>.</p><header><h1>Ezan Vakti – İmsakiye ve Kıble Kullanım Koşulları</h1><p class="meta">Sürüm 1.0.0 · Yürürlük tarihi: <span id="yururluk">2 Aralık 2026</span>.</p></header><nav aria-label="İçindekiler"><strong>İçindekiler</strong><ol><li><a href="#kapsam">1. Uygulama, geliştirici ve kapsam</a></li><li><a href="#bagimsiz">2. Bağımsız uygulama statüsü</a></li><li><a href="#hizmetler">3. Sunulan hizmetler ve ücret</a></li><li><a href="#kaynaklar">4. Diyanet ve diğer veri kaynakları</a></li><li><a href="#vakit-kible">5. Namaz vakitleri, takvim ve kıble</a></li><li><a href="#bildirimler">6. Bildirimler ve teknik sınırlamalar</a></li><li><a href="#dini-icerik">7. Dinî içerik kaynakları</a></li><li><a href="#fikri-haklar">8. Fikrî mülkiyet ve kullanım kapsamı</a></li><li><a href="#telif">9. Telif hakkı bildirimi</a></li><li><a href="#acik-kaynak">10. Açık kaynak yazılım ve platform lisansları</a></li><li><a href="#fontlar">11. Font lisansları</a></li><li><a href="#gorseller">12. Görseller ve simgeler</a></li><li><a href="#sesler">13. Ses kayıtlarının kullanım hakları</a></li><li><a href="#kullanici">14. Kullanıcı yükümlülükleri ve paylaşım</a></li><li><a href="#sureklilik">15. Hizmet sürekliliği ve değişiklikler</a></li><li><a href="#sorumluluk">16. Sorumluluk sınırları</a></li><li><a href="#tuketici">17. Tüketici hakları, mağaza koşulları ve uyuşmazlıklar</a></li><li><a href="#gizlilik">18. Gizlilik Politikası</a></li><li><a href="#iletisim">19. İletişim, hata ve hak ihlali bildirimleri</a></li><li><a href="#surum">20. Sürüm ve yürürlük</a></li><li><a href="#ek-a">Ek A. Apache License 2.0 — tam metin</a></li><li><a href="#ek-b">Ek B. Amiri — özgün telif ve SIL OFL 1.1</a></li><li><a href="#ek-c">Ek C. Commissioner — özgün telif ve SIL OFL 1.1</a></li><li><a href="#ek-d">Ek D. Crimson Pro — özgün telif ve SIL OFL 1.1</a></li><li><a href="#ek-e">Ek E. Spline Sans Mono — özgün telif ve SIL OFL 1.1</a></li></ol></nav><h2 id="kapsam">1. Uygulama, geliştirici ve kapsam</h2>
+<p>Ezan Vakti – İmsakiye ve Kıble ("Uygulama"), bireysel geliştirici Ali Doğan Mutlu ("Geliştirici") tarafından Android ve iOS için sunulur. İletişim: <a href="mailto:doganmutlu.apps@outlook.com">doganmutlu.apps@outlook.com</a>. Bu koşullar Uygulamanın ve onun widget, Live Activity ve veri hizmetlerinin kullanımına ilişkindir.</p><p>Bu koşullar 2 Aralık 2026 tarihinde yürürlüğe girmiştir (sürüm 1.0.0). Emredici mevzuat ve ilgili mağazanın uygulanabilir koşulları saklıdır.</p><h2 id="bagimsiz">2. Bağımsız uygulama statüsü</h2>
+<p>Uygulama bağımsız bir geliştirici tarafından hazırlanmıştır. T.C. Diyanet İşleri Başkanlığının resmî uygulaması değildir. Veri kaynağı olarak Diyanet’in kullanılması, kurumsal ortaklık, sponsorluk veya Uygulamanın Diyanet tarafından onaylandığı anlamına gelmez.</p><h2 id="hizmetler">3. Sunulan hizmetler ve ücret</h2>
+<p>Uygulama; seçilen yerin namaz vakitlerini, imsakiye ve dinî gün takvimini, kıble pusulasını, yerel bildirim ve canlı sayacı, widget’ları, dinî içerik seçkisini, namaz/tesbihat, kaza namazı ve oruç takibini, zikirmatik ve favori/içerik paylaşım işlevlerini sunar. Kullanılabilen özellikler platforma, işletim sistemi sürümüne, izinlere ve veri mevcudiyetine göre değişebilir.</p><p>Mevcut Uygulama ücretsizdir; aktif reklam, abonelik veya uygulama içi satın alma sistemi yoktur. İnternet ve operatör ücretleri kullanıcının kendi tarifesine bağlıdır. Gelecekte ücretli özellik veya reklam eklenirse ilgili koşul ve gizlilik açıklamaları önceden güncellenir; gereken mağaza onayları ve kullanıcı tercihleri uygulanır.</p><h2 id="kaynaklar">4. Diyanet ve diğer veri kaynakları</h2>
+<p>Namaz vakitlerinin esas kaynağı T.C. Diyanet İşleri Başkanlığıdır. Türkiye için yıllık DateRange ve resmî doğrulama verileri sunucu tarafındaki Awqat Salah veri işleme hattından GitHub Pages deposuna hazırlanır; mobil uygulama bu statik dosyaları okur ve Awqat Salah API’sine doğrudan bağlanmaz. <a href="https://doganmtl.github.io/ezan-vakti-data/">Veri deposu</a>.</p>
+<p>Mobilde ülke/şehir/ilçe listeleri ve yurt dışı vakitleri yalnız uygulamanın veri deposundan alınır; yedek bir üçüncü taraf vakit hizmeti kullanılmaz. Henüz yayımlanmamış bir yurt dışı şehrin vakitleri hazırlanana kadar gösterilemez. Cihazda saklı veri, kapsamı ve geçerliliği ölçüsünde çevrimdışı kullanılır.</p>
+<p>Günlük içerik, Diyanet’in günlük içerik sayfasından hazırlanır; mevcut sunucu kodunda Awqat DailyContent ve kaynakla eşleştirilen Arapça alan desteği de bulunur. İlgili hizmetten alınamayan içerik için uygulamayla gelen yerel seçki kullanılabilir. Hutbe başlığı/tarihi ve Diyanet dosya bağlantıları için <a href="https://github.com/Strekeos/turkce-hutbe-api">Strekeos/turkce-hutbe-api</a> yardımcı kaynağı kullanılır; hutbe dosyası yerine kaynak bağlantısı sunulur.</p>
+<p>Kaynak adı, kurumsal onay veya sınırsız kullanım izni anlamına gelmez. Üçüncü taraf hizmetleri kendi koşulları ve teknik mevcudiyetlerine tabidir; bu koşullar onların adına lisans vermez.</p>
+<h2 id="vakit-kible">5. Namaz vakitleri, takvim ve kıble</h2>
+<p>Vakitler kaynak veriden alınır; bu sürüm kullanıcıya alternatif astronomik namaz hesaplama yöntemi sunmaz. Doğru yer ve tarih seçimi, cihaz saati/saat dilimi ve güncel veri önemlidir. Önbelleğin kapsamı bittiğinde veya veri alınamadığında bütün işlevler güncel sonuç veremeyebilir. Önemli durumlarda <a href="https://namazvakitleri.diyanet.gov.tr/">Diyanet’in resmî vakitleri</a> ile karşılaştırın.</p><p>Kıble yönü konum ve cihazın pusula sensörlerine dayanır; metal, mıknatıs, kılıf, sensör kalibrasyonu ve yer seçimi sonucu etkileyebilir. Gösterilen yön pratik bir yardımcıdır. Hicrî takvim yöntemi ve gün düzeltmesi dinî gün görünümünü etkileyebilir; namaz vakti kaynağıyla aynı işlev değildir.</p><h2 id="bildirimler">6. Bildirimler ve teknik sınırlamalar</h2>
+<p>Bildirimler cihazda planlanır. İzinlerin reddi, Rahatsız Etmeyin/Odak modu, sessiz ayarı, pil optimizasyonu, üretici kısıtları, cihazın kapalı olması, yeniden başlatma, saat/konum değişikliği ve işletim sisteminin arka plan sınırları bildirimleri veya sesi geciktirebilir ya da engelleyebilir.</p><p>Android tam zamanlı alarm izni bulunmazsa yaklaşık zamanlama kullanılabilir. iOS yerel bildirim, arka plan yenileme, widget ve Live Activity güncellemeleri işletim sistemi sınırlarına tabidir. Kesintisiz geri sayım, her vakitte tam zamanlı bildirim veya bütün cihazlarda aynı ses süresi taahhüt edilmez. İzin ve sistem ayarlarınızı kontrol edin.</p><h2 id="dini-icerik">7. Dinî içerik kaynakları</h2>
+<p>Ayet/mealler, hadis, dua, Esmâü’l-Hüsnâ ve tesbihat metinleri ilgili içerikte belirtilen Diyanet kaynaklarına dayanır. Tesbihat rehberinin başlıca kaynakları <a href="https://dijital.diyanet.gov.tr/File/Download?id=394&amp;path=namaz_ilmihali.pdf">Namaz İlmihali</a>, <a href="https://kurul.diyanet.gov.tr/tr/fetva/namazlardan-sonra-tesbihat-nasil-yapilir/0193c42d-56d7-7df9-8636-ceba3a7927e6">namaz sonrası tesbihat açıklaması</a>, <a href="https://kurul.diyanet.gov.tr/tr/fetva/namazdan-sonra-ayetul-kursi-okumanin-hukmu-nedir/0193c42d-573d-7ae1-3467-823cf13b7af2">Âyetü’l-Kürsî açıklaması</a> ve <a href="https://kuran.diyanet.gov.tr/">Kur’an Platformu</a>dur. Hutbelerin kaynağı Diyanet Din Hizmetleri Genel Müdürlüğüdür (<a href="https://dinhizmetleri.diyanet.gov.tr/">dinhizmetleri.diyanet.gov.tr</a>). Kaynak metinler değiştirilmeden sunulur.</p><p>Kaynak metin, çeviri ve açıklamalar kendi hak sahiplerine aittir. Uygulama kişiye özel fetva hizmeti sunmaz. Görüntüleme, dizgi veya içerik hatası fark ederseniz kaynağı ve ilgili bölümü bildirmeniz istenir; özel ibadet kayıtlarınızı göndermeniz gerekmez.</p><h2 id="fikri-haklar">8. Fikrî mülkiyet ve kullanım kapsamı</h2>
+<p>Geliştiricinin hak sahibi olduğu projeye özgü yazılım, arayüz düzeni, ikon ve belgeler üzerindeki haklar saklıdır. Uygulamayı mağaza ve bu koşullar çerçevesinde kendi cihazınızda kullanabilirsiniz. Bu kullanım, kaynak kodu veya görsel/ses/metin varlıkları üzerinde mülkiyet ya da genel yeniden dağıtım hakkı vermez.</p><p>Kanunen izin verilen kullanım, inceleme, birlikte çalışabilirlik ve diğer istisnalar ile açık kaynak lisanslarının verdiği haklar saklıdır. Bunların dışında geliştiriciye ait unsurları izinsiz kopyalama, değiştirme veya dağıtma hakkı verilmez. Üçüncü taraf materyallerinin hakları geliştiriciye devredilmiş sayılmaz.</p><h2 id="telif">9. Telif hakkı bildirimi</h2>
+<p>© 2026 Ali Doğan Mutlu. Geliştiricinin hak sahibi olduğu projeye özgü unsurlar bakımından tüm hakları saklıdır. Üçüncü taraf yazılım, font, simge, fotoğraf, ses ve dinî içerik hakları kendi hak sahiplerine aittir. Bu telif satırı üçüncü taraf materyalleri kapsamaz.</p><h2 id="acik-kaynak">10. Açık kaynak yazılım ve platform lisansları</h2>
+<p>Android’de AndroidX/Jetpack Compose, Core, Activity, Lifecycle, WindowManager; Kotlin, kotlinx.coroutines, kotlinx.serialization ve JetBrains Annotations; Google Guava ListenableFuture ile Material Symbols için Apache License 2.0 bildirimleri korunur. İlgili hak sahipleri The Android Open Source Project, JetBrains s.r.o. ve katkıcılar ile Google LLC’dir. Tam lisans metni aşağıdaki Ek A’da yer alır.</p><p>Google Play services Location, <a href="https://developer.android.com/studio/terms">Android SDK koşullarına</a>; Google Play In-App Review, <a href="https://developer.android.com/guide/playcore#license">Play Core SDK koşullarına</a> tabidir. Bu bileşenler için Apache lisansı verildiği iddia edilmez.</p><p>iOS sürümü Apple sistem çerçevelerini ve SF Symbols’ü Apple’ın uygulanabilir platform koşulları çerçevesinde kullanır; bunların hakları Apple Inc.’e aittir. iOS’ta ayrıca dağıtılan üçüncü taraf yazılım paketi bulunmamaktadır. Açık kaynak bileşenlerde, ilgili lisansın verdiği haklar bu genel koşullarla daraltılmaz.</p><h2 id="fontlar">11. Font lisansları</h2>
+<p>Amiri, Commissioner, Crimson Pro ve Spline Sans Mono, SIL Open Font License 1.1 kapsamında kullanılır. Her fontun özgün telif bildirimi ve tam lisans metni aşağıdaki Ek B–E’de korunmuştur. Fontlar değiştirilmemiştir. OFL’nin yazı tiplerini tek başına satmama ve dağıtımda lisans/telif bildirimlerini koruma şartları geçerlidir; ayrıntıda tam metin esas alınır.</p><h2 id="gorseller">12. Görseller ve simgeler</h2>
+<p>Uygulamada kullanılan 5 arka plan fotoğrafının tamamı <a href="https://www.pexels.com/license/">Pexels License</a> kapsamında temin edilmiştir: <a href="https://www.pexels.com/tr-tr/fotograf/abu-dabi-deki-seyh-zayed-buyuk-camii-nden-bir-yansima-38877052/">Vakitler (38877052)</a>, <a href="https://www.pexels.com/tr-tr/fotograf/adam-tatil-seyahat-yolculuk-15965832/">Zikir (15965832)</a>, <a href="https://www.pexels.com/tr-tr/fotograf/kitap-tahta-masa-ahsap-masa-naturmort-9325752/">Günlük (9325752)</a>, <a href="https://www.pexels.com/tr-tr/fotograf/gece-kule-kuleler-minare-25858448/">Takvim (25858448)</a> ve <a href="https://www.pexels.com/tr-tr/fotograf/suudi-arabistan-in-mekke-sehrindeki-mescid-i-haram-da-bulunan-kabe-35269082/">Kıble (35269082)</a>. Fotoğrafların hakları ilgili fotoğrafçı ve hak sahiplerine aittir; geliştirici bu fotoğraflar üzerinde mülkiyet iddia etmez. Pexels License, ücretsiz kullanım ve düzenlemeye izin verir; değişmemiş kopyaların tek başına satılması, başka stok/duvar kâğıdı hizmetinde yeniden dağıtım, marka unsuru olarak kullanım ve yanıltıcı destek/onay izlenimi gibi sınırlamalar içerir.</p><p>Android Material Symbols Google LLC’ye ait Apache 2.0 bileşenleridir. iOS SF Symbols Apple platform koşullarına tabidir. Üçüncü taraf simgeler ile geliştiricinin projeye özgü ikonları farklı haklara tabidir.</p><h2 id="sesler">13. Ses kayıtlarının kullanım hakları</h2>
+<p>Ezan bildirimlerinde uygulama paketindeki yerel ses dosyaları kullanılır. Bir dinî metnin kamuya açık olması, belirli bir ses kaydının icracı ve kayıt yapımcısına ait haklarını ortadan kaldırmaz. Ses kayıtları üzerinde geliştiriciye ait genel mülkiyet veya kullanıcılara serbest kopyalama, ticari kullanım ve yeniden dağıtım lisansı verilmez. Kanuni istisnalar ve hak sahibinin ayrıca verdiği izinler saklıdır.</p><h2 id="kullanici">14. Kullanıcı yükümlülükleri ve paylaşım</h2>
+<p>Doğru yer ve cihaz zamanı seçmek, ihtiyaç duyduğunuz bildirim izinlerini yönetmek ve cihazınızdaki özel kayıtları korumak sizin kontrolünüzdedir. Hizmetleri kötüye kullanmayın; yetkisiz erişim, güvenlik önlemlerini aşma veya üçüncü taraf haklarını ihlal eden kullanım yapmayın.</p><p>Paylaşım, seçtiğiniz metni sistem paylaşım ekranına taşır. Alıcıyı ve göndereceğiniz içeriği kontrol edin, kaynak/telif bildirimlerini koruyun. Uygulamada paylaş düğmesinin bulunması, üçüncü taraf içeriğini her amaçla veya ticari olarak yeniden yayımlama izni anlamına gelmez.</p><h2 id="sureklilik">15. Hizmet sürekliliği ve değişiklikler</h2>
+<p>Veri sağlayıcısı veya mağaza kesintileri, bakım, işletim sistemi değişiklikleri ve hak sahibinin talepleri nedeniyle içerik ve özellikler güncellenebilir, geçici olarak kullanılamayabilir veya kaldırılabilir. Süresiz hizmet ya da her zaman bütün yer ve tarihler için veri taahhüt edilmez. Önbellekteki ve paketle gelen içerikler kapsamları ölçüsünde çevrimdışı çalışır.</p><p>Önemli değişiklikler uygun kanallardan duyurulur; emredici hukuk ve varsa kazanılmış tüketici hakları korunur. Yerel kayıtlarınızı silme veya izinleri kapatma seçenekleri Gizlilik Politikası’nda açıklanır.</p><h2 id="sorumluluk">16. Sorumluluk sınırları</h2>
+<p>Uygulama dinî zaman ve içeriklere erişimi kolaylaştıran bir yardımcıdır. Veri kaynağı, yanlış yer seçimi, cihaz saati/sensörleri ve işletim sistemi kısıtları sonuçları etkileyebilir. Bu teknik açıklamalar, geliştiricinin kanunen sorumlu olduğu bir zarara ilişkin sorumluluğunu kendiliğinden ortadan kaldırmaz.</p><p>Kasıt, ağır kusur ve kanunen sınırlandırılamayan sorumluluklar ile uygulanabilir tüketici mevzuatından doğan haklar saklıdır. Kullanıcıdan bütün zararı üstlenmesi, kanuni taleplerinden vazgeçmesi veya geliştiriciyi her durumda sorumsuz kabul etmesi istenmez.</p><h2 id="tuketici">17. Tüketici hakları, mağaza koşulları ve uyuşmazlıklar</h2>
+<p>Bu koşullar 6502 sayılı Kanun ve uygulanabilir diğer emredici tüketici mevzuatının tanıdığı hakları sınırlamaz. Şartları oluştuğunda tüketici hakem heyeti, arabuluculuk ve yetkili mahkeme yollarına başvurabilirsiniz. Kanuni görev, yetki ve başvuru kuralları saklıdır; yalnız geliştiricinin bulunduğu yerde dava açma zorunluluğu getirilmez.</p><p>Türkiye Cumhuriyeti hukuku, kullanıcının uygulanabilir emredici yerel korumaları saklı kalmak üzere uygulanır. Uygulamayı edindiğiniz mağazanın kendi kullanım/dağıtım koşulları da geçerlidir. App Store ediniminde uygulanabilir Apple standart lisansı için <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standart EULA</a> incelenebilir; bu metin mağazadaki lisans seçimini değiştirmez. Apple veya Google, geliştiriciyle kullanıcı arasındaki bu metnin tarafı yapılmaz; kendi kanuni ve sözleşmesel yükümlülükleri saklıdır.</p><h2 id="gizlilik">18. Gizlilik Politikası</h2>
+<p>Kişisel veri, konum, yerel saklama, yedekleme, paylaşım, değerlendirme ve silme açıklamaları <a href="gizlilik.html">Gizlilik Politikası</a> içindedir. Bu kullanım koşulları ayrıca gereken açık rızanın yerine geçmez. Her iki belge uygulama içinden çevrimdışı okunabilir; sürüm ve yürürlük durumu belgenin başında gösterilir.</p><h2 id="iletisim">19. İletişim, hata ve hak ihlali bildirimleri</h2>
+<p>Geliştirici: Ali Doğan Mutlu. E-posta: <a href="mailto:doganmutlu.apps@outlook.com">doganmutlu.apps@outlook.com</a>. Teknik sorunları Ayarlar › Geri bildirim üzerinden de iletebilirsiniz.</p><p>Hak ihlali bildiriminde ilgili içeriğin adını/yerini, dayandığınız hakkı, talebinizi ve yanıt verilebilecek iletişim bilgisini belirtin. Gereksiz kimlik belgesi veya özel ibadet kaydı göndermeyin. Bildirim incelenir; gerekli görülürse içerik erişimi sınırlandırılabilir, düzeltilebilir veya kaldırılabilir. Kanuni başvuru ve tedbir hakları saklıdır.</p><h2 id="surum">20. Sürüm ve yürürlük</h2>
+<p>Sürüm 1.0.0. Yürürlük tarihi: 2 Aralık 2026. Önemli değişiklikler uygulamada veya mağaza sayfasında uygun şekilde duyurulacaktır.</p><h2 id="ek-a">Ek A. Apache License 2.0 — tam metin</h2>
+<pre>
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+</pre><h2 id="ek-b">Ek B. Amiri — özgün telif ve SIL OFL 1.1</h2>
+<pre>Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri).
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org/
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,&#32;
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+</pre><h2 id="ek-c">Ek C. Commissioner — özgün telif ve SIL OFL 1.1</h2>
+<pre>Copyright 2019 The Commissioner Project Authors (https://github.com/kosbarts/Commissioner)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,&#32;
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre><h2 id="ek-d">Ek D. Crimson Pro — özgün telif ve SIL OFL 1.1</h2>
+<pre>Copyright 2018 The Crimson Pro Project Authors (https://github.com/Fonthausen/CrimsonPro)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,&#32;
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre><h2 id="ek-e">Ek E. Spline Sans Mono — özgün telif ve SIL OFL 1.1</h2>
+<pre>Copyright 2022 The Spline Sans Mono Project Authors (https://github.com/SorkinType/SplineSansMono)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,&#32;
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre><footer><p>Kullanım Koşulları · Sürüm 1.0.0 · Bu sayfada çerez, analiz veya takip kodu yoktur.</p></footer></main></body></html>
