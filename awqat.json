@@ -1,14 +1,13 @@
 {
  "surum": 1,
  "gun": "2026-12-08",
- "toplam": 110,
+ "toplam": 102,
  "calismalar": [
   {
    "calisma": "47966134914",
    "uc": "YurtdisiDateRange",
-   "istek": 110,
-   "zaman": "2026-12-08T01:53:20.877Z",
-   "rezerv": true
+   "istek": 102,
+   "zaman": "2026-12-08T01:55:10.677Z"
   }
  ]
 }
