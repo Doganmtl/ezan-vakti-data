@@ -1,22 +1,22 @@
 {
  "surum": 1,
  "sozlesme": 2,
- "guncelleme": "2026-12-08T06:52:43.375Z",
+ "guncelleme": "2026-12-08T12:25:59.755Z",
  "gun": "2026-12-08",
  "toplamHedef": 7064,
- "hazir": 1165,
- "taze": 1165,
- "karantinaSayisi": 29,
- "bekleyen": 5870,
+ "hazir": 1260,
+ "taze": 1260,
+ "karantinaSayisi": 34,
+ "bekleyen": 5770,
  "enErkenBitis": "2027-12-02",
- "sonVakitGuncelleme": "2026-12-08T06:52:43.365Z",
- "hataSayisi": 4,
+ "sonVakitGuncelleme": "2026-12-08T12:25:59.745Z",
+ "hataSayisi": 5,
  "sonCalisma": {
-  "runId": "48005211957",
+  "runId": "48058998375",
   "ulke": null,
   "secilen": 100,
-  "yazilan": 96,
-  "reddedilen": 4,
+  "yazilan": 95,
+  "reddedilen": 5,
   "kotaAtlanan": 0,
   "durdu": null
  },
@@ -62,6 +62,14 @@
    "sonrakiDeneme": "2027-01-05"
   },
   {
+   "id": 12430,
+   "kod": "TABAN",
+   "ilkRed": "2026-12-08",
+   "sonRed": "2026-12-08",
+   "deneme": 1,
+   "sonrakiDeneme": "2027-01-07"
+  },
+  {
    "id": 12537,
    "kod": "TABAN",
    "ilkRed": "2026-12-06",
@@ -76,6 +84,14 @@
    "sonRed": "2026-12-06",
    "deneme": 1,
    "sonrakiDeneme": "2027-01-05"
+  },
+  {
+   "id": 12783,
+   "kod": "TABAN",
+   "ilkRed": "2026-12-08",
+   "sonRed": "2026-12-08",
+   "deneme": 1,
+   "sonrakiDeneme": "2027-01-07"
   },
   {
    "id": 13488,
@@ -214,6 +230,22 @@
    "sonrakiDeneme": "2027-01-07"
   },
   {
+   "id": 16156,
+   "kod": "DOGRULAMA",
+   "ilkRed": "2026-12-08",
+   "sonRed": "2026-12-08",
+   "deneme": 1,
+   "sonrakiDeneme": "2027-01-07"
+  },
+  {
+   "id": 16163,
+   "kod": "DOGRULAMA",
+   "ilkRed": "2026-12-08",
+   "sonRed": "2026-12-08",
+   "deneme": 1,
+   "sonrakiDeneme": "2027-01-07"
+  },
+  {
    "id": 16251,
    "kod": "DOGRULAMA",
    "ilkRed": "2026-12-08",
@@ -248,6 +280,14 @@
   {
    "id": 20035,
    "kod": "DOGRULAMA",
+   "ilkRed": "2026-12-08",
+   "sonRed": "2026-12-08",
+   "deneme": 1,
+   "sonrakiDeneme": "2027-01-07"
+  },
+  {
+   "id": 20112,
+   "kod": "TABAN",
    "ilkRed": "2026-12-08",
    "sonRed": "2026-12-08",
    "deneme": 1,
