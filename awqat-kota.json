@@ -5253,5 +5253,16 @@
    "PrayerTime/DateRange|13643": 1,
    "PrayerTime/DateRange|8759": 1
   }
- }
+ },
+ "rezervasyonlar": [
+  {
+   "calisma": "48043625583",
+   "gun": "2026-12-08",
+   "zaman": "2026-12-08T10:50:51.612Z",
+   "kota": {
+    "DailyContent": 1,
+    "DailyContent|": 1
+   }
+  }
+ ]
 }
