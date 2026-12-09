@@ -121,3 +121,6 @@ for(const file of URETIM)
   assert.ok(pos(s,"ILCE_LISTESI")<pos(s,"run: node scripts/guncelle.mjs"));});
 test("guncelle.mjs: ILCE_LISTESI geçersiz kimlikte istekten önce durur, farklı ilçeler loga yazılır",async()=>{const s=await fs.readFile("scripts/guncelle.mjs","utf8");
   assert.ok(pos(s,"ILCE_LISTESI geçersiz")<pos(s,"kaynak.kotaIzni()"));assert.match(s,/Farklı ilçeler:/);});
+test("hedefli çalışma meta'sı ve yayın doğrulayıcısı uyumlu (hedefli:true, sıra kuralı yalnız hedefli için atlanır)",async()=>{
+  const g=await fs.readFile("scripts/guncelle.mjs","utf8"),v=await fs.readFile("scripts/yayin-dogrula.mjs","utf8");
+  assert.match(g,/hedef \? \{[^}]*hedefli: true/);assert.match(v,/maxA>minW&&m\.dilim\.hedefli!==true/);});
