@@ -143,7 +143,8 @@ if(kind==="daily"){
  if(R.planliBekleyen.length){
   if(!m.dilim||!Number.isSafeInteger(m.dilim.boyut)||m.dilim.secilen!==attemptedLast.length||attemptedLast.length>m.dilim.boyut)throw Error("invalid staged-update metadata");
   const maxA=attemptedLast.reduce((a,b)=>a>b?a:b,""),minW=waitingLast.reduce((a,b)=>a<b?a:b,"9999");
-  if(maxA>minW)throw Error("staged update skipped a district with less coverage");
+  // Hedefli çalışma (ILCE_LISTESI, bilinçli insan seçimi): sıra kuralı uygulanmaz; seçilen sayı yine yukarıda doğrulanır.
+  if(maxA>minW&&m.dilim.hedefli!==true)throw Error("staged update skipped a district with less coverage");
  }
  const karar=yayinKarari(R,D06);
  if(!karar.yayinla)throw Error("D06 threshold: "+karar.sebep);
