@@ -1,103 +1,13 @@
 {
  "surum": 1,
- "gun": "2026-12-09",
- "toplam": 586,
+ "gun": "2026-12-10",
+ "toplam": 0,
  "calismalar": [
   {
-   "calisma": "48187054912",
-   "uc": "YurtdisiDateRange",
-   "istek": 102,
-   "zaman": "2026-12-08T23:32:23.643Z"
-  },
-  {
-   "calisma": "48201182244",
-   "uc": "YurtdisiDateRange",
-   "istek": 102,
-   "zaman": "2026-12-09T01:04:52.791Z"
-  },
-  {
-   "calisma": "48216861782",
+   "calisma": "48420603821",
    "uc": "DateRange",
    "istek": 0,
-   "zaman": "2026-12-09T02:56:18.612Z"
-  },
-  {
-   "calisma": "48232043569",
-   "uc": "YurtdisiDateRange",
-   "istek": 102,
-   "zaman": "2026-12-09T04:59:07.818Z"
-  },
-  {
-   "calisma": "48253746691",
-   "uc": "DateRange",
-   "istek": 0,
-   "zaman": "2026-12-09T07:39:46.719Z"
-  },
-  {
-   "calisma": "48287871845",
-   "uc": "DailyContent",
-   "istek": 3,
-   "zaman": "2026-12-09T11:07:18.868Z"
-  },
-  {
-   "calisma": "48314840436",
-   "uc": "YurtdisiDateRange",
-   "istek": 102,
-   "zaman": "2026-12-09T13:43:51.050Z"
-  },
-  {
-   "calisma": "48355404381",
-   "uc": "Monthly",
-   "istek": 32,
-   "zaman": "2026-12-09T16:59:14.885Z"
-  },
-  {
-   "calisma": "48355404381",
-   "uc": "Monthly",
-   "istek": 32,
-   "zaman": "2026-12-09T20:18:39.020Z"
-  },
-  {
-   "calisma": "48398706127",
-   "uc": "Monthly",
-   "istek": 32,
-   "zaman": "2026-12-09T20:34:04.566Z"
-  },
-  {
-   "calisma": "48399244703",
-   "uc": "DateRange",
-   "istek": 13,
-   "zaman": "2026-12-09T20:36:37.296Z"
-  },
-  {
-   "calisma": "48400330778",
-   "uc": "DateRange",
-   "istek": 13,
-   "zaman": "2026-12-09T20:42:23.016Z"
-  },
-  {
-   "calisma": "48400829965",
-   "uc": "Monthly",
-   "istek": 32,
-   "zaman": "2026-12-09T20:45:18.226Z"
-  },
-  {
-   "calisma": "48401440406",
-   "uc": "Monthly",
-   "istek": 13,
-   "zaman": "2026-12-09T20:47:53.711Z"
-  },
-  {
-   "calisma": "48402112088",
-   "uc": "DateRange",
-   "istek": 4,
-   "zaman": "2026-12-09T20:51:21.634Z"
-  },
-  {
-   "calisma": "48402484505",
-   "uc": "Monthly",
-   "istek": 4,
-   "zaman": "2026-12-09T20:53:08.563Z"
+   "zaman": "2026-12-09T22:29:37.199Z"
   }
  ]
 }
