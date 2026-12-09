@@ -1,18 +1,18 @@
 {
  "surum": 1,
  "sozlesme": 2,
- "guncelleme": "2026-12-09T01:04:52.710Z",
+ "guncelleme": "2026-12-09T04:59:07.629Z",
  "gun": "2026-12-09",
  "toplamHedef": 7064,
- "hazir": 1449,
- "taze": 1449,
- "karantinaSayisi": 45,
- "bekleyen": 5570,
+ "hazir": 1542,
+ "taze": 1542,
+ "karantinaSayisi": 52,
+ "bekleyen": 5470,
  "enErkenBitis": "2027-12-02",
- "sonVakitGuncelleme": "2026-12-09T01:04:52.702Z",
+ "sonVakitGuncelleme": "2026-12-09T04:59:07.616Z",
  "hataSayisi": 7,
  "sonCalisma": {
-  "runId": "48201182244",
+  "runId": "48232043569",
   "ulke": null,
   "secilen": 100,
   "yazilan": 93,
@@ -21,6 +21,14 @@
   "durdu": null
  },
  "karantina": [
+  {
+   "id": 8584,
+   "kod": "GECE_YARISI",
+   "ilkRed": "2026-12-09",
+   "sonRed": "2026-12-09",
+   "deneme": 1,
+   "sonrakiDeneme": "2027-01-08"
+  },
   {
    "id": 8729,
    "kod": "TABAN",
@@ -134,6 +142,30 @@
    "sonrakiDeneme": "2027-01-05"
   },
   {
+   "id": 13604,
+   "kod": "TABAN",
+   "ilkRed": "2026-12-09",
+   "sonRed": "2026-12-09",
+   "deneme": 1,
+   "sonrakiDeneme": "2027-01-08"
+  },
+  {
+   "id": 14087,
+   "kod": "TABAN",
+   "ilkRed": "2026-12-09",
+   "sonRed": "2026-12-09",
+   "deneme": 1,
+   "sonrakiDeneme": "2027-01-08"
+  },
+  {
+   "id": 14183,
+   "kod": "TABAN",
+   "ilkRed": "2026-12-09",
+   "sonRed": "2026-12-09",
+   "deneme": 1,
+   "sonrakiDeneme": "2027-01-08"
+  },
+  {
    "id": 14214,
    "kod": "GECE_YARISI",
    "ilkRed": "2026-12-08",
@@ -180,6 +212,22 @@
    "sonRed": "2026-12-06",
    "deneme": 1,
    "sonrakiDeneme": "2027-01-05"
+  },
+  {
+   "id": 14243,
+   "kod": "GECE_YARISI",
+   "ilkRed": "2026-12-09",
+   "sonRed": "2026-12-09",
+   "deneme": 1,
+   "sonrakiDeneme": "2027-01-08"
+  },
+  {
+   "id": 14249,
+   "kod": "GECE_YARISI",
+   "ilkRed": "2026-12-09",
+   "sonRed": "2026-12-09",
+   "deneme": 1,
+   "sonrakiDeneme": "2027-01-08"
   },
   {
    "id": 14254,
@@ -335,6 +383,14 @@
   },
   {
    "id": 16461,
+   "kod": "DOGRULAMA",
+   "ilkRed": "2026-12-09",
+   "sonRed": "2026-12-09",
+   "deneme": 1,
+   "sonrakiDeneme": "2027-01-08"
+  },
+  {
+   "id": 16482,
    "kod": "DOGRULAMA",
    "ilkRed": "2026-12-09",
    "sonRed": "2026-12-09",
