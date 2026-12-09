@@ -115,3 +115,9 @@ test("D24 schedule: DateRange 3×/day, Monthly 1×/day, manual dispatch kept, sc
  assert.deepEqual([...dr.matchAll(/- cron: "([^"]+)"/g)].map(m=>m[1]),["13 23 * * *","13 7 * * *","43 17 * * *"]);
  assert.deepEqual([...ml.matchAll(/- cron: "([^"]+)"/g)].map(m=>m[1]),["23 3 * * *"]);
  for(const s of [dr,ml]){assert.match(s,/\n  workflow_dispatch:\n/);assert.match(s,/DILIM_BOYUTU: \$\{\{ inputs\.dilim \|\| '(100|30)' \}\}/);}});
+for(const file of URETIM)
+ test(file+": hedefli ilçe girişi ILCE_LISTESI ortam değişkenine bağlı, varsayılan boş",async()=>{const s=await wf(file);
+  assert.match(s,/ilceler:\n[\s\S]*?default: ""/);assert.match(s,/ILCE_LISTESI: \$\{\{ inputs\.ilceler \}\}/);
+  assert.ok(pos(s,"ILCE_LISTESI")<pos(s,"run: node scripts/guncelle.mjs"));});
+test("guncelle.mjs: ILCE_LISTESI geçersiz kimlikte istekten önce durur, farklı ilçeler loga yazılır",async()=>{const s=await fs.readFile("scripts/guncelle.mjs","utf8");
+  assert.ok(pos(s,"ILCE_LISTESI geçersiz")<pos(s,"kaynak.kotaIzni()"));assert.match(s,/Farklı ilçeler:/);});
