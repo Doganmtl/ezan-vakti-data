@@ -3,7 +3,7 @@
  "gun": "2026-12-09",
  "sayac": {
   "gun": {
-   "PrayerTime/DateRange": 422,
+   "PrayerTime/DateRange": 424,
    "PrayerTime/DateRange|15881": 1,
    "PrayerTime/DateRange|15858": 1,
    "PrayerTime/DateRange|15365": 1,
@@ -455,10 +455,12 @@
    "PrayerTime/Monthly|9334": 1,
    "PrayerTime/Monthly|9335": 1,
    "PrayerTime/Monthly|9336": 1,
-   "PrayerTime/Monthly|9337": 1
+   "PrayerTime/Monthly|9337": 1,
+   "PrayerTime/DateRange|9334": 1,
+   "PrayerTime/DateRange|9337": 1
   },
   "ay": {
-   "PrayerTime/DateRange": 1997,
+   "PrayerTime/DateRange": 1999,
    "PrayerTime/DateRange|9824": 1,
    "PrayerTime/DateRange|9825": 1,
    "PrayerTime/DateRange|9826": 1,
@@ -3132,7 +3134,9 @@
    "PrayerTime/Monthly|9334": 1,
    "PrayerTime/Monthly|9335": 1,
    "PrayerTime/Monthly|9336": 1,
-   "PrayerTime/Monthly|9337": 1
+   "PrayerTime/Monthly|9337": 1,
+   "PrayerTime/DateRange|9334": 1,
+   "PrayerTime/DateRange|9337": 1
   },
   "yil": {
    "Place/Countries": 2,
@@ -3225,7 +3229,7 @@
    "Place/Cities|578": 1,
    "Place/Cities|579": 1,
    "Place/Cities|580": 1,
-   "PrayerTime/DateRange": 2599,
+   "PrayerTime/DateRange": 2601,
    "PrayerTime/DateRange|9541": 4,
    "PrayerTime/DateRange|9206": 4,
    "PrayerTime/DateRange|9146": 1,
@@ -3417,10 +3421,10 @@
    "PrayerTime/DateRange|9331": 1,
    "PrayerTime/DateRange|9332": 1,
    "PrayerTime/DateRange|9333": 1,
-   "PrayerTime/DateRange|9334": 1,
+   "PrayerTime/DateRange|9334": 2,
    "PrayerTime/DateRange|9335": 1,
    "PrayerTime/DateRange|9336": 1,
-   "PrayerTime/DateRange|9337": 1,
+   "PrayerTime/DateRange|9337": 2,
    "PrayerTime/DateRange|9338": 1,
    "PrayerTime/DateRange|9339": 1,
    "PrayerTime/DateRange|9340": 1,
@@ -6534,17 +6538,5 @@
    "PrayerTime/Monthly|9336": 1,
    "PrayerTime/Monthly|9337": 1
   }
- },
- "rezervasyonlar": [
-  {
-   "calisma": "48402112088",
-   "gun": "2026-12-09",
-   "zaman": "2026-12-09T20:51:10.820Z",
-   "kota": {
-    "PrayerTime/DateRange": 4,
-    "PrayerTime/DateRange|9334": 2,
-    "PrayerTime/DateRange|9337": 2
-   }
-  }
- ]
+ }
 }
