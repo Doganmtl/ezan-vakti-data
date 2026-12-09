@@ -365,7 +365,15 @@ async function main() {
   const mod = kaynak.uc; // ayna: undefined → eski öncelik (sonKullanim)
   // Öncelikli ilçeler (gözden geçirilmiş config; ilk kontrollü üretim dilimi): yalnız resmi modda, yenilemesi gelmemiş yıllık dosyaları istemez.
   const oncelikli = mod ? new Set((await okuJson(process.env.ONCELIKLI_ILCELER_DOSYASI ?? "config/oncelikli-ilceler.json"))?.ilceler ?? []) : new Set();
-  const adaylar = isler.filter((x) => !bilinenEksik.has(x.ilce.id)).map((x) => ({ id: x.ilce.id, sonGun: oncelik(x.eski, { mod, bugun, oncelikli: oncelikli.has(x.ilce.id) }) }));
+  // Hedefli çalışma (ILCE_LISTESI, virgüllü kimlikler; yalnız resmi modda): yalnız listedeki ilçeler istenir. DateRange'de
+  // yenilemesi gelmemiş yıllık dosya da istenir (insan incelemesi sonrası bilinçli yenileme); liste dışı ilçelere hiç istek gitmez.
+  const hedef = mod && process.env.ILCE_LISTESI?.trim() ? new Set(process.env.ILCE_LISTESI.split(",").map((x) => Number(x.trim()))) : null;
+  if (hedef) {
+    const bilinen = new Set(isler.filter((x) => !bilinenEksik.has(x.ilce.id)).map((x) => x.ilce.id));
+    const yok = [...hedef].filter((id) => !bilinen.has(id));
+    if (yok.length) throw new Error(`ILCE_LISTESI geçersiz kimlikler içeriyor: ${yok.join(", ")}. İstek gönderilmedi.`);
+  }
+  const adaylar = isler.filter((x) => !bilinenEksik.has(x.ilce.id) && (!hedef || hedef.has(x.ilce.id))).map((x) => ({ id: x.ilce.id, sonGun: hedef && mod === "DateRange" ? "1|hedefli" : oncelik(x.eski, { mod, bugun, oncelikli: oncelikli.has(x.ilce.id) }) }));
   // Resmi kaynakta günlük kalan hak çalışmanın başında okunur; dilim bu hakkı aşamaz (bilinmiyorsa küçük güvenli sınır).
   let boyut = dilimBoyutu;
   let kotaIzin = null;
@@ -452,7 +460,7 @@ async function main() {
     if (sk.durdur) {
       const ornek = karsilastirmalar.filter((k) => k.sonuc === "degisti").slice(0, 5).map((k) => ({ id: k.id, fark: k.farklar.slice(0, 3) }));
       console.log(`::error title=Resmi veri farkı::${sk.sebep}. İnsan incelemesi gerekli.`);
-      throw new Error(`Doğrulama durduruldu: ${sk.sebep}. Örnek: ${JSON.stringify(ornek)}. Hiçbir dosya değiştirilmedi.`);
+      throw new Error(`Doğrulama durduruldu: ${sk.sebep}. Farklı ilçeler: ${karsilastirmalar.filter((k) => k.sonuc === "degisti").map((k) => k.id).join(",")}. Örnek: ${JSON.stringify(ornek)}. Hiçbir dosya değiştirilmedi.`);
     }
   }
   const karar = yayinKarari({ toplam: toplamIlce, ...durum, planliKullanilamaz }, { maxKaynakHatasi: MAX_HATALI_ILCE_ORANI, maxKullanilamaz: MAX_KRITIK_ILCE_ORANI });

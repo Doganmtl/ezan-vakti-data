@@ -16,6 +16,10 @@ on:
         description: "Bu çalışmada en çok kaç ilçe (kontrollü grup; Diyanet parametre kotası ayrıca sınırlar)"
         required: true
         default: "100"
+      ilceler:
+        description: "İsteğe bağlı: yalnız bu ilçe kimlikleri (virgüllü, ör. 9183,9206); boşsa normal kademeli seçim"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -61,6 +65,7 @@ jobs:
           AWQAT_DEFTER: .defter/awqat.json
           AWQAT_KOTA_DEFTERI: .defter/awqat-kota.json
           KOTA_DEFTERI_ZORUNLU: evet
+          ILCE_LISTESI: ${{ inputs.ilceler }}
           DILIM_BOYUTU: ${{ inputs.dilim || '100' }}
           AWQAT_EMAIL: ${{ secrets.AWQAT_EMAIL }}
           AWQAT_PASSWORD: ${{ secrets.AWQAT_PASSWORD }}
