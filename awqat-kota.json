@@ -406,7 +406,7 @@
    "PrayerTime/DateRange|13998": 1,
    "PrayerTime/DateRange|17823": 1,
    "PrayerTime/DateRange|8887": 1,
-   "PrayerTime/Monthly": 131,
+   "PrayerTime/Monthly": 133,
    "PrayerTime/Monthly|9183": 5,
    "PrayerTime/Monthly|9206": 5,
    "PrayerTime/Monthly|9304": 4,
@@ -452,10 +452,10 @@
    "PrayerTime/Monthly|9331": 1,
    "PrayerTime/Monthly|9332": 1,
    "PrayerTime/Monthly|9333": 1,
-   "PrayerTime/Monthly|9334": 1,
+   "PrayerTime/Monthly|9334": 2,
    "PrayerTime/Monthly|9335": 1,
    "PrayerTime/Monthly|9336": 1,
-   "PrayerTime/Monthly|9337": 1,
+   "PrayerTime/Monthly|9337": 2,
    "PrayerTime/DateRange|9334": 1,
    "PrayerTime/DateRange|9337": 1
   },
@@ -663,7 +663,7 @@
    "PrayerTime/DateRange|9953": 1,
    "PrayerTime/DateRange|9954": 1,
    "PrayerTime/DateRange|9955": 1,
-   "PrayerTime/Monthly": 311,
+   "PrayerTime/Monthly": 313,
    "PrayerTime/Monthly|9183": 11,
    "PrayerTime/Monthly|9206": 11,
    "PrayerTime/Monthly|9253": 1,
@@ -3131,10 +3131,10 @@
    "PrayerTime/Monthly|9331": 1,
    "PrayerTime/Monthly|9332": 1,
    "PrayerTime/Monthly|9333": 1,
-   "PrayerTime/Monthly|9334": 1,
+   "PrayerTime/Monthly|9334": 2,
    "PrayerTime/Monthly|9335": 1,
    "PrayerTime/Monthly|9336": 1,
-   "PrayerTime/Monthly|9337": 1,
+   "PrayerTime/Monthly|9337": 2,
    "PrayerTime/DateRange|9334": 1,
    "PrayerTime/DateRange|9337": 1
   },
@@ -3147,7 +3147,7 @@
    "Place/Cities|539": 2,
    "Place/Cities|506": 2,
    "Place/Cities|526": 2,
-   "PrayerTime/Monthly": 406,
+   "PrayerTime/Monthly": 408,
    "PrayerTime/Monthly|9541": 16,
    "PrayerTime/Monthly|9206": 16,
    "PrayerTime/Monthly|33292": 14,
@@ -6533,22 +6533,10 @@
    "PrayerTime/Monthly|9331": 1,
    "PrayerTime/Monthly|9332": 1,
    "PrayerTime/Monthly|9333": 1,
-   "PrayerTime/Monthly|9334": 1,
+   "PrayerTime/Monthly|9334": 2,
    "PrayerTime/Monthly|9335": 1,
    "PrayerTime/Monthly|9336": 1,
-   "PrayerTime/Monthly|9337": 1
+   "PrayerTime/Monthly|9337": 2
   }
- },
- "rezervasyonlar": [
-  {
-   "calisma": "48402484505",
-   "gun": "2026-12-09",
-   "zaman": "2026-12-09T20:53:00.524Z",
-   "kota": {
-    "PrayerTime/Monthly": 4,
-    "PrayerTime/Monthly|9334": 2,
-    "PrayerTime/Monthly|9337": 2
-   }
-  }
- ]
+ }
 }
