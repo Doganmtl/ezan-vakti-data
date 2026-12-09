@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-08T10:50:53.965Z",
+ "guncelleme": "2026-12-09T11:07:19.179Z",
  "kaynak": {
   "gunluk": "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
   "hutbe": "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü (ayna: github.com/Strekeos/turkce-hutbe-api)"
@@ -516,6 +516,22 @@
    },
    "dua": {
     "m": "Bizlere; Allaha ve Peygambere itaat eden, ana ve babasına hürmet eden, insanlığa hizmet eden hayırlı evlatlar ve nesiller bahşeyle Allah'ım.",
+    "k": ""
+   }
+  },
+  {
+   "t": "2026-12-09",
+   "g": 343,
+   "ayet": {
+    "m": "Gücünüz yettiği kadar Allah'a karşı gelmekten sakının. Dinleyin, itaat edin, kendi iyiliğiniz için harcayın. Kim nefsinin cimriliğinden korunursa işte onlar kurtuluşa erenlerin ta kendileridir.",
+    "k": "(Tegâbün, 64/16)"
+   },
+   "hadis": {
+    "m": "Müslüman, Müslüman’ın kardeşidir, ona hainlik yapmaz, ona yalan söylemez, onu yüzüstü bırakmaz….",
+    "k": "(Tirmizî, \"Birr\", 18)"
+   },
+   "dua": {
+    "m": "Yavrularımıza, hayırlı kısmetler, başarı, huzur, bereket ve sağlık içinde bir ömür lütfeyle! Onları her türlü kötülüklerden ve zararlı alışkanlıklardan muhafaza eyle Allah'ım.",
     "k": ""
    }
   }
