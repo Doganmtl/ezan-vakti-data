@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-09T11:07:19.179Z",
+ "guncelleme": "2026-12-10T14:20:11.389Z",
  "kaynak": {
   "gunluk": "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
   "hutbe": "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü (ayna: github.com/Strekeos/turkce-hutbe-api)"
@@ -532,6 +532,22 @@
    },
    "dua": {
     "m": "Yavrularımıza, hayırlı kısmetler, başarı, huzur, bereket ve sağlık içinde bir ömür lütfeyle! Onları her türlü kötülüklerden ve zararlı alışkanlıklardan muhafaza eyle Allah'ım.",
+    "k": ""
+   }
+  },
+  {
+   "t": "2026-12-10",
+   "g": 344,
+   "ayet": {
+    "m": "Ey iman edenler! Allah'tan korkun ve doğrularla beraber olun.",
+    "k": "(Tevbe, 9/119)"
+   },
+   "hadis": {
+    "m": "Müslüman, Müslümanın kardeşidir. Kusurunu açıkça söylemeden, bir Müslümanın diğerine herhangi bir ayıplı malı satması helâl değildir.",
+    "k": "(İbn Mâce, \"Ticâret\", 45)"
+   },
+   "dua": {
+    "m": "\"Yetimleri, öksüzleri, garipleri, kimsesizleri mahzun ve boynu bükük bırakma. Allah'ım\".",
     "k": ""
    }
   }
