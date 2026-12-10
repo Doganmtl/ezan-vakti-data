@@ -1,7 +1,7 @@
 # Diyanet kota durumu
 
-- Okuma: 2026-12-10T18:57:45.688Z (İstanbul günü 2026-12-10)
-- Kaynak: Vakitleri doğrula (resmi — Monthly) #48621909816 (Monthly)
+- Okuma: 2026-12-10T19:00:11.525Z (İstanbul günü 2026-12-10)
+- Kaynak: Vakitleri doğrula (resmi — Monthly) #48622611339 (Monthly)
 - API = Quota/My'nin okuma anındaki bildirimi · BELGE = resmî dokümantasyon · DEFTER = çalışma sonrası kendi sayımımız
 
 | Kaynak | Dönem | Hizmet | Parametre | Sınır | Kullanılan | Kalan | Aşım | Yenilenme | Not |
@@ -14,7 +14,7 @@
 | API | daily | Place/GetAllStates (Place/States (parametresiz)) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
 | API | daily | Place/State (Place/States) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
 | API | daily | PrayerTime/PrayerTimeDaily (PrayerTime/Daily) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | (grup toplamı) | 10 | 30 |  | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} | sınır parametre başına (remainingUse); 30 parametre satırı |
+| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | (grup toplamı) | 10 | 33 |  | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} | sınır parametre başına (remainingUse); 30 parametre satırı |
 | API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:33292 | 10 | 1 | 9 | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} |  |
 | API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9183 | 10 | 1 | 9 | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} |  |
 | API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9206 | 10 | 1 | 9 | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} |  |
@@ -34,7 +34,7 @@
 | API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9323 | 10 | 1 | 9 | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} |  |
 | API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9324 | 10 | 1 | 9 | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} |  |
 | API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9325 | 10 | 1 | 9 | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9326 | 10 | 1 | 9 | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9326 | 10 | 2 | 8 | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} |  |
 | API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9327 | 10 | 1 | 9 | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} |  |
 | API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9330 | 10 | 1 | 9 | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} |  |
 | API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9331 | 10 | 1 | 9 | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} |  |
@@ -42,8 +42,8 @@
 | API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9333 | 10 | 1 | 9 | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} |  |
 | API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9335 | 10 | 1 | 9 | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} |  |
 | API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9336 | 10 | 1 | 9 | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9338 | 10 | 1 | 9 | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9339 | 10 | 1 | 9 | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9338 | 10 | 2 | 8 | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} |  |
+| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9339 | 10 | 2 | 8 | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} |  |
 | API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9541 | 10 | 1 | 9 | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} |  |
 | API | daily | PrayerTime/PrayerTimeWeekly (PrayerTime/Weekly) | (grup toplamı) | 10 | 0 |  | 0 | {"bas":"2026-12-10T00:00:00","son":"2026-12-10T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
 | API | weekly |  |  |  |  |  |  |  | liste boş (bu dönemde listelenen hizmet yok) |
@@ -198,7 +198,7 @@
 | DEFTER | daily | PrayerTime/DateRange | 12171 |  | 1 |  |  |  |  |
 | DEFTER | daily | PrayerTime/DateRange | 12172 |  | 1 |  |  |  |  |
 | DEFTER | daily | PrayerTime/DateRange | 12181 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | (hizmet toplamı) |  | 33 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | (hizmet toplamı) |  | 36 |  |  |  |  |
 | DEFTER | monthly | DailyContent | (hizmet toplamı) |  | 14 |  |  |  |  |
 | DEFTER | monthly | DailyContent |  |  | 14 |  |  |  |  |
 | DEFTER | monthly | Place/Cities | (hizmet toplamı) |  | 285 |  |  |  |  |
@@ -208,7 +208,7 @@
 | DEFTER | monthly | Place/States | (hizmet toplamı) |  | 209 |  |  |  |  |
 | DEFTER | monthly | Place/States |  |  | 2 |  |  |  |  |
 | DEFTER | monthly | PrayerTime/DateRange | (hizmet toplamı) |  | 2402 |  |  |  |  |
-| DEFTER | monthly | PrayerTime/Monthly | (hizmet toplamı) |  | 346 |  |  |  |  |
+| DEFTER | monthly | PrayerTime/Monthly | (hizmet toplamı) |  | 349 |  |  |  |  |
 | DEFTER | yearly | DailyContent | (hizmet toplamı) |  | 17 |  |  |  |  |
 | DEFTER | yearly | DailyContent |  |  | 17 |  |  |  |  |
 | DEFTER | yearly | Place/Cities | (hizmet toplamı) |  | 370 |  |  |  |  |
@@ -218,5 +218,5 @@
 | DEFTER | yearly | Place/States | (hizmet toplamı) |  | 211 |  |  |  |  |
 | DEFTER | yearly | Place/States |  |  | 2 |  |  |  |  |
 | DEFTER | yearly | PrayerTime/DateRange | (hizmet toplamı) |  | 3004 |  |  |  |  |
-| DEFTER | yearly | PrayerTime/Monthly | (hizmet toplamı) |  | 441 |  |  |  |  |
+| DEFTER | yearly | PrayerTime/Monthly | (hizmet toplamı) |  | 444 |  |  |  |  |
 | DEFTER | | | +7255 parametre satırı daha | | | | | | özet kısaltıldı |

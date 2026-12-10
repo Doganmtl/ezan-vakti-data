@@ -1,8 +1,8 @@
 {
  "surum": 1,
- "okumaZamani": "2026-12-10T18:57:45.688Z",
+ "okumaZamani": "2026-12-10T19:00:11.525Z",
  "gun": "2026-12-10",
- "kaynak": "Vakitleri doğrula (resmi — Monthly) #48621909816 (Monthly)",
+ "kaynak": "Vakitleri doğrula (resmi — Monthly) #48622611339 (Monthly)",
  "not": "API = Quota/My'nin okuma anındaki bildirimi · BELGE = resmî dokümantasyon · DEFTER = çalışma sonrası kendi sayımımız",
  "tablo": [
   {
@@ -131,7 +131,7 @@
    "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
    "parametre": "(grup toplamı)",
    "sinir": 10,
-   "kullanilan": 30,
+   "kullanilan": 33,
    "kalan": null,
    "asim": 0,
    "yenilenme": {
@@ -412,8 +412,8 @@
    "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
    "parametre": "cityId:9326",
    "sinir": 10,
-   "kullanilan": 1,
-   "kalan": 9,
+   "kullanilan": 2,
+   "kalan": 8,
    "asim": 0,
    "yenilenme": {
     "bas": "2026-12-10T00:00:00",
@@ -524,8 +524,8 @@
    "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
    "parametre": "cityId:9338",
    "sinir": 10,
-   "kullanilan": 1,
-   "kalan": 9,
+   "kullanilan": 2,
+   "kalan": 8,
    "asim": 0,
    "yenilenme": {
     "bas": "2026-12-10T00:00:00",
@@ -538,8 +538,8 @@
    "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
    "parametre": "cityId:9339",
    "sinir": 10,
-   "kullanilan": 1,
-   "kalan": 9,
+   "kullanilan": 2,
+   "kalan": 8,
    "asim": 0,
    "yenilenme": {
     "bas": "2026-12-10T00:00:00",
@@ -4930,7 +4930,7 @@
    "donem": "daily",
    "hizmet": "PrayerTime/Monthly",
    "parametre": "(hizmet toplamı)",
-   "kullanilan": 33
+   "kullanilan": 36
   },
   {
    "kaynak": "DEFTER",
@@ -5070,7 +5070,7 @@
    "donem": "daily",
    "hizmet": "PrayerTime/Monthly",
    "parametre": "9326",
-   "kullanilan": 2
+   "kullanilan": 3
   },
   {
    "kaynak": "DEFTER",
@@ -5126,14 +5126,14 @@
    "donem": "daily",
    "hizmet": "PrayerTime/Monthly",
    "parametre": "9338",
-   "kullanilan": 2
+   "kullanilan": 3
   },
   {
    "kaynak": "DEFTER",
    "donem": "daily",
    "hizmet": "PrayerTime/Monthly",
    "parametre": "9339",
-   "kullanilan": 2
+   "kullanilan": 3
   },
   {
    "kaynak": "DEFTER",
@@ -25342,7 +25342,7 @@
    "donem": "monthly",
    "hizmet": "PrayerTime/Monthly",
    "parametre": "(hizmet toplamı)",
-   "kullanilan": 346
+   "kullanilan": 349
   },
   {
    "kaynak": "DEFTER",
@@ -26553,7 +26553,7 @@
    "donem": "monthly",
    "hizmet": "PrayerTime/Monthly",
    "parametre": "9326",
-   "kullanilan": 6
+   "kullanilan": 7
   },
   {
    "kaynak": "DEFTER",
@@ -26637,14 +26637,14 @@
    "donem": "monthly",
    "hizmet": "PrayerTime/Monthly",
    "parametre": "9338",
-   "kullanilan": 2
+   "kullanilan": 3
   },
   {
    "kaynak": "DEFTER",
    "donem": "monthly",
    "hizmet": "PrayerTime/Monthly",
    "parametre": "9339",
-   "kullanilan": 2
+   "kullanilan": 3
   },
   {
    "kaynak": "DEFTER",
@@ -51578,7 +51578,7 @@
    "donem": "yearly",
    "hizmet": "PrayerTime/Monthly",
    "parametre": "(hizmet toplamı)",
-   "kullanilan": 441
+   "kullanilan": 444
   },
   {
    "kaynak": "DEFTER",
@@ -52852,7 +52852,7 @@
    "donem": "yearly",
    "hizmet": "PrayerTime/Monthly",
    "parametre": "9326",
-   "kullanilan": 6
+   "kullanilan": 7
   },
   {
    "kaynak": "DEFTER",
@@ -52936,14 +52936,14 @@
    "donem": "yearly",
    "hizmet": "PrayerTime/Monthly",
    "parametre": "9338",
-   "kullanilan": 2
+   "kullanilan": 3
   },
   {
    "kaynak": "DEFTER",
    "donem": "yearly",
    "hizmet": "PrayerTime/Monthly",
    "parametre": "9339",
-   "kullanilan": 2
+   "kullanilan": 3
   },
   {
    "kaynak": "DEFTER",

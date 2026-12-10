@@ -406,7 +406,7 @@
    "PrayerTime/DateRange|14020": 1,
    "PrayerTime/DateRange|12236": 1,
    "PrayerTime/DateRange|12324": 1,
-   "PrayerTime/Monthly": 33,
+   "PrayerTime/Monthly": 36,
    "PrayerTime/Monthly|9183": 1,
    "PrayerTime/Monthly|9206": 1,
    "PrayerTime/Monthly|9306": 1,
@@ -425,7 +425,7 @@
    "PrayerTime/Monthly|9323": 1,
    "PrayerTime/Monthly|9324": 1,
    "PrayerTime/Monthly|9325": 1,
-   "PrayerTime/Monthly|9326": 2,
+   "PrayerTime/Monthly|9326": 3,
    "PrayerTime/Monthly|9327": 1,
    "PrayerTime/Monthly|9330": 1,
    "PrayerTime/Monthly|9331": 1,
@@ -433,8 +433,8 @@
    "PrayerTime/Monthly|9333": 1,
    "PrayerTime/Monthly|9335": 1,
    "PrayerTime/Monthly|9336": 1,
-   "PrayerTime/Monthly|9338": 2,
-   "PrayerTime/Monthly|9339": 2,
+   "PrayerTime/Monthly|9338": 3,
+   "PrayerTime/Monthly|9339": 3,
    "PrayerTime/Monthly|33292": 1,
    "PrayerTime/Monthly|9541": 1,
    "PrayerTime/DateRange|9326": 1,
@@ -645,7 +645,7 @@
    "PrayerTime/DateRange|9953": 1,
    "PrayerTime/DateRange|9954": 1,
    "PrayerTime/DateRange|9955": 1,
-   "PrayerTime/Monthly": 346,
+   "PrayerTime/Monthly": 349,
    "PrayerTime/Monthly|9183": 12,
    "PrayerTime/Monthly|9206": 12,
    "PrayerTime/Monthly|9253": 1,
@@ -3094,7 +3094,7 @@
    "PrayerTime/Monthly|9323": 5,
    "PrayerTime/Monthly|9324": 5,
    "PrayerTime/Monthly|9325": 5,
-   "PrayerTime/Monthly|9326": 6,
+   "PrayerTime/Monthly|9326": 7,
    "PrayerTime/Monthly|9327": 5,
    "PrayerTime/Monthly|9328": 4,
    "PrayerTime/Monthly|9329": 4,
@@ -3519,8 +3519,8 @@
    "PrayerTime/DateRange|14020": 1,
    "PrayerTime/DateRange|12236": 1,
    "PrayerTime/DateRange|12324": 1,
-   "PrayerTime/Monthly|9338": 2,
-   "PrayerTime/Monthly|9339": 2,
+   "PrayerTime/Monthly|9338": 3,
+   "PrayerTime/Monthly|9339": 3,
    "PrayerTime/DateRange|9326": 1,
    "PrayerTime/DateRange|9338": 1,
    "PrayerTime/DateRange|9339": 1
@@ -3534,7 +3534,7 @@
    "Place/Cities|539": 2,
    "Place/Cities|506": 2,
    "Place/Cities|526": 2,
-   "PrayerTime/Monthly": 441,
+   "PrayerTime/Monthly": 444,
    "PrayerTime/Monthly|9541": 17,
    "PrayerTime/Monthly|9206": 17,
    "PrayerTime/Monthly|33292": 15,
@@ -6912,7 +6912,7 @@
    "PrayerTime/Monthly|9323": 5,
    "PrayerTime/Monthly|9324": 5,
    "PrayerTime/Monthly|9325": 5,
-   "PrayerTime/Monthly|9326": 6,
+   "PrayerTime/Monthly|9326": 7,
    "PrayerTime/Monthly|9327": 5,
    "PrayerTime/Monthly|9328": 4,
    "PrayerTime/Monthly|9329": 4,
@@ -7324,21 +7324,8 @@
    "PrayerTime/DateRange|14020": 1,
    "PrayerTime/DateRange|12236": 1,
    "PrayerTime/DateRange|12324": 1,
-   "PrayerTime/Monthly|9338": 2,
-   "PrayerTime/Monthly|9339": 2
+   "PrayerTime/Monthly|9338": 3,
+   "PrayerTime/Monthly|9339": 3
   }
- },
- "rezervasyonlar": [
-  {
-   "calisma": "48622611339",
-   "gun": "2026-12-10",
-   "zaman": "2026-12-10T19:00:11.527Z",
-   "kota": {
-    "PrayerTime/Monthly": 6,
-    "PrayerTime/Monthly|9326": 2,
-    "PrayerTime/Monthly|9338": 2,
-    "PrayerTime/Monthly|9339": 2
-   }
-  }
- ]
+ }
 }
