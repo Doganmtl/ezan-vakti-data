@@ -364,7 +364,6 @@ export function hutbeArsivi(eski, kaynakListesi, tarih, n = HUTBE_ARSIV) {
 // Yalnız Diyanet'in resmî duyuruları ve Türkçe hutbe dosyaları; dış kaynağa yönlendirme yok.
 const HUTBE_ORIGIN = "https://dinhizmetleri.diyanet.gov.tr";
 const HUTBE_KAYNAK = "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü";
-const HUTBE_GECIS = HUTBE_KAYNAK + " (önceki arşiv: doğrudan yeniden doğrulama sürüyor)";
 function htmlMetin(s) {
   const named = { amp:"&", quot:'"', apos:"'", lt:"<", gt:">", nbsp:" ", ndash:"–", mdash:"—", rsquo:"’", lsquo:"‘", ccedil:"ç", Ccedil:"Ç", ouml:"ö", Ouml:"Ö", uuml:"ü", Uuml:"Ü", icirc:"î", Icirc:"Î", acirc:"â", Acirc:"Â", ucirc:"û", Ucirc:"Û" };
   return temiz(String(s).replace(/<[^>]*>/g," ").replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,(m,x)=>{
@@ -425,7 +424,7 @@ async function resmiHutbeHtml(url) {
   }
   throw Error("Resmî hutbe yönlendirmesi reddedildi");
 }
-async function hutbeleriGetir(tarih,eskiArsiv,kaynakDogrulanmis) {
+async function hutbeleriGetir(tarih,eskiArsiv) {
   // Sadece çevrimdışı testler için loopback JSON fixture; üretimde URL değiştirilemez.
   const testUrl=process.env.HUTBE_TEST_MODE==="1"?process.env.HUTBE_URL:null;
   if(testUrl) {
@@ -440,20 +439,11 @@ async function hutbeleriGetir(tarih,eskiArsiv,kaynakDogrulanmis) {
   const yeni=[];
   // En yeni iki kayıt her çalışmada, eksik tarihler ise arşive eklenirken resmî sayfadan doğrulanır.
   for(const [i,h] of liste.entries()) {
-    if(kaynakDogrulanmis&&i>=2&&mevcut.has(h.date)) continue;
+    if(i>=2&&mevcut.has(h.date)) continue;
     try { yeni.push(resmiHutbeDetayi(await resmiHutbeHtml(h.url),h)); }
     catch(e) { if(i===0) throw e; console.warn("Resmî hutbe arşivi: "+h.date+" — "+e.message); }
   }
   if(!yeni.length) throw Error("Resmî hutbe doğrulanamadı");
-  if(!kaynakDogrulanmis) {
-    // İlk geçişte eski üçüncü taraf başlık/tarih kayıtları doğrudan doğrulanmadan yeni kaynak adıyla yayımlanmaz.
-    const resmi=hutbeArsivi([],yeni,tarih);
-    const tarihler=new Set(resmi.map(h=>h.tarih));
-    const enEski=resmi.at(-1)?.tarih;
-    const tamam=resmi.length>=Math.min(HUTBE_ARSIV,eskiArsiv.length) && eskiArsiv.every(h=>tarihler.has(h.tarih)||(resmi.length===HUTBE_ARSIV&&h.tarih<enEski));
-    // Yeni hutbe doğrudan doğrulandı; eski arşivi kaybetmeden eksik doğrulamaları sonraki kontrolde tekrar dene.
-    return {arsiv:tamam?resmi:hutbeArsivi(eskiArsiv,yeni,tarih),tamam};
-  }
   return {arsiv:hutbeArsivi(eskiArsiv,yeni,tarih),tamam:true};
 }
 
@@ -466,10 +456,10 @@ export async function main() {
 
   const hatalar = [];
   let gun = null;
-  let hutbe = eski.hutbe ?? null;
-  let hutbeler = Array.isArray(eski.hutbeler) ? eski.hutbeler : (hutbe ? [hutbe] : []);
-  let hutbeKaynagi = eski.kaynak?.hutbe === HUTBE_KAYNAK ? HUTBE_KAYNAK : HUTBE_GECIS;
+  // Kaynağı doğrudan doğrulanmamış önceki arşiv hiçbir koşulda yeniden yayımlanmaz.
   const hutbeKaynakDogrulanmis = eski.kaynak?.hutbe === HUTBE_KAYNAK;
+  let hutbe = hutbeKaynakDogrulanmis ? (eski.hutbe ?? null) : null;
+  let hutbeler = hutbeKaynakDogrulanmis && Array.isArray(eski.hutbeler) ? eski.hutbeler : (hutbe ? [hutbe] : []);
   const mevcut = gecerliGunKaydi(eski.gunler, tarih);
   if (mevcut && !gunlukZorlaMi()) {
     console.log(`ℹ ${tarih} günün ayeti/hadisi/duası zaten geçerli (yılın ${mevcut.g}. günü); DailyContent ve web proxy çağrılmadı (0 Diyanet API kotası). Zorlamak için --gunluk-zorla veya GUNLUK_ZORLA=1.`);
@@ -483,11 +473,10 @@ export async function main() {
     }
   }
   try {
-    const sonuc = await hutbeleriGetir(tarih, hutbeler, hutbeKaynakDogrulanmis);
+    const sonuc = await hutbeleriGetir(tarih, hutbeler);
     hutbeler = sonuc.arsiv;
-    hutbe = hutbeler[0];
-    hutbeKaynagi = sonuc.tamam ? HUTBE_KAYNAK : HUTBE_GECIS;
-    console.log(`✓ Hutbe: ${hutbe.tarih} "${hutbe.baslik}" (arşiv ${hutbeler.length})`);
+    hutbe = hutbeler[0] ?? null;
+    if (hutbe) console.log(`✓ Hutbe: ${hutbe.tarih} "${hutbe.baslik}" (arşiv ${hutbeler.length})`);
   } catch (e) {
     console.warn(`Uyarı — hutbe alınamadı, eskisi korunuyor: ${e.message}`);
   }
@@ -497,7 +486,7 @@ export async function main() {
   const icerik = {
     kaynak: {
       gunluk: "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
-      hutbe: hutbeKaynagi,
+      hutbe: HUTBE_KAYNAK,
     },
     hutbe,           // en son yayımlanan (geriye uyumlu)
     hutbeler,        // arşiv, en yeni önce (en çok 52)
