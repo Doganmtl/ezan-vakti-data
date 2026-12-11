@@ -1,17 +1,24 @@
 {
- "guncelleme": "2026-12-05T07:31:34.710Z",
+ "guncelleme": "2026-12-11T01:31:07Z",
  "kaynak": {
   "gunluk": "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
-  "hutbe": "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü (ayna: github.com/Strekeos/turkce-hutbe-api)"
+  "hutbe": "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü (önceki arşiv: doğrudan yeniden doğrulama sürüyor)"
  },
  "hutbe": {
-  "baslik": "Üç Aylar",
-  "tarih": "2026-12-04",
-  "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/U%CC%88c%CC%A7%20Aylar.pdf",
-  "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/U%CC%88c%CC%A7%20Aylar.doc",
-  "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(U%CC%88c%CC%A7%20Aylar).mp3"
+  "baslik": "Rağbetin Sabahında",
+  "tarih": "2026-12-11",
+  "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Ra%C4%9Fbetin%20Sabah%C4%B1nda.pdf",
+  "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Ra%C4%9Fbetin%20Sabah%C4%B1nda.doc",
+  "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20%28Ra%C4%9Fbetin%20Sabah%C4%B1nda%29.mp3"
  },
  "hutbeler": [
+  {
+   "baslik": "Rağbetin Sabahında",
+   "tarih": "2026-12-11",
+   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Ra%C4%9Fbetin%20Sabah%C4%B1nda.pdf",
+   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Ra%C4%9Fbetin%20Sabah%C4%B1nda.doc",
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20%28Ra%C4%9Fbetin%20Sabah%C4%B1nda%29.mp3"
+  },
   {
    "baslik": "Üç Aylar",
    "tarih": "2026-12-04",
