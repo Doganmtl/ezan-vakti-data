@@ -420,7 +420,7 @@ async function resmiHutbeHtml(url) {
   }
   throw Error("Resmî hutbe yönlendirmesi reddedildi");
 }
-async function hutbeleriGetir(tarih,eskiArsiv) {
+async function hutbeleriGetir(tarih,eskiArsiv,kaynakDogrulanmis) {
   // Sadece çevrimdışı testler için loopback JSON fixture; üretimde URL değiştirilemez.
   const testUrl=process.env.HUTBE_TEST_MODE==="1"?process.env.HUTBE_URL:null;
   if(testUrl) {
@@ -435,10 +435,18 @@ async function hutbeleriGetir(tarih,eskiArsiv) {
   const yeni=[];
   // En yeni iki kayıt her çalışmada, eksik tarihler ise arşive eklenirken resmî sayfadan doğrulanır.
   for(const [i,h] of liste.entries()) {
-    if(i>=2&&mevcut.has(h.date)) continue;
+    if(kaynakDogrulanmis&&i>=2&&mevcut.has(h.date)) continue;
     yeni.push(resmiHutbeDetayi(await resmiHutbeHtml(h.url),h));
   }
   if(!yeni.length) throw Error("Resmî hutbe doğrulanamadı");
+  if(!kaynakDogrulanmis) {
+    // İlk geçişte eski üçüncü taraf başlık/tarih kayıtları doğrudan doğrulanmadan yeni kaynak adıyla yayımlanmaz.
+    const resmi=hutbeArsivi([],yeni,tarih);
+    const tarihler=new Set(resmi.map(h=>h.tarih));
+    const enEski=resmi.at(-1)?.tarih;
+    if(resmi.length<Math.min(HUTBE_ARSIV,eskiArsiv.length) || eskiArsiv.some(h=>h.tarih>=enEski&&!tarihler.has(h.tarih))) throw Error("Resmî arşiv geçişi eksik; önceki kayıtlar değiştirilmedi");
+    return resmi;
+  }
   return hutbeArsivi(eskiArsiv,yeni,tarih);
 }
 
@@ -454,6 +462,7 @@ export async function main() {
   let hutbe = eski.hutbe ?? null;
   let hutbeler = Array.isArray(eski.hutbeler) ? eski.hutbeler : (hutbe ? [hutbe] : []);
   let hutbeKaynagi = eski.kaynak?.hutbe ?? HUTBE_KAYNAK;
+  const hutbeKaynakDogrulanmis = eski.kaynak?.hutbe === HUTBE_KAYNAK;
   const mevcut = gecerliGunKaydi(eski.gunler, tarih);
   if (mevcut && !gunlukZorlaMi()) {
     console.log(`ℹ ${tarih} günün ayeti/hadisi/duası zaten geçerli (yılın ${mevcut.g}. günü); DailyContent ve web proxy çağrılmadı (0 Diyanet API kotası). Zorlamak için --gunluk-zorla veya GUNLUK_ZORLA=1.`);
@@ -467,7 +476,7 @@ export async function main() {
     }
   }
   try {
-    hutbeler = await hutbeleriGetir(tarih, hutbeler);
+    hutbeler = await hutbeleriGetir(tarih, hutbeler, hutbeKaynakDogrulanmis);
     hutbe = hutbeler[0];
     hutbeKaynagi = HUTBE_KAYNAK;
     console.log(`✓ Hutbe: ${hutbe.tarih} "${hutbe.baslik}" (arşiv ${hutbeler.length})`);
