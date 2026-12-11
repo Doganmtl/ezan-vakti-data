@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-11T02:33:04.682Z",
+ "guncelleme": "2026-12-11T02:33:19.065Z",
  "kaynak": {
   "gunluk": "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
   "hutbe": "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü"
@@ -97,6 +97,27 @@
    "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Tebli%C4%9F%20Sorumlulu%C4%9Fumuz).mp3"
   },
   {
+   "baslik": "Ahîlik Ahlakı",
+   "tarih": "2026-09-18",
+   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Ah%C3%AElik%20Ahlak%C4%B1.pdf",
+   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Ah%C3%AElik%20Ahlak%C4%B1.doc",
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20%28Ah%C3%AElik%20Ahlak%C4%B1%29.mp3"
+  },
+  {
+   "baslik": "Eğitim ve Öğretim",
+   "tarih": "2026-09-11",
+   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/E%C4%9Fitim%20ve%20%C3%96%C4%9Fretim.pdf",
+   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/E%C4%9Fitim%20ve%20%C3%96%C4%9Fretim.doc",
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20%28E%C4%9Fitim%20ve%20%C3%96%C4%9Fretim%29.mp3"
+  },
+  {
+   "baslik": "Peygamberimiz ve Güzel Ahlak",
+   "tarih": "2026-09-04",
+   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Peygamberimiz%20ve%20G%C3%BCzel%20Ahlak.pdf",
+   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Peygamberimiz%20ve%20G%C3%BCzel%20Ahlak.doc",
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20%28%20Peygamberimiz%20ve%20G%C3%BCzel%20Ahlak%29.mp3"
+  },
+  {
    "baslik": "Vatan Sevgisi",
    "tarih": "2026-08-28",
    "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Vatan%20Sevgisi.pdf",
@@ -139,11 +160,25 @@
    "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(%C4%B0slam%20Medeniyeti).mp3"
   },
   {
+   "baslik": "Kur'an-ı Kerim",
+   "tarih": "2026-07-17",
+   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Kur%27an-%C4%B1%20Kerim.pdf",
+   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Kur%27an-%C4%B1%20Kerim.doc",
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20%28Kur%27an-%C4%B1%20Kerim%29.mp3"
+  },
+  {
    "baslik": "Din İstismarı",
    "tarih": "2026-07-10",
    "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Din%20%C4%B0stismar%C4%B1--.pdf",
    "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Din%20%C4%B0stismar%C4%B1--.doc",
    "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(-Din%20%C4%B0stismar%C4%B1).mp3"
+  },
+  {
+   "baslik": "Yaz Kur'an Kursları",
+   "tarih": "2026-07-03",
+   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Yaz%20Kur%27an%20Kurslar%C4%B1.pdf",
+   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Yaz%20Kur%27an%20Kurslar%C4%B1.doc",
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20%28Yaz%20Kur%27an%20Kurslar%C4%B1%29.mp3"
   },
   {
    "baslik": "Aile Olmak",
@@ -188,6 +223,13 @@
    "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Kurban%20Bayram%C4%B1-).mp3"
   },
   {
+   "baslik": "Söz Ahlakı ve Sosyal Medya",
+   "tarih": "2026-05-22",
+   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/S%C3%B6z%20Ahlak%C4%B1%20ve%20Sosyal%20Medya.pdf",
+   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/S%C3%B6z%20Ahlak%C4%B1%20ve%20Sosyal%20Medya.doc",
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20%28S%C3%B6z%20Ahlak%C4%B1%20ve%20Sosyal%20Medya%29.mp3"
+  },
+  {
    "baslik": "Toplumsal Sorumluluklarımız",
    "tarih": "2026-05-15",
    "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Toplumsal%20Sorumluluklar%C4%B1m%C4%B1z.pdf",
@@ -199,7 +241,7 @@
    "tarih": "2026-05-08",
    "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/%C4%B0badetler,%20Bizi%20Rabbimize%20Yak%C4%B1nla%C5%9Ft%C4%B1r%C4%B1r.pdf",
    "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/%C4%B0badetler,%20Bizi%20Rabbimize%20Yak%C4%B1nla%C5%9Ft%C4%B1r%C4%B1r.doc",
-   "ses": null
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%28%C4%B0badetler%2C%20Bizi%20Rabbimize%20Yak%C4%B1nla%C5%9Ft%C4%B1r%C4%B1r%29.mp3"
   },
   {
    "baslik": "Alın Teri Mukaddestir",
@@ -220,7 +262,7 @@
    "tarih": "2026-04-17",
    "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Birbirimize%20Kenetlenelim,%20Sorumluluklar%C4%B1m%C4%B1z%C4%B1%20%C4%B0drak%20Edelim.pdf",
    "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Birbirimize%20Kenetlenelim,%20Sorumluluklar%C4%B1m%C4%B1z%C4%B1%20%C4%B0drak%20Edelim.doc",
-   "ses": null
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%28Birbirimize%20Kenetlenelim%2C%20Sorumluluklar%C4%B1m%C4%B1z%C4%B1%20%C4%B0drak%20Edelim%29.mp3"
   },
   {
    "baslik": "İslam",
@@ -230,6 +272,20 @@
    "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(%C4%B0slam).mp3"
   },
   {
+   "baslik": "Cuma ve Ümmet Bilinci",
+   "tarih": "2026-04-03",
+   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Cuma%20ve%20%C3%9Cmmet%20Bilinci.pdf",
+   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Cuma%20ve%20%C3%9Cmmet%20Bilinci.doc",
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20%28Cuma%20ve%20%C3%9Cmmet%20Bilinci%29.mp3"
+  },
+  {
+   "baslik": "Tevekkül",
+   "tarih": "2026-03-27",
+   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Tevekk%C3%BCl.pdf",
+   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Tevekk%C3%BCl.doc",
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20%28Tevekk%C3%BCl%29.mp3"
+  },
+  {
    "baslik": "Hayatı Ramazan Kılmak",
    "tarih": "2026-03-20",
    "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Hayat%C4%B1%20Ramazan%20K%C4%B1lmak.pdf",
@@ -237,11 +293,25 @@
    "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Hayat%C4%B1%20Ramazan%20K%C4%B1lmak).mp3"
   },
   {
+   "baslik": "Hak ve Hakikatin Temsilcileri: Peygamberler",
+   "tarih": "2026-03-13",
+   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Hak%20ve%20Hakikatin%20Temsilcileri%3B%20Peygamberler.pdf",
+   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Hak%20ve%20Hakikatin%20Temsilcileri%3B%20Peygamberler.doc",
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20%28Hak%20ve%20Hakikatin%20Temsilcileri%3B%20Peygamberler%29.mp3"
+  },
+  {
    "baslik": "Zekat ve Fıtır Sadakası",
    "tarih": "2026-03-06",
    "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Zekat%20ve%20F%C4%B1t%C4%B1r%20Sadakas%C4%B1.pdf",
    "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Zekat%20ve%20F%C4%B1t%C4%B1r%20Sadakas%C4%B1.doc",
    "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Zekat%20ve%20F%C4%B1t%C4%B1r%20Sadakas%C4%B1).mp3"
+  },
+  {
+   "baslik": "Bağımlılıkla Mücadelede Ramazan Bir Fırsattır",
+   "tarih": "2026-02-27",
+   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Ba%C4%9F%C4%B1ml%C4%B1l%C4%B1kla%20M%C3%BCcadelede%20Ramazan%20Bir%20F%C4%B1rsatt%C4%B1r.pdf",
+   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Ba%C4%9F%C4%B1ml%C4%B1l%C4%B1kla%20M%C3%BCcadelede%20Ramazan%20Bir%20F%C4%B1rsatt%C4%B1r.doc",
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20%28Ba%C4%9F%C4%B1ml%C4%B1l%C4%B1kla%20M%C3%BCcadelede%20Ramazan%20Bir%20F%C4%B1rsatt%C4%B1r%29.mp3"
   },
   {
    "baslik": "Ramazan, Cami ve Hayat",
@@ -265,6 +335,13 @@
    "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Birlik%20ve%20Beraberlik).mp3"
   },
   {
+   "baslik": "Tövbeye Yönelmek",
+   "tarih": "2026-01-30",
+   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/T%C3%B6vbeye%20Y%C3%B6nelmek.pdf",
+   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/T%C3%B6vbeye%20Y%C3%B6nelmek.doc",
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20%28T%C3%B6vbeye%20Y%C3%B6nelmek%29.mp3"
+  },
+  {
    "baslik": "Akran İlişkileri",
    "tarih": "2026-01-23",
    "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Akran%20%C4%B0li%C5%9Fkileri.pdf",
@@ -286,11 +363,18 @@
    "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Namaz).mp3"
   },
   {
+   "baslik": "Her Şey Allah'ı Anlatır",
+   "tarih": "2026-01-02",
+   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Her%20%C5%9Eey%20Allah%27%C4%B1%20Anlat%C4%B1r.pdf",
+   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Her%20%C5%9Eey%20Allah%27%C4%B1%20Anlat%C4%B1r.doc",
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20%28Her%20%C5%9Eey%20Allah%27%C4%B1%20Anlat%C4%B1r%29.mp3"
+  },
+  {
    "baslik": "Kimliğimiz Geleceğimizdir",
    "tarih": "2025-12-26",
    "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Kimli%C4%9Fimiz%20Gelece%C4%9Fimizdir.pdf",
    "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Kimli%C4%9Fimiz%20Gelece%C4%9Fimizdir.doc",
-   "ses": null
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20%28Kimli%C4%9Fimiz%20Gelece%C4%9Fimizdir%20%29.mp3"
   }
  ],
  "gunler": [
