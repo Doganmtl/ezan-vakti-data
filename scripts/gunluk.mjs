@@ -4,9 +4,7 @@
 //  • Günün ayet/hadis/duası: diyanet.gov.tr ana sayfasının kendi kullandığı herkese açık adres
 //    (giriş/jeton gerekmez). Diyanet yalnızca o günün içeriğini verir; geçmiş günler bu dosyada
 //    birikir (en fazla 400 gün).
-//  • Cuma hutbesi: Diyanet Din Hizmetleri'nin Türkçe hutbelerini toplayan açık kaynak ayna
-//    (github.com/Strekeos/turkce-hutbe-api). PDF / Word / ses bağlantıları Diyanet'in kendi
-//    dosyalarına gider.
+//  • Cuma hutbesi: yalnız Diyanet Din Hizmetleri Genel Müdürlüğünün resmî sitesi ve dosyaları.
 //
 // Günlük içerik alınamazsa (site kapalı, biçim değişti) eski kayıtlar korunur, hutbe yine güncellenir
 // ve iş akışı hata koduyla biter → GitHub e-posta atar.
@@ -34,7 +32,6 @@ const OUT = process.env.OUT_DIR ?? "docs/v1";
 const DOSYA = path.join(OUT, "gunluk.json");
 const GUNLUK_URL = process.env.GUNLUK_URL ?? "https://diyanet.gov.tr/proxy/home/daily-content?lang=tr-TR";
 const GUNLUK_AR_URL = process.env.GUNLUK_AR_URL ?? "";
-const HUTBE_URL = process.env.HUTBE_URL ?? "https://raw.githubusercontent.com/Strekeos/turkce-hutbe-api/main/hutbeler.json";
 const UA = "ezan-vakti-data (github.com/Doganmtl/ezan-vakti-data)";
 const RESMI_DAILYCONTENT_ISTEK = 3; // giriş 1 + Quota/My?includeUnused=true 1 + GET /api/DailyContent 1 (tekrar yok)
 
@@ -345,7 +342,7 @@ export async function gununIcerigi(tarih, eskiGunler = []) {
   };
 }
 
-const diyanetMi = (u) => (typeof u === "string" && /^https:\/\/[a-z.]*diyanet\.gov\.tr\//.test(u) ? u : null);
+const diyanetMi = (u) => typeof u === "string" && resmiHutbeUrl(u)?.href === new URL(u, HUTBE_ORIGIN).href && /^https:\/\//i.test(u) ? u : null;
 const hutbeKaydi = (h) => ({ baslik: temiz(h.title), tarih: h.date, pdf: diyanetMi(h.pdf_url), word: diyanetMi(h.doc_url), ses: diyanetMi(h.audio_url) });
 export const HUTBE_ARSIV = 52;
 
@@ -356,7 +353,7 @@ export const HUTBE_ARSIV = 52;
  */
 export function hutbeArsivi(eski, kaynakListesi, tarih, n = HUTBE_ARSIV) {
   const sinir = new Date(Date.parse(tarih) + 7 * 86_400_000).toISOString().slice(0, 10);
-  const m = new Map((Array.isArray(eski) ? eski : []).filter((h) => /^\d{4}-\d{2}-\d{2}$/.test(h?.tarih ?? "") && h?.baslik).map((h) => [h.tarih, h]));
+  const m = new Map((Array.isArray(eski) ? eski : []).filter((h) => /^\d{4}-\d{2}-\d{2}$/.test(h?.tarih ?? "") && h?.baslik).map((h) => [h.tarih, { ...h, pdf: diyanetMi(h.pdf), word: diyanetMi(h.word), ses: diyanetMi(h.ses) }]));
   for (const h of kaynakListesi ?? []) {
     if (h?.language !== "tr" || !/^\d{4}-\d{2}-\d{2}$/.test(h?.date ?? "") || !temiz(h?.title) || h.date > sinir) continue;
     m.set(h.date, hutbeKaydi(h));
@@ -364,11 +361,85 @@ export function hutbeArsivi(eski, kaynakListesi, tarih, n = HUTBE_ARSIV) {
   return [...m.values()].sort((a, b) => b.tarih.localeCompare(a.tarih)).slice(0, n);
 }
 
-async function hutbeleriGetir(tarih, eskiArsiv) {
-  const j = await getJson(HUTBE_URL);
-  const arsiv = hutbeArsivi(eskiArsiv, Array.isArray(j) ? j : j?.data ?? [], tarih);
-  if (!arsiv.length) throw new Error("Hutbe listesi boş");
-  return arsiv;
+// Yalnız Diyanet'in resmî duyuruları ve Türkçe hutbe dosyaları; dış kaynağa yönlendirme yok.
+const HUTBE_ORIGIN = "https://dinhizmetleri.diyanet.gov.tr";
+const HUTBE_KAYNAK = "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü";
+function htmlMetin(s) {
+  const named = { amp:"&", quot:'"', apos:"'", lt:"<", gt:">", nbsp:" ", ndash:"–", mdash:"—", rsquo:"’", lsquo:"‘", ccedil:"ç", Ccedil:"Ç", ouml:"ö", Ouml:"Ö", uuml:"ü", Uuml:"Ü", icirc:"î", Icirc:"Î", acirc:"â", Acirc:"Â", ucirc:"û", Ucirc:"Û" };
+  return temiz(String(s).replace(/<[^>]*>/g," ").replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,(m,x)=>{
+    if(x.startsWith("#")) { const n = x[1].toLowerCase()==="x" ? parseInt(x.slice(2),16) : Number(x.slice(1)); return n>=0 && n<=0x10ffff ? String.fromCodePoint(n) : m; }
+    return named[x] ?? m;
+  }).replace(/[\u200b-\u200f\ufeff]/g,"")).normalize("NFC");
+}
+function resmiHutbeUrl(raw, base=HUTBE_ORIGIN) {
+  try { const u=new URL(raw,base); return u.origin===HUTBE_ORIGIN && !u.username && !u.password ? u : null; } catch { return null; }
+}
+function baglantilar(html,base) {
+  const a=[];
+  for(const m of String(html).matchAll(/<a\b[^>]*\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')[^>]*>([\s\S]*?)<\/a\s*>/gi)) {
+    const u=resmiHutbeUrl((m[1]??m[2]).replace(/&amp;/gi,"&"),base);
+    if(u) a.push({url:u,text:htmlMetin(m[3])});
+  }
+  return a;
+}
+function hutbeBaslik(s) {
+  const m=htmlMetin(s).match(/^(\d{2})\.(\d{2})\.(\d{4})\s+Cuma Hutbesi\s*:\s*(.+)$/i);
+  if(!m) return null;
+  const date=m[3]+"-"+m[2]+"-"+m[1], d=new Date(date+"T00:00:00Z");
+  if(!Number.isFinite(d.getTime()) || d.toISOString().slice(0,10)!==date || d.getUTCDay()!==5) return null;
+  const title=m[4].replace(/\s*\(\s*Sesli Hutbe[^)]*\)\s*$/i,"").trim();
+  return title ? {date,title} : null;
+}
+export function resmiHutbeListesi(html,tarih) {
+  const limit=new Date(Date.parse(tarih)+7*86400000).toISOString().slice(0,10), map=new Map();
+  for(const a of baglantilar(html,HUTBE_ORIGIN)) {
+    if(!(/^\/Detay\/\d+(?:\/|$)/i.test(a.url.pathname) || (a.url.pathname.toLowerCase()==="/sayfa" && a.url.searchParams.has("UrlSuffix")))) continue;
+    const h=hutbeBaslik(a.text);
+    if(h && h.date<=limit && !map.has(h.date)) map.set(h.date,{...h,url:a.url.href});
+  }
+  return [...map.values()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,HUTBE_ARSIV);
+}
+export function resmiHutbeDetayi(html,entry) {
+  const basliklar=[...String(html).matchAll(/<h[1-3]\b[^>]*>([\s\S]*?)<\/h[1-3]\s*>/gi)].map(m=>hutbeBaslik(m[1])).filter(Boolean);
+  const norm=s=>htmlMetin(s).toLocaleLowerCase("tr-TR");
+  if(!basliklar.some(h=>h.date===entry.date && norm(h.title)===norm(entry.title))) throw Error("Resmî hutbe başlığı/tarihi doğrulanamadı: "+entry.date);
+  const a=baglantilar(html,entry.url).filter(x=>/^\/Documents\//i.test(x.url.pathname));
+  const sec=(ext,uygun)=>{const l=[...new Set(a.filter(x=>ext.test(x.url.pathname)&&uygun(norm(x.text))).map(x=>x.url.href))];return l.length===1?l[0]:null;};
+  const ayni=t=>t===norm(entry.title);
+  const pdf_url=sec(/\.pdf$/i,ayni),doc_url=sec(/\.docx?$/i,ayni),audio_url=sec(/\.mp3$/i,t=>t===norm("Sesli Hutbe ("+entry.title+")"));
+  if(!pdf_url && !doc_url) throw Error("Resmî Türkçe hutbe dosyası doğrulanamadı: "+entry.date);
+  return {language:"tr",date:entry.date,title:entry.title,pdf_url,doc_url,audio_url};
+}
+async function resmiHutbeHtml(url) {
+  let u=resmiHutbeUrl(url);
+  for(let i=0;i<4 && u;i++) {
+    const r=await fetch(u.href,{headers:{"User-Agent":UA,Accept:"text/html"},signal:AbortSignal.timeout(Number(process.env.REQUEST_TIMEOUT_MS??20000)),redirect:"manual"});
+    if(r.status>=300&&r.status<400) { const loc=r.headers.get("location"); u=loc?resmiHutbeUrl(loc,u.href):null; continue; }
+    if(!r.ok) throw Error("Resmî hutbe HTTP "+r.status);
+    return await r.text();
+  }
+  throw Error("Resmî hutbe yönlendirmesi reddedildi");
+}
+async function hutbeleriGetir(tarih,eskiArsiv) {
+  // Sadece çevrimdışı testler için loopback JSON fixture; üretimde URL değiştirilemez.
+  const testUrl=process.env.HUTBE_TEST_MODE==="1"?process.env.HUTBE_URL:null;
+  if(testUrl) {
+    const u=new URL(testUrl);
+    if(u.protocol!=="http:"||u.hostname!=="127.0.0.1"||u.username||u.password) throw Error("Hutbe test kaynağı yalnız loopback olabilir");
+    const j=await getJson(u.href);
+    return hutbeArsivi(eskiArsiv,Array.isArray(j)?j:j?.data??[],tarih);
+  }
+  const liste=resmiHutbeListesi(await resmiHutbeHtml(HUTBE_ORIGIN+"/"),tarih);
+  if(!liste.length) throw Error("Resmî hutbe listesi boş");
+  const mevcut=new Set(eskiArsiv.map(h=>h.tarih));
+  const yeni=[];
+  // En yeni iki kayıt her çalışmada, eksik tarihler ise arşive eklenirken resmî sayfadan doğrulanır.
+  for(const [i,h] of liste.entries()) {
+    if(i>=2&&mevcut.has(h.date)) continue;
+    yeni.push(resmiHutbeDetayi(await resmiHutbeHtml(h.url),h));
+  }
+  if(!yeni.length) throw Error("Resmî hutbe doğrulanamadı");
+  return hutbeArsivi(eskiArsiv,yeni,tarih);
 }
 
 export async function main() {
@@ -407,7 +478,7 @@ export async function main() {
   const icerik = {
     kaynak: {
       gunluk: "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
-      hutbe: "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü (ayna: github.com/Strekeos/turkce-hutbe-api)",
+      hutbe: HUTBE_KAYNAK,
     },
     hutbe,           // en son yayımlanan (geriye uyumlu)
     hutbeler,        // arşiv, en yeni önce (en çok 52)
