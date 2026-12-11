@@ -7499,5 +7499,17 @@
    "PrayerTime/Monthly|9341": 1,
    "PrayerTime/Monthly|9342": 1
   }
- }
+ },
+ "rezervasyonlar": [
+  {
+   "calisma": "48876448391",
+   "gun": "2026-12-12",
+   "zaman": "2026-12-11T21:11:52.763Z",
+   "kota": {
+    "PrayerTime/Monthly": 4,
+    "PrayerTime/Monthly|9340": 2,
+    "PrayerTime/Monthly|9342": 2
+   }
+  }
+ ]
 }
