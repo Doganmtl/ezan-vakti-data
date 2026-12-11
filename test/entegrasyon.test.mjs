@@ -34,7 +34,7 @@ async function setup(t){
  await new Promise(ok=>server.listen(0,"127.0.0.1",ok));
  t.after(async()=>{server.closeAllConnections();await new Promise(ok=>server.close(ok));await fs.rm(dir,{recursive:true,force:true});});
  const url="http://127.0.0.1:"+server.address().port;
- return {dir,setMode(m){mode=m;hits=0;},hits:()=>hits,run(script="guncelle",extra={}){return exec(process.execPath,["scripts/"+script+".mjs"],{timeout:30000,env:{...process.env,VERI_KAYNAGI:"ayna",...extra,SOURCE_URL:url,OUT_DIR:dir,TODAY:today,DELAY_MS:"0",RETRY_BASE_MS:"1",RATE_LIMIT_WAIT_MS:"1",REQUEST_TIMEOUT_MS:"500",GUNLUK_URL:url+"/daily",HUTBE_URL:url+"/hutbe"}});}};
+ return {dir,setMode(m){mode=m;hits=0;},hits:()=>hits,run(script="guncelle",extra={}){return exec(process.execPath,["scripts/"+script+".mjs"],{timeout:30000,env:{...process.env,VERI_KAYNAGI:"ayna",...extra,SOURCE_URL:url,OUT_DIR:dir,TODAY:today,DELAY_MS:"0",RETRY_BASE_MS:"1",RATE_LIMIT_WAIT_MS:"1",REQUEST_TIMEOUT_MS:"500",GUNLUK_URL:url+"/daily",HUTBE_TEST_MODE: "1", HUTBE_URL:url+"/hutbe"}});}};
 }
 async function snapshot(dir){const result={};for(const f of await fs.readdir(dir,{recursive:true,withFileTypes:true})){if(f.isFile()){const p=path.join(f.parentPath,f.name);result[path.relative(dir,p)]=await fs.readFile(p,"utf8");}}return result;}
 test("HTTP success, 429 retry and v1 output",async t=>{const s=await setup(t);s.setMode("429");await s.run();assert.equal(s.hits(),2);const m=JSON.parse(await fs.readFile(path.join(s.dir,"meta.json")));assert.equal(m.ilSayisi,81);assert.equal(m.guncellenenIlce,81);const v=JSON.parse(await fs.readFile(path.join(s.dir,"vakitler/1001.json")));assert.equal(v.gunler.length,15);assert.equal(v.gunler[0].v.length,6);});

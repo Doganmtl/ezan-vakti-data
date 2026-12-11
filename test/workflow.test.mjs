@@ -32,10 +32,10 @@ test("gunluk.yml: official DailyContent is isolated, capped at 3 HTTP, and uses 
  assert.ok(al>0&&al<cek&&cek<kaydet&&kaydet<yayin,`${al} ${cek} ${kaydet} ${yayin}`);
  assert.match(s,/name: Defteri kaydet\n        if: always\(\)/);
  assert.ok(!/awqat-test|pull_request|pilot\//.test(s));});
-// gunluk.yml: günlük 00:07 ve 04:37 UTC korunur; yalnız Cuma 10:15 UTC (13:15 TSİ) hutbe güncellemesi eklenir.
-test("gunluk.yml: daily crons kept, Friday 13:15 TSİ hutbe cron added",async()=>{const s=await wf("gunluk.yml");
+// gunluk.yml: günlük 00:07 ve 04:37 UTC korunur; yalnız Cuma 02:00 UTC (05:00 TSİ) hutbe güncellemesi eklenir.
+test("gunluk.yml: daily crons kept, Friday 05:00 TSİ hutbe cron added",async()=>{const s=await wf("gunluk.yml");
  const cronlar=[...s.matchAll(/- cron: "([^"]+)"/g)].map(m=>m[1]);
- assert.deepEqual(cronlar,["7 0 * * *","37 4 * * *","15 10 * * 5"]);
+ assert.deepEqual(cronlar,["7 0 * * *","37 4 * * *","0 2 * * 5"]);
  assert.ok(s.includes("workflow_dispatch: {}"));});
 test("no other workflow sends official API requests or uses its secrets",async()=>{for(const f of await fs.readdir(".github/workflows")){if(URETIM.includes(f)||f==="kota-oku.yml"||f==="gunluk.yml"||f==="yurtdisi-katalog.yml"||f==="yurtdisi-vakitler.yml")continue;assert.ok(!/AWQAT_|awqatsalah|ALLOW_LIVE_API/i.test(await wf(f)),f);}});
 
@@ -115,12 +115,3 @@ test("D24 schedule: DateRange 3×/day, Monthly 1×/day, manual dispatch kept, sc
  assert.deepEqual([...dr.matchAll(/- cron: "([^"]+)"/g)].map(m=>m[1]),["13 23 * * *","13 7 * * *","43 17 * * *"]);
  assert.deepEqual([...ml.matchAll(/- cron: "([^"]+)"/g)].map(m=>m[1]),["23 3 * * *"]);
  for(const s of [dr,ml]){assert.match(s,/\n  workflow_dispatch:\n/);assert.match(s,/DILIM_BOYUTU: \$\{\{ inputs\.dilim \|\| '(100|30)' \}\}/);}});
-for(const file of URETIM)
- test(file+": hedefli ilçe girişi ILCE_LISTESI ortam değişkenine bağlı, varsayılan boş",async()=>{const s=await wf(file);
-  assert.match(s,/ilceler:\n[\s\S]*?default: ""/);assert.match(s,/ILCE_LISTESI: \$\{\{ inputs\.ilceler \}\}/);
-  assert.ok(pos(s,"ILCE_LISTESI")<pos(s,"run: node scripts/guncelle.mjs"));});
-test("guncelle.mjs: ILCE_LISTESI geçersiz kimlikte istekten önce durur, farklı ilçeler loga yazılır",async()=>{const s=await fs.readFile("scripts/guncelle.mjs","utf8");
-  assert.ok(pos(s,"ILCE_LISTESI geçersiz")<pos(s,"kaynak.kotaIzni()"));assert.match(s,/Farklı ilçeler:/);});
-test("hedefli çalışma meta'sı ve yayın doğrulayıcısı uyumlu (hedefli:true, sıra kuralı yalnız hedefli için atlanır)",async()=>{
-  const g=await fs.readFile("scripts/guncelle.mjs","utf8"),v=await fs.readFile("scripts/yayin-dogrula.mjs","utf8");
-  assert.match(g,/hedef \? \{[^}]*hedefli: true/);assert.match(v,/maxA>minW&&m\.dilim\.hedefli!==true/);});

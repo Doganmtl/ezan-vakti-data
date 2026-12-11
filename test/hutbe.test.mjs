@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { hutbeArsivi, HUTBE_ARSIV } from "../scripts/gunluk.mjs";
+import { hutbeArsivi, HUTBE_ARSIV, resmiHutbeListesi, resmiHutbeDetayi } from "../scripts/gunluk.mjs";
 const k = (date, title = "Hutbe " + date, extra = {}) => ({ language: "tr", date, title, pdf_url: `https://dinhizmetleri.diyanet.gov.tr/${date}.pdf`, ...extra });
 test("hutbe archive: newest first, merged with the old archive, at most 52, Diyanet links only", () => {
   const eski = [{ baslik: "Eski", tarih: "2025-01-03", pdf: null, word: null, ses: null }];
@@ -15,4 +15,27 @@ test("hutbe archive: future (>7 days), non-Turkish and malformed entries ignored
   const a = hutbeArsivi([{ baslik: "Eski başlık", tarih: "2026-11-27" }], [k("2026-12-11"), { ...k("2026-11-20"), language: "en" }, { date: "x", title: "y", language: "tr" }, k("2026-11-27", "Yeni başlık")], "2026-11-27");
   assert.deepEqual(a.map((h) => [h.tarih, h.baslik]), [["2026-11-27", "Yeni başlık"]]);
   assert.deepEqual(hutbeArsivi([{ baslik: "K", tarih: "2026-11-20" }], [], "2026-11-27").map((h) => h.tarih), ["2026-11-20"]); // kaynak boşsa arşiv korunur
+});
+
+test("resmi duyuru ve detay: tarih, Türkçe başlık ve yalnız resmi dosyalar", () => {
+  const title="11.12.2026 Cuma Hutbesi: Rağbetin Sabahında (Sesli Hutbe, Türkçe)";
+  const html='<a href="/Detay/1361/11122026-cuma-hutbesi">'+title+'</a><a href="https://example.org/Detay/1361/x">'+title+'</a>';
+  const entries=resmiHutbeListesi(html,"2026-12-11");
+  assert.equal(entries.length,1);
+  assert.equal(entries[0].date,"2026-12-11");
+  const detail='<h1>'+title+'</h1><a href="/Documents/Reg.pdf">Rağbetin Sabahında</a><a href="/Documents/Reg.doc">Rağbetin Sabahında</a><a href="/Documents/Reg.mp3">Sesli Hutbe (Rağbetin Sabahında)</a><a href="https://example.org/a.pdf">Rağbetin Sabahında</a><a href="/Documents/en.pdf">English title</a>';
+  const h=resmiHutbeDetayi(detail,entries[0]);
+  assert.equal(h.pdf_url,"https://dinhizmetleri.diyanet.gov.tr/Documents/Reg.pdf");
+  assert.equal(h.doc_url,"https://dinhizmetleri.diyanet.gov.tr/Documents/Reg.doc");
+  assert.equal(h.audio_url,"https://dinhizmetleri.diyanet.gov.tr/Documents/Reg.mp3");
+  assert.throws(()=>resmiHutbeDetayi(detail.replace(title,"Başka tarih"),entries[0]));
+  assert.throws(()=>resmiHutbeDetayi('<h1>'+title+'</h1><a href="https://example.org/a.pdf">Rağbetin Sabahında</a>',entries[0]));
+});
+
+test("resmi arşiv: bayram kaydı ve yalnız PDF ile teyitli 1280 tarih düzeltmesi", () => {
+  const old="15.05.2025 Cuma Hutbesi: Toplumsal Sorumluluklarımız (Sesli Hutbe, Türkçe)";
+  const bayram="27.05.2026 Kurban Bayramı Hutbesi: Kurban Bayramı (Sesli Hutbe, Türkçe)";
+  const entries=resmiHutbeListesi('<a href="/Detay/1280/x">'+old+'</a><a href="/Detay/1284/x">'+bayram+'</a><a href="/Detay/999/x">'+old+'</a>',"2026-12-11");
+  assert.deepEqual(entries.map(x=>x.date),["2026-05-27","2026-05-15"]);
+  assert.equal(resmiHutbeDetayi('<h1>'+old+'</h1><a href="/Documents/Toplumsal%20Sorumluluklar%C4%B1m%C4%B1z.pdf">Toplumsal Sorumluluklarımız</a>',entries[1]).date,"2026-05-15");
 });
