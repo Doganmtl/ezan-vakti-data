@@ -12,14 +12,16 @@ import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 
-export const DURUMLAR = Object.freeze(["DETECTED", "PENDING_QUOTA", "RECOVERY_IN_PROGRESS", "VERIFIED", "PUBLISHED", "RECOVERY_FAILED", "MANUAL_REVIEW_REQUIRED"]);
+export const DURUMLAR = Object.freeze(["DETECTED", "PENDING_QUOTA", "RECOVERY_IN_PROGRESS", "VERIFIED", "PUBLISHED", "RECOVERY_FAILED", "MANUAL_REVIEW_REQUIRED", "SUPERSEDED"]);
 export const VAKIT_ADLARI = Object.freeze(["İmsak", "Güneş", "Öğle", "İkindi", "Akşam", "Yatsı"]);
 /** İlk üretim sürümünün otomatik iyileştirme uygunluk sınırları (kod sabiti; ortamdan değiştirilemez). */
 export const ESIK = Object.freeze({ azamiIlce: 2, ilceBasinaFark: 1, azamiDakika: 1, azamiDeneme: 1, azamiOlay: 500, azamiGecmis: 20 });
 const SON_DURUMLAR = new Set(["PUBLISHED", "RECOVERY_FAILED", "MANUAL_REVIEW_REQUIRED"]);
 const GECISLER = Object.freeze({
   DETECTED: ["PENDING_QUOTA", "RECOVERY_IN_PROGRESS", "MANUAL_REVIEW_REQUIRED"],
-  PENDING_QUOTA: ["PENDING_QUOTA", "RECOVERY_IN_PROGRESS", "MANUAL_REVIEW_REQUIRED"],
+  PENDING_QUOTA: ["PENDING_QUOTA", "RECOVERY_IN_PROGRESS", "MANUAL_REVIEW_REQUIRED", "SUPERSEDED"],
+  // SUPERSEDED: bekleyen olay sonraki çalışmada kendiliğinden eşitlendi ya da başka olaya devredildi (otomatik işlem gerekmedi); yeniden oluşursa açılabilir.
+  SUPERSEDED: ["PENDING_QUOTA", "RECOVERY_IN_PROGRESS", "MANUAL_REVIEW_REQUIRED"],
   RECOVERY_IN_PROGRESS: ["VERIFIED", "RECOVERY_FAILED", "PENDING_QUOTA"],
   VERIFIED: ["PUBLISHED", "RECOVERY_FAILED", "MANUAL_REVIEW_REQUIRED"],
   PUBLISHED: [], RECOVERY_FAILED: [], MANUAL_REVIEW_REQUIRED: [],
@@ -246,4 +248,41 @@ export function yayinKapat(defter, { yayinSonucu, commit, oncekiCommit, zaman, c
     else { d = durumGec(d, o.id, "RECOVERY_FAILED", { zaman, calisma, yayin: "engellendi", sebep: "yayın doğrulayıcısı/yayın adımı başarısız; canlı veri korundu" }); sonuc.basarisiz.push(o.id); }
   }
   return { defter: d, ...sonuc };
+}
+
+// ---------- Bekleyen (PENDING_QUOTA) olayların sonraki çalışmalarda ele alınması ----------
+
+/** PENDING_QUOTA olaylarının ilçe kimlikleri: sonraki Monthly çalışmasında dilime ÖNCELİKLİ alınır (sırayı beklemez). */
+export const bekleyenIlceler = (defter) => new Set(defter.olaylar.filter((o) => o.durum === "PENDING_QUOTA").flatMap((o) => o.ilceler.map((i) => i.id)));
+
+/**
+ * Bekleyen olayları bu çalışmanın Monthly karşılaştırmalarıyla uzlaştırır; hiçbiri sessizce unutulmaz:
+ *  - uyuşmazlık tarihi geçmişte kaldı ya da Monthly ortak kapsamının dışında → MANUAL_REVIEW_REQUIRED (insan incelemesi)
+ *  - bu çalışmadaki aktif olayın (aktifId) kümesine devredildi ya da tüm ilçeler kapsamda ve eşit → SUPERSEDED
+ *  - henüz karşılaştırılmadı → PENDING_QUOTA kalır (raporda bekleyen)
+ * karsilastirmalar: { id, sonuc, ortak } listesi. aktifKayit: bu çalışmanın uyuşmazlık kaydı (varsa).
+ */
+export function bekleyenleriUzlastir(defter, { karsilastirmalar, bugun, zaman, calisma, aktifKayit = null }) {
+  let d = defter; const degisen = [];
+  const k = new Map(karsilastirmalar.map((x) => [x.id, x]));
+  const aktif = new Set(aktifKayit?.anahtarlar ?? []);
+  for (const o of defter.olaylar.filter((x) => x.durum === "PENDING_QUOTA" && x.id !== aktifKayit?.uyusmazlikId)) {
+    const ids = o.ilceler.map((i) => i.id), tarihler = o.ilceler.flatMap((i) => i.farklar.map((f) => f.tarih));
+    const gec = (durum, sebep) => { d = durumGec(d, o.id, durum, { zaman, calisma, sebep }); degisen.push({ id: o.id, durum, sebep }); };
+    if (tarihler.every((t) => t < bugun)) { gec("MANUAL_REVIEW_REQUIRED", "uyuşmazlık tarihi geçti (Monthly kapsamı dışında); insan incelemesi"); continue; }
+    const kapsamDisi = ids.filter((id) => { const c = k.get(id); return c && (c.sonuc === "ortak-yok" || (c.ortak && o.ilceler.find((i) => i.id === id).farklar.some((f) => f.tarih < c.ortak.ilk || f.tarih > c.ortak.son))); });
+    if (kapsamDisi.length) { gec("MANUAL_REVIEW_REQUIRED", `uyuşmazlık tarihi Monthly kapsamı dışında (ilçe ${kapsamDisi.join(",")}); insan incelemesi`); continue; }
+    if (o.anahtarlar.some((a) => aktif.has(a))) { gec("SUPERSEDED", `uyuşmazlık ${aktifKayit.uyusmazlikId} olayına devredildi`); continue; }
+    if (ids.every((id) => k.get(id)?.sonuc === "esit")) gec("SUPERSEDED", "Monthly artık eşit (tüm ilçeler kapsamda); otomatik işlem gerekmedi");
+  }
+  return { defter: d, degisen, bekleyenIlce: bekleyenIlceler(d).size };
+}
+
+/**
+ * Güvenli yayın politikası (D25, §5): D12 sınırı aşılmasa bile 1 dakikadan büyük fark ya da bir ilçede birden fazla vakit/tarih
+ * farkı OTOMATİK yayınlanmaz (Monthly değerleriyle sessiz düzeltme yok): insan incelemesi. Dönüş: null | { sebep }.
+ */
+export function guvenliYayinIhlali(kayit) {
+  const kotu = kayit.ilceler.filter((i) => i.farklar.length !== ESIK.ilceBasinaFark || i.farklar.some((f) => !(f.dakika >= 1) || f.dakika > ESIK.azamiDakika));
+  return kotu.length ? { sebep: `ilçe ${kotu.map((i) => i.id).join(",")}: ${ESIK.azamiDakika} dakikadan büyük fark ya da birden fazla vakit/tarih farkı (otomatik yayın yok)` } : null;
 }

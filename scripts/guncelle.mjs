@@ -461,7 +461,17 @@ async function main() {
     console.log(`Kota: izin verilen ${kotaIzin} istek; bu çalışmada en çok ${boyut} ilçe.`);
     if (boyut < 1) throw new Error(mod === "DateRange" && kotaIzin > 0 ? "Yenilenecek yıllık dosya yok; istek gönderilmedi." : "Günlük kalan hak yok ya da bilinmiyor; istek gönderilmedi, hiçbir dosya değiştirilmedi.");
   }
-  const secilen = dilimSec(adaylar, boyut);
+  // D25: PENDING_QUOTA olaylarının ilçeleri sonraki normal Monthly çalışmasında dilime ÖNCELİKLİ alınır (sırayı beklemez);
+  // böylece bekleyen iyileştirme dilim dönüşünü beklemeden yeniden değerlendirilir. Yayın doğrulayıcısı için dilim "hedefli" işaretlenir.
+  let zorunlu = new Set();
+  if (mod === "Monthly" && !hedef && process.env.AWQAT_UYUSMAZLIK_DEFTERI && kaynak.kotaDefteri) {
+    const U0 = await import("./resmi/uyusmazlik.mjs");
+    const o = await U0.defterOku(process.env.AWQAT_UYUSMAZLIK_DEFTERI, { kurulum: { kayitli: !!kaynak.kotaDefteri.uyusmazlikKurulum } });
+    if (o.defter) zorunlu = new Set([...U0.bekleyenIlceler(o.defter)].filter((id) => adaylar.some((a) => a.id === id)).sort((a, b) => a - b).slice(0, boyut ?? Infinity));
+    if (zorunlu.size) console.log(`Bekleyen uyuşmazlık ilçeleri dilime öncelikli alındı: ${[...zorunlu].join(",")}`);
+  }
+  const kalanBoyut = boyut === undefined ? undefined : boyut - zorunlu.size;
+  const secilen = new Set([...(kalanBoyut !== undefined && kalanBoyut < 1 ? [] : dilimSec(adaylar.filter((a) => !zorunlu.has(a.id)), kalanBoyut)), ...zorunlu]);
   if (kaynak.oncedenYaz) await kaynak.oncedenYaz(secilen);
   let planliKullanilamaz = 0, hizmetDoldu = false, kotaAtlanan = 0;
   const sozlesme2Durum = { yenilendi: [], dogrulandi: [], duzeltildi: [] }, karsilastirmalar = [];
@@ -538,11 +548,24 @@ async function main() {
     const kayit = U.kayitOlustur({ karsilastirmalar, adlar, kontrolEdilen, calisma: { runId: process.env.GITHUB_RUN_ID ?? "yerel" }, zaman: new Date().toISOString() });
     if (kayit.ilceler.length) console.log(`UYUSMAZLIK_KAYDI ${JSON.stringify(kayit)}`);
     uyusmazlikOzeti = { ...U.ozetBos(kontrolEdilen), uyusmazlikIlce: kayit.ilceler.length, ilceler: kayit.ilceler.map((i) => i.id), olayId: kayit.uyusmazlikId };
-    if (sk.durdur && kaynak.kurtar && process.env.AWQAT_UYUSMAZLIK_DEFTERI) {
+    const defterYolu = process.env.AWQAT_UYUSMAZLIK_DEFTERI, zaman = new Date().toISOString(), calismaId = process.env.GITHUB_RUN_ID ?? "yerel";
+    const kurulum = { kayitli: !!kaynak.kotaDefteri?.uyusmazlikKurulum, kaydet: (z) => { kaynak.kotaDefteri.uyusmazlikKurulum = { zaman: z }; } };
+    const bekleyenSay = async () => { const o = defterYolu ? await U.defterOku(defterYolu, { kurulum }) : {}; return o.defter ? U.bekleyenIlceler(o.defter).size : 0; };
+    // Bekleyen (PENDING_QUOTA) olaylar bu çalışmanın karşılaştırmalarıyla uzlaştırılır: kapsam dışı/geçmiş → insan incelemesi, eşitlenen → SUPERSEDED.
+    if (defterYolu && kaynak.kurtar) {
+      const o = await U.defterOku(defterYolu, { kurulum });
+      if (o.defter) {
+        const u = U.bekleyenleriUzlastir(o.defter, { karsilastirmalar, bugun, zaman, calisma: calismaId, aktifKayit: kayit.ilceler.length ? kayit : null });
+        if (u.degisen.length) { await U.defterYaz(defterYolu, u.defter); console.log(`BEKLEYEN_UZLASTIRMA ${JSON.stringify(u.degisen)}`); }
+      }
+    }
+    // Güvenli yayın politikası: D12 aşılmasa bile >1 dk ya da çok vakit/tarih farkı otomatik yayınlanmaz.
+    let durdur = sk.durdur, durdurSebep = sk.sebep;
+    const politika = kayit.ilceler.length ? U.guvenliYayinIhlali(kayit) : null;
+    if (!durdur && politika) { durdur = true; durdurSebep = `güvenli yayın politikası: ${politika.sebep}`; }
+    if (durdur && kaynak.kurtar && defterYolu) {
       const adaylar = farkli().map((k) => ({ id: k.id, eski: isler.find((x) => x.ilce.id === k.id).eski, tarih: k.farklar[0].tarih }));
-      const r = await U.otomatikIyilestir({ kayit, defterYolu: process.env.AWQAT_UYUSMAZLIK_DEFTERI, kaynak, adaylar, ctx: { bugun, simdi }, zaman: new Date().toISOString(),
-        calisma: process.env.GITHUB_RUN_ID ?? "yerel", kontrolEdilen,
-        kurulum: { kayitli: !!kaynak.kotaDefteri.uyusmazlikKurulum, kaydet: (zaman) => { kaynak.kotaDefteri.uyusmazlikKurulum = { zaman }; } } });
+      const r = await U.otomatikIyilestir({ kayit, defterYolu, kaynak, adaylar, ctx: { bugun, simdi }, zaman, calisma: calismaId, kontrolEdilen, kurulum });
       uyusmazlikOzeti = r.ozet;
       console.log(`OTOMATIK_IYILESTIRME ${JSON.stringify({ sonuc: r.sonuc, ...r.ozet })}`);
       if (r.sonuc === "BASARILI") {
@@ -564,13 +587,15 @@ async function main() {
           karsilastirmalar[i] = { id, ...y.karsilastirma };
         }
         sk = sistematikKarar(karsilastirmalar);
+        durdur = sk.durdur; durdurSebep = sk.sebep;
         console.log(`Doğrulama (kurtarma sonrası): ${JSON.stringify(sk)}`);
       }
     }
-    if (sk.durdur) {
+    if (uyusmazlikOzeti) uyusmazlikOzeti = { ...uyusmazlikOzeti, bekleyen: Math.max(uyusmazlikOzeti.bekleyen ?? 0, await bekleyenSay()) };
+    if (durdur) {
       const ornek = farkli().slice(0, 5).map((k) => ({ id: k.id, fark: k.farklar.slice(0, 3) }));
-      console.log(`::error title=Resmi veri farkı::${sk.sebep}. İnsan incelemesi gerekli.`);
-      throw new Error(`Doğrulama durduruldu: ${sk.sebep}. Farklı ilçeler: ${farkli().map((k) => k.id).join(",")}. Örnek: ${JSON.stringify(ornek)}. Hiçbir dosya değiştirilmedi.`);
+      console.log(`::error title=Resmi veri farkı::${durdurSebep}. İnsan incelemesi gerekli.`);
+      throw new Error(`Doğrulama durduruldu: ${durdurSebep}. Farklı ilçeler: ${farkli().map((k) => k.id).join(",")}. Örnek: ${JSON.stringify(ornek)}. Hiçbir dosya değiştirilmedi.`);
     }
   }
   const karar = yayinKarari({ toplam: toplamIlce, ...durum, planliKullanilamaz }, { maxKaynakHatasi: MAX_HATALI_ILCE_ORANI, maxKullanilamaz: MAX_KRITIK_ILCE_ORANI });
@@ -599,7 +624,7 @@ async function main() {
     aynayaBirakilanIlce: durum.bilinenEksik.length,
     durum,
     kullanilabilirlik: { kritikUyari: karar.kritikUyari, turkiyeKullanilamaz: karar.turkiyeKullanilamaz, bekleyenKullanilamaz: karar.bekleyenKullanilamaz, sinir: karar.sinirTurkiye },
-    dilim: hedef ? { boyut: boyut ?? secilen.size, secilen: secilen.size, kotaIzin, hedefli: true, ...(mod ? { mod } : {}) } : boyut !== undefined && secilen.size < adaylar.length ? { boyut, secilen: secilen.size, kotaIzin, ...(mod ? { mod } : {}) } : null,
+    dilim: hedef || zorunlu.size ? { boyut: boyut ?? secilen.size, secilen: secilen.size, kotaIzin, hedefli: true, ...(mod ? { mod } : {}) } : boyut !== undefined && secilen.size < adaylar.length ? { boyut, secilen: secilen.size, kotaIzin, ...(mod ? { mod } : {}) } : null,
     ...(kaynak.istemci ? { resmiIstek: { calisma: kaynak.istemci.toplamIstek, gunlukOnce: kaynak.defter.toplam, tavan: kaynak.sinir } } : {}),
     ...(mod ? { uc: mod, sozlesme2: { ...sozlesme2Durum, yenidenCek: sozlesme2Durum.duzeltildi, arsiv: "yazılmadı (D11: kalıcı ham arşiv yeri ve yeniden yayın izni kesinleşmedi)" } } : {}),
     ...(uyusmazlikOzeti ? { uyusmazlik: uyusmazlikOzeti } : {}),
