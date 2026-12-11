@@ -31,3 +31,11 @@ test("resmi duyuru ve detay: tarih, Türkçe başlık ve yalnız resmi dosyalar"
   assert.throws(()=>resmiHutbeDetayi(detail.replace(title,"Başka tarih"),entries[0]));
   assert.throws(()=>resmiHutbeDetayi('<h1>'+title+'</h1><a href="https://example.org/a.pdf">Rağbetin Sabahında</a>',entries[0]));
 });
+
+test("resmi arşiv: bayram kaydı ve yalnız PDF ile teyitli 1280 tarih düzeltmesi", () => {
+  const old="15.05.2025 Cuma Hutbesi: Toplumsal Sorumluluklarımız (Sesli Hutbe, Türkçe)";
+  const bayram="27.05.2026 Kurban Bayramı Hutbesi: Kurban Bayramı (Sesli Hutbe, Türkçe)";
+  const entries=resmiHutbeListesi('<a href="/Detay/1280/x">'+old+'</a><a href="/Detay/1284/x">'+bayram+'</a><a href="/Detay/999/x">'+old+'</a>',"2026-12-11");
+  assert.deepEqual(entries.map(x=>x.date),["2026-05-27","2026-05-15"]);
+  assert.equal(resmiHutbeDetayi('<h1>'+old+'</h1><a href="/Documents/Toplumsal%20Sorumluluklar%C4%B1m%C4%B1z.pdf">Toplumsal Sorumluluklarımız</a>',entries[1]).date,"2026-05-15");
+});
