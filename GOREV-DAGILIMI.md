@@ -44,7 +44,7 @@ Her depoda `DEVIR-TESLIM.md`: aktif geliştirici, aktif görev, dal, son commit,
 | Tarih | Değişiklik | Etkilenen |
 |---|---|---|
 | 27.11.2026 | Fonksiyon sözleşmesi sürüm 1 | iOS, Android |
-| 27.11.2026 | Sürüm 1.1: §8 alternatif hesaplama yöntemleri **kapsam dışı**; Diyanet tek resmî kaynak, eMushaf yedeği korunur; §9 dil çözümleme: desteklenmeyen telefon dilinde Türkçe | iOS, Android |
+| 27.11.2026 | Sürüm 1.1: §8 alternatif hesaplama yöntemleri **kapsam dışı**; Diyanet tek resmî kaynak, üçüncü taraf yedek sağlayıcı kullanılmaz (11.12.2026 güncel karar); §9 dil çözümleme: desteklenmeyen telefon dilinde Türkçe | iOS, Android |
 
 ## Raporlama
 Her ajan turu sonunda kendi raporunu yazar (tamamlanan, commit, CI, test, gerçek cihaz eksikleri, engeller). ChatGPT birleştirir ve denetler.
