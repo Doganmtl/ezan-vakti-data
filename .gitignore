@@ -1,3 +1,7 @@
 node_modules/
 .DS_Store
 golge/
+
+# Secret environment files (all directories and case variants)
+*.[eE][nN][vV]
+*.[eE][nN][vV].*
