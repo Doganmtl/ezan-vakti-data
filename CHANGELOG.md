@@ -124,4 +124,4 @@
 
 
 ## 2026-12-11 — Taslak: Cuma hutbesi resmî kaynak geçişi
-- Hutbe okuyucusunda yalnız Diyanet resmî duyuru ve dosya bağlantıları; haricî URL reddi, çevrimdışı fixture testleri. Arşiv biçimi ve diğer dinî içerikler korunur. Üretim geçişi, testler ve Cuma 05:00 workflow değişikliği bekliyor.
+- Hutbe okuyucusunda yalnız Diyanet resmî duyuru ve dosya bağlantıları; haricî URL reddi, çevrimdışı fixture testleri. Arşiv biçimi ve diğer dinî içerikler korunur. Cuma 05:00 workflow ve zamanlama testi güncellendi. Üretim geçişi ve çevrimdışı testlerin yürütülmesi bekliyor.
