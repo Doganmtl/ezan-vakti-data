@@ -1,22 +1,22 @@
 {
  "surum": 1,
  "sozlesme": 2,
- "guncelleme": "2026-12-11T07:24:36.366Z",
+ "guncelleme": "2026-12-11T10:30:40.523Z",
  "gun": "2026-12-11",
  "toplamHedef": 7064,
- "hazir": 2220,
- "taze": 2220,
- "karantinaSayisi": 74,
- "bekleyen": 4770,
+ "hazir": 2319,
+ "taze": 2319,
+ "karantinaSayisi": 75,
+ "bekleyen": 4670,
  "enErkenBitis": "2027-12-02",
- "sonVakitGuncelleme": "2026-12-11T07:24:36.358Z",
- "hataSayisi": 4,
+ "sonVakitGuncelleme": "2026-12-11T10:30:40.512Z",
+ "hataSayisi": 1,
  "sonCalisma": {
-  "runId": "48735655091",
+  "runId": "48763750132",
   "ulke": null,
   "secilen": 100,
-  "yazilan": 96,
-  "reddedilen": 4,
+  "yazilan": 99,
+  "reddedilen": 1,
   "kotaAtlanan": 0,
   "durdu": null
  },
@@ -148,6 +148,14 @@
    "sonRed": "2026-12-06",
    "deneme": 1,
    "sonrakiDeneme": "2027-01-05"
+  },
+  {
+   "id": 12558,
+   "kod": "TABAN",
+   "ilkRed": "2026-12-11",
+   "sonRed": "2026-12-11",
+   "deneme": 1,
+   "sonrakiDeneme": "2027-01-10"
   },
   {
    "id": 12783,
