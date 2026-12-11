@@ -364,6 +364,7 @@ export function hutbeArsivi(eski, kaynakListesi, tarih, n = HUTBE_ARSIV) {
 // Yalnız Diyanet'in resmî duyuruları ve Türkçe hutbe dosyaları; dış kaynağa yönlendirme yok.
 const HUTBE_ORIGIN = "https://dinhizmetleri.diyanet.gov.tr";
 const HUTBE_KAYNAK = "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü";
+const HUTBE_GECIS = HUTBE_KAYNAK + " (önceki arşiv: doğrudan yeniden doğrulama sürüyor)";
 function htmlMetin(s) {
   const named = { amp:"&", quot:'"', apos:"'", lt:"<", gt:">", nbsp:" ", ndash:"–", mdash:"—", rsquo:"’", lsquo:"‘", ccedil:"ç", Ccedil:"Ç", ouml:"ö", Ouml:"Ö", uuml:"ü", Uuml:"Ü", icirc:"î", Icirc:"Î", acirc:"â", Acirc:"Â", ucirc:"û", Ucirc:"Û" };
   return temiz(String(s).replace(/<[^>]*>/g," ").replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,(m,x)=>{
@@ -382,25 +383,29 @@ function baglantilar(html,base) {
   }
   return a;
 }
-function hutbeBaslik(s) {
-  const m=htmlMetin(s).match(/^(\d{2})\.(\d{2})\.(\d{4})\s+Cuma Hutbesi\s*:\s*(.+)$/i);
+function hutbeBaslik(s,url) {
+  const m=htmlMetin(s).match(/^(\d{2})\.(\d{2})\.(\d{4})\s+(Cuma|(?:Kurban |Ramazan )?Bayramı?) Hutbesi\s*:\s*(.+)$/i);
   if(!m) return null;
-  const date=m[3]+"-"+m[2]+"-"+m[1], d=new Date(date+"T00:00:00Z");
-  if(!Number.isFinite(d.getTime()) || d.toISOString().slice(0,10)!==date || d.getUTCDay()!==5) return null;
-  const title=m[4].replace(/\s*\(\s*Sesli Hutbe[^)]*\)\s*$/i,"").trim();
+  let date=m[3]+"-"+m[2]+"-"+m[1];
+  const title=m[5].replace(/\s*\(\s*Sesli Hutbe[^)]*\)\s*$/i,"").trim();
+  // Diyanet duyuru 1280 başlığında yıl yanlış; resmî PDF sayfa 1 tarihi 15.05.2026 olarak doğrulandı.
+  const u=resmiHutbeUrl(url);
+  if(date==="2025-05-15" && title==="Toplumsal Sorumluluklarımız" && u && (/^\/Detay\/1280(?:\/|$)/i.test(u.pathname)||u.searchParams.get("UrlSuffix")?.startsWith("1280/"))) date="2026-05-15";
+  const d=new Date(date+"T00:00:00Z");
+  if(!Number.isFinite(d.getTime()) || d.toISOString().slice(0,10)!==date || (m[4].toLocaleLowerCase("tr-TR")==="cuma"&&d.getUTCDay()!==5)) return null;
   return title ? {date,title} : null;
 }
 export function resmiHutbeListesi(html,tarih) {
   const limit=new Date(Date.parse(tarih)+7*86400000).toISOString().slice(0,10), map=new Map();
   for(const a of baglantilar(html,HUTBE_ORIGIN)) {
     if(!(/^\/Detay\/\d+(?:\/|$)/i.test(a.url.pathname) || (a.url.pathname.toLowerCase()==="/sayfa" && a.url.searchParams.has("UrlSuffix")))) continue;
-    const h=hutbeBaslik(a.text);
+    const h=hutbeBaslik(a.text,a.url.href);
     if(h && h.date<=limit && !map.has(h.date)) map.set(h.date,{...h,url:a.url.href});
   }
   return [...map.values()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,HUTBE_ARSIV);
 }
 export function resmiHutbeDetayi(html,entry) {
-  const basliklar=[...String(html).matchAll(/<h[1-3]\b[^>]*>([\s\S]*?)<\/h[1-3]\s*>/gi)].map(m=>hutbeBaslik(m[1])).filter(Boolean);
+  const basliklar=[...String(html).matchAll(/<h[1-3]\b[^>]*>([\s\S]*?)<\/h[1-3]\s*>/gi)].map(m=>hutbeBaslik(m[1],entry.url)).filter(Boolean);
   const norm=s=>htmlMetin(s).toLocaleLowerCase("tr-TR");
   if(!basliklar.some(h=>h.date===entry.date && norm(h.title)===norm(entry.title))) throw Error("Resmî hutbe başlığı/tarihi doğrulanamadı: "+entry.date);
   const a=baglantilar(html,entry.url).filter(x=>/^\/Documents\//i.test(x.url.pathname));
@@ -427,7 +432,7 @@ async function hutbeleriGetir(tarih,eskiArsiv,kaynakDogrulanmis) {
     const u=new URL(testUrl);
     if(u.protocol!=="http:"||u.hostname!=="127.0.0.1"||u.username||u.password) throw Error("Hutbe test kaynağı yalnız loopback olabilir");
     const j=await getJson(u.href);
-    return hutbeArsivi(eskiArsiv,Array.isArray(j)?j:j?.data??[],tarih);
+    return {arsiv:hutbeArsivi(eskiArsiv,Array.isArray(j)?j:j?.data??[],tarih),tamam:true};
   }
   const liste=resmiHutbeListesi(await resmiHutbeHtml(HUTBE_ORIGIN+"/"),tarih);
   if(!liste.length) throw Error("Resmî hutbe listesi boş");
@@ -436,7 +441,8 @@ async function hutbeleriGetir(tarih,eskiArsiv,kaynakDogrulanmis) {
   // En yeni iki kayıt her çalışmada, eksik tarihler ise arşive eklenirken resmî sayfadan doğrulanır.
   for(const [i,h] of liste.entries()) {
     if(kaynakDogrulanmis&&i>=2&&mevcut.has(h.date)) continue;
-    yeni.push(resmiHutbeDetayi(await resmiHutbeHtml(h.url),h));
+    try { yeni.push(resmiHutbeDetayi(await resmiHutbeHtml(h.url),h)); }
+    catch(e) { if(i===0) throw e; console.warn("Resmî hutbe arşivi: "+h.date+" — "+e.message); }
   }
   if(!yeni.length) throw Error("Resmî hutbe doğrulanamadı");
   if(!kaynakDogrulanmis) {
@@ -444,10 +450,11 @@ async function hutbeleriGetir(tarih,eskiArsiv,kaynakDogrulanmis) {
     const resmi=hutbeArsivi([],yeni,tarih);
     const tarihler=new Set(resmi.map(h=>h.tarih));
     const enEski=resmi.at(-1)?.tarih;
-    if(resmi.length<Math.min(HUTBE_ARSIV,eskiArsiv.length) || eskiArsiv.some(h=>h.tarih>=enEski&&!tarihler.has(h.tarih))) throw Error("Resmî arşiv geçişi eksik; önceki kayıtlar değiştirilmedi");
-    return resmi;
+    const tamam=resmi.length>=Math.min(HUTBE_ARSIV,eskiArsiv.length) && eskiArsiv.every(h=>tarihler.has(h.tarih)||(resmi.length===HUTBE_ARSIV&&h.tarih<enEski));
+    // Yeni hutbe doğrudan doğrulandı; eski arşivi kaybetmeden eksik doğrulamaları sonraki kontrolde tekrar dene.
+    return {arsiv:tamam?resmi:hutbeArsivi(eskiArsiv,yeni,tarih),tamam};
   }
-  return hutbeArsivi(eskiArsiv,yeni,tarih);
+  return {arsiv:hutbeArsivi(eskiArsiv,yeni,tarih),tamam:true};
 }
 
 export async function main() {
@@ -461,7 +468,7 @@ export async function main() {
   let gun = null;
   let hutbe = eski.hutbe ?? null;
   let hutbeler = Array.isArray(eski.hutbeler) ? eski.hutbeler : (hutbe ? [hutbe] : []);
-  let hutbeKaynagi = eski.kaynak?.hutbe ?? HUTBE_KAYNAK;
+  let hutbeKaynagi = eski.kaynak?.hutbe === HUTBE_KAYNAK ? HUTBE_KAYNAK : HUTBE_GECIS;
   const hutbeKaynakDogrulanmis = eski.kaynak?.hutbe === HUTBE_KAYNAK;
   const mevcut = gecerliGunKaydi(eski.gunler, tarih);
   if (mevcut && !gunlukZorlaMi()) {
@@ -476,9 +483,10 @@ export async function main() {
     }
   }
   try {
-    hutbeler = await hutbeleriGetir(tarih, hutbeler, hutbeKaynakDogrulanmis);
+    const sonuc = await hutbeleriGetir(tarih, hutbeler, hutbeKaynakDogrulanmis);
+    hutbeler = sonuc.arsiv;
     hutbe = hutbeler[0];
-    hutbeKaynagi = HUTBE_KAYNAK;
+    hutbeKaynagi = sonuc.tamam ? HUTBE_KAYNAK : HUTBE_GECIS;
     console.log(`✓ Hutbe: ${hutbe.tarih} "${hutbe.baslik}" (arşiv ${hutbeler.length})`);
   } catch (e) {
     console.warn(`Uyarı — hutbe alınamadı, eskisi korunuyor: ${e.message}`);
