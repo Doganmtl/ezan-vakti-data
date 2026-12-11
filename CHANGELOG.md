@@ -121,3 +121,7 @@
 - GeoNames CC-BY 4.0 admin1/cities5000 tabanlı NFC katalog ve mevcut 4164 Diyanet kimliğini coğrafi çapaya bağlayan çevrimdışı motor eklendi. Yeni çıktılar yalnız docs/v1/yurtdisi/resmi altında; mevcut üretim verisi değişmedi.
 - 21 ülke, 402 bölge, 20715 yerleşim; strict IANA/DST/ülke/250 km kapısı, kaynak atfı/hash ve eşleşmeyen kayıtlar.
 - Yeni 13 test; tam LF paket 235/235; yerel üretim/koruma doğrulaması. Resmî sicil tamlığı veya yakın-konum vakit doğruluğu iddiası yok; mobil bağlantı/yayın yok.
+
+
+## 2026-12-11 — Taslak: Cuma hutbesi resmî kaynak geçişi
+- Hutbe okuyucusunda yalnız Diyanet resmî duyuru ve dosya bağlantıları; haricî URL reddi, çevrimdışı fixture testleri. Arşiv biçimi ve diğer dinî içerikler korunur. Üretim geçişi, testler ve Cuma 05:00 workflow değişikliği bekliyor.
