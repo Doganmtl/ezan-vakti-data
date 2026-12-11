@@ -66,3 +66,8 @@ Yerel ad: SA/AE Arapça (hareke/tatvil sadeleşir), Kosova resmî Arnavutça, AZ
 ## 4 Aralık 2026 — Yurt dışı Faz 1B.2
 
 Kullanıcı talimatıyla: cities500 yalnız Diyanet çapa koordinatı havuzudur, kullanıcı listesi cities5000 kalır; tek istisna KKTC (kuzey-süzülmüş cities500). adYerel alternateNamesV2'den bölgenin resmî dilinde isPreferredName=1 ad (NFC); yoksa kurallı yedekler, son çare GeoNames adı. countryId=1 çıktısına güney Kıbrıs yerleşimi giremez (çokgen + açık ad listesi + doğrulama kapısı); bölünmüş Lefkoşa için yalnız GeoNames 146268 izinli. Parantez içi Diyanet adları yanlış konum riski nedeniyle çapa üretmez.
+
+
+## 11 Aralık 2026 — Cuma hutbesi (kullanıcı kararı)
+- Cuma hutbesi başlık, tarih, Türkçe PDF/Word ve ses bağlantıları yalnız `https://dinhizmetleri.diyanet.gov.tr/` resmî kaynağından alınır. Üçüncü taraf ayna ve yedek kaynak yasaktır; mevcut arşiv ve sözleşme korunur. Diğer içerikler ve D24 değişmez.
+- Cuma ek kontrolünün hedef saati 05:00 TSİ (02:00 UTC), diğer günlük saatler değişmez. Workflow yazma yetkisi ve çevrimdışı testler tamamlanmadan üretime alınmaz.

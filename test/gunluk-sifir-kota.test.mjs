@@ -99,7 +99,7 @@ async function ortam(t) {
       guncelleme: "2026-12-04T00:07:00.000Z",
       kaynak: {
         gunluk: "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
-        hutbe: "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü (ayna: github.com/Strekeos/turkce-hutbe-api)",
+        hutbe: "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü",
       },
       hutbe: eskiHutbe,
       hutbeler: [eskiHutbe],
@@ -115,7 +115,7 @@ async function ortam(t) {
       OUT_DIR: outDir,
       TODAY: BUGUN,
       GUNLUK_URL: base + "/daily",
-      HUTBE_URL: base + "/hutbe",
+      HUTBE_TEST_MODE: "1", HUTBE_URL: base + "/hutbe",
       KURAN_BASE_URL: base + "/kuran",
       AWQAT_BASE_URL: base,
       AWQAT_EMAIL: "gizli@ornek.invalid",
