@@ -216,5 +216,6 @@ Mevcut gelişmiş ezan/bildirim, namaz takibi ve kapalı Ramazan modu kullanıc�
 
 ## 11 Aralık 2026 — Resmî Cuma hutbesi
 - [ ] Resmî kaynak geçişi taslak dalı: HTML fixture ve tam çevrimdışı test, canlı HTML biçimi teyidi; eski arşiv bağlantılarını resmî kaynakla yeniden doğrula.
-- [ ] Cuma cron 05:00 TSİ (`0 2 * * 5`); workflow ve ilgili zamanlama testini birlikte güncelle. Diğer slotlara dokunma; 04:47 yurt dışı işiyle ortak concurrency etkisini değerlendir.
+- [x] Cuma cron 05:00 TSİ (`0 2 * * 5`); workflow ve ilgili zamanlama testi güncellendi. Diğer slotlar korunuyor.
+- [ ] 04:47 yurt dışı işiyle ortak concurrency etkisini doğrula; tam çevrimdışı testleri çalıştır.
 - [ ] Aktif mobil yasal metinleri ve kaynak kayıtlarını geçişle eşitle; geçmiş yayımlanmış metinleri tarihsel kanıt olarak koru.
