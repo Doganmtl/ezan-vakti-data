@@ -139,7 +139,7 @@ test("rapor: Actions özeti alanları", () => {
 async function kur(t) {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), "iyilestirme-e2e-")), repo = path.join(dir, "repo"), out = path.join(repo, "docs/v1"), tablo = path.join(dir, "tablo.json");
   t.after(() => fs.rm(dir, { recursive: true, force: true }));
-  const durum = { aylikKay: () => 0, aralikKay: () => 0, aralik429: false, aylikKaydirIkinci: new Set(), kotaKullanim: 0 };
+  const durum = { aylikKay: () => 0, aylikKay2: () => 0, aralikKay: () => 0, aralik429: false, aylikKaydirIkinci: new Set(), aylikKaydirHep: new Set(), kotaKullanim: 0 };
   const hits = { aralik: 0, aylik: 0, login: 0, kota: 0 }, aylikId = new Map();
   const server = http.createServer((req, res) => {
     const send = (c, b, h = {}) => { res.writeHead(c, { "Content-Type": "application/json", ...h }); res.end(JSON.stringify(b)); };
@@ -157,8 +157,8 @@ async function kur(t) {
     const m = u.match(/^\/api\/PrayerTime\/Monthly\/(\d+)$/);
     if (m) {
       const id = Number(m[1]), n = (aylikId.get(id) ?? 0) + 1; aylikId.set(id, n); hits.aylik++;
-      const bas = n >= 2 && durum.aylikKaydirIkinci.has(id) ? 10 : 0;
-      return send(200, { success: true, data: Array.from({ length: 32 }, (_, i) => resmiGun(gunEkle(today, bas + i), bas + i === 5 ? durum.aylikKay(id) : 0)) });
+      const bas = (n >= 2 && durum.aylikKaydirIkinci.has(id)) || durum.aylikKaydirHep.has(id) ? 10 : 0;
+      return send(200, { success: true, data: Array.from({ length: 32 }, (_, i) => resmiGun(gunEkle(today, bas + i), bas + i === 5 ? durum.aylikKay(id) : bas + i === 6 ? durum.aylikKay2(id) : 0)) });
     }
     const [, kind, id] = u.split("/");
     if (kind === "sehirler") return send(200, Array.from({ length: 81 }, (_, i) => ({ SehirID: i + 1, SehirAdi: "İl " + i })));
@@ -385,4 +385,68 @@ test("regresyon 3: PUBLISHED olay budansa bile çözülmüş uyuşmazlık kalıc
   const yeniKayit = kayitIcin([kar(777777, [f1()])]), yeni = U.olayKaydet((await U.defterOku(yol)).defter, yeniKayit, { zaman: z(9999), calisma: "z" }).defter;
   await U.defterYaz(yol, yeni);
   assert.ok((await U.defterOku(yol)).defter.kalici.includes(U.anahtarOzeti(eskiKayit.anahtarlar[0])));
+});
+
+// ---------- Regresyon: bekleyen olayların önceliği ve güvenli yayın politikası ----------
+const SON30 = IDS.slice(51, 81), UC = new Set([1080, 1081]);   // doğal dilim sırasının DIŞINDAki ilçeler
+test("birim: bekleyen olay uzlaştırma — geçmiş/kapsam dışı → insan incelemesi, eşit → SUPERSEDED, devredilen → SUPERSEDED, karşılaştırılmayan → bekler", () => {
+  const z = "2026-12-11T20:00:00.000Z", bugun = today;
+  const bekleyen = (kk) => { let { defter } = U.olayKaydet(U.defterBos(), kk, { zaman: z, calisma: "1" }); return U.durumGec(defter, kk.uyusmazlikId, "PENDING_QUOTA", { zaman: z, calisma: "1", sebep: "kota" }); };
+  const kk = kayitIcin([kar(9340, [f1()])]), d = bekleyen(kk);
+  const durum = (u) => u.defter.olaylar[0].durum;
+  const ortak = { ilk: TARIH, son: gunEkle(TARIH, 30), gun: 31 };
+  assert.equal(durum(U.bekleyenleriUzlastir(d, { karsilastirmalar: [], bugun, zaman: z, calisma: "2" })), "PENDING_QUOTA", "karşılaştırılmadı → bekler");
+  assert.equal(U.bekleyenleriUzlastir(d, { karsilastirmalar: [], bugun, zaman: z, calisma: "2" }).bekleyenIlce, 1);
+  assert.equal(durum(U.bekleyenleriUzlastir(d, { karsilastirmalar: [], bugun: gunEkle(TARIH, 1), zaman: z, calisma: "2" })), "MANUAL_REVIEW_REQUIRED", "tarih geçti → unutulmaz");
+  assert.equal(durum(U.bekleyenleriUzlastir(d, { karsilastirmalar: [{ id: 9340, sonuc: "esit", ortak: { ilk: gunEkle(TARIH, 3), son: gunEkle(TARIH, 40), gun: 38 } }], bugun, zaman: z, calisma: "2" })), "MANUAL_REVIEW_REQUIRED", "kapsam dışı");
+  assert.equal(durum(U.bekleyenleriUzlastir(d, { karsilastirmalar: [{ id: 9340, sonuc: "ortak-yok", ortak: null }], bugun, zaman: z, calisma: "2" })), "MANUAL_REVIEW_REQUIRED");
+  assert.equal(durum(U.bekleyenleriUzlastir(d, { karsilastirmalar: [{ id: 9340, sonuc: "esit", ortak }], bugun, zaman: z, calisma: "2" })), "SUPERSEDED");
+  const aktif = kayitIcin([kar(9340, [f1()]), kar(9342, [f1(2)])]);
+  assert.equal(durum(U.bekleyenleriUzlastir(d, { karsilastirmalar: [], bugun, zaman: z, calisma: "2", aktifKayit: aktif })), "SUPERSEDED", "alt küme yeni olaya devredildi");
+  assert.equal(durum(U.bekleyenleriUzlastir(d, { karsilastirmalar: [], bugun, zaman: z, calisma: "2", aktifKayit: kk })), "PENDING_QUOTA", "aynı olay: orkestrasyon işler");
+  assert.deepEqual([...U.bekleyenIlceler(d)], [9340]);
+});
+
+test("e2e: PENDING_QUOTA olayının ilçeleri sonraki normal çalışmada doğal sıra dışında dilime ÖNCELİKLİ alınır, iyileştirilir ve yayın doğrulayıcısı kabul eder", async (t) => {
+  const s = await kur(t); s.durum.aylikKay = (id) => (UC.has(id) ? 1 : 0);
+  await assert.rejects(s.guncelle(s.iyilestirme({ ILCE_LISTESI: SON30.join(","), RESMI_TOPLAM_ISTEK_SINIRI: "33" })), /Doğrulama durduruldu/);
+  assert.equal((await s.defter()).olaylar[0].durum, "PENDING_QUOTA"); assert.equal(s.hits.aralik, 81);
+  // Sonraki NORMAL çalışma (ILCE_LISTESI yok, dilim 5): doğal sıra 1001..1005; bekleyenler zorunlu eklenir.
+  s.durum.aralikKay = (id) => (UC.has(id) ? 1 : 0);
+  const r = await s.guncelle(s.iyilestirme({ ILCE_LISTESI: "", DILIM_BOYUTU: "5" }));
+  assert.match(r.stdout, /öncelikli alındı: 1080,1081/);
+  assert.equal(s.hits.aralik, 83); assert.equal((await s.defter()).olaylar[0].durum, "VERIFIED");
+  const m = JSON.parse(await fs.readFile(path.join(s.out, "meta.json"), "utf8")); assert.equal(m.dilim.hedefli, true); assert.equal(m.dilim.secilen, 5);
+  for (const id of UC) assert.equal((await s.oku(id)).dogrulama.sonuc, "esit");
+  await s.dogrula();
+});
+
+test("e2e: bekleyen olay sonraki çalışmada kendiliğinden eşitlenirse SUPERSEDED (istek yok); tarih Monthly kapsamından çıkarsa MANUAL_REVIEW_REQUIRED (unutulmaz)", async (t) => {
+  for (const [ad, hazirla, beklenen] of [["eşit", () => {}, "SUPERSEDED"], ["kapsam dışı", (s) => { s.durum.aylikKaydirHep = new Set(UC); }, "MANUAL_REVIEW_REQUIRED"]]) {
+    const s = await kur(t); s.durum.aylikKay = (id) => (UC.has(id) ? 1 : 0);
+    await assert.rejects(s.guncelle(s.iyilestirme({ ILCE_LISTESI: SON30.join(","), RESMI_TOPLAM_ISTEK_SINIRI: "33" })), /Doğrulama durduruldu/);
+    s.durum.aylikKay = () => 0; hazirla(s);
+    await s.guncelle(s.iyilestirme({ ILCE_LISTESI: "", DILIM_BOYUTU: "5" }));
+    const o = (await s.defter()).olaylar[0]; assert.equal(o.durum, beklenen, ad); assert.equal(s.hits.aralik, 81, ad + ": ek DateRange yok");
+    assert.ok(o.gecmis.at(-1).sebep, ad + ": gerekçe kayıtlı");
+    await s.dogrula();
+  }
+});
+
+test("e2e: D12 sınırı aşılmasa bile >1 dk ya da çok vakit/tarih farkı otomatik yayınlanmaz (insan incelemesi, DateRange yok); tek ilçe 1 dk mevcut kuralla sürer", async (t) => {
+  for (const [ad, ayar] of [["3 dk", (s) => { s.durum.aylikKay = (id) => (id === 1003 ? 3 : 0); }], ["iki tarih", (s) => { s.durum.aylikKay = (id) => (id === 1003 ? 1 : 0); s.durum.aylikKay2 = (id) => (id === 1003 ? 1 : 0); }]]) {
+    const s = await kur(t), once = await s.anlik(); ayar(s);
+    await assert.rejects(s.guncelle(s.iyilestirme()), /güvenli yayın politikası/, ad);
+    assert.deepEqual(await s.anlik(), once, ad); assert.equal(s.hits.aralik, 81, ad);
+    assert.equal((await s.defter()).olaylar[0].durum, "MANUAL_REVIEW_REQUIRED", ad);
+    assert.equal(JSON.parse(await fs.readFile(s.dosyalar.ozet, "utf8")).durum, "MANUAL_REVIEW_REQUIRED", ad);
+  }
+  const s = await kur(t); s.durum.aylikKay = (id) => (id === 1003 ? 1 : 0);          // tek ilçe, 1 dk, tek vakit: mevcut güvenli kural (Monthly düzeltmesi)
+  await s.guncelle(s.iyilestirme()); assert.equal(s.hits.aralik, 81); await s.dogrula();
+  assert.equal((await s.oku(1003)).dogrulama.sonuc, "duzeltildi");
+});
+
+test("workflow: offline CI main hedefli PR'ları da kapsar", async () => {
+  const w = await fs.readFile(path.join(root, ".github/workflows/offline-tests.yml"), "utf8");
+  assert.match(w, /branches: \[develop, main, 'feature\/\*\*'\]/);
 });
