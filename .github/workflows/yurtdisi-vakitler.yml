@@ -10,7 +10,8 @@ name: Yurt dışı vakitleri güncelle (resmi yıllık — DateRange, ofsetli)
 # kuru_calis=true: 0 HTTP isteğiyle aday raporu; defter dalı alınmaz/kaydedilmez, commit/push (yayın) yapılmaz.
 on:
   schedule:
-    - cron: "47 1 * * *"   # 04:47 TSİ
+    - cron: "47 1 * * 0-4,6" # 04:47 TSİ (Cuma hariç)
+    - cron: "0 9 * * 5"      # Cuma 12:00 TSİ; 05:00 hutbe slotundan ayrık
     - cron: "7 12 * * *"   # 15:07 TSİ
     - cron: "53 14 * * *"  # 17:53 TSİ
     - cron: "29 20 * * *"  # 23:29 TSİ
