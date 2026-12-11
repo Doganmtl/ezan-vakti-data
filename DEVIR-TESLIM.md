@@ -18,7 +18,7 @@ Son güncelleme: 28.11.2026 · Claude Code
 > Data deposunda **canlı API, workflow tetikleme, ortam onayı, secret ve kota işlemi yapma** — bunlar yalnız Claude'a aittir. Yalnız çevrimdışı kod/test/belge işi: `git fetch origin`, `DEVIR-TESLIM.md`'yi oku, `codex/<konu>` dalını `origin/develop`'tan aç, `node --test test/*.test.mjs` geçsin, taslak PR → develop. Bitince bu belgeyi güncelle.
 
 ## Değişmeyen kurallar (tüm devirlerde)
-Diyanet tek resmî vakit kaynağı; eMushaf yedeği korunur; Adhan/alternatif hesaplama kapsam dışı. Canlı Diyanet API işlemleri ve kullanıcının operasyonel günlük 100 HTTP sınırı (Diyanet kotası değildir; D23) **yalnız Claude**. Force push, yetkisiz merge, main/develop'a doğrudan yazma, secret işlemi, mağaza/TestFlight dağıtımı yok. Görsel tasarım kapsam dışı. Kullanıcı verisi ve mevcut fonksiyonlar korunur. Aynı depoda aynı anda tek yazar. Gerçek cihazda yapılmayan test yapılmış sayılmaz.
+Diyanet tek resmî vakit kaynağı; üçüncü taraf yedek sağlayıcı kullanılmaz (11.12.2026 güncel karar); Adhan/alternatif hesaplama kapsam dışı. Canlı Diyanet API işlemleri ve kullanıcının operasyonel günlük 100 HTTP sınırı (Diyanet kotası değildir; D23) **yalnız Claude**. Force push, yetkisiz merge, main/develop'a doğrudan yazma, secret işlemi, mağaza/TestFlight dağıtımı yok. Görsel tasarım kapsam dışı. Kullanıcı verisi ve mevcut fonksiyonlar korunur. Aynı depoda aynı anda tek yazar. Gerçek cihazda yapılmayan test yapılmış sayılmaz.
 
 ## Devir prosedürü (aktif geliştirici)
 1. Yarım değişikliği derlenir/güvenli noktaya getir; yapılamıyorsa `wip:` önekiyle ayrı commit ve aşağıda "yarım" olarak yaz.
