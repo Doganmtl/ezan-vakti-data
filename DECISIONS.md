@@ -52,6 +52,14 @@ Yerel dil (alternateNamesV2) kuralı yalnız Faz 1'in 21 ülkesindedir; diğer �
 
 Dogan'ın kararı: mağazada eski sürüm kullananlar varken canlı gizlilik ve kullanım koşulları metni erken değiştirilmez. Bu dalda dört yasal dosya origin/main hâlindedir; eski üçüncü taraf sağlayıcı'ı kaldıran, sürümü artırılmış yasal güncelleme v0.9.9 yayınıyla yapılır. Bu yüzden eski sağlayıcı referans taraması şimdilik yalnız bu dört dosyada sonuç verir.
 
+## 11 Aralık 2026 — D25 Monthly uyuşmazlığında otomatik iyileştirme (kullanıcı görevi)
+- Karar: elle Actions işlemi yerine Monthly çalışması içinde sınırlı otomatik kurtarma. Koşullar (kod sabiti): ≤2 ilçe, ilçe başına 1 vakit, ≤1 dk, kota ve HTTP bütçesi yeterli, aynı uyuşmazlıkta önceki deneme yok. D12 eşiği, D23 defteri, D24 kota politikası, 130 gün eşiği, workflow zamanlamaları ve yayın doğrulayıcısı DEĞİŞMEDİ.
+- Aynı uyuşmazlık için en çok 1 otomatik deneme; başarısız/yarım deneme sıfırlanmaz (olay defteri kalıcı). Yarıda kesilen deneme tüketilmiş sayılır, yeniden denenmez.
+- İyileştirme ayrı workflow tetiklemez (aynı `veri-guncelleme` grubunda kilitlenme riski olmasın); bekleyen (PENDING_QUOTA) olay, ilçe sonraki normal Monthly diliminde yeniden görüldüğünde işlenir.
+- Aday dosya `duzeltmeler` listesini sözleşme 2 gereği sıfırlar (yeni DateRange temeli); geçmiş olay defterinde ve git geçmişinde korunur. Yeni durum/sözleşme alanı eklenmedi.
+- Defter bütünlüğü (inceleme): olay defteri kaybı ilk kurulumdan kota defterindeki kurulum kaydıyla ayrılır (kayıp → fail-closed); çözülmüş olayların anahtar özetleri budamadan bağımsız kalıcıdır; yayın sonrası kapanış hatası gizlenmez (raporda ve adım durumunda görünür).
+- Başarı kanıtı: Monthly yeniden doğrulaması, uyuşmazlık tarihinin karşılaştırma kapsamında olması, yayın doğrulayıcısı ve yayın commit'i; ancak bunlarla AUTO_RECOVERY_SUCCESS yazılır.
+
 ## 5 Aralık 2026 — Eyalet dışı adaş çapası yasak
 
 Diyanet'in gerçek eyalet döndürdüğü ülkelerde (US, CA, DE) Diyanet eyaleti GeoNames admin1'e çözülüyorsa çapa yalnız o eyaletten seçilir; başka eyaletteki adaş (nüfusu büyük olsa bile) çapa olmaz, kayıt ikincil havuzda/sözlükte aranır, yoksa çapasız kalır (fail-closed). Gerekçe: 8671/8693/8798 TABAN reddi; aynı hatayla Salem NJ → Salem OR (190 dk), Cordova AK → Cordova TN gibi 26 yanlış eyalet çapası vardı. Diyanet'in şehri komşu eyalette listelediği doğrulanmış durumlar (Meißen, Hull, Hann. Münden vb.) yalnız gerekçeli sözlük çapasıyla kabul edilir. Güneş öğlesi ofset toleransı değiştirilmez.

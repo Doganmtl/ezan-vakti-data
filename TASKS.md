@@ -1,5 +1,9 @@
 # Görev listesi — data
 
+## 11 Aralık 2026 — Otomatik uyuşmazlık iyileştirme (D25)
+- Yapıldı: kayıt/uygunluk/olay defteri/kurtarma/kapanış, rapor alanları, 15 çevrimdışı test, belgeler. 9340 ve 9342 canlı düzeltildi (run 48875638096 + 48876448391).
+- Açık: ilk gerçek otomatik kurtarma sonrası `kota-defteri` dalında `uyusmazlik.json` oluştuğu ve özetin Actions'ta göründüğü izlenecek; PENDING_QUOTA olayları ilçe dilime dönene dek bekler (zorla dilime alma yok, yayın doğrulayıcısının sıra kuralı korunur).
+
 ## 6 Aralık 2026 — BR/CN ulke-nufus çapa denetimi
 
 - Owner: Claude Code; dal: `fix/br-cn-capa-denetimi` (main 1fa3f7e). Canlı API yok, workflow tetiklenmedi.

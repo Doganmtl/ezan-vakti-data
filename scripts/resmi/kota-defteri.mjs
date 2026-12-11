@@ -49,7 +49,7 @@ export async function kotaDefteriOku(dosya, bugun, { zorunlu = false, calisma = 
       devralinan.push(r.calisma);
     }
     void calisma;
-    return { ...y, bozuk: false, devralinan };
+    return { ...y, bozuk: false, devralinan, ...(d.uyusmazlikKurulum ? { uyusmazlikKurulum: d.uyusmazlikKurulum } : {}) };
   } catch { return { ...bos(bugun), bozuk: true }; }
 }
 
@@ -70,7 +70,7 @@ export function rezervasyonEkle(defter, { calisma, planlanan, azami = 2, gun = d
 /** İstemcinin bu çalışmadaki sayaçlarını ({anahtar: n}) üç döneme ekler (yeni nesne). Bu çalışmanın rezervasyonu kaldırılır. */
 export function kotaDefterineEkle(defter, istekSayilari, { calisma = null } = {}) {
   const d = { ...defter, sayac: { gun: { ...defter.sayac.gun }, ay: { ...defter.sayac.ay }, yil: { ...defter.sayac.yil } },
-    rezervasyonlar: (defter.rezervasyonlar ?? []).filter((r) => calisma === null || r.calisma !== String(calisma)) };
+    rezervasyonlar: (defter.rezervasyonlar ?? []).filter((r) => calisma === null || ![].concat(calisma).map(String).includes(r.calisma)) };
   for (const [a, n] of Object.entries(istekSayilari ?? {})) {
     const c = hizmetParametre(a);
     if (!c) continue;
@@ -87,7 +87,7 @@ export function calismaSayaci(istekSayilari) {
 export async function kotaDefteriYaz(dosya, defter) {
   if (defter.bozuk) return null; // bozuk defterin üzerine yazılmaz (elle incelenir)
   // Okunurken devralınan (tüketilmiş sayılan) rezervasyonlar artık sayaçlarda; yalnız bu çalışmanın açık rezervasyonları yazılır.
-  const d = { surum: 1, gun: defter.gun, sayac: defter.sayac, ...(defter.rezervasyonlar?.length ? { rezervasyonlar: defter.rezervasyonlar } : {}) };
+  const d = { surum: 1, gun: defter.gun, sayac: defter.sayac, ...(defter.uyusmazlikKurulum ? { uyusmazlikKurulum: defter.uyusmazlikKurulum } : {}), ...(defter.rezervasyonlar?.length ? { rezervasyonlar: defter.rezervasyonlar } : {}) };
   await fs.mkdir(path.dirname(dosya), { recursive: true });
   const tmp = `${dosya}.${process.pid}.tmp`;
   await fs.writeFile(tmp, JSON.stringify(d, null, 1) + "\n");

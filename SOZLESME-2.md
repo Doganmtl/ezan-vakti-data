@@ -67,3 +67,9 @@ Arşiv kaydı (`yillik.mjs` `arsivKaydi`) yayın dosyasından ayrıdır. İçeri
 - hicri alanlarla birlikte `gunler`.
 
 Kalıcı yeri ve yeniden yayın izni kesinleşmeden (D11) canlı yazılmaz.
+
+## Otomatik uyuşmazlık iyileştirme ve meta.uyusmazlik (D25, 11 Aralık 2026)
+- Vakit dosyası biçimi DEĞİŞMEDİ (istemciler etkilenmez). Kurtarma sonrası dosya: yeni DateRange temeli (`kaynak.uc: DateRange`, yeni `guncelleme`/`surum`), `duzeltmeler: []` (yeni temel eski Monthly düzeltmelerini kapsar), `dogrulama`: Monthly `esit` ve aralığı uyuşmazlık tarihini içerir. İçerik değişmediyse yalnız `dogrulama` ilerler (`dogrulandi`).
+- `meta.json` (Monthly çalışması): `monthlyDogrulama.uyusmazlik` = { durum, olayId, ilceler, kontrolEdilenIlce, uyusmazlikIlce, otomatikIyilestirilen, bekleyen, basarisiz, ekApi{dateRange,monthly,toplam}, nihaiDogrulama, yayin, sebep }. İstemciler yok sayar (ignoreUnknownKeys).
+- Olay defteri (`kota-defteri` dalı, `uyusmazlik.json`, sürüm 1): olaylar[] { id, ilkTespit, sonTespit, tespitSayisi, durum ∈ DETECTED|PENDING_QUOTA|RECOVERY_IN_PROGRESS|VERIFIED|PUBLISHED|RECOVERY_FAILED|MANUAL_REVIEW_REQUIRED, deneme, ilceler[{id,il,ilce,farklar[]}], anahtarlar[], apiHaklari{dateRange,monthly}, dogrulama, yayin, calisma[], commit[], sebep, gecmis[] }. Son durumlar (PUBLISHED, RECOVERY_FAILED, MANUAL_REVIEW_REQUIRED) yeniden açılamaz.
+- Defter ek alanları: `kalici[]` (PUBLISHED olayların anahtar özetleri; budanmaz, kalıcı tekrar engeli). Kurulum kaydı olay defterinde değil kota defterinde (`awqat-kota.json` → `uyusmazlikKurulum`) tutulur; olay defteri kaybı bu sayede fark edilir. Özet: `kapanisHatasi` (kapanış başarısızsa).

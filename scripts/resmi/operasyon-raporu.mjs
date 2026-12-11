@@ -33,6 +33,32 @@ export async function ozet({ v1 = "docs/v1", defter = null, tablo = "eslesme/ilc
   return r;
 }
 
+/** Uyuşmazlık / otomatik iyileştirme bölümü (D25). ozet: guncelle.mjs'in UYUSMAZLIK_OZET çıktısı (+ uyusmazlik-kapat). */
+/** Doğrulanmış otomatik iyileştirme varken kapanış yapılmadıysa (adım hata verdi ya da hiç çalışmadı) true. */
+export const kapanisSorunu = (o) => !!o && (!!o.kapanisHatasi || o.durum === "AUTO_RECOVERY_VERIFIED");
+
+export function uyusmazlikMarkdown(o) {
+  if (!o) return "";
+  const s = (x) => (x === null || x === undefined ? "—" : String(x));
+  return [
+    "## Uyuşmazlık ve otomatik iyileştirme", "",
+    "| Gösterge | Değer |", "|---|---|",
+    `| Durum | ${o.durum === "NONE" ? "uyuşmazlık yok / işlem gerekmedi" : o.durum} |`,
+    `| Kontrol edilen ilçe | ${s(o.kontrolEdilenIlce)} |`,
+    `| Uyuşmazlık bulunan ilçe | ${s(o.uyusmazlikIlce)}${o.ilceler?.length ? " (" + o.ilceler.join(", ") + ")" : ""} |`,
+    `| Otomatik iyileştirilen ilçe | ${s(o.otomatikIyilestirilen)} |`,
+    `| Bekleyen uyuşmazlık | ${s(o.bekleyen)} |`,
+    `| Başarısız iyileştirme | ${s(o.basarisiz)} |`,
+    `| Ek API tüketimi | DateRange ${s(o.ekApi?.dateRange)}, Monthly ${s(o.ekApi?.monthly)} (toplam ${s(o.ekApi?.toplam)}) |`,
+    `| Nihai doğrulama | ${s(o.nihaiDogrulama)} |`,
+    `| Yayın | ${s(o.yayin)} |`,
+    ...(kapanisSorunu(o) ? [`| ⚠️ Olay defteri kapanışı | **BAŞARISIZ** — ${o.kapanisHatasi ?? "doğrulanmış olay kapatılmadı (VERIFIED kaldı)"}; yayın sonucu olay defterine işlenmedi, insan kontrolü gerekir |`] : []),
+    ...(o.sebep ? [`| Sebep | ${o.sebep} |`] : []),
+    ...(o.olayId ? [`| Olay | ${o.olayId} |`] : []),
+    "",
+  ].join("\n");
+}
+
 export function markdown(r) {
   const s = (x) => (x === null || x === undefined ? "—" : String(x));
   return [
@@ -59,5 +85,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const [v1 = "docs/v1", defter = process.env.AWQAT_DEFTER ?? null] = process.argv.slice(2);
   const r = await ozet({ v1, defter });
   console.log(markdown(r));
+  if (process.env.UYUSMAZLIK_OZET) {
+    let u = null; try { u = JSON.parse(await fs.readFile(process.env.UYUSMAZLIK_OZET, "utf8")); } catch { /* bu çalışmada özet yok */ }
+    if (u) { console.log(uyusmazlikMarkdown(u)); console.log(`AUTO_RECOVERY_DURUM ${u.durum}`); if (kapanisSorunu(u)) console.log("AUTO_RECOVERY_KAPANIS_HATASI"); }
+  }
   console.log("OPERASYON_OZET " + JSON.stringify(r));
 }

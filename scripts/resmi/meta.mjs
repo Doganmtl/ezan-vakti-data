@@ -1,8 +1,8 @@
 // DateRange toplama istatistikleri Monthly doğrulama dilimiyle değiştirilmez.
 // Kök sayaçlar son DateRange çalışmasını, monthlyDogrulama kendi çalışmasını anlatır.
 export function metaOlustur(eski, yeni) {
-  const ozet = ({ guncelleme, guncellenenIlce, durum, dilim, sozlesme2, resmiIstek }) =>
-    ({ guncelleme, guncellenenIlce, durum, dilim, sozlesme2, resmiIstek });
+  const ozet = ({ guncelleme, guncellenenIlce, durum, dilim, sozlesme2, resmiIstek, uyusmazlik }) =>
+    ({ guncelleme, guncellenenIlce, durum, dilim, sozlesme2, resmiIstek, ...(uyusmazlik ? { uyusmazlik } : {}) });
   if (yeni.uc === "DateRange") {
     return { ...yeni, dateRange: ozet(yeni), ...(eski?.monthlyDogrulama ? { monthlyDogrulama: eski.monthlyDogrulama } : {}) };
   }
