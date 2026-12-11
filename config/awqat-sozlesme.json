@@ -183,7 +183,6 @@
   "Toplam günlük kota: 'tüm endpointler için günlük 100' toplam mı uç başına mı? Toplamsa 868 ilçe tek günde çekilemez; kademeli (ör. günde ≤80 ilçe) gerekir.",
   "Monthly kapsamı: sonraki 30 gün mü, takvim ayı mı? Takvim ayıysa ay sonunda bugün+14 sağlanamaz.",
   "fajr alanı Diyanet imsak vakti mi? (ayna 'Imsak' ile karşılaştırılacak)",
-  "Türkiye countryId ve il/ilçe kimlikleri eMushaf kimlikleriyle aynı mı?",
   "Giriş yolu: /Auth/Login (OpenAPI) mi, /api/Auth/Login (PDF) mi? Kod yalnız OpenAPI yolunu dener; yedek yol denemek kota harcar.",
   "Hata kodları (401/403/429 gövdesi, Retry-After) belgelenmemiş."
  ]
