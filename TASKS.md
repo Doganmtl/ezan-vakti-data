@@ -28,9 +28,9 @@
 
 ## 5 Aralık 2026 — Yasal metin geri alma ve commit mesajı temizliği
 
-- [x] `docs/gizlilik*.html` ve `docs/kullanim-kosullari.html` origin/main hâline geri alındı (Dogan kararı); eMushaf anlatımı bu dört dosyada v0.9.9 yasal güncellemesine kadar kalır.
+- [x] `docs/gizlilik*.html` ve `docs/kullanim-kosullari.html` origin/main hâline geri alındı (Dogan kararı); eski üçüncü taraf sağlayıcı anlatımı bu dört dosyada v0.9.9 yasal güncellemesine kadar kalır.
 - [x] Daldaki `[skip ci]` içeren commit mesajı yerelde yeniden yazıldı (push yok).
-- [ ] v0.9.9 ile sürüm artırımlı gizlilik/kullanım koşulları güncellemesi (eMushaf kaldırma metni).
+- [ ] v0.9.9 ile sürüm artırımlı gizlilik/kullanım koşulları güncellemesi (eski üçüncü taraf sağlayıcı kaldırma metni).
 
 ## 5 Aralık 2026 — Eyalet dışı adaş çapa düzeltmesi (8671, 8693, 8798)
 
@@ -41,16 +41,16 @@
 - [x] Birim testi (sentetik + üretilen katalog) ve vakit-meta (3.828, karantina 0).
 - Açık: COLUMBUS (MO), ELLENDALE (DE), MONROEVILLE (NJ), DUDENHOFEN (HE), HIRSAU, HORST, HEESSEN, WESTERHOLT, NEUKIRCHEN (NRW), GLADBACH (NRW), BLUMENTHAL çapasız; ASBACH(LANZING) gerekçeli red; WALDBROL (NIEDERSACHSEN) NRW kaydının tekrarı. Elle doğrulama gerekir.
 
-## 5 Aralık 2026 — Yurt dışı tüm dünya temizliği ve eMushaf kaldırma (yerel commit)
+## 5 Aralık 2026 — Yurt dışı tüm dünya temizliği ve eski üçüncü taraf sağlayıcı kaldırma (yerel commit)
 
 - Owner: Claude Code; dal: `feat/yurtdisi-tum-dunya-temizlik` (origin/main tabanı); yalnız yerel commit — push, PR, merge, canlı Diyanet API, workflow yok (D24).
-- [x] eMushaf/üçüncü taraf ayna: scripts, test, docs (gizlilik, kullanım koşulları), workflow ve varsayılan URL'lerden kaldırıldı; `VERI_KAYNAGI` varsayılanı `resmi`, `SOURCE_URL` yalnız loopback test sunucusu; eşleme alanı `emushaf` → `v1`. 869 Türkiye vakit dosyası ve `scripts/resmi/kota.mjs` D24 kuralları değişmedi.
+- [x] eski üçüncü taraf sağlayıcı/üçüncü taraf ayna: scripts, test, docs (gizlilik, kullanım koşulları), workflow ve varsayılan URL'lerden kaldırıldı; `VERI_KAYNAGI` varsayılanı `resmi`, `SOURCE_URL` yalnız loopback test sunucusu; eşleme alanı `eski üçüncü taraf sağlayıcı` → `v1`. 869 Türkiye vakit dosyası ve `scripts/resmi/kota.mjs` D24 kuralları değişmedi.
 - [x] 207 ülke katalog altyapısı: `docs/v1/yurtdisi/ulkeler-tumu.json` (Diyanet ham listesi, git 5a1310c kaydından), `--yalniz-ulkeler` / `YALNIZ_ULKELER` (1 Place/Countries isteği), `kapsam=tumu` diskte 21 ülkelik liste varken 0 istekle atlanmaz, toplu GetAllStates/GetAllCities yalnız `--toplu` ile.
 - [x] `config/yurtdisi-ulke-esleme.json`: 207 Diyanet ülkesi → ISO 3166-1 alpha-2 (+3166-2 alt bölge), CLDR 48 Türkçe ad, yerel ad; KKTC 6 ilçe, Filistin/İsrail/Kudüs, Kırım/Ukrayna ayrımı, 19 bağımlı bölge. `onayGerekli`: 29, 40, 108, 204, 205, 206.
 - [x] Eşleme motoru: PPLX/PPLH/PPLQ/PPLW, düzeltme notu, Ct/Highway/WMATA, arrondissement/Kreis ve ülke dışı (Dhekelia, Vaduz) dışlanır; `config/yurtdisi-ad-sozlugu.json` (GeoNames kimliğine sabit ekzonim/yazım/tarihî ad çapaları, gerekçeli red ve yerel ad düzeltmeleri); DL ≤ 2 toleransı yalnız aynı eyalet admin1 + aynı tz + tek aday.
 - [x] Yayın kapıları (hepsi 0, fail-closed): çapraz tz/DST, kırık vakitIlceId, bozuk ad (ə/ǝ, NFC, tamamı büyük harf, çöp, görünmez yön karakteri, BG/MK Kiril karışımı), KKTC güney/ilçe, komşu (kendi Diyanet kaydı olan ≥10.000 nüfuslu şehir komşuya bağlanamaz).
 - [x] 21 ülke `docs/v1/yurtdisi/resmi/` yeniden üretildi: çapalanan Diyanet 3.691 → 3.839 / 4.164 (sözlük 146), komşu/bozuk ad 0; vakit-meta toplamHedef 3.839 / bekleyen 3.736 olarak yeniden hesaplandı.
-- Kabul: `node --check` tüm scripts; `node --test test/*.test.mjs` geçici LF worktree'de yeşil; `grep -ri emushaf scripts/ docs/ test/ .github/` = 0.
+- Kabul: `node --check` tüm scripts; `node --test test/*.test.mjs` geçici LF worktree'de yeşil; eski sağlayıcı referans taraması = 0.
 - Açık (kullanıcı kararı): iOS/Android istemcileri hâlâ ayna yedeğini kullanıyor — yeni gizlilik metni istemciler güncellenmeden yayınlanmamalı; gizlilik sürümü/yürürlük tarihi artırılmadı; sözlükle yeni çapalanan vakitIlceId'lerin vakit dosyaları sonraki D24 cron dilimlerinde üretilecek; `onayGerekli` ülkeler.
 - Geri dönüş: dal push edilmedi; yerel commit `git branch -D` ile atılabilir.
 

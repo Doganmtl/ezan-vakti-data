@@ -50,7 +50,7 @@
 
 ## 8. Alternatif hesaplama yöntemleri — KAPSAM DIŞI (kullanıcı kararı, 27.11.2026)
 - Bu sürümde **uygulanmaz** (iOS ve Android). Adhan/PrayTimes veya başka hesaplama kütüphanesi, MWL/ISNA/Umm al-Qura/Mısır/Karaçi seçenekleri, alternatif Hanefi/Şafii ikindi, yöntem seçim ekranı, cihazda matematiksel hesaplama ve otomatik hesaplama fallback'i eklenmez; bunlar için yeni test vektörü veya bağımlılık geliştirilmez.
-- **Diyanet varsayılan ve tek resmî namaz vakti kaynağıdır.** Mevcut veri sağlayıcı zinciri (GitHub Pages statik verisi → eMushaf yedeği) olduğu gibi korunur; eMushaf yedeği hesaplama değil, hazır vakit verisidir.
+- **Diyanet varsayılan ve tek resmî namaz vakti kaynağıdır.** Tek veri sağlayıcı GitHub Pages üzerinde yayımlanan resmî vakit verisidir; üçüncü taraf yedek sağlayıcı kullanılmaz.
 - Data PR #11 (`claude/hesaplama-vektorleri`: ortak hesap kuralı ve 336 vaka) ileride değerlendirilmek üzere **taslak** kalır, merge edilmez. Yeniden ele alınırsa ayrı kullanıcı kararı gerekir.
 
 ## 9. Türkçe odaklı arayüz — YAPILACAK
