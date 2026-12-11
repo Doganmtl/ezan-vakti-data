@@ -1,8 +1,8 @@
 {
  "surum": 1,
- "okumaZamani": "2026-12-11T21:11:52.761Z",
+ "okumaZamani": "2026-12-11T21:22:27.941Z",
  "gun": "2026-12-12",
- "kaynak": "Vakitleri doğrula (resmi — Monthly) #48876448391 (Monthly)",
+ "kaynak": "Günlük içerik #48878287676 (DailyContent)",
  "not": "API = Quota/My'nin okuma anındaki bildirimi · BELGE = resmî dokümantasyon · DEFTER = çalışma sonrası kendi sayımımız",
  "tablo": [
   {
@@ -131,14 +131,42 @@
    "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
    "parametre": "(grup toplamı)",
    "sinir": 10,
-   "kullanilan": 0,
+   "kullanilan": 2,
    "kalan": null,
    "asim": 0,
    "yenilenme": {
     "bas": "2026-12-12T00:00:00",
     "son": "2026-12-12T23:59:59.999"
    },
-   "not": "sınır parametre başına (remainingUse); 0 parametre satırı"
+   "not": "sınır parametre başına (remainingUse); 2 parametre satırı"
+  },
+  {
+   "kaynak": "API",
+   "donem": "daily",
+   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
+   "parametre": "cityId:9340",
+   "sinir": 10,
+   "kullanilan": 1,
+   "kalan": 9,
+   "asim": 0,
+   "yenilenme": {
+    "bas": "2026-12-12T00:00:00",
+    "son": "2026-12-12T23:59:59.999"
+   }
+  },
+  {
+   "kaynak": "API",
+   "donem": "daily",
+   "hizmet": "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)",
+   "parametre": "cityId:9342",
+   "sinir": 10,
+   "kullanilan": 1,
+   "kalan": 9,
+   "asim": 0,
+   "yenilenme": {
+    "bas": "2026-12-12T00:00:00",
+    "son": "2026-12-12T23:59:59.999"
+   }
   },
   {
    "kaynak": "API",
@@ -5894,6 +5922,20 @@
   {
    "kaynak": "DEFTER",
    "donem": "daily",
+   "hizmet": "DailyContent",
+   "parametre": "(hizmet toplamı)",
+   "kullanilan": 1
+  },
+  {
+   "kaynak": "DEFTER",
+   "donem": "daily",
+   "hizmet": "DailyContent",
+   "parametre": "",
+   "kullanilan": 1
+  },
+  {
+   "kaynak": "DEFTER",
+   "donem": "daily",
    "hizmet": "PrayerTime/DateRange",
    "parametre": "(hizmet toplamı)",
    "kullanilan": 2
@@ -5938,14 +5980,14 @@
    "donem": "monthly",
    "hizmet": "DailyContent",
    "parametre": "(hizmet toplamı)",
-   "kullanilan": 15
+   "kullanilan": 16
   },
   {
    "kaynak": "DEFTER",
    "donem": "monthly",
    "hizmet": "DailyContent",
    "parametre": "",
-   "kullanilan": 15
+   "kullanilan": 16
   },
   {
    "kaynak": "DEFTER",
@@ -29640,14 +29682,14 @@
    "donem": "yearly",
    "hizmet": "DailyContent",
    "parametre": "(hizmet toplamı)",
-   "kullanilan": 18
+   "kullanilan": 19
   },
   {
    "kaynak": "DEFTER",
    "donem": "yearly",
    "hizmet": "DailyContent",
    "parametre": "",
-   "kullanilan": 18
+   "kullanilan": 19
   },
   {
    "kaynak": "DEFTER",
