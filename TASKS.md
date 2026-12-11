@@ -212,3 +212,9 @@ Mevcut gelişmiş ezan/bildirim, namaz takibi ve kapalı Ramazan modu kullanıc�
 - [x] `yurtdisi-vakitler.yml`: 4 cron (01:47, 12:07, 14:53, 20:29 UTC), zamanlanmışta canlı/100 yer, elle varsayılan kuru, `timeout-minutes: 30`.
 - [x] Testler: karantina akışı, HTTP 7 gün, sayaç kesişimsizliği, Avustralya DST ve Adelaide/Darwin yarım saat vektörleri, zamanlama aralığı.
 - [ ] Dolum (~10 gün) sırasında karantina sayısı ve kodları izlenmeli; |lat| ≥ 55 olan 309 yerde gece yarısı redleri beklenir, gerekirse ayrı karar.
+
+
+## 11 Aralık 2026 — Resmî Cuma hutbesi
+- [ ] Resmî kaynak geçişi taslak dalı: HTML fixture ve tam çevrimdışı test, canlı HTML biçimi teyidi; eski arşiv bağlantılarını resmî kaynakla yeniden doğrula.
+- [ ] Cuma cron 05:00 TSİ (`0 2 * * 5`); workflow ve ilgili zamanlama testini birlikte güncelle. Diğer slotlara dokunma; 04:47 yurt dışı işiyle ortak concurrency etkisini değerlendir.
+- [ ] Aktif mobil yasal metinleri ve kaynak kayıtlarını geçişle eşitle; geçmiş yayımlanmış metinleri tarihsel kanıt olarak koru.
