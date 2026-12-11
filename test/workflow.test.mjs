@@ -32,10 +32,10 @@ test("gunluk.yml: official DailyContent is isolated, capped at 3 HTTP, and uses 
  assert.ok(al>0&&al<cek&&cek<kaydet&&kaydet<yayin,`${al} ${cek} ${kaydet} ${yayin}`);
  assert.match(s,/name: Defteri kaydet\n        if: always\(\)/);
  assert.ok(!/awqat-test|pull_request|pilot\//.test(s));});
-// gunluk.yml: günlük 00:07 ve 04:37 UTC korunur; yalnız Cuma 10:15 UTC (13:15 TSİ) hutbe güncellemesi eklenir.
-test("gunluk.yml: daily crons kept, Friday 13:15 TSİ hutbe cron added",async()=>{const s=await wf("gunluk.yml");
+// gunluk.yml: günlük 00:07 ve 04:37 UTC korunur; yalnız Cuma 02:00 UTC (05:00 TSİ) hutbe güncellemesi eklenir.
+test("gunluk.yml: daily crons kept, Friday 05:00 TSİ hutbe cron added",async()=>{const s=await wf("gunluk.yml");
  const cronlar=[...s.matchAll(/- cron: "([^"]+)"/g)].map(m=>m[1]);
- assert.deepEqual(cronlar,["7 0 * * *","37 4 * * *","15 10 * * 5"]);
+ assert.deepEqual(cronlar,["7 0 * * *","37 4 * * *","0 2 * * 5"]);
  assert.ok(s.includes("workflow_dispatch: {}"));});
 test("no other workflow sends official API requests or uses its secrets",async()=>{for(const f of await fs.readdir(".github/workflows")){if(URETIM.includes(f)||f==="kota-oku.yml"||f==="gunluk.yml"||f==="yurtdisi-katalog.yml"||f==="yurtdisi-vakitler.yml")continue;assert.ok(!/AWQAT_|awqatsalah|ALLOW_LIVE_API/i.test(await wf(f)),f);}});
 
