@@ -7,7 +7,7 @@ guncelle.yml: Pazartesi/Perşembe 04:17 TR, manuel; gunluk.yml: günlük 03:07 v
 - Zamanlama, concurrency (`veri-guncelleme`) ve 40 HTTP tavanı değişmedi. Monthly D12 ile durursa ve uyuşmazlık ≤2 ilçe/1 vakit/≤1 dk ise aynı çalışma içinde: olay defteri (`kota-defteri/uyusmazlik.json`) → kota kapıları + HTTP payı (2×ilçe+2) → rezervasyon + RECOVERY_IN_PROGRESS dala push → DateRange (yalnız o ilçeler) → Monthly yeniden doğrulama → D12 yeniden → normal yayın.
 - Yayın sonrası `uyusmazlik-kapat.mjs`: yayın commit'i varsa PUBLISHED (özet `AUTO_RECOVERY_SUCCESS`), yoksa RECOVERY_FAILED; ardından defter yeniden kaydedilir.
 - Özet alanları: kontrol edilen, uyuşmazlık bulunan, otomatik iyileştirilen, bekleyen, başarısız, ek API (DateRange/Monthly), nihai doğrulama, yayın.
-- Kurtarma ayrı workflow tetiklemez; elle `ilceler` girişi aynı yolu kullanır.
+- Kurtarma ayrı workflow tetiklemez; elle `ilceler` girişi aynı yolu kullanır. Bekleyen (PENDING_QUOTA) olayların ilçeleri sonraki normal Monthly çalışmasında dilime öncelikli alınır; >1 dk ya da çok vakit/tarih farkı D12 altında bile otomatik yayınlanmaz.
 
 ### yurtdisi-vakitler.yml (D24 kademeli çekim, Dogan onayı 4 Aralık 2026)
 - Zamanlama (UTC → TSİ): 01:47 → 04:47 (Cuma hariç), Cuma 09:00 → 12:00, 12:07 → 15:07, 14:53 → 17:53, 20:29 → 23:29. Zamanlanmış çalışma canlıdır (`KURU_CALIS=false`), en çok 100 yer (100 DateRange + giriş + Quota/My = 102 HTTP ≤ 110), tüm ülkeler. Elle tetikleme varsayılanı `kuru_calis=true` (0 HTTP).
