@@ -70,7 +70,7 @@ export function rezervasyonEkle(defter, { calisma, planlanan, azami = 2, gun = d
 /** İstemcinin bu çalışmadaki sayaçlarını ({anahtar: n}) üç döneme ekler (yeni nesne). Bu çalışmanın rezervasyonu kaldırılır. */
 export function kotaDefterineEkle(defter, istekSayilari, { calisma = null } = {}) {
   const d = { ...defter, sayac: { gun: { ...defter.sayac.gun }, ay: { ...defter.sayac.ay }, yil: { ...defter.sayac.yil } },
-    rezervasyonlar: (defter.rezervasyonlar ?? []).filter((r) => calisma === null || r.calisma !== String(calisma)) };
+    rezervasyonlar: (defter.rezervasyonlar ?? []).filter((r) => calisma === null || ![].concat(calisma).map(String).includes(r.calisma)) };
   for (const [a, n] of Object.entries(istekSayilari ?? {})) {
     const c = hizmetParametre(a);
     if (!c) continue;

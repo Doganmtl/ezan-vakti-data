@@ -18,7 +18,7 @@ case "${1:-}" in
     [ -d .defter ] || { echo "Defter dalı alınmamıştı; kaydedilecek bir şey yok"; exit 0; }
     cd .defter
     git add awqat.json awqat-kota.json
-    for f in kota-durum.json kota-durum.md; do [ -f "$f" ] && git add "$f"; done
+    for f in kota-durum.json kota-durum.md uyusmazlik.json; do [ -f "$f" ] && git add "$f"; done
     if git diff --cached --quiet; then echo "Defter değişmedi"; exit 0; fi
     git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
       commit -q -m "defter: ${GITHUB_WORKFLOW:-yerel} #${GITHUB_RUN_ID:-0}"

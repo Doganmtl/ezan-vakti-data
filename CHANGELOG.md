@@ -1,5 +1,13 @@
 # Değişiklik günlüğü
 
+## 2026-12-11 — Monthly uyuşmazlığı için otomatik iyileştirme (D25)
+- Monthly doğrulaması ≤2 ilçede, ilçe başına tek vakitte ve ≤1 dakika fark bulup D12 ile duruyorsa, aynı çalışma içinde kontrollü kurtarma yapılır: yalnız o ilçelere 365 günlük DateRange → bellekte aday dosya → Monthly yeniden doğrulama → D12 eşiği yeniden uygulanarak normal atomik yayın (bağımsız yayın doğrulayıcısı değişmedi). Başarısızlıkta canlı veri aynen kalır.
+- Yeni `scripts/resmi/uyusmazlik.mjs` (kayıt, uygunluk, kalıcı olay defteri, durum makinesi, orkestrasyon), `uyusmazlik-kapat.mjs` (yayın sonrası PUBLISHED/RECOVERY_FAILED), `operasyon-raporu.mjs` uyuşmazlık özeti. Olay defteri `kota-defteri` dalında `uyusmazlik.json`.
+- `guncelle.mjs`: DateRange üretimi `dateRangeYenile` olarak ayrıldı (davranış aynı); kurtarma için ayrı rezervasyon kimliği (`<run>:kurtarma`) ana rezervasyonu ezmez; `kotaDefterineEkle` birden fazla çalışma kimliği kabul eder.
+- `guncelle-aylik.yml`: yalnız env ve iki yayın sonrası adım eklendi; zamanlama, concurrency, HTTP tavanı (40) ve yayın adımı aynı.
+- 15 yeni çevrimdışı test (toplam 342); canlı Diyanet isteği yok.
+- Canlı işlem: 9340 (İznik) ve 9342 (Keles) için hedefli DateRange (run 48875638096) + Monthly doğrulaması (run 48876448391) mevcut üretim akışlarıyla yapıldı; "tümü eşit".
+
 ## 2026-12-06 — BR/CN ulke-nufus çapa denetimi
 - 332 çapa (BR 139, CN 193) çevrimdışı tarandı: parantezli eyalet ipucu ↔ GeoNames admin1, Diyanet adı ↔ çapa adı/alternatif adlar, daha büyük adaş, Diyanet kimlik komşuları ve PPLX/nüfussuz çapa kontrolleri.
 - Bariz yanlış 1: 12546 QUXIAN ( SICHUAN ) Quzhou (Zhejiang) yerine Qujiang (Qu ilçesi, Sichuan) çapasına alındı (≈48 dk boylam farkı). Diğer ipuçlu kayıtların tamamı eyaletle tutarlı.
