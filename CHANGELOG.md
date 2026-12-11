@@ -21,7 +21,7 @@
 - vakit-meta.json toplamHedef 7.065, bekleyen 6.965; yetim vakit dosyası 0. Canlı API, push, PR, merge yok.
 
 ## 2026-12-05 — Yasal metinler origin/main hâline geri alındı (yerel commit)
-- docs/gizlilik.html, gizlilik-v1.html, gizlilik-v2.html ve kullanim-kosullari.html origin/main hâline döndü: mağazada eski sürüm kullananlar varken canlı yasal metin erken değişmez. Sürüm artırımlı yasal güncelleme v0.9.9 yayınıyla yapılacak; bu dört dosyadaki eMushaf anlatımı o zamana kadar bilinçli olarak korunur.
+- docs/gizlilik.html, gizlilik-v1.html, gizlilik-v2.html ve kullanim-kosullari.html origin/main hâline döndü: mağazada eski sürüm kullananlar varken canlı yasal metin erken değişmez. Sürüm artırımlı yasal güncelleme v0.9.9 yayınıyla yapılacak; bu dört dosyadaki eski üçüncü taraf sağlayıcı anlatımı o zamana kadar bilinçli olarak korunur.
 
 ## 2026-12-05 — Yurt dışı eyalet dışı adaş çapa düzeltmesi (yerel commit)
 - 8671 SPRINGFIELD (CO), 8693 VERNON (CT), 8798 CAMDEN (ME) yanlış eyaletteki adaşa (Springfield MO, Verona NJ, Camden NJ) çapalanmıştı; boylam farkı 37/7/24 dk güneş öğlesi kayması ve TABAN reddi demekti. Doğru çapalar: Springfield CO (cities500), Rockville CT (sözlük; Vernon kasabasının merkezi), Camden ME (cities500).
@@ -29,8 +29,8 @@
 - 21 ülke yeniden üretildi: çapa 3.839 → 3.828 / 4.164 (26 çapa doğru eyalete taşındı, 2 yeni çapa, doğrulanamayan 13 kayıt çapasız; sözlük 154 çapa / 30 red); tüm kapılar 0. vakit-meta: toplamHedef 3.828, 3 TABAN karantinası kaldırıldı (kök neden giderildi). Mevcut 100 vakit dosyasının çapası değişmedi.
 - Canlı API, push, PR, merge yok.
 
-## 2026-12-05 — Yurt dışı tüm dünya temizliği ve eMushaf kaldırma (yerel commit)
-- Üçüncü taraf ayna (eMushaf) bağlantıları, yedek kaynak metinleri ve varsayılan URL'ler scripts/test/docs/workflow'dan kaldırıldı; varsayılan kaynak resmî API, SOURCE_URL yalnız loopback test sunucusu.
+## 2026-12-05 — Yurt dışı tüm dünya temizliği ve eski üçüncü taraf sağlayıcı kaldırma (yerel commit)
+- Üçüncü taraf ayna (eski üçüncü taraf sağlayıcı) bağlantıları, yedek kaynak metinleri ve varsayılan URL'ler scripts/test/docs/workflow'dan kaldırıldı; varsayılan kaynak resmî API, SOURCE_URL yalnız loopback test sunucusu.
 - 207 ülke: ulkeler-tumu.json, --yalniz-ulkeler bayrağı, kapsam=tumu düzeltmesi, toplu uçlar varsayılan kapalı; ISO 3166-1/CLDR/yerel ad eşleme tablosu (config/yurtdisi-ulke-esleme.json).
 - Eşleme motoru: çöp/semt filtresi, GeoNames kimliğine sabit ad sözlüğü (config/yurtdisi-ad-sozlugu.json), sıkı DL ≤ 2 toleransı, Arapça/Arnavutça/Azerbaycanca/Almanca yerel ad düzeltmeleri, KKTC 6 resmî ilçe.
 - Yeni yayın kapıları: bozuk ad, komşu ihlali, BG/MK alfabe; 21 ülke yeniden üretildi (çapa 3.691 → 3.839/4.164, sözlük 146, tüm kapılar 0). Vakit hedefi 3.839'a çıktı; vakit-meta.json toplamHedef/bekleyen yeni katalogla yeniden hesaplandı (100 mevcut dosyanın hiçbiri yetim değil).
@@ -81,7 +81,7 @@
 
 
 ## 2026-11-28 — feature/privacy-compliance-v2
-- Gizlilik politikası v2.0.0 (`docs/gizlilik.html`): kısa özet, içindekiler, 30 madde; Android ve iOS'un kaynak koda dayalı gerçek davranışı (konum/Geocoder/CLGeocoder, GitHub Pages ve eMushaf istekleri, cihazda saklama, yedekleme, widget ve Live Activities, uygulama içi silme, üçüncü taraf listesi, KVKK m.11 ve GDPR hakları). v1 arşivi `docs/gizlilik-v1.html`. Çevrimdışı sayfa testi (4).
+- Gizlilik politikası v2.0.0 (`docs/gizlilik.html`): kısa özet, içindekiler, 30 madde; Android ve iOS'un kaynak koda dayalı gerçek davranışı (konum/Geocoder/CLGeocoder, GitHub Pages ve eski üçüncü taraf sağlayıcı istekleri, cihazda saklama, yedekleme, widget ve Live Activities, uygulama içi silme, üçüncü taraf listesi, KVKK m.11 ve GDPR hakları). v1 arşivi `docs/gizlilik-v1.html`. Çevrimdışı sayfa testi (4).
 ## 2026-11-27 (kapsam değişikliği)
 - Alternatif namaz vakti hesaplama yöntemleri kapsam dışı (kullanıcı kararı; D19). Fonksiyon sözleşmesi 1.1 §8, görev panosu, TASKS, ROADMAP güncellendi. Kod değişikliği yok (özelliğe başlanmamıştı); Data PR #11 taslak kalır.
 ## 2026-11-27 (9. tur)
