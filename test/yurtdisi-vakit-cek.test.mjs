@@ -424,8 +424,8 @@ test("vakit-meta doğrulayıcısı tutarsız sayıları reddeder", () => {
 
 test("yurtdisi-vakitler.yml: 4/gün D24 cron (canlı, 100 yer), elle varsayılan kuru, timeout 30, awqat-uretim, ortak concurrency", async () => {
   const s = await fs.readFile(".github/workflows/yurtdisi-vakitler.yml", "utf8");
-  assert.match(s, /on:\n  schedule:\n(    - cron: "[^"]+".*\n){4}  workflow_dispatch:\n    inputs:\n      limit:/);
-  assert.deepEqual([...s.matchAll(/- cron: "([^"]+)"/g)].map((m) => m[1]), ["47 1 * * *", "7 12 * * *", "53 14 * * *", "29 20 * * *"]);
+  assert.match(s, /on:\n  schedule:\n(    - cron: "[^"]+".*\n){5}  workflow_dispatch:\n    inputs:\n      limit:/);
+  assert.deepEqual([...s.matchAll(/- cron: "([^"]+)"/g)].map((m) => m[1]), ["47 1 * * 0-4,6", "0 9 * * 5", "7 12 * * *", "53 14 * * *", "29 20 * * *"]);
   assert.doesNotMatch(s, /\n  (push|pull_request):/);
   assert.match(s, /\n    timeout-minutes: 30\n/);
   assert.match(s, /kuru_calis:\n        description: [^\n]+\n        required: true\n        type: boolean\n        default: true/);
@@ -499,19 +499,27 @@ test("yayin-dogrula.mjs yurtdisi-vakit: geçerli kısmi yayını kabul eder; kat
 
 // ---- D24 kademeli çekim: karantina / geri çekilme, bakım modu, zamanlama ----
 
-/** Zamanlanmış veri iş akışlarının cron dakikaları (gün içi, UTC). */
-const cronDakikalari = (s) => [...s.matchAll(/- cron: "(\d+) (\d+) /g)].map((m) => Number(m[2]) * 60 + Number(m[1]));
+/** Haftalık cron dakikaları (UTC); gün kısıtları ve hafta sınırı hesaba katılır. */
+const cronDakikalari = (s) => [...s.matchAll(/- cron: "(\d+) (\d+) \* \* ([^"]+)"/g)].flatMap((m) => {
+  const gunler = m[3] === "*" ? [0,1,2,3,4,5,6] : m[3].split(",").flatMap(part => {
+    const [a,b=a] = part.split("-").map(Number);
+    assert.ok(Number.isInteger(a) && Number.isInteger(b) && a >= 0 && a <= b && b <= 6, part);
+    return Array.from({length:b-a+1}, (_,i)=>a+i);
+  });
+  return gunler.map(g => g*1440+Number(m[2])*60+Number(m[1]));
+});
 
 test("zamanlama: yurt dışı slotları Türkiye iş akışlarından ≥75 dk uzak; tüm veri iş akışları tek veri-guncelleme grubunda", async () => {
   const oku2 = async (f) => (await fs.readFile(path.join(".github/workflows", f), "utf8")).replace(/\r\n/g, "\n");
   const yd = cronDakikalari(await oku2("yurtdisi-vakitler.yml"));
-  assert.equal(yd.length, 4);
+  assert.equal(new Set(yd).size, 28);
+  for(let g=0;g<7;g++) assert.equal(yd.filter(t=>Math.floor(t/1440)===g).length,4);
   const tr = [];
   for (const f of ["guncelle.yml", "guncelle-aylik.yml", "gunluk.yml"]) tr.push(...cronDakikalari(await oku2(f)));
-  assert.ok(tr.length >= 6, "Türkiye cron satırları okunamadı");
+  assert.ok(tr.length >= 42, "Türkiye cron satırları okunamadı");
   for (const a of yd) for (const b of tr) {
-    const fark = Math.min(Math.abs(a - b), 1440 - Math.abs(a - b));
-    assert.ok(fark >= 75, `yurt dışı ${a} dk ile Türkiye ${b} dk arası ${fark} dk`);
+    const fark = Math.min(Math.abs(a - b), 10080 - Math.abs(a - b));
+    assert.ok(fark >= 75, "yurt dışı " + a + " dk ile Türkiye " + b + " dk arası " + fark + " dk");
   }
   for (const f of ["guncelle.yml", "guncelle-aylik.yml", "gunluk.yml", "kota-oku.yml", "yurtdisi-katalog.yml", "yurtdisi-vakitler.yml"])
     assert.match(await oku2(f), /concurrency:\n  group: veri-guncelleme\n  cancel-in-progress: false/, f);

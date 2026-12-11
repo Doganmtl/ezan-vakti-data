@@ -92,14 +92,14 @@ async function ortam(t) {
   });
   const base = "http://127.0.0.1:" + server.address().port;
 
-  const hazirla = async (alt, gunler) => {
+  const hazirla = async (alt, gunler, hutbeKaynakAdi = "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü") => {
     const outDir = path.join(dir, alt);
     await fs.mkdir(outDir, { recursive: true });
     await fs.writeFile(path.join(outDir, "gunluk.json"), JSON.stringify({
       guncelleme: "2026-12-04T00:07:00.000Z",
       kaynak: {
         gunluk: "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
-        hutbe: "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü",
+        hutbe: hutbeKaynakAdi,
       },
       hutbe: eskiHutbe,
       hutbeler: [eskiHutbe],
@@ -208,4 +208,20 @@ test("gunluk.mjs 0 kota: bugünün kaydı yoksa ya da g yanlışsa normal çekim
   assert.equal(r4.kod, 0, r4.stderr);
   assert.equal(r4.hits.proxy, 1);
   assert.deepEqual(r4.hits.resmi, beklenenIstek);
+});
+
+test("doğrudan doğrulanmamış arşiv kaynak boş olsa da tekrar yayımlanmaz; günlük kayıtlar ve 0 kota korunur", async (t) => {
+  const o = await ortam(t);
+  o.yeniHutbe([]);
+  const out = await o.hazirla("eski-arsiv", [dun, bugunGecerli], "Eski doğrulanmamış kaynak");
+  const r = await o.calistir(out);
+  assert.equal(r.kod, 0, r.stderr);
+  assert.deepEqual(r.gunluk.hutbeler, []);
+  assert.equal(r.gunluk.hutbe, null);
+  assert.deepEqual(r.gunluk.gunler, [dun, bugunGecerli]);
+  assert.deepEqual(r.hits.resmi, []);
+  o.yeniHutbe([{ language: "tr", date: BUGUN, title: "Resmî yeni hutbe", pdf_url: "https://dinhizmetleri.diyanet.gov.tr/yeni.pdf" }]);
+  const yeni = await o.calistir(out);
+  assert.deepEqual(yeni.gunluk.hutbeler.map(h => h.tarih), [BUGUN]);
+  assert.deepEqual(yeni.hits.resmi, []);
 });
