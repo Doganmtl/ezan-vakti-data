@@ -73,3 +73,4 @@
 - Minimum işletim sistemi değiştirilmez (Android API 26, iOS mevcut hedef).
 - Yeni ücretli servis, analytics, crash reporting yok. Gereksiz bağımlılık yok.
 - Gerçek cihazda yapılmayan test yapılmış sayılmaz; CI başarısı mağaza onayı değildir.
+- Veri tarafı (data deposu) otomatik uyuşmazlık iyileştirmesi (D25) istemci sözleşmesini değiştirmez: vakit dosyası biçimi aynı, yeni alanlar yalnız meta'da ve isteğe bağlıdır.

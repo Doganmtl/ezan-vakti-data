@@ -64,6 +64,10 @@ jobs:
           AWQAT_KOTA_DEFTERI: .defter/awqat-kota.json
           KOTA_DEFTERI_ZORUNLU: evet
           ILCE_LISTESI: ${{ inputs.ilceler }}
+          # D25: kalıcı uyuşmazlık olay defteri (kota-defteri dalı) ve çalışma özeti; otomatik iyileştirme bu çalışma içinde yapılır
+          # (ayrı workflow tetiklenmez: veri-guncelleme concurrency grubunda kendini bekleyip kilitlenme olmaz).
+          AWQAT_UYUSMAZLIK_DEFTERI: .defter/uyusmazlik.json
+          UYUSMAZLIK_OZET: uyusmazlik-ozet.json
           DILIM_BOYUTU: ${{ inputs.dilim || '30' }}
           AWQAT_EMAIL: ${{ secrets.AWQAT_EMAIL }}
           AWQAT_PASSWORD: ${{ secrets.AWQAT_PASSWORD }}
@@ -77,12 +81,28 @@ jobs:
       # Eski checkout, rerun, yanlış dal/olay ve eşzamanlı güncelleme korumaları publish-data.sh içinde.
       # Yalnız fast-forward push; pull/rebase, force veya çakışma üzerine yazma yok.
       - name: Doğrulanmış anlık görüntüyü yayınla
+        id: yayin
         run: bash scripts/publish-data.sh prayer
+
+      # D25: doğrulanmış otomatik iyileştirme olayı yayın sonucuna göre PUBLISHED / RECOVERY_FAILED olur ve deftere yazılır.
+      - name: Uyuşmazlık olayını kapat
+        if: always()
+        env:
+          AWQAT_UYUSMAZLIK_DEFTERI: .defter/uyusmazlik.json
+          UYUSMAZLIK_OZET: uyusmazlik-ozet.json
+          YAYIN_SONUCU: ${{ steps.yayin.outcome }}
+          ONCEKI_COMMIT: ${{ github.sha }}
+        run: node scripts/resmi/uyusmazlik-kapat.mjs
+
+      - name: Defteri kaydet (yayın sonrası)
+        if: always()
+        run: bash scripts/defter-dali.sh kaydet
 
       - name: Operasyon özeti
         if: always()
         env:
           AWQAT_DEFTER: .defter/awqat.json
+          UYUSMAZLIK_OZET: uyusmazlik-ozet.json
         run: |
           node scripts/resmi/operasyon-raporu.mjs > ozet.txt || true
           grep -v '^OPERASYON_OZET ' ozet.txt >> "$GITHUB_STEP_SUMMARY" || true

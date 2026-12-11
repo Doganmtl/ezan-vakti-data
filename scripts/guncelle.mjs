@@ -197,6 +197,7 @@ async function resmiKaynagi() {
   const uc = process.env.RESMI_UC ?? "Monthly";
   if (!["Monthly", "DateRange"].includes(uc)) throw new Error("RESMI_UC Monthly veya DateRange olmalı");
   const calisma = { runId: process.env.GITHUB_RUN_ID ?? "yerel", commit: process.env.GITHUB_SHA ?? null };
+  const calismaKimligi = calisma.runId;
   const { vakitDonustur } = await import("./resmi/awqat-adaptor.mjs");
   const Y = await import("./resmi/yillik.mjs"), A = await import("./resmi/aylik-dogrulama.mjs");
   const resmiId = (id) => { const r = tablo.ilceler?.[id]?.resmi; if (!Number.isSafeInteger(r)) throw new Error("resmi kimlik eşlemesi doğrulanmadı"); return r; };
@@ -216,12 +217,31 @@ async function resmiKaynagi() {
   // finally de çalışmaz). Üretimde etkisizdir.
   const kesintiN = /^https?:\/\/127\.0\.0\.1[:/]/.test(process.env.AWQAT_BASE_URL ?? "") ? Number(process.env.TEST_ANI_KESINTI_SONRASI) : NaN;
   let kontrolSayisi = 0;
-  const ciftKontrol = async (parametre) => {
+  // Kurtarma (D25): DateRange kapısı, Monthly çalışmasında ayrı hizmet olarak aynı Quota/My okumasından (ek çağrı yok) hesaplanır.
+  const ciftKontrol = async (parametre, { hizmetAdi = hizmet, durum = kotaDurumu } = {}) => {
     if (Number.isSafeInteger(kesintiN) && ++kontrolSayisi > kesintiN) process.kill(process.pid, "SIGKILL");
     const { calismaSayaci } = await import("./resmi/kota-defteri.mjs");
-    const r = K.parametreIzni({ durum: kotaDurumu, hizmet, parametre, kotaDefteri, calisma: calismaSayaci(istemci.istekSayilari),
+    const r = K.parametreIzni({ durum, hizmet: hizmetAdi, parametre, kotaDefteri, calisma: calismaSayaci(istemci.istekSayilari),
       kural: sozlesme.kota, azami: sozlesme.kota.calismaBasinaUcParametreAzami });
     if (!r.izin) throw Object.assign(new Error(`kota: ${r.sebep}; istek gönderilmedi`), { kod: r.hizmetDoldu ? "KOTA_HIZMET" : "KOTA_PARAMETRE" });
+  };
+  /**
+   * DateRange'den bir ilçenin 365 günlük yıllık dosyasını üretir (yalnız bellekte; yazmaz). kapi: kota kapısı seçenekleri
+   * (Monthly çalışmasındaki kurtarma DateRange hizmetini kullanır). Şema/kimlik/bütünlük hatası DOGRULAMA kodudur (D12).
+   */
+  const dateRangeYenile = async (id, eski, { bugun, simdi, kapi } = {}) => {
+    const r = resmiId(id), g = Y.aralikGovdesi(r, bugun);
+    await ciftKontrol(String(r), kapi);
+    await sleep(DELAY_MS);
+    const ham = await istemci.getir("aralik", {}, { cityId: g.cityId, startDate: g.startDate, endDate: g.endDate });
+    const alindi = new Date().toISOString();
+    const dogrula = (fn) => { try { return fn(); } catch (e) { throw Object.assign(new Error(`doğrulama: ${e.message}`), { kod: "DOGRULAMA" }); } };
+    if (!Array.isArray(ham)) throw Object.assign(new Error("doğrulama: DateRange yanıtı liste değil"), { kod: "DOGRULAMA" });
+    const gunler = dogrula(() => ham.map((x) => vakitDonustur(x, sozlesme)));
+    dogrula(() => Y.aralikDogrula(gunler, { ilk: g.ilk, son: g.son, resmiId: r, yanitKimlikleri: ham.map((x) => x?.cityId ?? x?.placeId) }));
+    const arsiv = Y.arsivKaydi({ v1Id: id, resmiId: r, gunler, alindi, calisma, ham, simdi: alindi });
+    const dosya = Y.yayinDosyasi(arsiv, { eski, calisma });
+    return { dosya, tur: dosya.surum === eski?.surum && eski?.sozlesme === 2 ? "dogrulandi" : "yenilendi", arsiv };
   };
   return {
     ad: "resmi",
@@ -285,21 +305,7 @@ async function resmiKaynagi() {
      *  Monthly + yıllık dosya: karşılaştırma ("dogrulandi" | "duzeltildi"); ortak gün yoksa kaynak hatası.
      */
     async dosyaUret(id, eski, { bugun, simdi }) {
-      if (uc === "DateRange") {
-        const r = resmiId(id), g = Y.aralikGovdesi(r, bugun);
-        await ciftKontrol(String(r));
-        await sleep(DELAY_MS);
-        const ham = await istemci.getir("aralik", {}, { cityId: g.cityId, startDate: g.startDate, endDate: g.endDate });
-        const alindi = new Date().toISOString();
-        // Şema/kimlik/bütünlük hatası toleranslı kaynak hatası DEĞİLDİR (D12, 9. tur): çalışma yazmadan durur.
-        const dogrula = (fn) => { try { return fn(); } catch (e) { throw Object.assign(new Error(`doğrulama: ${e.message}`), { kod: "DOGRULAMA" }); } };
-        if (!Array.isArray(ham)) throw Object.assign(new Error("doğrulama: DateRange yanıtı liste değil"), { kod: "DOGRULAMA" });
-        const gunler = dogrula(() => ham.map((x) => vakitDonustur(x, sozlesme)));
-        dogrula(() => Y.aralikDogrula(gunler, { ilk: g.ilk, son: g.son, resmiId: r, yanitKimlikleri: ham.map((x) => x?.cityId ?? x?.placeId) }));
-        const arsiv = Y.arsivKaydi({ v1Id: id, resmiId: r, gunler, alindi, calisma, ham, simdi: alindi });
-        const dosya = Y.yayinDosyasi(arsiv, { eski, calisma });
-        return { dosya, tur: dosya.surum === eski?.surum && eski?.sozlesme === 2 ? "dogrulandi" : "yenilendi", arsiv };
-      }
+      if (uc === "DateRange") return dateRangeYenile(id, eski, { bugun, simdi });
       if (eski?.sozlesme !== 2 || eski.kaynak?.tur !== "resmi-yillik") return null;
       const r = resmiId(id);
       await ciftKontrol(String(r));
@@ -311,6 +317,71 @@ async function resmiKaynagi() {
       catch (e) { throw Object.assign(new Error(`doğrulama: ${e.message}`), { kod: "DOGRULAMA" }); }
       if (k.sonuc === "ortak-yok") throw new Error("Monthly yanıtı yıllık dosyayla ortak gün içermiyor");
       return { dosya: k.dosya, tur: k.sonuc === "esit" ? "dogrulandi" : "duzeltildi", karsilastirma: k };
+    },
+
+    // ---- Otomatik iyileştirme (D25): yalnız Monthly çalışmasında; mantık ve durum makinesi scripts/resmi/uyusmazlik.mjs ----
+    /** Bu çalışmadaki DateRange ve Monthly veri istekleri (giriş/Quota/My hariç). */
+    apiSayilari() {
+      const s = { dateRange: 0, monthly: 0 };
+      for (const [a, n] of Object.entries(istemci.istekSayilari)) { const c = K.hizmetParametre(a); if (c?.hizmet === K.DATERANGE) s.dateRange += n; else if (c?.hizmet === "PrayerTime/Monthly") s.monthly += n; }
+      return s;
+    },
+    /** İstek göndermez. Her ilçe: 1 DateRange + 1 Monthly yeniden doğrulama. Kapılar: Quota/My (mevcut okuma), kota defteri, parametre/aylık sınırlar, HTTP tavanı. */
+    kurtarmaHazir(idler) {
+      if (uc !== "Monthly" || !sonKota.kota) return { tamam: false, sebep: "kurtarma yalnız geçerli Quota/My okuması olan Monthly çalışmasında" };
+      const kalan = sinir - istemci.toplamIstek, gerek = 2 * idler.length + 2; // +2: her biri için en çok 1 tekrar payı
+      if (kalan < gerek) return { tamam: false, sebep: `HTTP tavanında yer yok (kalan ${kalan}, gerekli ${gerek}); sonraki normal çalışmaya kaldı` };
+      const drDurum = K.hizmetDurumu(sonKota.kota, { hizmet: K.DATERANGE, kotaDefteri, kural: sozlesme.kota, bugun: bugunIstanbul() });
+      if (!drDurum.izin) return { tamam: false, sebep: `DateRange kotası: ${drDurum.sebep}` };
+      const calismaS = (() => { const c = {}; for (const [a, n] of Object.entries(istemci.istekSayilari)) { const h = K.hizmetParametre(a); if (h) { c[h.hizmet] = (c[h.hizmet] ?? 0) + n; const k2 = K.ciftAnahtari(h.hizmet, h.parametre); c[k2] = (c[k2] ?? 0) + n; } } return c; })();
+      const azami = sozlesme.kota.calismaBasinaUcParametreAzami;
+      for (const id of idler) {
+        let r; try { r = String(resmiId(id)); } catch (e) { return { tamam: false, sebep: `ilçe ${id}: ${e.message}` }; }
+        const dr = K.parametreIzni({ durum: drDurum, hizmet: K.DATERANGE, parametre: r, kotaDefteri, calisma: calismaS, kural: sozlesme.kota, azami });
+        if (!dr.izin) return { tamam: false, sebep: `ilçe ${id}: ${dr.sebep}` };
+        const mo = K.parametreIzni({ durum: kotaDurumu, hizmet, parametre: r, kotaDefteri, calisma: calismaS, kural: sozlesme.kota, azami });
+        if (!mo.izin) return { tamam: false, sebep: `ilçe ${id}: ${mo.sebep}` };
+      }
+      return { tamam: true, sebep: "kota ve HTTP bütçesi yeterli" };
+    },
+    /** DateRange rezervasyonu (ayrı çalışma kimliği: ana rezervasyonu ezmez) kalıcı dala yazılır; başarısızsa istek gönderilmez. */
+    async kurtarmaOncedenYaz(idler) {
+      if (!process.env.AWQAT_KOTA_DEFTERI) return;
+      const { rezervasyonEkle, kotaDefteriYaz } = await import("./resmi/kota-defteri.mjs");
+      Object.assign(kotaDefteri, rezervasyonEkle(kotaDefteri, { calisma: `${calismaKimligi}:kurtarma`,
+        planlanan: idler.map((id) => ({ hizmet: K.DATERANGE, parametre: String(resmiId(id)) })), azami: sozlesme.kota.calismaBasinaUcParametreAzami }));
+      await kotaDefteriYaz(process.env.AWQAT_KOTA_DEFTERI, kotaDefteri);
+      if (process.env.KOTA_DEFTERI_ZORUNLU === "evet") {
+        const { execFileSync } = await import("node:child_process");
+        try { execFileSync("bash", ["scripts/defter-dali.sh", "kaydet"], { stdio: "inherit" }); }
+        catch { throw new Error("kurtarma rezervasyonu kalıcı dala kaydedilemedi"); }
+      }
+      console.log(`Kurtarma rezervasyonu: ${idler.length} DateRange parametresi × ${sozlesme.kota.calismaBasinaUcParametreAzami}.`);
+    },
+    /**
+     * C+D: her ilçe için DateRange (365 gün) → bellekte aday dosya → Monthly yeniden doğrulama. İlk hatada durur (kalan ilçelere istek yok).
+     * adaylar: [{ id, eski, tarih }]. Yazma yok; dönen dosyalar çağıranın doğrulamasından sonra yayına girer.
+     */
+    async kurtar(adaylar, { bugun, simdi }) {
+      const drDurum = K.hizmetDurumu(sonKota.kota, { hizmet: K.DATERANGE, kotaDefteri, kural: sozlesme.kota, bugun: bugunIstanbul() });
+      const sonuc = [];
+      for (const a of adaylar) {
+        const r = resmiId(a.id);
+        const dr = await dateRangeYenile(a.id, a.eski, { bugun, simdi, kapi: { hizmetAdi: K.DATERANGE, durum: drDurum } });
+        await ciftKontrol(String(r));
+        await sleep(DELAY_MS);
+        let ay;
+        try { ay = await istemci.aylik(r); } catch (e) { if (e.kod === "VERI") e.kod = "DOGRULAMA"; throw e; }
+        let k;
+        try { k = A.karsilastir(dr.dosya, ay, { alindi: new Date().toISOString(), calisma, simdi }); }
+        catch (e) { throw Object.assign(new Error(`doğrulama: ${e.message}`), { kod: "DOGRULAMA" }); }
+        // Eski uyuşmazlık tarihi Monthly kapsamında DEĞİLSE başarı sayılmaz.
+        const kapsam = k.ortak && a.tarih >= k.ortak.ilk && a.tarih <= k.ortak.son;
+        const durum = k.sonuc === "ortak-yok" || !kapsam ? "kapsam-disi" : k.sonuc === "esit" ? "esit" : "devam";
+        sonuc.push({ id: a.id, sonuc: durum, dosya: k.dosya, tur: dr.dosya.surum === a.eski?.surum ? "dogrulandi" : "yenilendi", karsilastirma: k });
+        if (durum !== "esit") break; // uyuşmazlık sürüyor: başka ilçeye istek gitmez
+      }
+      return sonuc;
     },
   };
 }
@@ -390,10 +461,21 @@ async function main() {
     console.log(`Kota: izin verilen ${kotaIzin} istek; bu çalışmada en çok ${boyut} ilçe.`);
     if (boyut < 1) throw new Error(mod === "DateRange" && kotaIzin > 0 ? "Yenilenecek yıllık dosya yok; istek gönderilmedi." : "Günlük kalan hak yok ya da bilinmiyor; istek gönderilmedi, hiçbir dosya değiştirilmedi.");
   }
-  const secilen = dilimSec(adaylar, boyut);
+  // D25: PENDING_QUOTA olaylarının ilçeleri sonraki normal Monthly çalışmasında dilime ÖNCELİKLİ alınır (sırayı beklemez);
+  // böylece bekleyen iyileştirme dilim dönüşünü beklemeden yeniden değerlendirilir. Yayın doğrulayıcısı için dilim "hedefli" işaretlenir.
+  let zorunlu = new Set();
+  if (mod === "Monthly" && !hedef && process.env.AWQAT_UYUSMAZLIK_DEFTERI && kaynak.kotaDefteri) {
+    const U0 = await import("./resmi/uyusmazlik.mjs");
+    const o = await U0.defterOku(process.env.AWQAT_UYUSMAZLIK_DEFTERI, { kurulum: { kayitli: !!kaynak.kotaDefteri.uyusmazlikKurulum } });
+    if (o.defter) zorunlu = new Set([...U0.bekleyenIlceler(o.defter)].filter((id) => adaylar.some((a) => a.id === id)).sort((a, b) => a - b).slice(0, boyut ?? Infinity));
+    if (zorunlu.size) console.log(`Bekleyen uyuşmazlık ilçeleri dilime öncelikli alındı: ${[...zorunlu].join(",")}`);
+  }
+  const kalanBoyut = boyut === undefined ? undefined : boyut - zorunlu.size;
+  const secilen = new Set([...(kalanBoyut !== undefined && kalanBoyut < 1 ? [] : dilimSec(adaylar.filter((a) => !zorunlu.has(a.id)), kalanBoyut)), ...zorunlu]);
   if (kaynak.oncedenYaz) await kaynak.oncedenYaz(secilen);
   let planliKullanilamaz = 0, hizmetDoldu = false, kotaAtlanan = 0;
   const sozlesme2Durum = { yenilendi: [], dogrulandi: [], duzeltildi: [] }, karsilastirmalar = [];
+  uyusmazlikOzeti = null;
 
   // 2c) Vakitler
   for (const { il, ilce, eski, kaynaktaYok } of isler) {
@@ -453,14 +535,67 @@ async function main() {
   }
 
   // Monthly doğrulamasında sistematik fark → güvenli durdurma (hiçbir dosya yazılmaz), insan incelemesi.
+  // D25: uyuşmazlık makine okunur kayda alınır; yalnız dar koşullarda (≤2 ilçe, ilçe başına 1 vakit, ≤1 dk, kota/HTTP uygun, aynı
+  // uyuşmazlıkta önceki deneme yok) ayrı ve sınırlı bir kurtarma yapılır. D12 eşiği değişmez: kurtarma sonrası eşik yeniden uygulanır.
   if (karsilastirmalar.length) {
     const { sistematikKarar } = await import("./resmi/aylik-dogrulama.mjs");
-    const sk = sistematikKarar(karsilastirmalar);
+    const U = await import("./resmi/uyusmazlik.mjs");
+    const farkli = () => karsilastirmalar.filter((k) => k.sonuc === "degisti");
+    let sk = sistematikKarar(karsilastirmalar);
     console.log(`Doğrulama: ${JSON.stringify(sk)}`);
-    if (sk.durdur) {
-      const ornek = karsilastirmalar.filter((k) => k.sonuc === "degisti").slice(0, 5).map((k) => ({ id: k.id, fark: k.farklar.slice(0, 3) }));
-      console.log(`::error title=Resmi veri farkı::${sk.sebep}. İnsan incelemesi gerekli.`);
-      throw new Error(`Doğrulama durduruldu: ${sk.sebep}. Farklı ilçeler: ${karsilastirmalar.filter((k) => k.sonuc === "degisti").map((k) => k.id).join(",")}. Örnek: ${JSON.stringify(ornek)}. Hiçbir dosya değiştirilmedi.`);
+    const kontrolEdilen = karsilastirmalar.filter((k) => k.sonuc !== "ortak-yok").length;
+    const adlar = new Map(isler.map((x) => [x.ilce.id, { il: x.il.ad, ilce: x.ilce.ad }]));
+    const kayit = U.kayitOlustur({ karsilastirmalar, adlar, kontrolEdilen, calisma: { runId: process.env.GITHUB_RUN_ID ?? "yerel" }, zaman: new Date().toISOString() });
+    if (kayit.ilceler.length) console.log(`UYUSMAZLIK_KAYDI ${JSON.stringify(kayit)}`);
+    uyusmazlikOzeti = { ...U.ozetBos(kontrolEdilen), uyusmazlikIlce: kayit.ilceler.length, ilceler: kayit.ilceler.map((i) => i.id), olayId: kayit.uyusmazlikId };
+    const defterYolu = process.env.AWQAT_UYUSMAZLIK_DEFTERI, zaman = new Date().toISOString(), calismaId = process.env.GITHUB_RUN_ID ?? "yerel";
+    const kurulum = { kayitli: !!kaynak.kotaDefteri?.uyusmazlikKurulum, kaydet: (z) => { kaynak.kotaDefteri.uyusmazlikKurulum = { zaman: z }; } };
+    const bekleyenSay = async () => { const o = defterYolu ? await U.defterOku(defterYolu, { kurulum }) : {}; return o.defter ? U.bekleyenIlceler(o.defter).size : 0; };
+    // Bekleyen (PENDING_QUOTA) olaylar bu çalışmanın karşılaştırmalarıyla uzlaştırılır: kapsam dışı/geçmiş → insan incelemesi, eşitlenen → SUPERSEDED.
+    if (defterYolu && kaynak.kurtar) {
+      const o = await U.defterOku(defterYolu, { kurulum });
+      if (o.defter) {
+        const u = U.bekleyenleriUzlastir(o.defter, { karsilastirmalar, bugun, zaman, calisma: calismaId, aktifKayit: kayit.ilceler.length ? kayit : null });
+        if (u.degisen.length) { await U.defterYaz(defterYolu, u.defter); console.log(`BEKLEYEN_UZLASTIRMA ${JSON.stringify(u.degisen)}`); }
+      }
+    }
+    // Güvenli yayın politikası: D12 aşılmasa bile >1 dk ya da çok vakit/tarih farkı otomatik yayınlanmaz.
+    let durdur = sk.durdur, durdurSebep = sk.sebep;
+    const politika = kayit.ilceler.length ? U.guvenliYayinIhlali(kayit) : null;
+    if (!durdur && politika) { durdur = true; durdurSebep = `güvenli yayın politikası: ${politika.sebep}`; }
+    if (durdur && kaynak.kurtar && defterYolu) {
+      const adaylar = farkli().map((k) => ({ id: k.id, eski: isler.find((x) => x.ilce.id === k.id).eski, tarih: k.farklar[0].tarih }));
+      const r = await U.otomatikIyilestir({ kayit, defterYolu, kaynak, adaylar, ctx: { bugun, simdi }, zaman, calisma: calismaId, kontrolEdilen, kurulum });
+      uyusmazlikOzeti = r.ozet;
+      console.log(`OTOMATIK_IYILESTIRME ${JSON.stringify({ sonuc: r.sonuc, ...r.ozet })}`);
+      if (r.sonuc === "BASARILI") {
+        // Aday dosyaları aynı bütünlük doğrulamasından geçir; ancak sonra çalışma sonuçlarına kat. Başarısızlık → hiçbir şey yazılmaz.
+        try {
+          for (const [id, y] of r.yenilenen) {
+            const eski = isler.find((x) => x.ilce.id === id).eski;
+            const { sozlesme2Dogrula, gecisTuru } = await import("./resmi/sozlesme2.mjs");
+            sozlesme2Dogrula(y.dosya, { simdi: new Date().toISOString() }); gecisTuru(eski, y.dosya); gunlerDogrula(y.dosya.gunler, bugun);
+          }
+        } catch (e) {
+          throw new Error(`Doğrulama durduruldu: otomatik iyileştirme adayı bütünlük doğrulamasını geçemedi (${e.message}). Hiçbir dosya değiştirilmedi.`);
+        }
+        for (const [id, y] of r.yenilenen) {
+          vakitDosyalari.set(id, y.dosya);
+          sozlesme2Durum.duzeltildi = sozlesme2Durum.duzeltildi.filter((x) => x !== id);
+          sozlesme2Durum[y.tur].push(id);
+          const i = karsilastirmalar.findIndex((k) => k.id === id);
+          karsilastirmalar[i] = { id, ...y.karsilastirma };
+        }
+        sk = sistematikKarar(karsilastirmalar);
+        durdur = sk.durdur; durdurSebep = sk.sebep;
+        console.log(`Doğrulama (kurtarma sonrası): ${JSON.stringify(sk)}`);
+      }
+    }
+    if (uyusmazlikOzeti) uyusmazlikOzeti = { ...uyusmazlikOzeti, bekleyen: Math.max(uyusmazlikOzeti.bekleyen ?? 0, await bekleyenSay()) };
+    if (durdur) {
+      const ornek = farkli().slice(0, 5).map((k) => ({ id: k.id, fark: k.farklar.slice(0, 3) }));
+      console.log(`::error title=Resmi veri farkı::${durdurSebep}. İnsan incelemesi gerekli.`);
+      throw new Error(`Doğrulama durduruldu: ${durdurSebep}. Farklı ilçeler: ${farkli().map((k) => k.id).join(",")}. Örnek: ${JSON.stringify(ornek)}. Hiçbir dosya değiştirilmedi.`);
     }
   }
   const karar = yayinKarari({ toplam: toplamIlce, ...durum, planliKullanilamaz }, { maxKaynakHatasi: MAX_HATALI_ILCE_ORANI, maxKullanilamaz: MAX_KRITIK_ILCE_ORANI });
@@ -489,9 +624,10 @@ async function main() {
     aynayaBirakilanIlce: durum.bilinenEksik.length,
     durum,
     kullanilabilirlik: { kritikUyari: karar.kritikUyari, turkiyeKullanilamaz: karar.turkiyeKullanilamaz, bekleyenKullanilamaz: karar.bekleyenKullanilamaz, sinir: karar.sinirTurkiye },
-    dilim: hedef ? { boyut: boyut ?? secilen.size, secilen: secilen.size, kotaIzin, hedefli: true, ...(mod ? { mod } : {}) } : boyut !== undefined && secilen.size < adaylar.length ? { boyut, secilen: secilen.size, kotaIzin, ...(mod ? { mod } : {}) } : null,
+    dilim: hedef || zorunlu.size ? { boyut: boyut ?? secilen.size, secilen: secilen.size, kotaIzin, hedefli: true, ...(mod ? { mod } : {}) } : boyut !== undefined && secilen.size < adaylar.length ? { boyut, secilen: secilen.size, kotaIzin, ...(mod ? { mod } : {}) } : null,
     ...(kaynak.istemci ? { resmiIstek: { calisma: kaynak.istemci.toplamIstek, gunlukOnce: kaynak.defter.toplam, tavan: kaynak.sinir } } : {}),
     ...(mod ? { uc: mod, sozlesme2: { ...sozlesme2Durum, yenidenCek: sozlesme2Durum.duzeltildi, arsiv: "yazılmadı (D11: kalıcı ham arşiv yeri ve yeniden yayın izni kesinleşmedi)" } } : {}),
+    ...(uyusmazlikOzeti ? { uyusmazlik: uyusmazlikOzeti } : {}),
     uyarilar,
   })]);
   await yazToplu(entries);
@@ -503,10 +639,12 @@ async function main() {
 
 // Defter her durumda yazılır (başarısız çalışmanın istekleri de günlük tavana sayılır).
 let defterKaynagi = null;
+let uyusmazlikOzeti = null; // çalışma sonunda UYUSMAZLIK_OZET dosyasına (başarısız çalışmada da) yazılır
 main().catch((e) => {
   console.error(`HATA: ${e.message}`);
   process.exitCode = 1;
 }).finally(async () => {
+  if (uyusmazlikOzeti && process.env.UYUSMAZLIK_OZET) await fs.writeFile(process.env.UYUSMAZLIK_OZET, JSON.stringify(uyusmazlikOzeti, null, 1) + "\n").catch(() => {});
   if (defterKaynagi?.istemci && process.env.AWQAT_DEFTER) {
     const { defterYaz } = await import("./resmi/defter.mjs");
     await defterYaz(process.env.AWQAT_DEFTER, defterKaynagi.defter, { calisma: process.env.GITHUB_RUN_ID ?? "yerel", uc: defterKaynagi.uc, istek: defterKaynagi.istemci.toplamIstek });
@@ -515,7 +653,7 @@ main().catch((e) => {
   if (defterKaynagi?.kotaDefteri && process.env.AWQAT_KOTA_DEFTERI) {
     const { kotaDefterineEkle, kotaDefteriYaz } = await import("./resmi/kota-defteri.mjs");
     // Başarısız istekler de hakkı tüketir: istemci her gönderimi saydı.
-    const d = await kotaDefteriYaz(process.env.AWQAT_KOTA_DEFTERI, kotaDefterineEkle(defterKaynagi.kotaDefteri, defterKaynagi.istemci.istekSayilari, { calisma: process.env.GITHUB_RUN_ID ?? "yerel" }));
+    const d = await kotaDefteriYaz(process.env.AWQAT_KOTA_DEFTERI, kotaDefterineEkle(defterKaynagi.kotaDefteri, defterKaynagi.istemci.istekSayilari, { calisma: [process.env.GITHUB_RUN_ID ?? "yerel", `${process.env.GITHUB_RUN_ID ?? "yerel"}:kurtarma`] }));
     if (d) { const t = (x) => Object.entries(x).filter(([a]) => !a.includes("|")).map(([a, n]) => `${a} ${n}`).join(", ") || "yok";
       console.log(`Kota defteri: bugün ${t(d.sayac.gun)}; bu ay ${t(d.sayac.ay)}; bu yıl ${t(d.sayac.yil)}.`);
       const { kotaDurumuYaz } = await import("./resmi/kota-tablo.mjs");
