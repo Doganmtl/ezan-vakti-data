@@ -25,6 +25,8 @@ const GECISLER = Object.freeze({
   PUBLISHED: [], RECOVERY_FAILED: [], MANUAL_REVIEW_REQUIRED: [],
 });
 const sha = (m) => createHash("sha256").update(m).digest("hex");
+/** Kalıcı tekrar engeli: çözülmüş (PUBLISHED) uyuşmazlıkların anahtar özetleri; olay budansa bile silinmez. */
+export const anahtarOzeti = (a) => sha(a).slice(0, 16);
 export const farkAnahtari = (id, f) => `${id}|${f.tarih}|${f.vakit}|${f.eski}>${f.yeni}`;
 
 /**
@@ -58,6 +60,9 @@ export function uygunluk(kayit, defter = { olaylar: [] }) {
   const buyuk = il.filter((i) => i.farklar.some((f) => !(f.dakika >= 1) || f.dakika > ESIK.azamiDakika));
   if (buyuk.length) return { uygun: false, kod: "BUYUK_FARK", sebep: `ilçe ${buyuk.map((i) => i.id).join(",")}: fark ${ESIK.azamiDakika} dakikadan büyük` };
   const kume = new Set(kayit.anahtarlar);
+  const kalici = new Set(defter.kalici ?? []);
+  const cozulmus = kayit.anahtarlar.find((a) => kalici.has(anahtarOzeti(a)));
+  if (cozulmus) return { uygun: false, kod: "COZULMUS_TEKRAR", sebep: "daha önce çözülmüş uyuşmazlık yeniden oluştu (kalıcı kayıt); otomatik işlem yok, insan incelemesi" };
   for (const o of defter.olaylar) {
     if (!o.anahtarlar.some((a) => kume.has(a))) continue;
     if (o.durum === "PUBLISHED") return { uygun: false, kod: "COZULMUS_TEKRAR", sebep: `çözülmüş olay (${o.id}) yeniden oluştu; otomatik işlem yok, insan incelemesi` };
@@ -69,27 +74,46 @@ export function uygunluk(kayit, defter = { olaylar: [] }) {
 
 // ---------- Olay defteri ----------
 
-export const defterBos = () => ({ surum: 1, olaylar: [] });
+export const defterBos = () => ({ surum: 1, olaylar: [], kalici: [] });
 const ZAMAN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
 function defterGecerli(d) {
   if (d?.surum !== 1 || !Array.isArray(d.olaylar)) return false;
+  if (d.kalici !== undefined && !(Array.isArray(d.kalici) && d.kalici.every((x) => typeof x === "string"))) return false;
   const ids = new Set();
   return d.olaylar.every((o) => typeof o?.id === "string" && !ids.has(o.id) && ids.add(o.id) && DURUMLAR.includes(o.durum) && Number.isSafeInteger(o.deneme) && o.deneme >= 0
     && Array.isArray(o.anahtarlar) && o.anahtarlar.every((a) => typeof a === "string") && Array.isArray(o.ilceler) && Array.isArray(o.gecmis)
     && ZAMAN.test(o.ilkTespit ?? "") && ZAMAN.test(o.sonTespit ?? "") && o.apiHaklari && Number.isSafeInteger(o.apiHaklari.dateRange) && Number.isSafeInteger(o.apiHaklari.monthly));
 }
 
-/** Dönüş: { devre } (yol yok), { yok, defter } (dosya yok → boş), { bozuk } (okunamadı/biçim; fail-closed) ya da { defter }. */
-export async function defterOku(dosya) {
+/**
+ * Dönüş: { devre } (yol yok), { yok, defter } (dosya yok), { bozuk } (okunamadı/biçim/kayıp) ya da { defter }.
+ * kurulum: { kayitli } — kota defterindeki (D23, fail-closed) kurulum kaydı. Defter dosyası YOKSA ve kurulum daha önce
+ * kaydedilmişse defter sonradan kaybolmuştur: fail-closed (geçmiş denemeler bilinemez); kayıt yoksa ilk kurulumdur.
+ */
+export async function defterOku(dosya, { kurulum = { kayitli: false } } = {}) {
   if (!dosya) return { devre: true };
   let ham;
-  try { ham = await fs.readFile(dosya, "utf8"); } catch (e) { return e.code === "ENOENT" ? { yok: true, defter: defterBos() } : { bozuk: true, sebep: "okunamadı" }; }
-  try { const d = JSON.parse(ham); return defterGecerli(d) ? { defter: d } : { bozuk: true, sebep: "biçim" }; } catch { return { bozuk: true, sebep: "JSON" }; }
+  try { ham = await fs.readFile(dosya, "utf8"); }
+  catch (e) {
+    if (e.code !== "ENOENT") return { bozuk: true, sebep: "okunamadı" };
+    return kurulum.kayitli ? { bozuk: true, sebep: "defter dosyası kayıp (kurulum kaydı var; geçmiş denemeler bilinemiyor)" } : { yok: true, defter: defterBos() };
+  }
+  try {
+    const d = JSON.parse(ham);
+    if (!defterGecerli(d)) return { bozuk: true, sebep: "biçim" };
+    // Eski biçim/yarım budanmış defter: PUBLISHED olayların özetleri kalıcı listeye taşınır.
+    const kalici = new Set(d.kalici ?? []);
+    for (const o of d.olaylar) if (o.durum === "PUBLISHED") for (const a of o.anahtarlar) kalici.add(anahtarOzeti(a));
+    return { defter: { ...d, kalici: [...kalici].sort() } };
+  } catch { return { bozuk: true, sebep: "JSON" }; }
 }
 
 export async function defterYaz(dosya, defter) {
-  // Çözülmüş olaylar sınırı aşarsa en eskiden budanır; açık/başarısız olaylar budanmaz.
+  // Çözülmüş olaylar sınırı aşarsa en eskiden budanır (açık/başarısız olaylar budanmaz); budanan olayın anahtar özetleri
+  // `kalici` listesinde KALIR: aynı çözülmüş uyuşmazlık budamadan sonra da otomatik API tüketemez.
   let olaylar = defter.olaylar;
+  const kalici = new Set(defter.kalici ?? []);
+  for (const o of olaylar) if (o.durum === "PUBLISHED") for (const a of o.anahtarlar) kalici.add(anahtarOzeti(a));
   if (olaylar.length > ESIK.azamiOlay) {
     const fazla = olaylar.length - ESIK.azamiOlay;
     const at = new Set(olaylar.filter((o) => o.durum === "PUBLISHED").sort((a, b) => (a.sonTespit < b.sonTespit ? -1 : 1)).slice(0, fazla).map((o) => o.id));
@@ -97,7 +121,7 @@ export async function defterYaz(dosya, defter) {
   }
   await fs.mkdir(path.dirname(dosya), { recursive: true });
   const tmp = `${dosya}.${process.pid}.tmp`;
-  await fs.writeFile(tmp, JSON.stringify({ surum: 1, olaylar }, null, 1) + "\n");
+  await fs.writeFile(tmp, JSON.stringify({ surum: 1, olaylar, kalici: [...kalici].sort() }, null, 1) + "\n");
   await fs.rename(tmp, dosya);
 }
 
@@ -152,12 +176,13 @@ export const ozetBos = (kontrolEdilen = 0) => ({ durum: "NONE", olayId: null, il
  * Dönüş: { sonuc: "BASARILI"|"BEKLEYEN"|"BASARISIZ"|"INSAN", ozet, yenilenen: Map(id → { dosya, tur, karsilastirma }) }.
  * Hiçbir koşulda tekrar deneme döngüsü yoktur: her olay için en çok ESIK.azamiDeneme (1) kez kurtar() çağrılır.
  */
-export async function otomatikIyilestir({ kayit, defterYolu, kaynak, adaylar, ctx, zaman = new Date().toISOString(), calisma = "yerel", kontrolEdilen = 0 }) {
+export async function otomatikIyilestir({ kayit, defterYolu, kaynak, adaylar, ctx, zaman = new Date().toISOString(), calisma = "yerel", kontrolEdilen = 0, kurulum = { kayitli: false, kaydet: () => {} } }) {
   const ozet = { ...ozetBos(kontrolEdilen), olayId: kayit.uyusmazlikId, ilceler: kayit.ilceler.map((i) => i.id), uyusmazlikIlce: kayit.ilceler.length };
   const bitir = (sonuc, durum, sebep, ek = {}) => ({ sonuc, ozet: { ...ozet, durum, sebep, ...ek }, yenilenen: new Map() });
-  const okundu = await defterOku(defterYolu);
+  const okundu = await defterOku(defterYolu, { kurulum });
   if (okundu.devre) return bitir("INSAN", "MANUAL_REVIEW_REQUIRED", "olay defteri tanımlı değil; otomatik iyileştirme yok");
   if (okundu.bozuk) return bitir("INSAN", "MANUAL_REVIEW_REQUIRED", `olay defteri okunamadı (${okundu.sebep}); fail-closed, istek yok`);
+  if (okundu.yok) kurulum.kaydet(zaman); // ilk kurulum: kayıt kota defterine (D23) yazılır; sonradan kayıp fail-closed olur
   let defter = yarimlariKapat(okundu.defter, { zaman, calisma });
   const kaydet = async () => defterYaz(defterYolu, defter);
   ({ defter } = olayKaydet(defter, kayit, { zaman, calisma }));
