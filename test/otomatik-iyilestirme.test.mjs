@@ -309,3 +309,80 @@ test("workflow sözleşmesi: zamanlama, concurrency ve yayın korumaları deği�
   const files = (await fs.readdir(path.join(root, ".github/workflows"))).sort();
   assert.deepEqual(files, ["guncelle-aylik.yml", "guncelle.yml", "gunluk.yml", "kota-oku.yml", "offline-tests.yml", "yurtdisi-katalog.yml", "yurtdisi-vakitler.yml"], "yeni (pilot/geçici) workflow yok");
 });
+
+// ---------- Regresyon: inceleme bulguları (kayıp defter, gizlenen kapanış hatası, budama) ----------
+test("regresyon 1 (birim): ilk kurulum ile sonradan kaybolan olay defteri ayrılır; kayıp → fail-closed, istek yok, dosya yeniden yaratılmaz", async (t) => {
+  const yol = await tmpDefter(t), k = kayitIcin([kar(9340, [f1()])]);
+  // İlk kurulum: kurulum kaydı yok → defter oluşur ve kayıt işlenir.
+  let kaydedilen = 0; const ilk = sahteKaynak();
+  let r = await U.otomatikIyilestir({ kayit: k, defterYolu: yol, kaynak: ilk, adaylar: adayla(k), ctx: {}, calisma: "1", kurulum: { kayitli: false, kaydet: () => kaydedilen++ } });
+  assert.equal(r.sonuc, "BASARILI"); assert.equal(kaydedilen, 1); assert.equal((await U.defterOku(yol)).defter.olaylar[0].deneme, 1);
+  // Sonradan kayıp: kurulum kaydı var, dosya yok.
+  await fs.rm(yol);
+  const kayip = sahteKaynak(); kaydedilen = 0;
+  r = await U.otomatikIyilestir({ kayit: k, defterYolu: yol, kaynak: kayip, adaylar: adayla(k), ctx: {}, calisma: "2", kurulum: { kayitli: true, kaydet: () => kaydedilen++ } });
+  assert.equal(r.sonuc, "INSAN"); assert.match(r.ozet.sebep, /kayıp/); assert.equal(kayip.cagri.hazir + kayip.cagri.oncedenYaz + kayip.cagri.kurtar, 0); assert.equal(kaydedilen, 0);
+  await assert.rejects(fs.readFile(yol), "kayıp defterin yerine boş defter yazılmadı");
+});
+
+test("regresyon 1 (e2e): kurulum kaydı kota defterine yazılır; olay defteri silinirse sonraki çalışma DateRange göndermez", async (t) => {
+  const s = await kur(t); s.durum.aylikKay = (id) => (IKI.has(id) ? 1 : 0);          // DateRange eski kalır → deneme başarısız
+  await assert.rejects(s.guncelle(s.iyilestirme()), /Doğrulama durduruldu/);
+  const kd = JSON.parse(await fs.readFile(s.dosyalar.kota, "utf8")); assert.ok(kd.uyusmazlikKurulum?.zaman, "kurulum kaydı kota defterinde");
+  const a = sayim(s), once = await s.anlik();
+  await fs.rm(s.dosyalar.uyusmazlik);                                                 // defter kayboldu
+  await assert.rejects(s.guncelle(s.iyilestirme()), /Doğrulama durduruldu/);
+  assert.equal(s.hits.aralik, a.aralik, "geçmiş deneme sıfırlanmadı: yeni API tüketimi yok"); assert.deepEqual(await s.anlik(), once);
+  await assert.rejects(fs.readFile(s.dosyalar.uyusmazlik));
+  const o = JSON.parse(await fs.readFile(s.dosyalar.ozet, "utf8")); assert.equal(o.durum, "MANUAL_REVIEW_REQUIRED"); assert.match(o.sebep, /kayıp/);
+});
+
+test("regresyon 2: kapanış hatası gizlenmez (adım kırmızı, özet ve rapor açıkça belirtir); workflow'da `|| true` yok", async (t) => {
+  const yol = await tmpDefter(t), ozetYolu = path.join(path.dirname(yol), "ozet.json");
+  const dogrulanmis = { ...U.ozetBos(30), durum: "AUTO_RECOVERY_VERIFIED", olayId: "U-x", ilceler: [9340], otomatikIyilestirilen: 1, nihaiDogrulama: "esit", yayin: "hazir" };
+  await fs.writeFile(ozetYolu, JSON.stringify(dogrulanmis));
+  // Defter yok (kapanış yapılamaz) → hata fırlatır ve özete işler.
+  await assert.rejects(kapat({ defterYolu: yol, ozetYolu, yayinSonucu: "success", oncekiCommit: "a", commit: "b", calisma: "1" }), /VERIFIED olay bulunamadı/);
+  const o = JSON.parse(await fs.readFile(ozetYolu, "utf8")); assert.match(o.kapanisHatasi, /VERIFIED/); assert.equal(o.durum, "AUTO_RECOVERY_VERIFIED", "başarı ilan edilmedi");
+  const md = uyusmazlikMarkdown(o); assert.match(md, /Olay defteri kapanışı \| \*\*BAŞARISIZ\*\*/); assert.ok(!md.includes("| Durum | AUTO_RECOVERY_SUCCESS"));
+  // Kapanış hiç çalışmadıysa da (özet VERIFIED kalmış) rapor uyarır.
+  assert.match(uyusmazlikMarkdown(dogrulanmis), /BAŞARISIZ/);
+  assert.ok(!/BAŞARISIZ/.test(uyusmazlikMarkdown({ ...dogrulanmis, durum: "AUTO_RECOVERY_SUCCESS" })));
+  // Bozuk defter + doğrulanmış olay → hata (sessiz atlama yok).
+  await fs.writeFile(yol, "bozuk"); await fs.writeFile(ozetYolu, JSON.stringify(dogrulanmis));
+  await assert.rejects(kapat({ defterYolu: yol, ozetYolu, yayinSonucu: "success", oncekiCommit: "a", commit: "b", calisma: "1" }), /okunamadı/);
+  // CLI: sıfırdan farklı çıkış kodu.
+  await fs.writeFile(ozetYolu, JSON.stringify(dogrulanmis));
+  await assert.rejects(exec(process.execPath, [path.join(root, "scripts/resmi/uyusmazlik-kapat.mjs")], { cwd: root, env: { ...process.env, AWQAT_UYUSMAZLIK_DEFTERI: yol, UYUSMAZLIK_OZET: ozetYolu, YAYIN_SONUCU: "success", ONCEKI_COMMIT: "a" } }), (e) => e.code === 1 && /Uyuşmazlık kapanışı başarısız/.test(e.stderr));
+  const w = await fs.readFile(path.join(root, ".github/workflows/guncelle-aylik.yml"), "utf8");
+  const satir = w.split("\n").find((l) => l.includes("uyusmazlik-kapat.mjs")); assert.ok(satir && !/\|\|\s*true/.test(satir), "kapanış hatası gizlenmez");
+  assert.match(w, /Uyuşmazlık olayını kapat\n\s+if: always\(\)/);
+});
+
+test("regresyon 3: PUBLISHED olay budansa bile çözülmüş uyuşmazlık kalıcı olarak yeniden işlenmez (API tüketimi yok)", async (t) => {
+  const yol = await tmpDefter(t), z = (i) => new Date(Date.UTC(2026, 0, 1, 0, 0, i)).toISOString();
+  const eskiKayit = kayitIcin([kar(9340, [f1()])]);
+  let d = U.defterBos();
+  // En eski olay: gerçek uyuşmazlık, PUBLISHED; ardından sınırı aşan sayıda başka çözülmüş olay.
+  for (let i = 0; i < U.ESIK.azamiOlay + 5; i++) {
+    const kk = i === 0 ? eskiKayit : kayitIcin([kar(100000 + i, [{ ...f1(), eski: `10:${String(i % 60).padStart(2, "0")}` }])]);
+    d = U.olayKaydet(d, kk, { zaman: z(i), calisma: "r" + i }).defter;
+    for (const durum of ["RECOVERY_IN_PROGRESS", "VERIFIED", "PUBLISHED"]) d = U.durumGec(d, kk.uyusmazlikId, durum, { zaman: z(i), calisma: "r" + i });
+  }
+  await U.defterYaz(yol, d);
+  const okunan = (await U.defterOku(yol)).defter;
+  assert.equal(okunan.olaylar.length, U.ESIK.azamiOlay, "budandı"); assert.ok(!okunan.olaylar.some((o) => o.id === eskiKayit.uyusmazlikId), "en eski olay budandı");
+  assert.ok(okunan.kalici.includes(U.anahtarOzeti(eskiKayit.anahtarlar[0])), "kalıcı engel korundu");
+  assert.equal(U.uygunluk(eskiKayit, okunan).kod, "COZULMUS_TEKRAR");
+  const ks = sahteKaynak(), r = await U.otomatikIyilestir({ kayit: eskiKayit, defterYolu: yol, kaynak: ks, adaylar: adayla(eskiKayit), ctx: {}, calisma: "yeni", kurulum: { kayitli: true, kaydet: () => {} } });
+  assert.equal(r.sonuc, "INSAN"); assert.equal(ks.cagri.hazir + ks.cagri.oncedenYaz + ks.cagri.kurtar, 0, "API tüketimi yok");
+  // Eski biçim (kalici alanı olmayan, budanmış sonrası) dosya okunurken PUBLISHED olaylardan geri doldurulur.
+  const { kalici, ...eskiBicim } = okunan; void kalici;
+  await fs.writeFile(yol, JSON.stringify(eskiBicim));
+  assert.ok((await U.defterOku(yol)).defter.kalici.length >= U.ESIK.azamiOlay);
+  // Kalıcı liste sonraki yazımlarda (yeni olay + yeniden budama) da silinmez.
+  await U.defterYaz(yol, okunan);
+  const yeniKayit = kayitIcin([kar(777777, [f1()])]), yeni = U.olayKaydet((await U.defterOku(yol)).defter, yeniKayit, { zaman: z(9999), calisma: "z" }).defter;
+  await U.defterYaz(yol, yeni);
+  assert.ok((await U.defterOku(yol)).defter.kalici.includes(U.anahtarOzeti(eskiKayit.anahtarlar[0])));
+});

@@ -34,6 +34,9 @@ export async function ozet({ v1 = "docs/v1", defter = null, tablo = "eslesme/ilc
 }
 
 /** Uyuşmazlık / otomatik iyileştirme bölümü (D25). ozet: guncelle.mjs'in UYUSMAZLIK_OZET çıktısı (+ uyusmazlik-kapat). */
+/** Doğrulanmış otomatik iyileştirme varken kapanış yapılmadıysa (adım hata verdi ya da hiç çalışmadı) true. */
+export const kapanisSorunu = (o) => !!o && (!!o.kapanisHatasi || o.durum === "AUTO_RECOVERY_VERIFIED");
+
 export function uyusmazlikMarkdown(o) {
   if (!o) return "";
   const s = (x) => (x === null || x === undefined ? "—" : String(x));
@@ -49,6 +52,7 @@ export function uyusmazlikMarkdown(o) {
     `| Ek API tüketimi | DateRange ${s(o.ekApi?.dateRange)}, Monthly ${s(o.ekApi?.monthly)} (toplam ${s(o.ekApi?.toplam)}) |`,
     `| Nihai doğrulama | ${s(o.nihaiDogrulama)} |`,
     `| Yayın | ${s(o.yayin)} |`,
+    ...(kapanisSorunu(o) ? [`| ⚠️ Olay defteri kapanışı | **BAŞARISIZ** — ${o.kapanisHatasi ?? "doğrulanmış olay kapatılmadı (VERIFIED kaldı)"}; yayın sonucu olay defterine işlenmedi, insan kontrolü gerekir |`] : []),
     ...(o.sebep ? [`| Sebep | ${o.sebep} |`] : []),
     ...(o.olayId ? [`| Olay | ${o.olayId} |`] : []),
     "",
@@ -83,7 +87,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   console.log(markdown(r));
   if (process.env.UYUSMAZLIK_OZET) {
     let u = null; try { u = JSON.parse(await fs.readFile(process.env.UYUSMAZLIK_OZET, "utf8")); } catch { /* bu çalışmada özet yok */ }
-    if (u) { console.log(uyusmazlikMarkdown(u)); console.log(`AUTO_RECOVERY_DURUM ${u.durum}`); }
+    if (u) { console.log(uyusmazlikMarkdown(u)); console.log(`AUTO_RECOVERY_DURUM ${u.durum}`); if (kapanisSorunu(u)) console.log("AUTO_RECOVERY_KAPANIS_HATASI"); }
   }
   console.log("OPERASYON_OZET " + JSON.stringify(r));
 }

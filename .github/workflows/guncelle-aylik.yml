@@ -92,7 +92,7 @@ jobs:
           UYUSMAZLIK_OZET: uyusmazlik-ozet.json
           YAYIN_SONUCU: ${{ steps.yayin.outcome }}
           ONCEKI_COMMIT: ${{ github.sha }}
-        run: node scripts/resmi/uyusmazlik-kapat.mjs || true
+        run: node scripts/resmi/uyusmazlik-kapat.mjs
 
       - name: Defteri kaydet (yayın sonrası)
         if: always()

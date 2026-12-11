@@ -541,7 +541,8 @@ async function main() {
     if (sk.durdur && kaynak.kurtar && process.env.AWQAT_UYUSMAZLIK_DEFTERI) {
       const adaylar = farkli().map((k) => ({ id: k.id, eski: isler.find((x) => x.ilce.id === k.id).eski, tarih: k.farklar[0].tarih }));
       const r = await U.otomatikIyilestir({ kayit, defterYolu: process.env.AWQAT_UYUSMAZLIK_DEFTERI, kaynak, adaylar, ctx: { bugun, simdi }, zaman: new Date().toISOString(),
-        calisma: process.env.GITHUB_RUN_ID ?? "yerel", kontrolEdilen });
+        calisma: process.env.GITHUB_RUN_ID ?? "yerel", kontrolEdilen,
+        kurulum: { kayitli: !!kaynak.kotaDefteri.uyusmazlikKurulum, kaydet: (zaman) => { kaynak.kotaDefteri.uyusmazlikKurulum = { zaman }; } } });
       uyusmazlikOzeti = r.ozet;
       console.log(`OTOMATIK_IYILESTIRME ${JSON.stringify({ sonuc: r.sonuc, ...r.ozet })}`);
       if (r.sonuc === "BASARILI") {

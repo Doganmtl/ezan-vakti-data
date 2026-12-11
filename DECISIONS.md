@@ -57,6 +57,7 @@ Dogan'ın kararı: mağazada eski sürüm kullananlar varken canlı gizlilik ve 
 - Aynı uyuşmazlık için en çok 1 otomatik deneme; başarısız/yarım deneme sıfırlanmaz (olay defteri kalıcı). Yarıda kesilen deneme tüketilmiş sayılır, yeniden denenmez.
 - İyileştirme ayrı workflow tetiklemez (aynı `veri-guncelleme` grubunda kilitlenme riski olmasın); bekleyen (PENDING_QUOTA) olay, ilçe sonraki normal Monthly diliminde yeniden görüldüğünde işlenir.
 - Aday dosya `duzeltmeler` listesini sözleşme 2 gereği sıfırlar (yeni DateRange temeli); geçmiş olay defterinde ve git geçmişinde korunur. Yeni durum/sözleşme alanı eklenmedi.
+- Defter bütünlüğü (inceleme): olay defteri kaybı ilk kurulumdan kota defterindeki kurulum kaydıyla ayrılır (kayıp → fail-closed); çözülmüş olayların anahtar özetleri budamadan bağımsız kalıcıdır; yayın sonrası kapanış hatası gizlenmez (raporda ve adım durumunda görünür).
 - Başarı kanıtı: Monthly yeniden doğrulaması, uyuşmazlık tarihinin karşılaştırma kapsamında olması, yayın doğrulayıcısı ve yayın commit'i; ancak bunlarla AUTO_RECOVERY_SUCCESS yazılır.
 
 ## 5 Aralık 2026 — Eyalet dışı adaş çapası yasak

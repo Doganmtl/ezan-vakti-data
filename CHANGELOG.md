@@ -5,7 +5,8 @@
 - Yeni `scripts/resmi/uyusmazlik.mjs` (kayıt, uygunluk, kalıcı olay defteri, durum makinesi, orkestrasyon), `uyusmazlik-kapat.mjs` (yayın sonrası PUBLISHED/RECOVERY_FAILED), `operasyon-raporu.mjs` uyuşmazlık özeti. Olay defteri `kota-defteri` dalında `uyusmazlik.json`.
 - `guncelle.mjs`: DateRange üretimi `dateRangeYenile` olarak ayrıldı (davranış aynı); kurtarma için ayrı rezervasyon kimliği (`<run>:kurtarma`) ana rezervasyonu ezmez; `kotaDefterineEkle` birden fazla çalışma kimliği kabul eder.
 - `guncelle-aylik.yml`: yalnız env ve iki yayın sonrası adım eklendi; zamanlama, concurrency, HTTP tavanı (40) ve yayın adımı aynı.
-- 15 yeni çevrimdışı test (toplam 342); canlı Diyanet isteği yok.
+- İnceleme düzeltmeleri: (1) olay defterinin sonradan kaybı fail-closed (kurulum kaydı kota defterinde `uyusmazlikKurulum`; kayıt varken dosya yoksa istek yok, boş defter yazılmaz; kayıt yoksa ilk kurulum); (2) `uyusmazlik-kapat.mjs || true` kaldırıldı, kapanış hatası adımı kırmızı yapar, özete `kapanisHatasi` yazar ve Actions raporunda "Olay defteri kapanışı BAŞARISIZ" görünür; (3) PUBLISHED olaylar budanınca anahtar özetleri `kalici` listede kalır, çözülmüş uyuşmazlık yeniden API tüketmez.
+- 19 yeni çevrimdışı test (toplam 346); canlı Diyanet isteği yok.
 - Canlı işlem: 9340 (İznik) ve 9342 (Keles) için hedefli DateRange (run 48875638096) + Monthly doğrulaması (run 48876448391) mevcut üretim akışlarıyla yapıldı; "tümü eşit".
 
 ## 2026-12-06 — BR/CN ulke-nufus çapa denetimi
