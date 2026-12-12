@@ -1,0 +1,106 @@
+{
+ "surum": 1,
+ "olaylar": [
+  {
+   "id": "U-cc000ffee983993e",
+   "ilkTespit": "2026-12-12T18:31:08.636Z",
+   "sonTespit": "2026-12-12T18:31:08.636Z",
+   "tespitSayisi": 1,
+   "durum": "MANUAL_REVIEW_REQUIRED",
+   "deneme": 0,
+   "ilceler": [
+    {
+     "id": 9318,
+     "il": "BOLU",
+     "ilce": "GÖYNÜK",
+     "farklar": [
+      {
+       "tarih": "2027-01-11",
+       "vakit": 2,
+       "vakitAdi": "Öğle",
+       "eski": "13:09",
+       "yeni": "13:10",
+       "dakika": 1
+      }
+     ]
+    },
+    {
+     "id": 9345,
+     "il": "BURSA",
+     "ilce": "ORHANGAZİ",
+     "farklar": [
+      {
+       "tarih": "2027-01-02",
+       "vakit": 2,
+       "vakitAdi": "Öğle",
+       "eski": "13:11",
+       "yeni": "13:12",
+       "dakika": 1
+      }
+     ]
+    },
+    {
+     "id": 9346,
+     "il": "BURSA",
+     "ilce": "YENİŞEHİR",
+     "farklar": [
+      {
+       "tarih": "2027-01-05",
+       "vakit": 2,
+       "vakitAdi": "Öğle",
+       "eski": "13:11",
+       "yeni": "13:12",
+       "dakika": 1
+      }
+     ]
+    },
+    {
+     "id": 9347,
+     "il": "ÇANAKKALE",
+     "ilce": "AYVACIK",
+     "farklar": [
+      {
+       "tarih": "2027-01-05",
+       "vakit": 2,
+       "vakitAdi": "Öğle",
+       "eski": "13:24",
+       "yeni": "13:25",
+       "dakika": 1
+      }
+     ]
+    }
+   ],
+   "anahtarlar": [
+    "9318|2027-01-11|2|13:09>13:10",
+    "9345|2027-01-02|2|13:11>13:12",
+    "9346|2027-01-05|2|13:11>13:12",
+    "9347|2027-01-05|2|13:24>13:25"
+   ],
+   "apiHaklari": {
+    "dateRange": 0,
+    "monthly": 0
+   },
+   "dogrulama": null,
+   "yayin": null,
+   "calisma": [
+    "49010062222"
+   ],
+   "commit": [],
+   "sebep": "4 ilçede uyuşmazlık (sistematik; sınır 2)",
+   "gecmis": [
+    {
+     "zaman": "2026-12-12T18:31:08.636Z",
+     "durum": "DETECTED",
+     "calisma": "49010062222"
+    },
+    {
+     "zaman": "2026-12-12T18:31:08.636Z",
+     "durum": "MANUAL_REVIEW_REQUIRED",
+     "calisma": "49010062222",
+     "sebep": "4 ilçede uyuşmazlık (sistematik; sınır 2)"
+    }
+   ]
+  }
+ ],
+ "kalici": []
+}
