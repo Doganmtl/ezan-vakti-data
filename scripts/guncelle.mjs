@@ -470,8 +470,15 @@ async function main() {
     if (o.defter) zorunlu = new Set([...U0.bekleyenIlceler(o.defter)].filter((id) => adaylar.some((a) => a.id === id)).sort((a, b) => a - b).slice(0, boyut ?? Infinity));
     if (zorunlu.size) console.log(`Bekleyen uyuşmazlık ilçeleri dilime öncelikli alındı: ${[...zorunlu].join(",")}`);
   }
+  // D28: son 7 günde "1 dk fark, yayındaki veri korundu" olan ilçeler dilimi tıkamasın diye bu süre yeniden seçilmez (hedefli dilim işareti).
+  let bekle = new Set(), tutulanKume = new Set();
+  if (mod === "Monthly" && !hedef && process.env.TUTMA_1DK === "evet" && process.env.AWQAT_TUTULAN_DEFTERI) {
+    const T0 = await import("./resmi/dakika-tutma.mjs");
+    bekle = new Set([...T0.beklemedekiler(await T0.kayitOku(process.env.AWQAT_TUTULAN_DEFTERI), simdi)].filter((id) => adaylar.some((a) => a.id === id) && !zorunlu.has(id)));
+    if (bekle.size) console.log(`1 dk fark nedeniyle bekleme süresindeki ilçeler dilime alınmadı: ${[...bekle].join(",")}`);
+  }
   const kalanBoyut = boyut === undefined ? undefined : boyut - zorunlu.size;
-  const secilen = new Set([...(kalanBoyut !== undefined && kalanBoyut < 1 ? [] : dilimSec(adaylar.filter((a) => !zorunlu.has(a.id)), kalanBoyut)), ...zorunlu]);
+  const secilen = new Set([...(kalanBoyut !== undefined && kalanBoyut < 1 ? [] : dilimSec(adaylar.filter((a) => !zorunlu.has(a.id) && !bekle.has(a.id)), kalanBoyut)), ...zorunlu]);
   if (kaynak.oncedenYaz) await kaynak.oncedenYaz(secilen);
   let planliKullanilamaz = 0, hizmetDoldu = false, kotaAtlanan = 0;
   const sozlesme2Durum = { yenilendi: [], dogrulandi: [], duzeltildi: [] }, karsilastirmalar = [];
@@ -531,6 +538,30 @@ async function main() {
       const sinif = siniflandir(eski, bugun);
       durum[sinif].push(ilce.id);
       if (sinif !== "yedek") uyarilar.push(`  ↳ ${ilce.ad}: ${{ kisaKapsam: "yedek 7 günden kısa", tukenmis: "yedek veri tükenmiş", eksik: "yedek dosya yok" }[sinif]}`);
+    }
+  }
+
+  // D28: tek vakitte ≤1 dk fark olan ilçelerde yayındaki dosya AYNEN korunur (Monthly düzeltmesi uygulanmaz, ek istek yok);
+  // bu ilçeler D12 sayımına ve D25 kurtarmasına girmez, koşu durmaz. Dilimden çıkarılıp planlı bekleyen sayılır (kaynak hatası değildir).
+  if (mod === "Monthly" && process.env.TUTMA_1DK === "evet" && karsilastirmalar.length) {
+    const T = await import("./resmi/dakika-tutma.mjs");
+    const tutulan = T.tutulacaklar(karsilastirmalar);
+    if (tutulan.length) {
+      const adlar1 = new Map(isler.map((x) => [x.ilce.id, `${x.il.ad}/${x.ilce.ad}`]));
+      for (const t of tutulan) {
+        const x = isler.find((y) => y.ilce.id === t.id);
+        vakitDosyalari.delete(t.id);
+        sozlesme2Durum.duzeltildi = sozlesme2Durum.duzeltildi.filter((id) => id !== t.id);
+        durum.basarili--;
+        // Kaynak hatası DEĞİL (veri sağlıklı): dilimden çıkarılıp "planlı bekleyen" sayılır; D06 kaynak hatası oranına girmez.
+        secilen.delete(t.id); tutulanKume.add(t.id); durum.planliBekleyen.push(t.id);
+        if (["tukenmis", "eksik"].includes(siniflandir(x.eski, bugun))) planliKullanilamaz++;
+        karsilastirmalar[karsilastirmalar.findIndex((k) => k.id === t.id)] = { id: t.id, sonuc: "tutuldu", farklar: [], azamiDakika: 0 };
+        console.log(`::warning title=Monthly 1 dk fark::${adlar1.get(t.id)} (${t.id}) ${t.tarih} vakit ${t.vakit}: yayındaki ${t.eski} korundu (Monthly ${t.yeni})`);
+      }
+      tutulanOzeti = { tutulan, calisma: process.env.GITHUB_RUN_ID ?? "yerel" };
+      console.log(`TUTULAN_1DK ${JSON.stringify(tutulanOzeti)}`);
+      if (process.env.AWQAT_TUTULAN_DEFTERI) await T.kayitYaz(process.env.AWQAT_TUTULAN_DEFTERI, T.kayitaEkle(await T.kayitOku(process.env.AWQAT_TUTULAN_DEFTERI), tutulan, { zaman: simdi, calisma: tutulanOzeti.calisma }));
     }
   }
 
@@ -624,7 +655,7 @@ async function main() {
     aynayaBirakilanIlce: durum.bilinenEksik.length,
     durum,
     kullanilabilirlik: { kritikUyari: karar.kritikUyari, turkiyeKullanilamaz: karar.turkiyeKullanilamaz, bekleyenKullanilamaz: karar.bekleyenKullanilamaz, sinir: karar.sinirTurkiye },
-    dilim: hedef || zorunlu.size ? { boyut: boyut ?? secilen.size, secilen: secilen.size, kotaIzin, hedefli: true, ...(mod ? { mod } : {}) } : boyut !== undefined && secilen.size < adaylar.length ? { boyut, secilen: secilen.size, kotaIzin, ...(mod ? { mod } : {}) } : null,
+    dilim: hedef || zorunlu.size || bekle.size || tutulanKume.size ? { boyut: boyut ?? secilen.size, secilen: secilen.size, kotaIzin, hedefli: true, ...(mod ? { mod } : {}) } : boyut !== undefined && secilen.size < adaylar.length ? { boyut, secilen: secilen.size, kotaIzin, ...(mod ? { mod } : {}) } : null,
     ...(kaynak.istemci ? { resmiIstek: { calisma: kaynak.istemci.toplamIstek, gunlukOnce: kaynak.defter.toplam, tavan: kaynak.sinir } } : {}),
     ...(mod ? { uc: mod, sozlesme2: { ...sozlesme2Durum, yenidenCek: sozlesme2Durum.duzeltildi, arsiv: "yazılmadı (D11: kalıcı ham arşiv yeri ve yeniden yayın izni kesinleşmedi)" } } : {}),
     ...(uyusmazlikOzeti ? { uyusmazlik: uyusmazlikOzeti } : {}),
@@ -639,11 +670,13 @@ async function main() {
 
 // Defter her durumda yazılır (başarısız çalışmanın istekleri de günlük tavana sayılır).
 let defterKaynagi = null;
-let uyusmazlikOzeti = null; // çalışma sonunda UYUSMAZLIK_OZET dosyasına (başarısız çalışmada da) yazılır
+let uyusmazlikOzeti = null;
+let tutulanOzeti = null; // D28: 1 dk fark nedeniyle korunan ilçeler (Actions özeti için) // çalışma sonunda UYUSMAZLIK_OZET dosyasına (başarısız çalışmada da) yazılır
 main().catch((e) => {
   console.error(`HATA: ${e.message}`);
   process.exitCode = 1;
 }).finally(async () => {
+  if (tutulanOzeti && process.env.TUTULAN_OZET) await fs.writeFile(process.env.TUTULAN_OZET, JSON.stringify(tutulanOzeti, null, 1) + "\n").catch(() => {});
   if (uyusmazlikOzeti && process.env.UYUSMAZLIK_OZET) await fs.writeFile(process.env.UYUSMAZLIK_OZET, JSON.stringify(uyusmazlikOzeti, null, 1) + "\n").catch(() => {});
   if (defterKaynagi?.istemci && process.env.AWQAT_DEFTER) {
     const { defterYaz } = await import("./resmi/defter.mjs");

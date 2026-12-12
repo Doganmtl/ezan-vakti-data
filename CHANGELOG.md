@@ -1,5 +1,10 @@
 # Değişiklik günlüğü
 
+## 2026-12-12 — D28: Monthly 1 dk fark yayındaki veriyle devam; yayın çakışması; kalıcı kota
+- `scripts/resmi/dakika-tutma.mjs` (yeni) + `guncelle.mjs`: tek vakitte ≤1 dk farklı ilçelerde yayındaki dosya korunur, koşu durmaz, ek istek yok; kayıt `monthly-tutulan.json` (kota-defteri dalı), özet Actions'ta. >1 dk/çok vakit/tarih farkı D12 altında aynen durdurur.
+- `publish-data.sh`: main kapsam dışında ilerlediyse ff-only ileri sarıp yayınlar; kapsam dosyası değiştiyse reddeder (12.12 run 48995531820'deki 95 kaybın nedeni).
+- Kota: artırılmış dönem anahtarları ve kod yolu kaldırıldı; `kotaPolitikasiDogrula` yasaklı anahtarı reddeder (K00 çevrimdışı çalışmasından).
+
 ## 2026-12-11 — Monthly uyuşmazlığı için otomatik iyileştirme (D25)
 - Monthly doğrulaması ≤2 ilçede, ilçe başına tek vakitte ve ≤1 dakika fark bulup D12 ile duruyorsa, aynı çalışma içinde kontrollü kurtarma yapılır: yalnız o ilçelere 365 günlük DateRange → bellekte aday dosya → Monthly yeniden doğrulama → D12 eşiği yeniden uygulanarak normal atomik yayın (bağımsız yayın doğrulayıcısı değişmedi). Başarısızlıkta canlı veri aynen kalır.
 - Yeni `scripts/resmi/uyusmazlik.mjs` (kayıt, uygunluk, kalıcı olay defteri, durum makinesi, orkestrasyon), `uyusmazlik-kapat.mjs` (yayın sonrası PUBLISHED/RECOVERY_FAILED), `operasyon-raporu.mjs` uyuşmazlık özeti. Olay defteri `kota-defteri` dalında `uyusmazlik.json`.

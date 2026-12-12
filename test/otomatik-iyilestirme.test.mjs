@@ -450,3 +450,63 @@ test("workflow: offline CI main hedefli PR'ları da kapsar", async () => {
   const w = await fs.readFile(path.join(root, ".github/workflows/offline-tests.yml"), "utf8");
   assert.match(w, /branches: \[develop, main, 'feature\/\*\*'\]/);
 });
+
+// ---------- D28: 1 dk fark → yayındaki veri korunur, koşu durmaz ----------
+import * as T from "../scripts/resmi/dakika-tutma.mjs";
+const tutma = (s, ek = {}) => s.iyilestirme({ TUTMA_1DK: "evet", AWQAT_TUTULAN_DEFTERI: path.join(path.dirname(s.dosyalar.uyusmazlik), "monthly-tutulan.json"), TUTULAN_OZET: path.join(path.dirname(s.dosyalar.ozet), "tutulan-ozet.json"), ...ek });
+
+test("D28 birim: tutulacaklar yalnız tek vakitte ≤1 dk farkı seçer; beklemedekiler 7 günle sınırlıdır", () => {
+  const tut = T.tutulacaklar([kar(1, [f1(3, 1)]), kar(2, [f1(3, 2)]), kar(3, [f1(3), f1(2)]), kar(4, [f1(3), { ...f1(3), tarih: gunEkle(today, 6) }]), kar(5, []), kar(6, [f1(0, 1)])]);
+  assert.deepEqual(tut.map((x) => x.id), [1, 6]);
+  const z = "2026-12-12T20:00:00.000Z", k = T.kayitaEkle(T.kayitBos(), tut, { zaman: z, calisma: "1" });
+  assert.deepEqual([...T.beklemedekiler(k, "2026-12-15T00:00:00.000Z")].sort(), [1, 6]);
+  assert.equal(T.beklemedekiler(k, "2026-12-20T00:00:00.000Z").size, 0);
+  assert.equal(T.kayitaEkle(k, tut, { zaman: z, calisma: "2" }).ilceler[1].sayi, 2);
+});
+
+test("D28 e2e: çok ilçede 1 dk fark → koşu durmaz, ek istek yok, yayındaki dosyalar aynen kalır, kayıt ve özet yazılır, bağımsız doğrulayıcı kabul eder", async (t) => {
+  const s = await kur(t), once = await s.anlik();
+  const BES = HEDEF.slice(0, 5);
+  s.durum.aylikKay = (id) => (BES.includes(id) ? 1 : 0);
+  const a0 = sayim(s);
+  const r = await s.guncelle(tutma(s));
+  assert.equal(s.hits.aralik, a0.aralik, "ek DateRange isteği yok"); assert.equal(s.hits.aylik - a0.aylik, 30);
+  assert.match(r.stdout, /TUTULAN_1DK/); await assert.rejects(fs.readFile(s.dosyalar.uyusmazlik), "D25 olayı açılmadı");
+  await s.dogrula();
+  const sonra = await s.anlik();
+  for (const id of BES) assert.equal(sonra[id], once[id], "tutulan ilçe dosyası aynen: " + id);
+  const yeni = JSON.parse(sonra[HEDEF[10]]); assert.equal(yeni.dogrulama.sonuc, "esit", "diğer ilçeler normal doğrulandı");
+  const kay = JSON.parse(await fs.readFile(path.join(path.dirname(s.dosyalar.uyusmazlik), "monthly-tutulan.json"), "utf8"));
+  assert.deepEqual(Object.keys(kay.ilceler).map(Number).sort(), BES); assert.equal(kay.olaylar.length, 5);
+  const ozet = JSON.parse(await fs.readFile(path.join(path.dirname(s.dosyalar.ozet), "tutulan-ozet.json"), "utf8"));
+  assert.equal(ozet.tutulan.length, 5); assert.match(T.ozetMetni(ozet), /Monthly 1 dk fark: yayındaki veri korundu/);
+});
+
+test("D28 e2e: >1 dk ya da çok vakit farkı varken 1 dk farklar tutulur ama D12/güvenli yayın durdurması aynen sürer; hiçbir dosya değişmez", async (t) => {
+  const s = await kur(t), once = await s.anlik();
+  s.durum.aylikKay = (id) => (id === HEDEF[0] ? 1 : id === HEDEF[1] ? 3 : 0);
+  await assert.rejects(s.guncelle(tutma(s)), /Doğrulama durduruldu/);
+  assert.deepEqual(await s.anlik(), once); assert.equal(s.hits.aralik, 81, "DateRange isteği yok");
+  s.durum.aylikKay = (id) => (id === HEDEF[0] ? 1 : 0); s.durum.aylikKay2 = (id) => (id === HEDEF[1] ? 1 : 0); // bir ilçede iki tarih
+  s.durum.aylikKay = (id) => (id === HEDEF[0] || id === HEDEF[1] ? 1 : 0);
+  await assert.rejects(s.guncelle(tutma(s)), /güvenli yayın politikası|Doğrulama durduruldu/);
+  assert.deepEqual(await s.anlik(), once);
+});
+
+test("D28 e2e: tutulan ilçe 7 gün dilimi tıkamaz (dilime alınmaz), sonraki dilimde bir sonraki ilçe seçilir; yayın doğrulayıcısı kabul eder", async (t) => {
+  const s = await kur(t);
+  s.durum.aylikKay = (id) => (id === 1003 ? 1 : 0);
+  const normal = (ek = {}) => tutma(s, { ILCE_LISTESI: "", ...ek });
+  await s.guncelle(normal()); await s.dogrula(); s.kaydet("tutma1");
+  const meta1 = JSON.parse(await fs.readFile(path.join(s.out, "meta.json"), "utf8")); assert.equal(meta1.monthlyDogrulama.durum.planliBekleyen.includes(1003), true, "tutulan ilçe planlı bekleyen; kaynak hatası sayılmaz"); assert.equal(meta1.dilim.hedefli, true);
+  const r = await s.guncelle(normal()); await s.dogrula();
+  assert.match(r.stdout, /bekleme süresindeki ilçeler dilime alınmadı: 1003/);
+  const m = JSON.parse(await fs.readFile(path.join(s.out, "meta.json"), "utf8")); assert.equal(m.dilim.hedefli, true);
+});
+
+test("D28 workflow: Monthly 1 dk tutma açık, kayıt kota-defteri dalında, özet Actions'ta; yayın adımı ve zamanlama aynı", async () => {
+  const w = await fs.readFile(path.join(root, ".github/workflows/guncelle-aylik.yml"), "utf8");
+  assert.match(w, /TUTMA_1DK: evet/); assert.match(w, /AWQAT_TUTULAN_DEFTERI: \.defter\/monthly-tutulan\.json/); assert.match(w, /dakika-tutma\.mjs >> "\$GITHUB_STEP_SUMMARY"/);
+  assert.match(w, /cron: "23 3 \* \* \*"/); assert.match(w, /bash scripts\/publish-data\.sh prayer/);
+  const sh = await fs.readFile(path.join(root, "scripts/defter-dali.sh"), "utf8"); assert.ok(sh.includes("monthly-tutulan.json"));
+});

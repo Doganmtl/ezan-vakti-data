@@ -1,6 +1,6 @@
 // Kota durumu tablosu (saf; D23). Üç kaynağı AYRI gösterir:
 //  API    — GET /api/Quota/My yanıtının bildirdiği (benefit, totalUsed, totalExceeded, lines, yenilenme alanı varsa)
-//  BELGE  — resmî dokümantasyon kuralları (R1 DateRange yer/ay 10; R2/R3 hizmet+parametre 10, ilk 15 gün 100)
+//  BELGE  — resmî dokümantasyon kuralları (R1 DateRange yer/ay 10; R2 hizmet+parametre 10)
 //  DEFTER — kendi kota defterimizin saydığı (gün/ay/yıl × hizmet, hizmet|parametre)
 // API'nin vermediği bilgi tahmin edilmez: "API bildirmiyor". Satır (lines) alanları belgelenmediği için genel okunur:
 // yol biçimli metin → hizmet; parametre adına benzeyen alan → parametre; bütün sayısal alanlar ayrı listelenir.
@@ -49,7 +49,7 @@ export function kotaTablosu(kota, { kotaDefteri = null, kural, bugun } = {}) {
   }
   if (kural && bugun) {
     const g = kuralSiniri(kural, bugun);
-    satirlar.push({ kaynak: "BELGE", donem: "daily", hizmet: "her hizmet", parametre: "her parametre", sinir: g, not: `R2/R3: normal ${kural.ucParametreGunluk}, ilk ${kural.ilkGunSayisi} gün ${kural.ilk15GunUcParametreGunluk} (hesap ${kural.hesapAcilis}; kesin bitiş doğrulanmadı, ${kural.artirilmisEmniyetGun ?? 1} gün erken bitirilir)` });
+    satirlar.push({ kaynak: "BELGE", donem: "daily", hizmet: "her hizmet", parametre: "her parametre", sinir: g, not: `R2: hizmet ve parametre başına günlük ${kural.ucParametreGunluk} (kalıcı politika)` });
     satirlar.push({ kaynak: "BELGE", donem: "monthly", hizmet: "PrayerTime/DateRange", parametre: "her yer", sinir: kural.dateRangeYerAylik, not: "R1: yer bazında aylık (Quota/My'de görünmüyor; kota defteriyle uygulanır)" });
   }
   if (kotaDefteri) {

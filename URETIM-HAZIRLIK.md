@@ -104,8 +104,8 @@ Kullanıcı kararı (27.11.2026 15:21): "Diyanet'ten alınan isimlere göre uyar
 | **Toplam** | 11 | 85 | 5 | **101** |
 
 ## Üretim stratejisi (onay sonrası; bu turda etkinleştirilmedi)
-Hesap açılışı 25.11.2026 (kullanıcı teyitli) → artırılmış (100) dönem yaklaşık 09–10.12.2026'ya kadar; kesin yenilenme saati ve sonraki limit Quota/My ile ölçülecek.
-1. **Hemen (artırılmış dönem):** iki uç paralel, her biri günde ≤ 90 (pay 10):
+(Tarihsel not: bu bölüm geçersiz erken planı içerir; güncel politika DECISIONS.md D24-revize ve KOTA-ANALIZI.md §6.)
+1. **(Tarihsel, geçersiz)** iki uç paralel, her biri günde ≤ 90 (pay 10):
    - **DateRange yıllık arşiv:** ilçe başına 1 istek (yer başına aylık 10 hakkın 1'i). 869 ilçe ≈ 10 gün; öncelik `sonKullanim`. Arşiv yayın dışı (`arsiv/` ayrı dal), Monthly verisini çapraz doğrular.
    - **Monthly yayın:** ≈ 90 ilçe/gün; D06 A'+C; `sonKullanim` önceliği. 869 ilçe ≈ 10 gün. Mihalgazi (33292) resmi modda istisna değil → aktif kapsamda.
    - Token: çalışma başına 1 giriş, 25 dk'da yenileme, rotasyon; kota bilinmezse istek yok.
@@ -151,14 +151,14 @@ A için sıra (otomasyonu durdurmadan, her adım geri alınabilir):
 Geri dönüş: Pages kaynağını `main`'e almak ve ruleset'leri kapatmak.
 
 ## Üretim geçiş planları
-> **D24 (28.11.2026):** kalıcı planlama normal 10 hakla; ortak günlük havuz, 80/10/10 dağılımı, en az 90 kalan ve artırılmış döneme yetişme hedefi geçersiz. Güncel plan: `KOTA-ANALIZI.md` §6.
+> **D24 (28.11.2026):** kalıcı planlama normal 10 hakla; ortak günlük havuz, 80/10/10 dağılımı, en az 90 kalan ve geçici artırılmış kota geçersiz ve sistemden kaldırıldı. Güncel plan: `KOTA-ANALIZI.md` §6.
 >
 > **28.11.2026 düzeltmesi (D23):** bu bölümdeki "ortak havuz / tüm günlük grupların en az kalanı / ≈ 95 istek/gün" hesapları resmî dokümantasyonla çelişir ve geçersizdir. Doğru kota modeli, kanıt ve yeniden hesaplanan 869 ilçe planı: `KOTA-ANALIZI.md`.
 
-Varsayımlar: artırılmış dönem 25.11 + 15 gün ≈ 09–10.12 (kesin değil); uç başına günlük 100 (pilot); grup → uç eşleşmesi Quota/My'de **kesin değil** → kod ortak havuz kullanır: günde toplam ≈ 100 − 5 = **95** veri isteği (iki uç birlikte). Gruplar uçlara eşlenebilirse (ilk üretim çalışmasının temizlenmiş kota çıktısında görülecek) uç başına ≈ 95. Mevcut ayna verisi 13.12'de biter; kapalı test sürümleri 14 gün kuralıyla 02.12'den sonra yeni indirmeyi reddeder.
+Tarihsel varsayımlar (geçersiz): uç başına günlük 100 (pilot); grup → uç eşleşmesi Quota/My'de **kesin değil** → kod ortak havuz kullanır: günde toplam ≈ 100 − 5 = **95** veri isteği (iki uç birlikte). Gruplar uçlara eşlenebilirse (ilk üretim çalışmasının temizlenmiş kota çıktısında görülecek) uç başına ≈ 95. Mevcut ayna verisi 13.12'de biter; kapalı test sürümleri 14 gün kuralıyla 02.12'den sonra yeni indirmeyi reddeder.
 
 ### Plan A — DateRange + Monthly hibrit (önerilen)
-- Ön koşul: PR #2 ve PR #4 merge, aktivasyon commit'i (guncelle.yml: `environment: awqat-uretim`, `VERI_KAYNAGI=resmi`, önce `RESMI_UC=DateRange` sonra `RESMI_UC=Monthly` adımı, `RESMI_TOPLAM_ISTEK_SINIRI`, `DILIM_BOYUTU`), artırılmış dönemde günlük zamanlama.
+- Ön koşul: PR #2 ve PR #4 merge, aktivasyon commit'i (guncelle.yml: `environment: awqat-uretim`, `VERI_KAYNAGI=resmi`, önce `RESMI_UC=DateRange` sonra `RESMI_UC=Monthly` adımı, `RESMI_TOPLAM_ISTEK_SINIRI`, `DILIM_BOYUTU`), günlük zamanlama.
 - Ortak havuz (≈ 95/gün): DateRange önce: günde 90 ilçe. Hedef aktivasyon 29–30.11 olursa 869 ilçe 10 günde (≈ 08–09.12) yıllık olur. Monthly doğrulaması kalan hakla (≈ 5/gün) ve dönem sonrasında.
 - Uç başına ayrı gruplar (≈ 95 + 95): DateRange 90/gün + Monthly doğrulama 90/gün (yıllık olanlar).
 - Kapsam: her ilçe için 365 gün; 13.12 bitişinden önce tamamlanır (D06 küçük tolerans ve bekleyenler yayını engellemez).
@@ -167,13 +167,13 @@ Varsayımlar: artırılmış dönem 25.11 + 15 gün ≈ 09–10.12 (kesin değil
 ### Plan B — önce güvenli Monthly, sonra DateRange
 - Ön koşul: yalnız PR #2 merge + aktivasyon (`RESMI_UC=Monthly`; mevcut onaylı yol). PR #4 sonra.
 - ≈ 90 ilçe/gün Monthly → 869 ilçe 10 günde tazelenir (her dosya ≈ 30 gün kapsar).
-- DateRange, PR #4 onaylanınca; artırılmış dönem biterse yıllık toplama günde 4–8 ilçeyle 100–200 güne uzar.
+- DateRange, PR #4 onaylanınca; yıllık toplama günde 4–8 ilçeyle 100–200 güne uzar.
 - Dönem sonrası Monthly ile 14 gün tazeliği (≥ 62 ilçe/gün) sağlanamaz.
 
 ### Karşılaştırma
 | | Plan A | Plan B |
 |---|---|---|
-| Artırılmış dönemde yıllık veri | Tamamı (hedef) | Büyük olasılıkla yok |
+| Yıllık veri (tarihsel hedef) | Tamamı (hedef) | Büyük olasılıkla yok |
 | Bağımlılık | PR #2 + PR #4 | Yalnız PR #2 |
 | Dönem sonrası yük | Düşük (yıllık yenileme + doğrulama) | Yüksek (sürekli Monthly) |
 | Risk | Yeni kod (offline 131 test) | Bilinen yol |

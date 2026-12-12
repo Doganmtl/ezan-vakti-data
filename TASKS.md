@@ -1,5 +1,9 @@
 # Görev listesi — data
 
+## 12 Aralık 2026 — D28 (1 dk fark tutma, yayın çakışması, kalıcı kota)
+- Yapıldı: dakika-tutma modülü + guncelle.mjs entegrasyonu, publish-data.sh ff-only senkronu, K00 kota temizliği, testler, belgeler.
+- Açık: ilk gerçek Monthly koşusunda `monthly-tutulan.json` oluşumu ve Actions özeti izlenecek; 95 kayıp yurt dışı çekimi zamanlanmış koşuyla yeniden çekilecek (canlı API elle tetiklenmez).
+
 ## 11 Aralık 2026 — Otomatik uyuşmazlık iyileştirme (D25)
 - Yapıldı: kayıt/uygunluk/olay defteri/kurtarma/kapanış, rapor alanları, 15 çevrimdışı test, belgeler. 9340 ve 9342 canlı düzeltildi (run 48875638096 + 48876448391).
 - Açık: ilk gerçek otomatik kurtarma sonrası `kota-defteri` dalında `uyusmazlik.json` oluştuğu ve özetin Actions'ta göründüğü izlenecek; PENDING_QUOTA olayları ilçe dilime dönene dek bekler (zorla dilime alma yok, yayın doğrulayıcısının sıra kuralı korunur).
