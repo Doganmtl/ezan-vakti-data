@@ -41,13 +41,13 @@ Zaman çizelgesi önerisi: pilot bu hafta → eşleme ve kota kararı ≤ 3 Aral
 Resmi modda kaynak davranışı: il/ilçe listeleri yayındaki dosyalardan (kimlik koruması), vakitler doğrulanmış `resmi` kimlikle `Monthly` ucundan; eşlemesi olmayan ilçe "kaynaktan alınamadı" sayılır ve D06 eşiklerine girer; KOTA/YETKI/GIRIS hatası veya toplam istek sınırı tüm çalışmayı yazmadan durdurur.
 
 ## Kota, takvim ve üretim planı — 27 Kasım 2026 (3. tur)
-> **D24 (28.11.2026):** kalıcı planlama normal 10 hakla; ortak günlük havuz, 80/10/10 dağılımı, en az 90 kalan ve artırılmış döneme yetişme hedefi geçersiz. Güncel plan: `KOTA-ANALIZI.md` §6.
+> **D24 (28.11.2026):** kalıcı planlama normal 10 hakla; ortak günlük havuz, 80/10/10 dağılımı, en az 90 kalan ve geçici artırılmış kota geçersiz ve kaldırıldı. Güncel plan: `KOTA-ANALIZI.md` §6.
 >
 > **28.11.2026 düzeltmesi (D23):** bu bölümdeki "ortak havuz / tüm günlük grupların en az kalanı / ≈ 95 istek/gün" hesapları resmî dokümantasyonla çelişir ve geçersizdir. Doğru kota modeli, kanıt ve yeniden hesaplanan 869 ilçe planı: `KOTA-ANALIZI.md`.
 
 **Ölçülen (pilot, run 45976882480):** Quota/My günlük gruplar uç başına ayrı görünüyor, `benefit: 100`. Gruplar ile uçların birebir eşleşmesi yanıtta görünmediği için kod en temkinli yorumu kullanır: **tüm günlük gruplar içindeki en az kalan hak** (`scripts/resmi/kota.mjs`). Biçim bilinmezse en çok 8 istek.
 
-**Hesap açılışı:** kullanıcı beyanı "25 Aralık" → bugünden ileri olduğu için 25 Kasım olarak yorumlandı, **teyit bekleniyor**. 25 Kasım ise ilk 15 günlük (100) dönem en erken ~9–10 Aralık'ta biter. Kesin tarih kabul edilmez; her çalışma Quota/My ile ölçer.
+**Hesap açılışı:** kullanıcı beyanı "25 Aralık" → bugünden ileri olduğu için 25 Kasım olarak yorumlandı, **teyit bekleniyor**. Hesap tarihi kota planlamasını etkilemez; sınır her çalışmada Quota/My ile ölçülür (kalıcı politika: 10).
 
 **Bugünkü tüketim (27.11):** giriş 1, Countries 1, States 1, Cities 3, Monthly 3 (+Quota/My 2, sayılmadı). Kalan en az 97.
 

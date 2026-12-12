@@ -34,7 +34,7 @@ Bu belge yeni canlı istek, main birleştirmesi ya da zamanlanmış üretim içi
 |---|---|
 | R1 | DateRange (yıllık namaz vakitleri) yer bazında **aylık 10** istek. |
 | R2 | Erişim limitleri **hizmet ve parametre bazında ayrı ayrı**; normal limit 10. |
-| R3 | Hesap oluşturulduktan sonraki **ilk 15 gün** limit 100. Hesap 25.11.2026'da açıldı; **kesin bitiş anı doğrulanmadı.** |
+| R3 | (Kaldırıldı — D24 revize 12.12.2026: geçici artırılmış kota kavramı sistemde yoktur.) |
 | R4 | Kotalar **günlük, aylık, yıllık** ve parametre bazında tutulur. Geçerli kota ve kullanım `GET /api/Quota/My`'den okunur. |
 
 Günde 100 HTTP isteği **kullanıcının operasyonel sınırıdır** (D16). Diyanet'in ortak günlük kotası değildir ve ayrı defterde tutulur.
@@ -60,7 +60,7 @@ Günde 100 HTTP isteği **kullanıcının operasyonel sınırıdır** (D16). Diy
 | `scripts/guncelle.mjs:202-213` | `ucPlani` ve "günün ilk çalışması en az kalan ≥ 90" | Kaldırıldı. Yerine Quota/My + kota defteri + yabancı kullanım kontrolü |
 | `guncelle.mjs` (döngü) | Kota hatası bütün çalışmayı durdurur | Hizmet dolarsa kalan ilçeler planlı bekleyen olur; tek parametre dolarsa yalnız o ilçe atlanır |
 | `scripts/resmi/defter.mjs:1-4` | Defter = "ortak günlük tavan"; ilk çalışmada kota tazeliği | Yalnız **operasyonel** HTTP defteri. Diyanet kotası ayrı dosyada: `kota-defteri.mjs` |
-| `config/awqat-sozlesme.json` `kota.ucParametreGunluk: 5` | Eski PDF değeri | 10 (R2). Ayrıca `hesapAcilis`, `ilkGunSayisi`, `artirilmisEmniyetGun` |
+| `config/awqat-sozlesme.json` `kota.ucParametreGunluk: 5` | Eski PDF değeri | 10 (R2). (Geçici artırılmış kota anahtarları sonradan tamamen kaldırıldı.) |
 | `config/awqat-sozlesme.json` `belirsizlikler[0]` | "tüm endpointler için günlük 100 toplam mı?" | R2 ile çözüldü: hizmet ve parametre bazında |
 | `.github/workflows/guncelle.yml:4`, `guncelle-aylik.yml:4` | "Ortak günlük tavan 100" | "Operasyonel"; kota defteri cache adımları eklendi |
 | `DECISIONS.md:21` (D14) | Ortak havuz | Düzeltildi (D23). Oransal pay geçerli |
@@ -120,7 +120,7 @@ Günde 100 HTTP isteği **kullanıcının operasyonel sınırıdır** (D16). Diy
   - Aşım: eşlenen hizmeti durduruyor, diğer hizmetleri durdurmuyor. Eşlenemeyen aşım → istek yok ve rapor.
   - Yabancı kullanım (sunucunun bugünkü toplamı > defterin bugünkü toplamı) → istek yok.
   - Her dönem için:
-    - **sınır:** sunucunun benefit değeri (grup varsa). Günlükte ayrıca R2/R3 kural sınırı her zaman üst sınır. Artırılmış dönem bir gün erken bitiyor: 08.12 son 100 günü.
+    - **sınır:** sunucunun benefit değeri (grup varsa). Günlükte ayrıca R2 kural sınırı (10) her zaman üst sınır.
     - **kullanım:** defter ile sunucudan büyük olanı.
     - **kalan:** sınır − pay − kullanım.
   - Parametre isteğinden önce en kötü durum (istek + 1 tekrar) şu kontrollerin hepsine sığmalı:
@@ -133,7 +133,7 @@ Günde 100 HTTP isteği **kullanıcının operasyonel sınırıdır** (D16). Diy
   - Q2 aynı konum, farklı servis
   - Q3 aynı servis, farklı parametre
   - Q4 aylık DateRange
-  - Q5/Q6 ilk 15 gün ve normal limite geçiş
+  - Q5/Q6 planlama sınırı her zaman 10
   - Q7 bir servisin tükenmesi
   - Q8 boş kota yanıtı
   - Q9 eksik veya bozuk gruplar
@@ -171,7 +171,7 @@ Günde 100 HTTP isteği **kullanıcının operasyonel sınırıdır** (D16). Diy
 İlk toplama bittiğinde DateRange çalışmaları yenilenecek ilçe olmadığı için istek göndermeden kapanır. Yenileme dönemi geldiğinde kendiliğinden devreye girer.
 
 ### Önceki planlar (geçersiz, D24)
-Ortak günlük havuz, 80 DateRange / 10 Monthly / 10 rezerv dağılımı, "en az 90 kalan hak", artırılmış döneme (08–09.12) yetişme hedefi ve hizmet toplamının parametre kotasına eşitlenmesi geçersizdir. Aşağıdaki tarihçe yalnız kayıt içindir.
+Ortak günlük havuz, 80 DateRange / 10 Monthly / 10 rezerv dağılımı, "en az 90 kalan hak", geçici artırılmış kota ve hizmet toplamının parametre kotasına eşitlenmesi geçersizdir. Aşağıdaki tarihçe yalnız kayıt içindir.
 
 ## 7. Kontrollü canlı teşhis planı (uygulandı: run 46126362363)
 **Önce kotasız adım (`kota` modu, 3 HTTP, Diyanet kotası 0):** giriş → `Quota/My` → `Quota/My?includeUnused=true`. Bütün hizmetlerin dönem sınırları ve satır yapısı görünürse aşağıdaki veri adımları gerekmeyebilir.

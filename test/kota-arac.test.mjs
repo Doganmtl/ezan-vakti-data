@@ -12,7 +12,7 @@ import { kotaDefteriOku } from "../scripts/resmi/kota-defteri.mjs";
 import { defterOku } from "../scripts/resmi/defter.mjs";
 const exec = promisify(execFile);
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
-const KURAL = { hesapAcilis: "2026-11-25", ilkGunSayisi: 15, artirilmisEmniyetGun: 1, ilk15GunUcParametreGunluk: 100, ucParametreGunluk: 10, dateRangeYerAylik: 10 };
+const KURAL = { ucParametreGunluk: 10, dateRangeYerAylik: 10 };
 
 test("token summary: JWT times, lifetime, role and claim names only — never token, e-mail, subject or id values", () => {
   const iat = 1764316800; // 2025-11-28T08:00:00Z
@@ -122,12 +122,12 @@ test("kotaYapisi (from PR #13): structure only, no text values; reason only for 
 });
 
 // ---- D24: kalıcı kota politikası ----
-const D24 = { ...SOZ.kota }; // config: hizmetToplamSiniri false, artirilmisDonemPlanlamada false, ucParametreGunluk 10
+const D24 = { ...SOZ.kota }; // config: hizmetToplamSiniri false, ucParametreGunluk 10
 const bosD24 = { date: "2026-11-28T09:00:00+03:00", daily: [], weekly: [], monthly: [], yearly: [] };
 const grup = (o) => ({ controllerName: "PrayerTime", resultName: "PrayerTimeMonthly", period: "Daily", benefit: 100, totalUsed: 0, totalExceeded: 0, lines: [], ...o });
 test("D24 config: planning 10, service-total measure off, boosted period not used", async () => {
   const { kuralSiniri } = await import("../scripts/resmi/kota.mjs");
-  assert.equal(D24.ucParametreGunluk, 10); assert.equal(D24.hizmetToplamSiniri, false); assert.equal(D24.artirilmisDonemPlanlamada, false);
+  assert.equal(D24.ucParametreGunluk, 10); assert.equal(D24.hizmetToplamSiniri, false); assert.equal(Object.keys(D24).some((k) => /^artirilmis/.test(k)), false);
   assert.equal(kuralSiniri(D24, "2026-11-28"), 10); assert.equal(D24.dateRangeYerAylik, 10);
 });
 test("D24: 869 independent district parameters in one service — all allowed at the normal limit (each 0 + 2 ≤ 9); with the old service-total measure only 8 (ch + 2 ≤ 9)", async () => {

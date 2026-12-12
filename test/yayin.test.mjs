@@ -103,3 +103,33 @@ test("validator applies D06 A'+C: mass-stale waiting districts do not block a ve
  await s.write(s.a,"meta.json",s.meta([]));assert.throws(()=>s.publish(s.a));assert.equal(git(s.remote,"rev-parse","main"),base); // nothing refreshed
  git(s.a,"reset","--hard","HEAD");
  await s.writeFresh([1001,1002]);await s.write(s.a,"meta.json",s.meta([1001,1002]));s.publish(s.a);assert.equal(git(s.remote,"rev-parse","main^"),base);});
+
+// D28 — yayın çakışması: main kapsam dışında ilerlediyse veri atılmaz, ff-only ile güncel main üzerine eklenir.
+test("D28: main yayın kapsamı dışında ilerlediyse (kod/başka veri) yayın güncel main üzerine eklenir; hiçbir şey ezilmez",async t=>{
+ const s=await setup(t);
+ await fs.writeFile(path.join(s.a,"BELGE.md"),"x");await s.write(s.a,"dini-gunler.json",{x:1});
+ git(s.a,"add",".");git(s.a,"commit","-m","kapsam dışı");git(s.a,"push","origin","main");
+ const ilerlenen=git(s.remote,"rev-parse","main");
+ await s.change(s.b,"2026-11-26T03:00:00Z");           // b eski tabanda kaldı (stale), kendi kapsamı gunluk.json
+ s.publish(s.b);
+ assert.equal(git(s.remote,"rev-parse","main^"),ilerlenen);
+ assert.equal(git(s.remote,"show","main:BELGE.md"),"x");  // main'in kapsam dışı değişikliği korundu
+ assert.equal(JSON.parse(git(s.remote,"show","main:docs/v1/gunluk.json")).guncelleme,"2026-11-26T03:00:00Z");
+ assert.equal(git(s.remote,"log","--format=%s","-1","main"),"Data snapshot: daily");
+});
+test("D28: main yayın kapsamındaki dosyayı değiştirdiyse yayın reddedilir, uzaktaki veri aynen kalır",async t=>{
+ const s=await setup(t);
+ await s.change(s.a,"2026-11-26T02:00:00Z");s.publish(s.a);const sha=git(s.remote,"rev-parse","main");
+ await s.change(s.b,"2026-11-26T04:00:00Z");
+ assert.throws(()=>s.publish(s.b),/stale checkout/);
+ assert.equal(git(s.remote,"rev-parse","main"),sha);
+});
+test("D28: ilerleyen main'de GITHUB_SHA korumasıyla birlikte de çalışır; çalışma ağacındaki yeni veri ff sırasında kaybolmaz",async t=>{
+ const s=await setup(t);
+ const eski=git(s.b,"rev-parse","HEAD");
+ await fs.writeFile(path.join(s.a,"KOD.mjs"),"1");git(s.a,"add",".");git(s.a,"commit","-m","kod");git(s.a,"push","origin","main");
+ await s.change(s.b,"2026-11-26T05:00:00Z");
+ s.publish(s.b,{GITHUB_ACTIONS:"true",GITHUB_REF:"refs/heads/main",GITHUB_EVENT_NAME:"schedule",GITHUB_RUN_ATTEMPT:"1",GITHUB_SHA:eski});
+ assert.equal(JSON.parse(git(s.remote,"show","main:docs/v1/gunluk.json")).guncelleme,"2026-11-26T05:00:00Z");
+ assert.equal(git(s.remote,"show","main:KOD.mjs"),"1");
+});

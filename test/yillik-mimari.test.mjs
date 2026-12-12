@@ -153,7 +153,7 @@ test("proportional safety reserve at 5, 10 and 100 per day", () => {
   assert.equal(izinVerilen(kota([{ benefit: 100, totalUsed: 3 }])), 92);
 });
 // ---- D23: servis + parametre + dönem bazlı kota (resmî dokümantasyon; KOTA-ANALIZI.md) ----
-const KURAL = { hesapAcilis: "2026-11-25", ilkGunSayisi: 15, artirilmisEmniyetGun: 1, ilk15GunUcParametreGunluk: 100, ucParametreGunluk: 10, dateRangeYerAylik: 10 };
+const KURAL = { ucParametreGunluk: 10, dateRangeYerAylik: 10 };
 const ML = "PrayerTime/Monthly", DR = "PrayerTime/DateRange";
 const bosKota = { date: "2026-11-28T09:00:00+03:00", daily: [], weekly: [], monthly: [], yearly: [] };
 const defterim = (gun = {}, ay = {}, yil = {}) => ({ sayac: { gun, ay, yil } });
@@ -194,10 +194,10 @@ test("Q4 DateRange monthly per-place limit (R1: 10/month): 7 → allowed, 8 → 
   assert.equal(izin({ durum: d, hizmet: DR, parametre: "9206", kotaDefteri: defterim({}, { [`${DR}|9541`]: 8 }) }), true); // başka yer etkilenmez
   assert.equal(izin({ durum: durum(bosKota, ML), hizmet: ML, parametre: "9541", kotaDefteri: defterim({}, { [`${ML}|9541`]: 50 }) }), true);
 });
-test("Q5/Q6 (D24) planning always uses the normal limit 10 — even while the API shows 100; boosted period only if explicitly re-enabled", () => {
+test("Q5/Q6 (D24 revize) planning always uses the normal limit 10 — even while the API shows 100; no boosted-quota mode exists", () => {
   for (const g of ["2026-11-25", "2026-11-28", "2026-12-08", "2026-12-09", "2027-06-01"]) assert.equal(kuralSiniri(KURAL, g), 10, g);
-  const eski = { ...KURAL, artirilmisDonemPlanlamada: true };
-  assert.equal(kuralSiniri(eski, "2026-12-08"), 100); assert.equal(kuralSiniri(eski, "2026-12-09"), 10);
+  // Kaldırılmış politika anahtarı yeniden eklenirse sessizce değil, hatayla reddedilir.
+  assert.throws(() => kuralSiniri({ ...KURAL, ["artirilmis" + "DonemPlanlamada"]: true }, "2026-12-08"), /kaldırılmış politika/);
   // Sunucu 100 bildirse de planlama 10; sunucu daha düşük bildirirse (ör. 5) sunucu sınırı.
   assert.equal(durum(kota([{ benefit: 100, totalUsed: 0, lines: [] }]), ML).donemler.daily.sinir, 10);
   assert.equal(durum(kota([{ benefit: 5, totalUsed: 0, lines: [] }]), ML).donemler.daily.sinir, 5);
