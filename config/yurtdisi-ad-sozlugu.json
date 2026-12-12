@@ -1155,6 +1155,41 @@
    "geonameId": 3111108,
    "tur": "ayni-ad",
    "not": "Salamanca (Castilla y León) şehri; ad eşlemesi Madrid içindeki Salamanca semtine (PPLX) düşmüştü, 15 dk TABAN reddi verdi (Run 47574562246, 14222)"
+  },
+  {
+   "iso2": "CN",
+   "diyanet": "SUZHOU",
+   "geonameId": 1793743,
+   "tur": "ayni-ad",
+   "not": "Suzhou (Anhui) şehri; Diyanet SUZHOU öğle verisi Anhui boylamıyla (116,85°D) uyumlu, Jiangsu Suzhou çapası −15 dk TABAN ofseti veriyordu (genel çapa seçici: tek aday, 12 Ara 2026)"
+  },
+  {
+   "iso2": "CN",
+   "diyanet": "HAIYANG",
+   "geonameId": 1809023,
+   "tur": "ayni-ad",
+   "not": "Haiyang (Anhui) şehri; Diyanet HAIYANG öğle verisi 117,4°D ile uyumlu, mevcut Dongcun (Shandong) çapası −15 dk TABAN ofseti veriyordu (genel çapa seçici: tek aday, 12 Ara 2026)"
+  },
+  {
+   "iso2": "FR",
+   "diyanet": "CLERMONT",
+   "geonameId": 3024643,
+   "tur": "ayni-ad",
+   "not": "Clermont (Oise) şehri; Diyanet CLERMONT öğle boylamı 2,40°D ve gün uzunluğu enlemi 49,3°K ile uyumlu, mevcut Clermont-Ferrand çapası enlemde ~3,5° farklıydı (genel çapa seçici: boylam+enlem, tek aday, 12 Ara 2026)"
+  },
+  {
+   "iso2": "GB",
+   "diyanet": "BANGOR",
+   "geonameId": 2656397,
+   "tur": "ayni-ad",
+   "not": "Bangor (Gwynedd) şehri; Diyanet BANGOR öğle boylamı −4,16°B ve enlem 53,1°K ile uyumlu, mevcut Kuzey İrlanda Bangor çapası enlemde ~1,4° farklıydı (genel çapa seçici: boylam+enlem, tek aday, 12 Ara 2026)"
+  },
+  {
+   "iso2": "PK",
+   "diyanet": "SAHIWAL",
+   "geonameId": 1166548,
+   "tur": "ayni-ad",
+   "not": "Sahiwal (Punjab, 30,67°K) şehri; Diyanet SAHIWAL öğle boylamı 73,09°D ve enlem 30,5°K ile uyumlu, mevcut çapa (31,97°K) enlemde ~1,5° farklıydı (genel çapa seçici: boylam+enlem, tek aday, 12 Ara 2026)"
   }
  ],
  "reddet": [
