@@ -3,7 +3,7 @@
 // Resmî kurallar (kullanıcının aktardığı dokümantasyon, 28.11.2026; config/awqat-sozlesme.json "kota"):
 //  R1. DateRange yıllık namaz vakitleri yer bazında AYLIK 10 istek.
 //  R2. Erişim limitleri hizmet ve parametre bazında ayrı ayrı uygulanır (normal 10).
-//  R3. Hesap oluşturulduktan sonraki ilk 15 gün 10 yerine 100 (hesap 25.11.2026; kesin bitiş anı doğrulanmadı).
+//  R3. (Kaldırıldı — D24 revize 12.12.2026: geçici artırılmış kota kavramı sistemde yoktur.)
 //  R4. Kotalar günlük, aylık, yıllık dönemlerde ve parametre bazında tutulur; GET /api/Quota/My geçerli kota ve kullanımı verir.
 //
 // Kayıtlı Quota/My yanıtlarından kanıt (KOTA-ANALIZI.md; doğrulanmamış olanlar "işaret"):
@@ -18,7 +18,7 @@
 // Karar kuralları:
 //  - Quota/My okunamazsa (biçim) → o çalışmada hiçbir istek yok.
 //  - Boş liste sıfır hak, sınırsız hak ya da kesin 100 sayılmaz: "sunucu bu dönemde bu hizmet için kullanım bildirmiyor" demektir;
-//    sınır o zaman resmî kuraldan (R2/R3; artırılmış dönem bir gün erken biter), kullanım kendi kota defterimizden gelir.
+//    sınır o zaman resmî kuraldan (R2: normal 10), kullanım kendi kota defterimizden gelir.
 //  - Sunucunun bildirdiği sınır (benefit) ve kullanım (totalUsed), gruba hizmet eşlenebiliyorsa o hizmete uygulanır; eşlenemiyorsa
 //    her hizmet için en küçük benefit üst sınır sayılır, kullanım kendi defterimizden gelir (havuz yok).
 //  - Aşım (totalExceeded > 0): eşlenen hizmeti durdurur, başka hizmeti durdurmaz. Eşlenemeyen aşımda hangi hizmet olduğu
@@ -112,16 +112,28 @@ export function kotaYapisi(kota) {
 }
 
 /**
- * Planlama sınırı (D24, kullanıcı kararı 28.11.2026): hizmet ve parametre başına normal günlük sınır (10). İlk 15 günlük
- * artırılmış dönem PLANLAMADA KULLANILMAZ; API 100 gösterse bile 10 esas alınır. Sunucu daha düşük bildirirse o uygulanır
- * (hizmetDurumu). `artirilmisDonemPlanlamada: true` yalnız eski davranışı yeniden açmak içindir (varsayılan kapalı).
+ * Kalıcı kota politikası (D24 revize, 12.12.2026): hizmet ve parametre başına günlük sınır ucParametreGunluk (10), DateRange yer
+ * başına aylık dateRangeYerAylik (10). Geçici artırılmış kota kavramı sistemde yoktur; Sunucu daha düşük bildirirse düşük olan uygulanır.
+ * `bugun` imzası çağıranlar için korunur; sınır tarihe bağlı değildir.
  */
-export function kuralSiniri(kural, bugun) {
-  if (kural?.artirilmisDonemPlanlamada !== true) return kural.ucParametreGunluk;
-  const gun = Math.floor((Date.parse(`${bugun}T00:00:00Z`) - Date.parse(`${kural.hesapAcilis}T00:00:00Z`)) / 864e5);
-  if (!Number.isFinite(gun)) throw new Error("kota kuralı: tarih okunamadı");
-  const son = kural.ilkGunSayisi - (kural.artirilmisEmniyetGun ?? 1);
-  return gun >= 0 && gun < son ? kural.ilk15GunUcParametreGunluk : kural.ucParametreGunluk;
+export function kuralSiniri(kural, _bugun) {
+  kotaPolitikasiDogrula(kural);
+  return kural.ucParametreGunluk;
+}
+
+/** Kaldırılmış (geçersiz) kota politikası anahtarları. Yapılandırmada bulunması hata sayılır; yeniden etkinleştirme yolu yoktur. */
+export const YASAKLI_KOTA_ANAHTARLARI = Object.freeze([
+  "artirilmisDonemPlanlamada", "artirilmisEmniyetGun", "ilk15GunUcParametreGunluk", "ilkGunSayisi", "hesapAcilis", "toplamGunluk",
+]);
+
+/** Kural nesnesi kalıcı politikayı sağlamıyorsa hata fırlatır (sessiz düşüş yok). */
+export function kotaPolitikasiDogrula(kural) {
+  if (!kural || typeof kural !== "object") throw new Error("kota kuralı: nesne yok");
+  const var_ = YASAKLI_KOTA_ANAHTARLARI.filter((k) => Object.hasOwn(kural, k));
+  if (var_.length) throw new Error(`kota kuralı: kaldırılmış politika anahtarı: ${var_.join(", ")}`);
+  if (kural.ucParametreGunluk !== 10) throw new Error(`kota kuralı: ucParametreGunluk 10 olmalı (${kural.ucParametreGunluk})`);
+  if (kural.dateRangeYerAylik !== 10) throw new Error(`kota kuralı: dateRangeYerAylik 10 olmalı (${kural.dateRangeYerAylik})`);
+  return kural;
 }
 
 /**

@@ -9,7 +9,7 @@ import http from "node:http";
 import {execFile} from "node:child_process";
 import {promisify} from "node:util";
 const exec=promisify(execFile),today="2026-11-26";
-const KURAL_SINIRI=kuralSiniri(SOZLESME.kota,today); // 26.11.2026 → artırılmış dönem: 100
+const KURAL_SINIRI=kuralSiniri(SOZLESME.kota,today); // kalıcı politika: 10
 const dmy=i=>new Date(Date.UTC(2026,10,26+i)).toISOString().slice(0,10).split("-").reverse().join(".");
 const ay=Array.from({length:30},(_,i)=>({gregorianDateShort:dmy(i),fajr:"06:01",sunrise:"07:31",dhuhr:"12:31",asr:"15:01",maghrib:"17:31",isha:"19:01",hijriDateLong:"x"}));
 const ayna=Array.from({length:15},(_,i)=>({MiladiTarihKisa:dmy(i),Imsak:"06:00",Gunes:"07:30",Ogle:"12:30",Ikindi:"15:00",Aksam:"17:30",Yatsi:"19:00"}));
