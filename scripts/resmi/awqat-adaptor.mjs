@@ -2,9 +2,8 @@
 // gelir; kodda varsayım yoktur. Kimlik bilgileri yalnız çağıran tarafından (ortam/secret) verilir, loglanmaz.
 // Bu modül tek başına ağ isteği başlatmaz; istemci oluşturulup çağrılmadıkça hiçbir şey yapmaz.
 import { isoTarih } from "../v1-dogrulama.mjs";
-import { isoOfsetDk } from "./sozlesme2.mjs";
+import { isoOfsetDk, saatGecerli, sirali, yatsiSaatiNormallestir } from "./sozlesme2.mjs";
 
-const SAAT = /^([01]\d|2[0-3]):[0-5]\d$/;
 export class AwqatHatasi extends Error {
   constructor(kod, mesaj, { durum } = {}) { super(mesaj); this.kod = kod; this.durum = durum; }
 }
@@ -62,9 +61,10 @@ export function tokenOzeti({ veri, erisim, yenileme, uc, simdi = Date.now(), yen
 export function vakitDonustur(g, s, { ofsetEkle = false } = {}) {
   const t = String(g?.[s.vakit.tarih] ?? "").trim();
   isoTarih(t);
-  const v = s.vakit.alanlar.map((k) => String(g?.[k] ?? "").trim().slice(0, 5));
-  if (v.some((x) => !SAAT.test(x))) throw new AwqatHatasi("VERI", `${t}: geçersiz saat`);
-  for (let i = 1; i < 6; i++) if (v[i] <= v[i - 1]) throw new AwqatHatasi("VERI", `${t}: vakitler sıralı değil`);
+  const v = s.vakit.alanlar.map((k, i) => yatsiSaatiNormallestir(String(g?.[k] ?? "").trim().slice(0, 5), i));
+  if (v.some((x, i) => !saatGecerli(x, i))) throw new AwqatHatasi("VERI", `${t}: geçersiz saat`);
+  // Yol A kapısı kapalıyken (varsayılan) kesin artan sıra şarttır; açıkken yalnız kapalı kanıt kümesiyle yatsı ertesi güne geçebilir.
+  if (!sirali(v)) throw new AwqatHatasi("VERI", `${t}: vakitler sıralı değil`);
   const h = s.vakit.hicri && g[s.vakit.hicri] ? String(g[s.vakit.hicri]).trim() : undefined;
   const sonuc = h ? { t, v, h } : { t, v };
   if (ofsetEkle) {
