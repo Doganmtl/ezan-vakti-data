@@ -25,6 +25,8 @@ import { SOZLESME, surumHesapla, gunlerKesintisiz, sozlesme2Dogrula, gecisTuru, 
 import { YIL_GUN, YENILEME_ONCESI_GUN, aralikDogrula } from "./yillik.mjs";
 import { vakitDonustur } from "./awqat-adaptor.mjs";
 import { ofsetDuzelt, ofsetlerIanaIle, tzGecerli } from "./yurtdisi-ofset.mjs";
+import { taniUret, taniDogrula } from "./yurtdisi-tani.mjs";
+export { taniUret, taniDogrula };
 
 export { YENILEME_ONCESI_GUN, YIL_GUN };
 export const VAKIT_META_SURUM = 1;
@@ -173,10 +175,13 @@ export function geriCekilmeGun(kod, deneme) {
 }
 
 /** Yeni red sonrası karantina kaydı (önceki kayıt varsa deneme artar, ilkRed korunur). Saf. */
-export function karantinayaAl(onceki, { id, kod, bugun }) {
+export function karantinayaAl(onceki, { id, kod, bugun, tani = null }) {
   if (!GUN_RE.test(bugun)) throw Error(`karantina: geçersiz gün ${bugun}`);
   const deneme = (onceki?.deneme ?? 0) + 1;
-  return { id, kod, ilkRed: onceki?.ilkRed ?? bugun, sonRed: bugun, deneme, sonrakiDeneme: gunEkle(bugun, geriCekilmeGun(kod, deneme)) };
+  const kayit = { id, kod, ilkRed: onceki?.ilkRed ?? bugun, sonRed: bugun, deneme, sonrakiDeneme: gunEkle(bugun, geriCekilmeGun(kod, deneme)) };
+  // Katman 0 tanısı isteğe bağlıdır; geçersizse kayda EKLENMEZ (karantina kaydı/süreleri tanıdan etkilenmez). Eski tanı taşınmaz.
+  if (tani !== null && tani !== undefined) { try { kayit.tani = taniDogrula(tani); } catch { /* tanı düşer, karantina korunur */ } }
+  return kayit;
 }
 
 /** Kayıt bugün hâlâ geçerli mi (bugun < sonrakiDeneme). */
@@ -200,6 +205,7 @@ export function karantinaDogrula(liste) {
     for (const a of ["ilkRed", "sonRed", "sonrakiDeneme"]) if (!GUN_RE.test(k[a] ?? "")) throw Error(`vakit-meta.karantina.${a} (${k.id})`);
     if (!Number.isSafeInteger(k.deneme) || k.deneme < 1) throw Error(`vakit-meta.karantina.deneme (${k.id})`);
     if (!(k.ilkRed <= k.sonRed && k.sonRed < k.sonrakiDeneme)) throw Error(`vakit-meta.karantina günleri tutarsız (${k.id})`);
+    if (k.tani !== undefined) { try { taniDogrula(k.tani); } catch (e) { throw Error(`vakit-meta.karantina.${e.message} (${k.id})`); } }
   }
   return liste;
 }
@@ -233,7 +239,7 @@ export function aralikAyristir(ham, sozlesme, { ilk, son, resmiId, konum }) {
   const gunler = ham.map((x) => {
     const { o: _isoOfset, ...g } = vakitDonustur(x, sozlesme, { ofsetEkle: true }); // ISO biçimi doğrulanır, ofseti atılır
     const isoGun = String(x?.[isoAlani] ?? "").slice(0, 10);
-    if (isoGun !== isoTarih(g.t)) throw Error(`${g.t}: ISO tarih (${isoGun || "yok"}) gün tarihiyle uyuşmuyor`);
+    if (isoGun !== isoTarih(g.t)) throw Error(`${g.t}: ISO tarih (${isoGun ? "var" : "yok"}) gün tarihiyle uyuşmuyor`);
     return g;
   });
   gunlerKesintisiz(gunler);

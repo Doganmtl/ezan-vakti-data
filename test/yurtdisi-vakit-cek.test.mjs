@@ -248,7 +248,7 @@ test("gece yarısı kuralı: kaydırma yatsıyı ≥24:00'e ya da imsakı <00:00
   const st = { lat: 59.32938, lon: 18.06871, tz: "Europe/Stockholm" };
   const g = M.aralikIstegi(1, BUGUN), ayr = (h, konum) => M.aralikAyristir(h, SOZ, { ilk: g.ilk, son: g.son, resmiId: 1, konum });
   const yazGunu = "2027-06-21";
-  assert.throws(() => ayr(hamYanit(g, st, { yatsi: { iso: yazGunu, saat: "23:30" } }), st), (e) => e.kod === "GECE_YARISI" && /yatsı 23:30 \+60/.test(e.message));
+  assert.throws(() => ayr(hamYanit(g, st, { yatsi: { iso: yazGunu, saat: "23:30" } }), st), (e) => e.kod === "GECE_YARISI" && /yatsı \+60/.test(e.message) && !/23:30/.test(e.message)); // D11: ham saat mesaja girmez
   // Sınır: 22:59 + 60 = 23:59 kabul edilir.
   const sinir = ayr(hamYanit(g, st, { yatsi: { iso: yazGunu, saat: "22:59" } }), st);
   assert.equal(sinir.find((x) => x.t === "21.06.2027").v[5], "23:59");
@@ -564,7 +564,10 @@ test("kalıcı red karantinaya girer, sonraki çalışmalarda istenmez (0 HTTP b
   let { r, kayit } = await calis(BUGUN, geceYarisiUret(11002));
   assert.deepEqual(kayit.aralik, [8574, 11002, 8573, 11003]); assert.equal(r.reddedilen.length, 1); assert.equal(cikisKodu(r), 2);
   let meta = M.vakitMetaDogrula(await oku(path.join(c, "vakit-meta.json")));
-  assert.deepEqual(meta.karantina, [{ id: 11002, kod: "GECE_YARISI", ilkRed: BUGUN, sonRed: BUGUN, deneme: 1, sonrakiDeneme: gunEkle(BUGUN, 30) }]);
+  // Katman 0 tanısı isteğe bağlı ek alandır; karantina çekirdeği (kod/süre/deneme) değişmez.
+  assert.deepEqual(meta.karantina.map(({ tani, ...k }) => k), [{ id: 11002, kod: "GECE_YARISI", ilkRed: BUGUN, sonRed: BUGUN, deneme: 1, sonrakiDeneme: gunEkle(BUGUN, 30) }]);
+  assert.equal(meta.karantina[0].tani.n, "kesin"); assert.equal(meta.karantina[0].tani.e, 1);
+  assert.ok(!/\d{1,2}:\d{2}/.test(JSON.stringify(meta.karantina)), "tanıda saat deseni yok");
   assert.deepEqual([meta.toplamHedef, meta.hazir, meta.taze, meta.karantinaSayisi, meta.bekleyen, meta.gun], [4, 3, 3, 1, 0, BUGUN]);
   await assert.rejects(fs.access(path.join(c, "vakitler", "11002.json")));
   // 2) Aynı gün ve 29 gün sonra: aday 0 → kapı kurulmaz, 0 giriş / 0 Quota / 0 DateRange; meta değişmez.
@@ -580,7 +583,7 @@ test("kalıcı red karantinaya girer, sonraki çalışmalarda istenmez (0 HTTP b
   ({ r, kayit } = await calis(g30, geceYarisiUret(11002)));
   assert.deepEqual(kayit.aralik, [11002]);
   meta = M.vakitMetaDogrula(await oku(path.join(c, "vakit-meta.json")));
-  assert.deepEqual(meta.karantina, [{ id: 11002, kod: "GECE_YARISI", ilkRed: BUGUN, sonRed: g30, deneme: 2, sonrakiDeneme: gunEkle(g30, 90) }]);
+  assert.deepEqual(meta.karantina.map(({ tani, ...k }) => k), [{ id: 11002, kod: "GECE_YARISI", ilkRed: BUGUN, sonRed: g30, deneme: 2, sonrakiDeneme: gunEkle(g30, 90) }]);
   // 4) 120. gün: süre doldu, kaynak artık geçerli → yazılır, karantina kaydı silinir.
   const g120 = gunEkle(g30, 90);
   ({ r, kayit } = await calis(g120, (g) => hamYanit(g, KONUM[g.cityId])));
@@ -721,4 +724,22 @@ test("yurtdisi-vakit-meta-yenile: 0 HTTP, depodaki vakit-meta katalogla tutarlı
   assert.deepEqual(r2.dusenKarantina, [id, 99999999].sort((a, b) => a - b));
   const y = JSON.parse(await fs.readFile(path.join(dir, "vakit-meta.json"), "utf8"));
   assert.deepEqual(y.karantina, mevcut); assert.equal(y.taze + y.karantinaSayisi + y.bekleyen, y.toplamHedef);
+});
+
+test("D11 log denetimi: reddedilen çalışmanın log/rapor/meta çıktısında ham saat yok; tanı üretimi bozulsa da karantina ve kota defteri aynı", async (t) => {
+  const dir = await geciciDizin(t, "yd-vakit-d11-");
+  const k = await katalogKur(dir), c = path.join(dir, "cikti"), simdi = zamanSayaci();
+  const calis = async (uret) => { const kayit = yeniKayit(), satirlar = [];
+    const r = await vakitCekCalistir({ secenekler: secenek(k, path.join(dir, `c${satirlar.length}${Math.random()}`)), sozlesme: SOZ, bugun: BUGUN, simdi, kapiKur: sahteKapi(kayit, uret), log: (m) => satirlar.push(String(m)) });
+    return { r, kayit, satirlar }; };
+  const a = await calis(geceYarisiUret(11002));
+  const hepsi = [...a.satirlar, ...a.r.reddedilen.map((x) => x.sebep), JSON.stringify(a.r.meta.karantina)].join("\n");
+  assert.ok(!/\b\d{1,2}:\d{2}\b/.test(hepsi), "log/rapor/meta saat içermemeli");
+  assert.ok(!/23:30/.test(hepsi));
+  // Sözleşme alanları bozulunca (tanı üretilemez) karantina yine yazılır; kota/aralık sayıları aynı.
+  const b = await calis((g) => { const y = geceYarisiUret(11002)(g); if (g.cityId === 11002) y.forEach((x) => { x.isha = { toString() { throw Error("bomba"); } }; }); return y; });
+  assert.equal(b.r.reddedilen.length, 1);
+  assert.equal(b.r.meta.karantina[0].kod, "DOGRULAMA");
+  assert.equal(b.r.meta.karantina[0].tani ?? null, null);
+  assert.deepEqual([b.kayit.kota, b.kayit.aralik.length], [a.kayit.kota, a.kayit.aralik.length]);
 });
