@@ -77,7 +77,7 @@ export function argumanlariCoz(argv = [], env = {}) {
  * Resmî kota kapısı (D24): operasyonel HTTP defteri + Diyanet kota defteri + Quota/My + AwqatIstemci. Kurulumu ağ isteği
  * göndermez; ilk istek kotaIzni() içindedir (giriş + Quota/My).
  */
-export async function resmiKapiKur({ env, sozlesme, bugun, log = console.log, fetchFn }) {
+export async function resmiKapiKur({ env, sozlesme, bugun, log = console.log, fetchFn, tekrarYok = false }) {
   const { AwqatIstemci } = await import("./resmi/awqat-adaptor.mjs");
   const { defterOku, calismaSiniri, defterYaz, rezervYaz, tavanOku } = await import("./resmi/defter.mjs");
   const KD = await import("./resmi/kota-defteri.mjs");
@@ -95,7 +95,7 @@ export async function resmiKapiKur({ env, sozlesme, bugun, log = console.log, fe
   const azami = sozlesme.kota.calismaBasinaUcParametreAzami;
   const hizli = env.AWQAT_TEST_HIZLI === "1" && /^http:\/\/127\.0\.0\.1:/.test(sozlesme.baseUrl);
   const istemci = new AwqatIstemci({ sozlesme, email: env.AWQAT_EMAIL, sifre: env.AWQAT_PASSWORD, toplamIstekSiniri: sinir,
-    timeoutMs: Number(env.REQUEST_TIMEOUT_MS ?? 20_000), ...(fetchFn ? { fetchFn } : {}), ...(hizli ? { bekle: async () => {} } : {}) });
+    timeoutMs: Number(env.REQUEST_TIMEOUT_MS ?? 20_000), ...(tekrarYok ? { tekrarYok: true } : {}), ...(fetchFn ? { fetchFn } : {}), ...(hizli ? { bekle: async () => {} } : {}) });
   let durum = null, kayitli = false;
   return {
     istemci, sinir,

@@ -307,7 +307,7 @@ test("workflow sözleşmesi: zamanlama, concurrency ve yayın korumaları deği�
   const yayin = await fs.readFile(path.join(root, "scripts/publish-data.sh"), "utf8");
   for (const s of ["DATA_PUBLISH: stale checkout", "DATA_PUBLISH: rerun forbidden", "scripts/yayin-dogrula.mjs"]) assert.ok(yayin.includes(s), s);
   const files = (await fs.readdir(path.join(root, ".github/workflows"))).sort();
-  assert.deepEqual(files, ["guncelle-aylik.yml", "guncelle.yml", "gunluk.yml", "kota-oku.yml", "offline-tests.yml", "yurtdisi-katalog.yml", "yurtdisi-vakitler.yml"], "yeni (pilot/geçici) workflow yok");
+  assert.deepEqual(files, ["gecici-baoshan-dogrula.yml", "guncelle-aylik.yml", "guncelle.yml", "gunluk.yml", "kota-oku.yml", "offline-tests.yml", "yurtdisi-katalog.yml", "yurtdisi-vakitler.yml"], "yeni workflow yok (tek istisna: GEÇİCİ Baoshan doğrulaması; iş bitince kaldırılır)");
 });
 
 // ---------- Regresyon: inceleme bulguları (kayıp defter, gizlenen kapanış hatası, budama) ----------
