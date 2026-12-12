@@ -37,7 +37,7 @@ test("gunluk.yml: daily crons kept, Friday 05:00 TSİ hutbe cron added",async()=
  const cronlar=[...s.matchAll(/- cron: "([^"]+)"/g)].map(m=>m[1]);
  assert.deepEqual(cronlar,["7 0 * * *","37 4 * * *","0 2 * * 5"]);
  assert.ok(s.includes("workflow_dispatch: {}"));});
-test("no other workflow sends official API requests or uses its secrets",async()=>{for(const f of await fs.readdir(".github/workflows")){if(URETIM.includes(f)||f==="kota-oku.yml"||f==="gunluk.yml"||f==="yurtdisi-katalog.yml"||f==="yurtdisi-vakitler.yml")continue;assert.ok(!/AWQAT_|awqatsalah|ALLOW_LIVE_API/i.test(await wf(f)),f);}});
+test("no other workflow sends official API requests or uses its secrets",async()=>{for(const f of await fs.readdir(".github/workflows")){if(URETIM.includes(f)||f==="kota-oku.yml"||f==="gunluk.yml"||f==="yurtdisi-katalog.yml"||f==="yurtdisi-vakitler.yml"||f==="gecici-baoshan-dogrula.yml")continue;assert.ok(!/AWQAT_|awqatsalah|ALLOW_LIVE_API/i.test(await wf(f)),f);}});
 
 // yurtdisi-katalog.yml: yalnız elle tetikleme (cron yok), awqat-uretim, ortak concurrency, kalıcı defter zorunlu, yalnız yurtdisi-katalog yayını.
 test("yurtdisi-katalog.yml: manual only, awqat-uretim, shared concurrency, durable ledger, guarded yurtdisi publish",async()=>{const s=await wf("yurtdisi-katalog.yml");
@@ -115,3 +115,11 @@ test("D24 schedule: DateRange 3×/day, Monthly 1×/day, manual dispatch kept, sc
  assert.deepEqual([...dr.matchAll(/- cron: "([^"]+)"/g)].map(m=>m[1]),["13 23 * * *","13 7 * * *","43 17 * * *"]);
  assert.deepEqual([...ml.matchAll(/- cron: "([^"]+)"/g)].map(m=>m[1]),["23 3 * * *"]);
  for(const s of [dr,ml]){assert.match(s,/\n  workflow_dispatch:\n/);assert.match(s,/DILIM_BOYUTU: \$\{\{ inputs\.dilim \|\| '(100|30)' \}\}/);}});
+
+// GEÇİCİ (kaldırılacak): tek seferlik Baoshan doğrulaması: yalnız elle, main, awqat-uretim, zamanlama yok, tek DateRange, artifact/cache yok.
+test("GEÇİCİ gecici-baoshan-dogrula.yml: yalnız workflow_dispatch, main, awqat-uretim, defter önce/sonra, artifact yok",async()=>{const s=await wf("gecici-baoshan-dogrula.yml");
+ assert.match(s,/on:\n  workflow_dispatch:/);assert.doesNotMatch(s,/\n  (push|schedule|pull_request|workflow_run):/);assert.match(s,/environment: awqat-uretim/);
+ assert.match(s,/github\.ref == 'refs\/heads\/main'/);assert.match(s,/github\.run_attempt == 1/);assert.match(s,/group: veri-guncelleme/);
+ assert.doesNotMatch(s,/upload-artifact|actions\/cache/);
+ const al=s.indexOf("defter-dali.sh al"),cek=s.indexOf("node scripts/gecici-baoshan-dogrula.mjs"),kaydet=s.indexOf("defter-dali.sh kaydet");assert.ok(al>0&&al<cek&&cek<kaydet);assert.match(s,/name: Defteri kaydet\n        if: \$\{\{ always\(\) \}\}/);
+ assert.equal((s.match(/node scripts\/gecici-baoshan-dogrula\.mjs/g)??[]).length,1);});

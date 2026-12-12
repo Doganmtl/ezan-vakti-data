@@ -1,0 +1,58 @@
+# GEÇİCİ — tek seferlik Baoshan (Diyanet cityId 12430) doğrulaması. İş bitince bu dosya, betik ve test kaldırılır.
+# Yalnız elle tetiklenir (zamanlama yok); en çok 1 DateRange; otomatik tekrar yok; ham yanıt/vakit/kimlik log ya da artifact'a yazılmaz.
+# Pages, üretim kataloğu ve karantina kaydına dokunmaz. Sonuç: hazirlik/baoshan-12430 dalı (Pages dışı) + Actions özeti (türetilmiş sayılar).
+name: GEÇİCİ Baoshan doğrulaması
+on:
+  workflow_dispatch:
+    inputs:
+      onay:
+        description: "Onay değeri: BAOSHAN-12430"
+        required: true
+      dosya_hazirla:
+        description: "Yunnan güçlü doğrulanırsa aynı yanıttan doğrulanmış yıllık dosyayı hazırlık dalına yaz (evet/hayir)"
+        required: true
+        default: "evet"
+permissions:
+  contents: write
+concurrency:
+  group: veri-guncelleme
+  cancel-in-progress: false
+jobs:
+  baoshan:
+    if: ${{ github.run_attempt == 1 && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    environment: awqat-uretim
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Çevrimdışı kontrol (ağ yok)
+        run: |
+          node --check scripts/gecici-baoshan-dogrula.mjs
+          node --test test/gecici-baoshan-dogrula.test.mjs
+      - name: Defter dalını al
+        run: bash scripts/defter-dali.sh al
+      - name: Baoshan tek DateRange (türetilmiş sonuç)
+        id: bao
+        env:
+          ONAY: ${{ inputs.onay }}
+          DOSYA_HAZIRLA: ${{ inputs.dosya_hazirla == 'evet' && 'evet' || 'hayir' }}
+          AWQAT_EMAIL: ${{ secrets.AWQAT_EMAIL }}
+          AWQAT_PASSWORD: ${{ secrets.AWQAT_PASSWORD }}
+        run: node scripts/gecici-baoshan-dogrula.mjs
+      - name: Defteri kaydet
+        if: ${{ always() }}
+        run: bash scripts/defter-dali.sh kaydet
+      - name: Hazırlık dalı (sonuç işareti + varsa doğrulanmış dosya)
+        if: ${{ always() && hashFiles('/tmp/hazirlik/sonuc.json') != '' }}
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/h && cp /tmp/hazirlik/* /tmp/h/
+          git switch -q --orphan hazirlik/baoshan-12430
+          git rm -rfq . 2>/dev/null || true
+          cp /tmp/h/* .
+          git add sonuc.json $(ls 12430.json 2>/dev/null || true)
+          git commit -q -m "Baoshan 12430 geçici doğrulama sonucu (türetilmiş)"
+          git push origin HEAD:refs/heads/hazirlik/baoshan-12430
