@@ -103,6 +103,11 @@ export class AwqatIstemci {
     return [this.#sifre, this.#email, this.#erisim, this.#yenileme].some((g) => g && x.includes(g)) || /bearer\s|authorization/i.test(x);
   }
 
+  /** D11: sunucu/ağ metni loga girmez; yalnız büyük harfli sistem hata kodu (ör. ECONNRESET) ya da "bilinmiyor". */
+  #agKodu(e) {
+    const k = e?.code ?? e?.cause?.code;
+    return typeof k === "string" && /^[A-Z][A-Z0-9_]{2,40}$/.test(k) ? k : "bilinmiyor";
+  }
   #temizle(m, sinir = 200) {
     let x = String(m ?? "");
     for (const gizli of [this.#sifre, this.#erisim, this.#yenileme, this.#email]) if (gizli) x = x.split(gizli).join("***");
@@ -132,12 +137,12 @@ export class AwqatIstemci {
       return await this.#fetch(this.#s.baseUrl + yol, { method: yontem, headers, body: govde ? JSON.stringify(govde) : undefined,
         redirect: "error", signal: AbortSignal.timeout(this.#timeout) });
     } catch (e) {
-      throw new AwqatHatasi("AG", `${uc}: ağ hatası (${this.#temizle(e.name === "TimeoutError" ? "zaman aşımı" : e.message)})`);
+      throw new AwqatHatasi("AG", `${uc}: ağ hatası (${e?.name === "TimeoutError" ? "zaman aşımı" : this.#agKodu(e)})`);
     }
   }
   async #zarf(res, uc) {
     let j; try { j = await res.json(); } catch { throw new AwqatHatasi("ZARF", `${uc}: JSON olmayan yanıt`, { durum: res.status }); }
-    if (j?.[this.#s.zarf.basari] !== true) throw new AwqatHatasi("BASARISIZ", `${uc}: ${this.#temizle(j?.[this.#s.zarf.mesaj] ?? "başarısız yanıt")}`, { durum: res.status });
+    if (j?.[this.#s.zarf.basari] !== true) throw new AwqatHatasi("BASARISIZ", `${uc}: başarısız yanıt (HTTP ${res.status})`, { durum: res.status });
     return j[this.#s.zarf.veri];
   }
   #tokenAl(veri, uc) {
