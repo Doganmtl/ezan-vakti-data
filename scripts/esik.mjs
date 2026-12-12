@@ -34,18 +34,44 @@ export function siniflandir(eski, bugun, { politika = SUNUCU_MOBIL_POLITIKA } = 
 }
 
 /**
- * Sunucunun kullanılabilirlik hesabında esas aldığı mobil politika. "v1": yayımlanmış/test sürümlerinin kuralı
- * (damga ≤ 14 gün). "v2": resmi yıllık veri için TASLAK politika (mobil sürüm yayımlanana kadar etkin DEĞİL; D13).
+ * Sunucunun kullanılabilirlik hesabında esas aldığı mobil politika. "v2" (D13, 2026-12-12 üretim geçişi): resmi yıllık
+ * (sözleşme 2, kaynak.tur "resmi-yillik") veri mobil kabul kurallarıyla sınıflanır (kapsam, kesintisizlik, gecerlilik tutarlılığı,
+ * kaynak yaşı ≤ 400 gün, bütünlük). Aylık, eski sözleşmeli ve ayna dosyalarda 14 günlük damga kuralı (v1) aynen korunur.
+ * Geri dönüş: bu sabiti "v1" yapmak v1 hesabını geri getirir (yalnız sınıflandırma; dosya içeriği değişmez).
  */
-export const SUNUCU_MOBIL_POLITIKA = "v1";
+export const SUNUCU_MOBIL_POLITIKA = "v2";
 /** v2 taslak eşikleri — kesin kullanıcı kararı değildir (kota ölçümü ve gerçek cihaz testinden sonra belirlenecek). */
 export const V2_TASLAK = Object.freeze({ azamiKaynakYasGun: 400 });
+/**
+ * Mobil kabul kuralları (Android ResmiYillik.dogrula / iOS ResmiYillik.dogrula) ile aynı denetimler, gün düzeyinde:
+ * geçerlilik zorunlu ve [ilk, son] günler listesinin gerçek ilk/son tarihiyle birebir eşleşir; günler kesintisiz ve tekil;
+ * kaynak.alindi ve guncelleme geçerli ISO damga, gelecekte değil, guncelleme ≥ alindi; kaynak yaşı ≤ azamiKaynakYasGun.
+ * Bozuk/beklenmeyen girdi hiçbir zaman istisna fırlatmaz: "tukenmis" (kabul edilemez) döner.
+ */
+function v2Gecerli(eski, bugun) {
+  if (!eski || typeof eski !== "object" || !Array.isArray(eski.gunler) || !eski.gunler.length) return false;
+  const tarihler = eski.gunler.map((g) => isoTarih(g.t)).sort();
+  if (new Set(tarihler).size !== tarihler.length) return false;
+  if (tarihler.some((t, i) => i > 0 && t !== gunEkle(tarihler[i - 1], 1))) return false;
+  const g = eski.gecerlilik;
+  if (!g || g.ilk !== tarihler[0] || g.son !== tarihler[tarihler.length - 1]) return false;
+  const damga = (s) => { const n = typeof s === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/.test(s) ? Date.parse(s) : NaN; return Number.isFinite(n) ? n : null; };
+  const alindi = damga(eski.kaynak?.alindi), guncelleme = damga(eski.guncelleme);
+  if (alindi === null || guncelleme === null) return false;
+  const alindiGun = new Date(alindi).toISOString().slice(0, 10), guncGun = new Date(guncelleme).toISOString().slice(0, 10);
+  if (alindiGun > bugun || guncGun > bugun) return false; // gelecek tarihli kayıt (mobil: now+300 sn üstü reddedilir)
+  if (guncelleme < alindi) return false;
+  return true;
+}
 function siniflandirV2(eski, bugun) {
-  const kapsar = (n) => { try { gunlerDogrula(eski.gunler, bugun, n); return true; } catch { return false; } };
-  const yasSon = gunEkle(String(eski.kaynak?.alindi ?? "").slice(0, 10) || "1970-01-01", V2_TASLAK.azamiKaynakYasGun);
-  if (yasSon >= gunEkle(bugun, YEDEK_MIN_GUN) && kapsar(YEDEK_MIN_GUN)) return "yedek";
-  if (yasSon >= gunEkle(bugun, 1) && kapsar(1)) return "kisaKapsam";
-  return "tukenmis";
+  try {
+    if (!v2Gecerli(eski, bugun)) return "tukenmis";
+    const kapsar = (n) => { try { gunlerDogrula(eski.gunler, bugun, n); return true; } catch { return false; } };
+    const yasSon = gunEkle(String(eski.kaynak.alindi).slice(0, 10), V2_TASLAK.azamiKaynakYasGun);
+    if (yasSon >= gunEkle(bugun, YEDEK_MIN_GUN) && kapsar(YEDEK_MIN_GUN)) return "yedek";
+    if (yasSon >= gunEkle(bugun, 1) && kapsar(1)) return "kisaKapsam";
+    return "tukenmis";
+  } catch { return "tukenmis"; }
 }
 
 /** Dosyanın son geçerli günü (ISO) ya da null. Kademeli seçimde öncelik için. */
