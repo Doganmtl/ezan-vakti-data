@@ -1,22 +1,22 @@
 {
  "surum": 1,
  "sozlesme": 2,
- "guncelleme": "2026-12-12T10:41:48.489Z",
+ "guncelleme": "2026-12-12T20:52:03.176Z",
  "gun": "2026-12-12",
  "toplamHedef": 7064,
- "hazir": 2704,
- "taze": 2704,
- "karantinaSayisi": 90,
- "bekleyen": 4270,
+ "hazir": 2799,
+ "taze": 2799,
+ "karantinaSayisi": 95,
+ "bekleyen": 4170,
  "enErkenBitis": "2027-12-02",
- "sonVakitGuncelleme": "2026-12-12T10:41:48.479Z",
- "hataSayisi": 3,
+ "sonVakitGuncelleme": "2026-12-12T20:52:03.165Z",
+ "hataSayisi": 5,
  "sonCalisma": {
-  "runId": "48964171475",
+  "runId": "49024386673",
   "ulke": null,
   "secilen": 100,
-  "yazilan": 97,
-  "reddedilen": 3,
+  "yazilan": 95,
+  "reddedilen": 5,
   "kotaAtlanan": 0,
   "durdu": null
  },
@@ -94,12 +94,108 @@
    "sonrakiDeneme": "2027-01-09"
   },
   {
+   "id": 12128,
+   "kod": "TABAN",
+   "ilkRed": "2026-12-12",
+   "sonRed": "2026-12-12",
+   "deneme": 1,
+   "sonrakiDeneme": "2027-01-11",
+   "tani": {
+    "v": 1,
+    "g": 365,
+    "t": 365,
+    "b": "oooooo",
+    "s": null,
+    "a": [
+     [
+      62,
+      70
+     ],
+     [
+      362,
+      389
+     ],
+     [
+      181,
+      207
+     ],
+     [
+      152,
+      189
+     ],
+     [
+      58,
+      66
+     ]
+    ],
+    "n": "yok",
+    "e": 0,
+    "f": {
+     "h": -180,
+     "i": -300,
+     "d": -120,
+     "u": null
+    },
+    "k": null
+   }
+  },
+  {
    "id": 12332,
    "kod": "DOGRULAMA",
    "ilkRed": "2026-12-12",
    "sonRed": "2026-12-12",
    "deneme": 1,
    "sonrakiDeneme": "2027-01-11"
+  },
+  {
+   "id": 12342,
+   "kod": "DOGRULAMA",
+   "ilkRed": "2026-12-12",
+   "sonRed": "2026-12-12",
+   "deneme": 1,
+   "sonrakiDeneme": "2027-01-11",
+   "tani": {
+    "v": 1,
+    "g": 365,
+    "t": 365,
+    "b": "oooooo",
+    "s": {
+     "i": 211,
+     "k": 1,
+     "y": "T"
+    },
+    "a": [
+     [
+      -1215,
+      212
+     ],
+     [
+      255,
+      502
+     ],
+     [
+      106,
+      258
+     ],
+     [
+      139,
+      234
+     ],
+     [
+      78,
+      109
+     ]
+    ],
+    "n": "kesin",
+    "e": 1,
+    "f": {
+     "h": 60,
+     "i": 60,
+     "d": 0,
+     "u": 0
+    },
+    "k": null
+   }
   },
   {
    "id": 12385,
@@ -326,6 +422,52 @@
    "sonrakiDeneme": "2027-01-05"
   },
   {
+   "id": 14240,
+   "kod": "GECE_YARISI",
+   "ilkRed": "2026-12-12",
+   "sonRed": "2026-12-12",
+   "deneme": 1,
+   "sonrakiDeneme": "2027-01-11",
+   "tani": {
+    "v": 1,
+    "g": 365,
+    "t": 365,
+    "b": "oooooo",
+    "s": null,
+    "a": [
+     [
+      86,
+      128
+     ],
+     [
+      284,
+      471
+     ],
+     [
+      133,
+      243
+     ],
+     [
+      140,
+      218
+     ],
+     [
+      80,
+      118
+     ]
+    ],
+    "n": "kesin",
+    "e": 7,
+    "f": {
+     "h": 60,
+     "i": 60,
+     "d": 0,
+     "u": 0
+    },
+    "k": null
+   }
+  },
+  {
    "id": 14243,
    "kod": "GECE_YARISI",
    "ilkRed": "2026-12-09",
@@ -380,6 +522,52 @@
    "sonRed": "2026-12-09",
    "deneme": 1,
    "sonrakiDeneme": "2027-01-08"
+  },
+  {
+   "id": 15681,
+   "kod": "GECE_YARISI",
+   "ilkRed": "2026-12-12",
+   "sonRed": "2026-12-12",
+   "deneme": 1,
+   "sonrakiDeneme": "2027-01-11",
+   "tani": {
+    "v": 1,
+    "g": 365,
+    "t": 365,
+    "b": "oooooo",
+    "s": null,
+    "a": [
+     [
+      66,
+      152
+     ],
+     [
+      197,
+      567
+     ],
+     [
+      57,
+      279
+     ],
+     [
+      130,
+      279
+     ],
+     [
+      59,
+      136
+     ]
+    ],
+    "n": "kesin",
+    "e": 13,
+    "f": {
+     "h": 60,
+     "i": 60,
+     "d": 0,
+     "u": 0
+    },
+    "k": null
+   }
   },
   {
    "id": 15691,
@@ -508,6 +696,56 @@
    "sonRed": "2026-12-09",
    "deneme": 1,
    "sonrakiDeneme": "2027-01-08"
+  },
+  {
+   "id": 16084,
+   "kod": "DOGRULAMA",
+   "ilkRed": "2026-12-12",
+   "sonRed": "2026-12-12",
+   "deneme": 1,
+   "sonrakiDeneme": "2027-01-11",
+   "tani": {
+    "v": 1,
+    "g": 365,
+    "t": 365,
+    "b": "oooooo",
+    "s": {
+     "i": 0,
+     "k": 3,
+     "y": "E"
+    },
+    "a": [
+     [
+      62,
+      227
+     ],
+     [
+      150,
+      570
+     ],
+     [
+      0,
+      310
+     ],
+     [
+      122,
+      305
+     ],
+     [
+      55,
+      200
+     ]
+    ],
+    "n": "yok",
+    "e": 0,
+    "f": {
+     "h": 420,
+     "i": 420,
+     "d": 0,
+     "u": 0
+    },
+    "k": null
+   }
   },
   {
    "id": 16126,
