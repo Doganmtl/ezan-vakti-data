@@ -22,5 +22,6 @@ Bu bölüm eski devir ve karar kayıtlarından önceliklidir.
 - Gerçek cihaz testi yapılmadıysa yapılmış gibi raporlama. CI başarısı mağaza onayı değildir. TestFlight manuel dispatch veya yayın kullanıcı onayı gerektirir.
 - TASKS ve CHANGELOG güncelle; açık kararları DECISIONS'a kaydet. Diğer platforma etkileri belirt. Çakışma halinde dur ve sor.
 - ChatGPT ve Claude Code aynı dalda eşzamanlı yazmasın; görev sahibi ve son commit kontrolü yap.
+- Veri kaynağı yalnız ezan-vakti-data (GitHub Pages) ve Diyanet'tir. Kaldırılmış üçüncü taraf kaynaklar, sağlayıcılar ve ayna adresleri yeniden eklenmez, belgeye geri yazılmaz; yeni dış kaynak yalnız kullanıcı onayıyla eklenir.
 
 Platforma özel ayrıntılar ARCHITECTURE.md ve TASKS.md içindedir. CLAUDE.md ile çelişki oluşursa dur ve kullanıcıya bildir. Bu belge bir teknik güvenlik mekanizması değildir; GitHub korumaları ve kullanıcı onayı ayrıca geçerlidir.

@@ -22,6 +22,7 @@ Bu bölüm eski devir ve karar kayıtlarından önceliklidir.
 - Gerçek cihaz testi yapılmadıysa yapılmış gibi raporlama. CI başarısı mağaza onayı değildir. TestFlight manuel dispatch veya yayın kullanıcı onayı gerektirir.
 - TASKS ve CHANGELOG güncelle; açık kararları DECISIONS'a kaydet. Diğer platforma etkileri belirt. Çakışma halinde dur ve sor.
 - ChatGPT ve Claude Code aynı dalda eşzamanlı yazmasın; görev sahibi ve son commit kontrolü yap.
+- Veri kaynağı yalnız ezan-vakti-data (GitHub Pages) ve Diyanet'tir. Kaldırılmış üçüncü taraf kaynaklar, sağlayıcılar ve ayna adresleri yeniden eklenmez, belgeye geri yazılmaz; yeni dış kaynak yalnız kullanıcı onayıyla eklenir.
 
 Platform: Node.js 24, GitHub Pages https://doganmtl.github.io/ezan-vakti-data. scripts/guncelle.mjs, dogrula.mjs, gunluk.mjs; test/sahte-kaynak.mjs; docs/v1/meta.json, iller.json, ilceler/, vakitler/, gunluk.json, dini-gunler.json, uzaktan.json. Türkiye vakit kaynağı Diyanet Awqat Salah resmî API'sidir (`VERI_KAYNAGI=resmi` varsayılan); üçüncü taraf ayna 5 Aralık 2026'da tamamen kaldırıldı, `SOURCE_URL` yalnız yerel test sunucusunu (loopback) kabul eder. 81 il, 869 ilçe. Mobil istemciler statik JSON ve fallback kullanır.
 
