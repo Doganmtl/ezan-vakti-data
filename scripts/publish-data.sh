@@ -8,6 +8,7 @@ case "$kind" in
  yurtdisi-vakit) scope=(docs/v1/yurtdisi/vakitler docs/v1/yurtdisi/vakit-meta.json);;
  *) exit 2;;
 esac
+yayinla() {
 base=$(git rev-parse HEAD)
 # GitHub Actions must be an original main schedule/manual run, not a rerun.
 if [ "${GITHUB_ACTIONS:-}" = true ]; then
@@ -16,12 +17,26 @@ if [ "${GITHUB_ACTIONS:-}" = true ]; then
   [ "${GITHUB_RUN_ATTEMPT:-}" = 1 ] || { echo "DATA_PUBLISH: rerun forbidden" >&2; exit 1; }
   [ "${GITHUB_SHA:-}" = "$base" ] || { echo "DATA_PUBLISH: event SHA mismatch" >&2; exit 1; }
 fi
-# Reject stale run before staging. A normal non-force push also rejects a concurrent update.
-git fetch --no-tags origin refs/heads/main
+# Yayın çakışması (D28): main koşu sırasında ilerlediyse (ör. yalnız kod/belge/başka veri kapsamı), koşunun ürettiği
+# veri yok sayılmaz. Güncel main alınır; main, BU yayının kapsamındaki dosyalara dokunmadıysa checkout yalnız
+# ileri sarılır (ff-only, çalışma ağacındaki yeni veri korunur) ve doğrulama güncel HEAD'e karşı yapılır.
+# Kapsamdaki bir dosya main'de değiştiyse yayın reddedilir (yayındaki veri ezilmez). Force/rebase/pull yok.
+# actions/checkout sığ (depth 1) olabilir: ata ilişkisini kanıtlamak için yalnız sığsa sınırlı derinlik alınır.
+if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+  git fetch --no-tags --depth=200 origin refs/heads/main
+else
+  git fetch --no-tags origin refs/heads/main
+fi
 remote=$(git rev-parse FETCH_HEAD)
 if [ "$base" != "$remote" ]; then
-  echo "DATA_PUBLISH: stale checkout; refusing to publish" >&2
-  exit 1
+  git merge-base --is-ancestor "$base" "$remote" || { echo "DATA_PUBLISH: stale checkout; refusing to publish" >&2; exit 1; }
+  if [ -n "$(git diff --name-only "$base" "$remote" -- "${scope[@]}")" ]; then
+    echo "DATA_PUBLISH: stale checkout; refusing to publish" >&2
+    exit 1
+  fi
+  echo "DATA_PUBLISH: main advanced outside publish scope; fast-forwarding checkout ($base -> $remote)"
+  git merge --ff-only "$remote" >/dev/null || { echo "DATA_PUBLISH: stale checkout; refusing to publish" >&2; exit 1; }
+  base=$remote
 fi
 # No pre-staged files; stage only intended outputs.
 git diff --cached --quiet || { echo "DATA_PUBLISH: unexpected staged changes" >&2; exit 1; }
@@ -36,3 +51,7 @@ git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bo
 # Explicit destination, fast-forward only. Never pull/rebase or force.
 git push origin HEAD:refs/heads/main
 echo "DATA_PUBLISH: snapshot committed"
+}
+# Betik ff-merge ile kendini güncelleyebilir; bash gövdeyi tamamen okumuş olsun diye işlev + exit.
+yayinla
+exit $?

@@ -51,7 +51,8 @@
    "yol": "/api/Quota/My?includeUnused=true",
    "not": "OpenAPI v1 includeUnused (varsayılan false: yalnız kullanılmış hizmetler). true: kotalı bütün hizmetler sınırlarıyla (run 46126362363: 13 hizmet). Üretim ve kota aracı bunu kullanır."
   },
-  "aralik": {
+  "sehirDetay": {"yontem": "GET", "yol": "/api/Place/CityDetail/{cityId}", "yanit": "zarf data/success/message; data alanları (hepsi metin): id, name, code, geographicQiblaAngle, distanceToKaaba, qiblaAngle, city, cityEn, country, countryEn", "saklanan": "yalnız id + distanceToKaaba + geographicQiblaAngle tam sayıları (ham yanıt saklanmaz; D11)", "kanit": "Diyanet resmî belgesi §6.3.6 (Aşama VI raporu); OpenAPI JSON'una erişilemedi", "durum": "ÇEVRİMDIŞI HAZIR; canlı çağrı onaysız (Dogan onayı gerekir)"},
+   "aralik": {
    "yontem": "POST",
    "yol": "/api/PrayerTime/DateRange",
    "govde": "PrayerTimeDateRangeFilter {cityId, startDate, endDate} (OpenAPI; date-time)"
@@ -99,16 +100,11 @@
  "kota": {
   "kaynak": "Awqat Salah kota belgesi (kullanıcının aktardığı metin, 28.11.2026)",
   "ucParametreGunluk": 10,
-  "ilk15GunUcParametreGunluk": 100,
-  "hesapAcilis": "2026-11-25",
-  "ilkGunSayisi": 15,
   "dateRangeYerAylik": 10,
   "calismaBasinaUcParametreAzami": 2,
   "calismaBasinaGirisAzami": 3,
   "calismaBasinaYenilemeAzami": 20,
-  "not": "Resmî dokümantasyon: erişim limitleri hizmet ve parametre bazında ayrı ayrı (normal 10); hesap oluşturulduktan sonraki ilk 15 gün 100 (D24: planlamada kullanılmaz); DateRange yer bazında aylık 10; kotalar günlük/haftalık/aylık/yıllık ve parametre bazında; geçerli kota GET /api/Quota/My?includeUnused=true. Operasyonel HTTP sınırı (D16) bu bloğa ait değildir.",
-  "toplamGunluk": null,
-  "artirilmisEmniyetGun": 1,
+  "not": "Resmî dokümantasyon: erişim limitleri hizmet ve parametre bazında ayrı ayrı (normal 10); DateRange yer bazında aylık 10; kotalar günlük/haftalık/aylık/yıllık ve parametre bazında; geçerli kota GET /api/Quota/My?includeUnused=true. Operasyonel HTTP sınırı (D16) bu bloğa ait değildir.",
   "hizmetToplamSiniri": false,
   "hizmetToplamSiniriNot": "D24 (kullanıcı kararı 28.11.2026): doğrulanmamış hizmet toplamı sınırı Diyanet kuralı olarak uygulanmaz. Kanıt: lines[].remainingUse = benefit − o parametrenin used değeri (run 46126362363). true yalnız geçici muhafazakâr tedbiri yeniden açar.",
   "hizmetEslemesi": {
@@ -169,14 +165,13 @@
     "kanit": "isim"
    }
   },
-  "artirilmisDonemPlanlamada": false,
-  "planlamaNot": "D24: planlama normal kalıcı sınırla (ucParametreGunluk 10) yapılır; ilk 15 günlük artırılmış 100 planlamada kullanılmaz. Sunucu daha düşük bildirirse sunucu sınırı uygulanır."
+  "planlamaNot": "Kalıcı politika: hizmet ve parametre başına en çok ucParametreGunluk (10), DateRange yer başına aylık 10; Sunucu daha düşük bildirirse sunucu sınırı uygulanır."
  },
  "celiskiler": [
   "Giriş yolu: site ve OpenAPI /Auth/Login, kılavuz PDF /api/Auth/Login. OpenAPI esas alındı.",
   "Erişim token ömrü: PDF'te 30 ve 45 dk; site 45 dk. 45 dk + 5 dk güvenlik payı kullanıldı; 401 alınırsa yenilenir.",
   "Yenileme token ömrü: PDF erişim+15 dk, site 7 gün ve rotasyon. Site esas alındı; yenileme başarısızsa yeniden giriş.",
-  "Kota: PDF günlük 5, site günlük 10 (ilk 15 gün 100). Çalışma başına uç+parametre başına en fazla 2 istek.",
+  "Kota: PDF günlük 5, site günlük 10. Çalışma başına uç+parametre başına en fazla 2 istek.",
   "Hata kodları belgelerde tanımlı değil: 401 yeniden kimlik doğrulama, 403 tekrar yok, 429 Retry-After, 5xx tek tekrar."
  ],
  "belirsizlikler": [
