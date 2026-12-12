@@ -58,7 +58,7 @@ Yalnız `sozlesme ≥ 2` ve `kaynak.tur == "resmi-yillik"` dosyalar için:
 
 N ve M kesin değildir; kota ölçümü, resmî güncelleme koşulları ve gerçek cihaz testinden sonra belirlenir.
 
-Sunucu tarafı: `esik.mjs` `SUNUCU_MOBIL_POLITIKA = "v1"`. v2 sınıflandırması yalnız taslak olarak test edilir. Mobil v2 yayımlanınca gözden geçirilmiş bir değişiklikle açılır.
+Sunucu tarafı: `esik.mjs` `SUNUCU_MOBIL_POLITIKA = "v2"` (D13, 2026-12-12). Resmi yıllık dosyalar v2 ile, aylık/eski sözleşmeli/ayna dosyalar 14 günlük kuralla sınıflanır.
 
 ## Arşiv
 Arşiv kaydı (`yillik.mjs` `arsivKaydi`) yayın dosyasından ayrıdır. İçeriği:
