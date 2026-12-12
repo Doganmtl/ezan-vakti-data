@@ -1,6 +1,6 @@
 # Görev listesi — data
 
-## 12 Aralık 2026 — D28 (1 dk fark tutma, yayın çakışması, kalıcı kota)
+## 12 Aralık 2026 — D28 (Monthly–DateRange uyuşmazlığı tutma [genişletildi], yayın çakışması, kalıcı kota)
 - Yapıldı: dakika-tutma modülü + guncelle.mjs entegrasyonu, publish-data.sh ff-only senkronu, K00 kota temizliği, testler, belgeler.
 - Açık: ilk gerçek Monthly koşusunda `monthly-tutulan.json` oluşumu ve Actions özeti izlenecek; 95 kayıp yurt dışı çekimi zamanlanmış koşuyla yeniden çekilecek (canlı API elle tetiklenmez).
 

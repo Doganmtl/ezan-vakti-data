@@ -1,21 +1,23 @@
-// D28 — Monthly ↔ DateRange 1 dakikalık fark: yayındaki veriyi koru, koşuyu durdurma. Saf mantık + küçük kalıcı kayıt; ağ yok.
+// D28 (revize, Dogan 12 Aralık 2026 23:02): Monthly ↔ DateRange uyuşmazlığında yayındaki veriyi koru, koşuyu durdurma. Saf mantık +
+// küçük kalıcı kayıt; ağ yok.
 //
-// Kural (Dogan kararı, 12 Aralık 2026): bir ilçede TEK vakitte ve en çok 1 dakika fark varsa o ilçenin mevcut yayınlanmış dosyası
-// olduğu gibi korunur (Monthly değerleriyle düzeltme uygulanmaz, ek DateRange isteği yapılmaz). Diğer ilçeler normal yayınlanır.
-// Fark kalıcı kayda ve Actions özetine yazılır. Daha büyük fark, birden çok vakit ya da tarih farkı bu kuralın DIŞINDADIR:
-// D12 sistematik fark durdurması ve güvenli yayın politikası aynen geçerlidir. İlçe sayısı sınırı ve ilçeye özel istisna yoktur.
+// Kural: uyuşmazlığın BÜYÜKLÜĞÜ ve SAYISI ne olursa olsun (1 dk de, 40 dk da; tek vakit de, çok vakit/tarih de; bir ilçe de, çok ilçe de)
+// o ilçenin mevcut geçerli yayınlanmış dosyası olduğu gibi korunur: Monthly değerleri yayındakinin üzerine yazılmaz, uyuşmazlık için
+// ek DateRange isteği yapılmaz, diğer ilçelerin işlemi engellenmez. Fark kalıcı kayda, günlüğe ve Actions özetine yazılır. DateRange
+// normal 365/130 yenileme stratejisiyle sürer. Bozuk/geçersiz/süresi dolmuş veri için mevcut güvenlik mekanizmaları (şema, kimlik,
+// bütünlük, D06 kullanılabilirlik, yayın doğrulayıcısı) DEĞİŞMEDİ: bunlar uyuşmazlık değil doğrulama hatasıdır ve koşuyu durdurur.
 //
-// Kalıcı kayıt: `kota-defteri` dalında monthly-tutulan.json (yayın kapsamı dışı; veri dosyalarına karışmaz). Kayıp/bozuk olması
-// güvenlik riski değildir (yalnız bekleme süresi ve geçmiş kaybolur): boş kayıtla devam edilir.
+// Kalıcı kayıt: `kota-defteri` dalında monthly-tutulan.json (yayın kapsamı dışı). Kayıp/bozuk olması güvenlik riski değildir (yalnız
+// bekleme süresi ve geçmiş kaybolur): boş kayıtla devam edilir.
 import fs from "node:fs/promises";
 
-export const TUTMA = Object.freeze({ azamiDakika: 1, vakitSayisi: 1, beklemeGun: 7, azamiOlay: 300 });
+export const TUTMA = Object.freeze({ beklemeGun: 7, azamiOlay: 300, azamiOzetSatir: 60 });
 
-/** karsilastirmalar: aylik-dogrulama.karsilastir() sonuçları + { id }. Dönüş: tutulacak ilçe kayıtları. */
+/** karsilastirmalar: aylik-dogrulama.karsilastir() sonuçları + { id }. Dönüş: tutulacak (uyuşmazlık bulunan) ilçe kayıtları; büyüklük/sayı sınırı yok. */
 export function tutulacaklar(karsilastirmalar) {
   return karsilastirmalar
-    .filter((k) => k.sonuc === "degisti" && k.farklar.length === TUTMA.vakitSayisi && k.farklar.every((f) => f.dakika >= 1 && f.dakika <= TUTMA.azamiDakika))
-    .map((k) => ({ id: k.id, tarih: k.farklar[0].tarih, vakit: k.farklar[0].vakit, eski: k.farklar[0].eski, yeni: k.farklar[0].yeni }))
+    .filter((k) => k.sonuc === "degisti" && k.farklar.length > 0)
+    .map((k) => ({ id: k.id, tarih: k.farklar[0].tarih, vakit: k.farklar[0].vakit, eski: k.farklar[0].eski, yeni: k.farklar[0].yeni, farkSayisi: k.farklar.length, azamiDakika: k.azamiDakika }))
     .sort((a, b) => a.id - b.id);
 }
 
@@ -35,9 +37,9 @@ export function kayitaEkle(kayit, tutulanlar, { zaman, calisma }) {
   const ilceler = { ...kayit.ilceler };
   for (const t of tutulanlar) {
     const o = ilceler[t.id];
-    ilceler[t.id] = { ilkTespit: o?.ilkTespit ?? zaman, sonTespit: zaman, sayi: (o?.sayi ?? 0) + 1, tarih: t.tarih, vakit: t.vakit, eski: t.eski, yeni: t.yeni };
+    ilceler[t.id] = { ilkTespit: o?.ilkTespit ?? zaman, sonTespit: zaman, sayi: (o?.sayi ?? 0) + 1, tarih: t.tarih, vakit: t.vakit, eski: t.eski, yeni: t.yeni, farkSayisi: t.farkSayisi, azamiDakika: t.azamiDakika };
   }
-  const olaylar = [...kayit.olaylar, ...tutulanlar.map((t) => ({ zaman, calisma: String(calisma), ilce: t.id, tarih: t.tarih, vakit: t.vakit, eski: t.eski, yeni: t.yeni }))].slice(-TUTMA.azamiOlay);
+  const olaylar = [...kayit.olaylar, ...tutulanlar.map((t) => ({ zaman, calisma: String(calisma), ilce: t.id, tarih: t.tarih, vakit: t.vakit, eski: t.eski, yeni: t.yeni, farkSayisi: t.farkSayisi, azamiDakika: t.azamiDakika }))].slice(-TUTMA.azamiOlay);
   return { surum: 1, ilceler, olaylar };
 }
 
@@ -56,9 +58,10 @@ const VAKIT = ["İmsak", "Güneş", "Öğle", "İkindi", "Akşam", "Yatsı"];
 /** Actions özeti (Markdown). */
 export function ozetMetni(ozet) {
   if (!ozet?.tutulan?.length) return "";
-  const satirlar = ozet.tutulan.map((t) => `| ${t.id} | ${t.tarih} | ${VAKIT[t.vakit] ?? t.vakit} | ${t.eski} | ${t.yeni} |`);
-  return ["### Monthly 1 dk fark: yayındaki veri korundu (D28)", "", `${ozet.tutulan.length} ilçede tek vakitte 1 dakikalık fark; bu ilçelerin yayındaki dosyası değişmedi, koşu durmadı.`, "",
-    "| İlçe | Tarih | Vakit | Yayındaki | Monthly |", "|---|---|---|---|---|", ...satirlar, ""].join("\n");
+  const n = TUTMA.azamiOzetSatir;
+  const satirlar = ozet.tutulan.slice(0, n).map((t) => `| ${t.id} | ${t.tarih} | ${VAKIT[t.vakit] ?? t.vakit} | ${t.eski} | ${t.yeni} | ${t.farkSayisi ?? 1} | ${t.azamiDakika ?? "?"} |`);
+  return ["### Monthly–DateRange uyuşmazlığı: yayındaki veri korundu (D28)", "", `${ozet.tutulan.length} ilçede uyuşmazlık; bu ilçelerin yayındaki dosyası değişmedi, ek istek yapılmadı, koşu durmadı.` + (ozet.tutulan.length > n ? ` (ilk ${n} satır gösterilir; tamamı kota-defteri/monthly-tutulan.json)` : ""), "",
+    "| İlçe | İlk fark tarihi | Vakit | Yayındaki | Monthly | Fark sayısı | En büyük fark (dk) |", "|---|---|---|---|---|---|---|", ...satirlar, ""].join("\n");
 }
 
 if (import.meta.url === `file://${process.argv[1]}` && process.env.TUTULAN_OZET) {

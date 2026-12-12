@@ -68,8 +68,9 @@ jobs:
           # (ayrı workflow tetiklenmez: veri-guncelleme concurrency grubunda kendini bekleyip kilitlenme olmaz).
           AWQAT_UYUSMAZLIK_DEFTERI: .defter/uyusmazlik.json
           UYUSMAZLIK_OZET: uyusmazlik-ozet.json
-          # D28: tek vakitte ≤1 dk fark → yayındaki veri korunur, koşu durmaz; kayıt kota-defteri dalında, özet Actions'ta.
-          TUTMA_1DK: evet
+          # D28 (revize): Monthly–DateRange uyuşmazlığı (büyüklük/sayı fark etmez) → yayındaki veri korunur, ek istek yok, koşu durmaz;
+          # kayıt kota-defteri dalında, özet Actions'ta. Bozuk/geçersiz veri için güvenlik kapıları aynen durdurur.
+          TUTMA_UYUSMAZLIK: evet
           AWQAT_TUTULAN_DEFTERI: .defter/monthly-tutulan.json
           TUTULAN_OZET: tutulan-ozet.json
           DILIM_BOYUTU: ${{ inputs.dilim || '30' }}
