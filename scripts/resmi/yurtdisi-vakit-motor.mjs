@@ -239,7 +239,7 @@ export function aralikAyristir(ham, sozlesme, { ilk, son, resmiId, konum }) {
   const gunler = ham.map((x) => {
     const { o: _isoOfset, ...g } = vakitDonustur(x, sozlesme, { ofsetEkle: true }); // ISO biçimi doğrulanır, ofseti atılır
     const isoGun = String(x?.[isoAlani] ?? "").slice(0, 10);
-    if (isoGun !== isoTarih(g.t)) throw Error(`${g.t}: ISO tarih (${isoGun || "yok"}) gün tarihiyle uyuşmuyor`);
+    if (isoGun !== isoTarih(g.t)) throw Error(`${g.t}: ISO tarih (${isoGun ? "var" : "yok"}) gün tarihiyle uyuşmuyor`);
     return g;
   });
   gunlerKesintisiz(gunler);

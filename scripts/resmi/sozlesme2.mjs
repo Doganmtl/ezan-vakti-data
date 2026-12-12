@@ -25,11 +25,11 @@ const ISO_OFSET = /(Z|([+-])(\d{2}):?(\d{2}))$/;
 export function isoOfsetDk(iso) {
   if (typeof iso !== "string") throw Error("geçersiz ISO ofseti");
   const m = ISO_OFSET.exec(iso.trim());
-  if (!m) throw Error(`ISO ofseti bulunamadı: ${iso}`);
+  if (!m) throw Error("ISO ofseti bulunamadı");
   if (m[1] === "Z") return 0;
   const isaret = m[2] === "-" ? -1 : 1;
   const saat = Number(m[3]), dk = Number(m[4]);
-  if (dk >= 60 || dk % 15 !== 0) throw Error(`geçersiz ofset dakikası: ${iso}`);
+  if (dk >= 60 || dk % 15 !== 0) throw Error("geçersiz ofset dakikası");
   const toplam = isaret * (saat * 60 + dk);
   if (toplam < OFSET_MIN || toplam > OFSET_MAX) throw Error(`ofset aralık dışı (${OFSET_MIN}..${OFSET_MAX}): ${toplam}`);
   return toplam;
