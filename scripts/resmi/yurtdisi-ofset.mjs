@@ -49,7 +49,7 @@ const gunParcala = (iso) => {
   if (new Date(ms).toISOString().slice(0, 10) !== iso) throw new OfsetHatasi("TARIH", `geçersiz ISO gün: ${iso}`);
   return { y, ms };
 };
-export const dkSaat = (s) => { const m = SAAT.exec(s); if (!m) throw new OfsetHatasi("SAAT", `geçersiz saat: ${s}`); return Number(m[1]) * 60 + Number(m[2]); };
+export const dkSaat = (s) => { const m = SAAT.exec(s); if (!m) throw new OfsetHatasi("SAAT", "geçersiz saat biçimi"); return Number(m[1]) * 60 + Number(m[2]); };
 export const saatDk = (dk) => `${String(Math.floor(dk / 60)).padStart(2, "0")}:${String(dk % 60).padStart(2, "0")}`;
 
 /** UTC güneş öğlesi (dakika, 00:00 UTC'den), NOAA/Spencer zaman denklemi (±0,5 dk). lon: doğu +, batı −. */
@@ -114,7 +114,7 @@ export function ofsetDuzelt(gunler, konum, isoFn) {
     const v = g.v.map((s, i) => {
       const dk = dkSaat(s) + farkDk;
       if (dk < 0 || dk >= 1440)
-        throw new OfsetHatasi("GECE_YARISI", `${iso}: ${["imsak", "güneş", "öğle", "ikindi", "akşam", "yatsı"][i]} ${s} ${farkDk > 0 ? "+" : ""}${farkDk} dk kaydırmayla gece yarısını aşıyor; dosya yazılmaz`);
+        throw new OfsetHatasi("GECE_YARISI", `${iso}: ${["imsak", "güneş", "öğle", "ikindi", "akşam", "yatsı"][i]} ${farkDk > 0 ? "+" : ""}${farkDk} dk kaydırmayla gece yarısını aşıyor; dosya yazılmaz`);
       return saatDk(dk);
     });
     ham[hamOfset] = (ham[hamOfset] ?? 0) + 1;
