@@ -56,6 +56,12 @@
    "uc": "YurtdisiDateRange",
    "istek": 102,
    "zaman": "2026-12-12T10:41:48.610Z"
+  },
+  {
+   "calisma": "48973266675",
+   "uc": "DateRange",
+   "istek": 0,
+   "zaman": "2026-12-12T12:19:45.842Z"
   }
  ]
 }
