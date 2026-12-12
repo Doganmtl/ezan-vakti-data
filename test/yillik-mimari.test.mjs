@@ -276,10 +276,11 @@ test("priority: legacy files first; DateRange skips yearly files not yet due; Mo
   assert.deepEqual([...s].sort(), [1, 2]);
   assert.equal(oncelik(legacy, {}), oncelik(legacy, { mod: undefined })); // mod yok: eski davranış
 });
-test("usability classes: v1 policy (current clients) by stamp; v2 draft by coverage and source age", () => {
+test("usability classes: v1 policy by stamp; v2 (production default since D13) by coverage and source age", () => {
   const d = yillik();
   assert.equal(siniflandir(d, "2026-11-30"), "yedek");
-  assert.equal(siniflandir(d, "2026-12-20"), "tukenmis");                       // v1: damga 14 günü geçti
+  assert.equal(siniflandir(d, "2026-12-20", { politika: "v1" }), "tukenmis");   // v1: damga 14 günü geçti (geri dönüş yolu)
+  assert.equal(siniflandir(d, "2026-12-20"), "yedek");                           // varsayılan = v2 (D13 üretim geçişi)
   assert.equal(siniflandir(d, "2026-12-20", { politika: "v2" }), "yedek");      // v2 taslak: kapsam + kaynak yaşı
   assert.equal(siniflandir(d, "2027-11-24", { politika: "v2" }), "kisaKapsam");
   assert.equal(siniflandir(d, "2027-11-28", { politika: "v2" }), "tukenmis");
