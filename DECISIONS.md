@@ -83,3 +83,7 @@ Kullanıcı talimatıyla: cities500 yalnız Diyanet çapa koordinatı havuzudur,
 
 ## 11 Aralık 2026 — Kaynak politikası (güncel, bağlayıcı)
 Namaz vakitlerinde yalnız resmî Awqat Salah verisi kullanılır. Eski üçüncü taraf ayna ve hutbe yardımcı sağlayıcıları hiçbir şekilde tekrar eklenmez. Önceki tarihli aksi yöndeki kararlar yürürlükten kaldırılmıştır. Canlı API ve kota kuralları değişmez.
+
+
+## 12.12.2026 · Kaldırılan veri kaynakları geri getirilmez
+Veri kaynağı yalnız ezan-vakti-data (GitHub Pages) ve Diyanet'tir. Kaldırılmış üçüncü taraf kaynaklar, sağlayıcılar ve ayna adresleri yeniden eklenmez, belgeye geri yazılmaz. Yeni dış kaynak yalnız kullanıcı onayıyla eklenir. (Kullanıcı kararı, Dogan.)
