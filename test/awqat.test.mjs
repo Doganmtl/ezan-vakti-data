@@ -55,3 +55,10 @@ test("shadow run writes outside docs, compares, needs mapping, never touches v1"
  assert.equal((await fs.readdir(path.join(v1,"vakitler"))).length,1);assert.ok(!JSON.stringify(r).includes(SIFRE));
  assert.deepEqual(karsilastir(null,ay.slice(0,1).map(g=>vakitDonustur(g,S))),{ortakGun:0,fark:[]});});
 test("shadow CLI refuses without explicit live-API opt-in",async()=>{await assert.rejects(exec(process.execPath,["scripts/resmi/golge.mjs","9541"],{env:{...process.env,ALLOW_LIVE_API:"",AWQAT_EMAIL:EMAIL,AWQAT_PASSWORD:SIFRE}}),e=>e.code===2&&/ALLOW_LIVE_API/.test(e.stderr));});
+test("D11: sunucu mesajı ve ağ hatası metni hata iletisine girmez (serbest metin yok)",async()=>{
+ const fk=fake(p=>p==="/Auth/Login"?login():json(200,{success:false,message:"ham yanıt 12:34 06:11 serbest metin"}));
+ await assert.rejects(make(fk).aylik(1),e=>e.kod==="BASARISIZ"&&e.message.includes("HTTP 200")&&!/serbest|ham yanıt|\d{2}:\d{2}/.test(e.message));
+ const fk2=fake(p=>p==="/Auth/Login"?login():Object.assign(new Error("connect 10:11 ağ ayrıntısı gizli"),{code:"ECONNRESET"}));
+ await assert.rejects(make(fk2,{tekrarYok:true}).aylik(1),e=>e.kod==="AG"&&e.message.includes("ECONNRESET")&&!/ayrıntı|gizli|\d{2}:\d{2}/.test(e.message));
+ const fk3=fake(p=>p==="/Auth/Login"?login():Object.assign(new Error("serbest metin 12:00"),{}));
+ await assert.rejects(make(fk3,{tekrarYok:true}).aylik(1),e=>e.kod==="AG"&&e.message.includes("bilinmiyor")&&!/serbest|\d{2}:\d{2}/.test(e.message));});

@@ -204,7 +204,9 @@ export async function vakitCekCalistir({ secenekler, sozlesme, bugun = bugunIsta
         log(`  ✓ ${id} ${h.iso2 ?? h.countryId} ${h.ad}: ${tur} (${dosya.gecerlilik.ilk}..${dosya.gecerlilik.son})`);
       } catch (e) {
         reddedilen.push({ vakitIlceId: id, sebep: `doğrulama: ${e.message}` });
-        karantina.set(id, M.karantinayaAl(karantina.get(id), { id, kod: M.redKodu(e, "dogrulama"), bugun }));
+        // Katman 0 tanı: ham yanıttan yalnız türetilmiş öznitelik; üretim/doğrulama hatası karantinayı etkilemez (null → alan yok).
+        const tani = M.taniUret(ham, sozlesme, { resmiId: id, konum: { lat: h.lat, lon: h.lon, tz: h.tz } });
+        karantina.set(id, M.karantinayaAl(karantina.get(id), { id, kod: M.redKodu(e, "dogrulama"), bugun, tani }));
         log(`  ✗ ${id} ${h.ad}: reddedildi (${e.message}); dosya yazılmadı`);
       }
     }
