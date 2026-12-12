@@ -1,5 +1,9 @@
 # Değişiklik günlüğü
 
+## 2026-12-12 (akşam) — D28 genişletildi: bütün Monthly–DateRange uyuşmazlıkları
+- Uyuşmazlığın büyüklüğü, vakit/tarih sayısı ve ilçe sayısı ne olursa olsun yayındaki geçerli dosya korunur; Monthly üzerine yazmaz, ek DateRange yok, diğer ilçeler engellenmez, koşu durmaz. D12 durdurması ve D25 kurtarması bu uyuşmazlıklar için artık tetiklenmez (kod yerinde; `TUTMA_UYUSMAZLIK` satırı kaldırılırsa geri gelir). Bozuk/geçersiz veri güvenlik kapıları aynen duruyor.
+- `dakika-tutma.mjs`: koşul "tek vakit ≤1 dk" kaldırıldı, kayda fark sayısı ve en büyük fark eklendi; env `TUTMA_1DK` → `TUTMA_UYUSMAZLIK`.
+
 ## 2026-12-12 — D28: Monthly 1 dk fark yayındaki veriyle devam; yayın çakışması; kalıcı kota
 - `scripts/resmi/dakika-tutma.mjs` (yeni) + `guncelle.mjs`: tek vakitte ≤1 dk farklı ilçelerde yayındaki dosya korunur, koşu durmaz, ek istek yok; kayıt `monthly-tutulan.json` (kota-defteri dalı), özet Actions'ta. >1 dk/çok vakit/tarih farkı D12 altında aynen durdurur.
 - `publish-data.sh`: main kapsam dışında ilerlediyse ff-only ileri sarıp yayınlar; kapsam dosyası değiştiyse reddeder (12.12 run 48995531820'deki 95 kaybın nedeni).

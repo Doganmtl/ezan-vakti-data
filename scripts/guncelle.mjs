@@ -470,12 +470,12 @@ async function main() {
     if (o.defter) zorunlu = new Set([...U0.bekleyenIlceler(o.defter)].filter((id) => adaylar.some((a) => a.id === id)).sort((a, b) => a - b).slice(0, boyut ?? Infinity));
     if (zorunlu.size) console.log(`Bekleyen uyuşmazlık ilçeleri dilime öncelikli alındı: ${[...zorunlu].join(",")}`);
   }
-  // D28: son 7 günde "1 dk fark, yayındaki veri korundu" olan ilçeler dilimi tıkamasın diye bu süre yeniden seçilmez (hedefli dilim işareti).
+  // D28: son 7 günde "uyuşmazlık, yayındaki veri korundu" olan ilçeler dilimi tıkamasın diye bu süre yeniden seçilmez (hedefli dilim işareti).
   let bekle = new Set(), tutulanKume = new Set();
-  if (mod === "Monthly" && !hedef && process.env.TUTMA_1DK === "evet" && process.env.AWQAT_TUTULAN_DEFTERI) {
+  if (mod === "Monthly" && !hedef && process.env.TUTMA_UYUSMAZLIK === "evet" && process.env.AWQAT_TUTULAN_DEFTERI) {
     const T0 = await import("./resmi/dakika-tutma.mjs");
     bekle = new Set([...T0.beklemedekiler(await T0.kayitOku(process.env.AWQAT_TUTULAN_DEFTERI), simdi)].filter((id) => adaylar.some((a) => a.id === id) && !zorunlu.has(id)));
-    if (bekle.size) console.log(`1 dk fark nedeniyle bekleme süresindeki ilçeler dilime alınmadı: ${[...bekle].join(",")}`);
+    if (bekle.size) console.log(`uyuşmazlık nedeniyle bekleme süresindeki ilçeler dilime alınmadı: ${[...bekle].join(",")}`);
   }
   const kalanBoyut = boyut === undefined ? undefined : boyut - zorunlu.size;
   const secilen = new Set([...(kalanBoyut !== undefined && kalanBoyut < 1 ? [] : dilimSec(adaylar.filter((a) => !zorunlu.has(a.id) && !bekle.has(a.id)), kalanBoyut)), ...zorunlu]);
@@ -541,9 +541,9 @@ async function main() {
     }
   }
 
-  // D28: tek vakitte ≤1 dk fark olan ilçelerde yayındaki dosya AYNEN korunur (Monthly düzeltmesi uygulanmaz, ek istek yok);
-  // bu ilçeler D12 sayımına ve D25 kurtarmasına girmez, koşu durmaz. Dilimden çıkarılıp planlı bekleyen sayılır (kaynak hatası değildir).
-  if (mod === "Monthly" && process.env.TUTMA_1DK === "evet" && karsilastirmalar.length) {
+  // D28 (revize): uyuşmazlık bulunan HER ilçede (büyüklük/sayı fark etmez) yayındaki dosya AYNEN korunur (Monthly üzerine yazmaz,
+  // ek istek yok); bu ilçeler D12 sayımına ve D25 kurtarmasına girmez, koşu durmaz. Bozuk/geçersiz veri karsilastir() ve doğrulayıcılarda hata verir. Dilimden çıkarılıp planlı bekleyen sayılır (kaynak hatası değildir).
+  if (mod === "Monthly" && process.env.TUTMA_UYUSMAZLIK === "evet" && karsilastirmalar.length) {
     const T = await import("./resmi/dakika-tutma.mjs");
     const tutulan = T.tutulacaklar(karsilastirmalar);
     if (tutulan.length) {
@@ -557,10 +557,10 @@ async function main() {
         secilen.delete(t.id); tutulanKume.add(t.id); durum.planliBekleyen.push(t.id);
         if (["tukenmis", "eksik"].includes(siniflandir(x.eski, bugun))) planliKullanilamaz++;
         karsilastirmalar[karsilastirmalar.findIndex((k) => k.id === t.id)] = { id: t.id, sonuc: "tutuldu", farklar: [], azamiDakika: 0 };
-        console.log(`::warning title=Monthly 1 dk fark::${adlar1.get(t.id)} (${t.id}) ${t.tarih} vakit ${t.vakit}: yayındaki ${t.eski} korundu (Monthly ${t.yeni})`);
+        console.log(`::warning title=Monthly–DateRange uyuşmazlığı::${adlar1.get(t.id)} (${t.id}) ${t.tarih} vakit ${t.vakit}: yayındaki ${t.eski} korundu (Monthly ${t.yeni}); ${t.farkSayisi} fark, en büyük ${t.azamiDakika} dk`);
       }
       tutulanOzeti = { tutulan, calisma: process.env.GITHUB_RUN_ID ?? "yerel" };
-      console.log(`TUTULAN_1DK ${JSON.stringify(tutulanOzeti)}`);
+      console.log(`TUTULAN_UYUSMAZLIK ${JSON.stringify(tutulanOzeti)}`);
       if (process.env.AWQAT_TUTULAN_DEFTERI) await T.kayitYaz(process.env.AWQAT_TUTULAN_DEFTERI, T.kayitaEkle(await T.kayitOku(process.env.AWQAT_TUTULAN_DEFTERI), tutulan, { zaman: simdi, calisma: tutulanOzeti.calisma }));
     }
   }
@@ -671,7 +671,8 @@ async function main() {
 // Defter her durumda yazılır (başarısız çalışmanın istekleri de günlük tavana sayılır).
 let defterKaynagi = null;
 let uyusmazlikOzeti = null;
-let tutulanOzeti = null; // D28: 1 dk fark nedeniyle korunan ilçeler (Actions özeti için) // çalışma sonunda UYUSMAZLIK_OZET dosyasına (başarısız çalışmada da) yazılır
+let tutulanOzeti = null; // D28: uyuşmazlık nedeniyle korunan ilçeler (Actions özeti için)
+// çalışma sonunda UYUSMAZLIK_OZET dosyasına (başarısız çalışmada da) yazılır
 main().catch((e) => {
   console.error(`HATA: ${e.message}`);
   process.exitCode = 1;
