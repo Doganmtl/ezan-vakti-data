@@ -276,7 +276,7 @@ test("güneş öğlesi ve IANA ofset yardımcıları; eski tz veritabanı fail-c
   assert.doesNotThrow(() => O.tzVerisiDogrula()); // bu çalışma ortamı
 });
 
-test("gerçek pilot verisi (run 47398015110): saatler Awqat'tan geldiği gibi kalır; Londra/St. Louis yazın ham ofset ≠ gerçek ofset olduğundan sağlama kaydı olsa bile reddedilir (1 saat kayma riski), Calgary geçer", async () => {
+test("gerçek pilot verisi (run 47398015110): saatler Awqat'tan geldiği gibi kalır; o her gün gerçek (IANA) ofsettir; tahmini ofset kesin veri olarak yazılmaz", async () => {
   const ham = JSON.parse(await fs.readFile("test/vektorler/yurtdisi-pilot-ham.json", "utf8"));
   const capalar = new Map(JSON.parse(await fs.readFile("docs/v1/yurtdisi/resmi/meta.json", "utf8")).capalar.map((c) => [c.vakitIlceId, c]));
   const ilk = "2026-12-03", son = "2027-12-02", sg = { aday: "ham", sonuc: "eslesti", toplam: 365, tamGun: 365, tamFark: 0, kapsamDisi: 0 };
@@ -289,8 +289,8 @@ test("gerçek pilot verisi (run 47398015110): saatler Awqat'tan geldiği gibi ka
     const gunler = M.aralikAyristir(yanit, SOZ, { ilk, son, resmiId: id, konum });
     assert.equal(gunler.length, 365); assert.deepEqual(gunler.ofsetIzi.kaydirma, { 0: 365 });
     for (const [i, x] of gunler.entries()) { const h = yanit.find((y) => y.gregorianDateShort === x.t); assert.deepEqual(x.v, [h.fajr, h.sunrise, h.dhuhr, h.asr, h.maghrib, h.isha], `${id} ${x.t}`); }
-    const dogru = () => O.hamOfsetlerDogrula(gunler, konum.tz, isoTarih, { ...gunler.ofsetIzi, sagiama: sg });
-    if (id === 9060) assert.equal(dogru(), true); else assert.throws(dogru, /tutarsız/);
+    for (const x of gunler) assert.equal(x.o, O.ianaOfsetDk(konum.tz, isoTarih(x.t))); // o = günün gerçek ofseti; tahmini ofset yazılmaz
+    assert.equal(O.hamOfsetlerDogrula(gunler, konum.tz, isoTarih, { ...gunler.ofsetIzi, sagiama: sg }), true);
   }
 });
 
@@ -714,9 +714,9 @@ test("güney yarımküre DST (Sidney +600↔+660, Adelaide +570↔+630) ve DST's
     const gunler = M.aralikAyristir(hamYanit(g, konum, { taban: () => a.std }), SOZ, { ilk: g.ilk, son: g.son, resmiId: 77, konum });
     assert.equal(gunler.length, 365);
     const o = (t) => gunler.find((x) => x.t === t).o;
-    assert.deepEqual([o("10.01.2027"), o("01.07.2027"), o("01.12.2027")], [a.std, a.std, a.std], tz); // kaydırma yok: o = verinin fiilî (standart) ofseti
+    assert.deepEqual([o("10.01.2027"), o("01.07.2027"), o("01.12.2027")], [a.dst, a.std, a.dst], tz); // o = günün gerçek (IANA) ofseti; saatler değişmez
     assert.deepEqual(gunler.ofsetIzi.kaydirma, { 0: 365 });
-    assert.deepEqual(Object.keys(gunler.ofsetIzi.hamOfset), [String(a.std)]);
+    assert.deepEqual(Object.keys(gunler.ofsetIzi.tahminiOfset), [String(a.std)]);
   }
   // Broken Hill tipi uyumsuzluk: tz Adelaide (+570) iken veri +600 tabanlı → fark −30 dk izinli değil → TABAN.
   const ad = AU["Australia/Adelaide"], konum = { lat: ad.lat, lon: ad.lon, tz: "Australia/Adelaide" }, g = M.aralikIstegi(78, BUGUN);

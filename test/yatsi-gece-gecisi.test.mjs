@@ -35,7 +35,7 @@ test("İspanya bulgusu: Awqat'ın verdiği yatsı (23:02..23:07) AYNEN kalır; y
     const gunler = seri("2027-06-18", 6, (i) => 23 * 60 + 2 + i); // 23:02..23:07 ham
     const { gunler: d } = O.ofsetDuzelt(gunler, ES, isoTarih);
     assert.deepEqual(d.map((x) => x.v[5]), ["23:02", "23:03", "23:04", "23:05", "23:06", "23:07"]);
-    assert.ok(d.every((x) => x.o === 60 && x.v[4] === "20:40")); // hiçbir vakit değişmedi; o verinin fiilî ofseti
+    assert.ok(d.every((x) => x.o === 120 && x.v[4] === "20:40")); // hiçbir vakit değişmedi; o = günün gerçek (IANA) ofseti (Haziran, Madrid)
     S.gunlerKesintisiz(d, { ofsetZorunlu: true }); // sunucu doğrulayıcısı kabul eder
   });
 });

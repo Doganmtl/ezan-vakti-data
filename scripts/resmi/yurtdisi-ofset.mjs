@@ -116,15 +116,17 @@ export function ofsetDuzelt(gunler, konum, isoFn) {
   const ham = {};
   const sonuc = gunler.map((g) => {
     const iso = isoFn(g.t);
-    const { hamOfset } = gunOfseti({ iso, ogle: g.v[2], konum });
+    const { hamOfset, gercekOfset } = gunOfseti({ iso, ogle: g.v[2], konum });
     const v = [...g.v];
     if (gece ? !sirali(v, gece) : false) throw new OfsetHatasi("GECE_YARISI", `${iso}: vakitler sıralı değil (yatsı gece geçişi kanıtı yok); dosya yazılmaz`);
     ham[hamOfset] = (ham[hamOfset] ?? 0) + 1;
-    return g.h ? { t: g.t, v, h: g.h, o: hamOfset } : { t: g.t, v, o: hamOfset };
+    // `o`: şehrin o günkü gerçek (IANA) ofseti. Güneş öğlesinden TAHMİN edilen ofset (hamOfset) kesin veri değildir; yalnız kapı/tanı içindir.
+    // Saat metni + o ancak site sağlaması metnin yerel saat olduğunu kanıtlarsa doğru anı verir (bkz. hamOfsetlerDogrula); yoksa dosya yayınlanmaz.
+    return g.h ? { t: g.t, v, h: g.h, o: gercekOfset } : { t: g.t, v, o: gercekOfset };
   });
   const ihlal = sureklilikIhlali(sonuc.map((x) => x.v), gece);
   if (ihlal >= 0) throw new OfsetHatasi("GECE_YARISI", `${isoFn(sonuc[ihlal].t)}: yatsı gece geçişi günden güne süreksiz (bozuk veri); dosya yazılmaz`);
-  return { gunler: sonuc, iz: { yontem: OFSET_YONTEMI, tz: konum.tz, tzVeri: tzSurum, temkinDk: TEMKIN_DK, hamOfset: ham, kaydirma: { 0: sonuc.length } } };
+  return { gunler: sonuc, iz: { yontem: OFSET_YONTEMI, tz: konum.tz, tzVeri: tzSurum, temkinDk: TEMKIN_DK, tahminiOfset: ham, ofsetKaynagi: "iana-tz", kaydirma: { 0: sonuc.length } } };
 }
 
 /** Yayın kapısı: her günün `o` değeri şehrin IANA ofsetine eşit olmalı. Uymayan ilk günde hata. */
@@ -138,21 +140,17 @@ export function ofsetlerIanaIle(gunler, tz, isoFn) {
 }
 
 /**
- * D30: site sağlamasıyla seçilmiş HAM aday dosyasının ofset kapısı. Saatler Diyanet'in verdiği gibidir; `o` verinin fiilî ofsetidir (IANA ofseti değil).
- * Koşullar: kayıtta sagiama {aday:"ham", sonuc:"eslesti", tamFark:0, tamGun ≥ 7}; her günün o'su kaynak.ofset.hamOfset'in TEK anahtarına eşit;
- * IANA ofsetiyle fark izinli kümede (−60/0/+60). Bunlardan biri sağlanmazsa OfsetHatasi.
+ * D29/D30: site sağlamasıyla (her gün birebir) onaylanmış HAM dosyanın ofset kapısı. Saatler Diyanet'in verdiği gibidir; `o` şehrin o günkü gerçek (IANA)
+ * ofsetidir (güneş öğlesinden tahmin edilen ofset kesin veri değildir). Koşullar: sagiama {aday:"ham", sonuc:"eslesti", tamFark:0, kapsamDisi:0, tamGun=toplam},
+ * ofsetKaynagi="iana-tz", her günün o'su o günün IANA ofsetine eşit. Biri sağlanmazsa OfsetHatasi.
  */
 export function hamOfsetlerDogrula(gunler, tz, isoFn, ofsetIzi) {
   tzVerisiDogrula();
   const s = ofsetIzi?.sagiama;
   if (s?.aday !== "ham" || s.sonuc !== "eslesti" || s.tamFark !== 0 || !(s.tamGun >= 1) || s.tamGun !== s.toplam || s.kapsamDisi !== 0) throw new OfsetHatasi("SAGLAMA", "ham aday için geçerli site sağlama kaydı yok");
-  const anahtar = Object.keys(ofsetIzi.hamOfset ?? {});
-  if (anahtar.length !== 1) throw new OfsetHatasi("SAGLAMA", "ham aday tek sabit ofset taşımalı");
-  const ham = Number(anahtar[0]);
+  if (ofsetIzi.ofsetKaynagi !== "iana-tz") throw new OfsetHatasi("SAGLAMA", "ofset kaynağı kaydı yok");
   for (const g of gunler) {
-    if (g.o !== ham) throw new OfsetHatasi("IANA", `${isoFn(g.t)}: o=${g.o} ≠ ham ofset ${ham}`);
-    // Saat–ofset tutarlılığı (mobil: gerçek an = saat metni + o): sitedeki yerel saatle birebir eşleşen metin, YALNIZ günün gerçek (IANA) ofsetiyle
-    // birlikte doğru anı verir. Ham ofset ≠ IANA ofseti ise bu gün doğrulanmış sayılmaz (1 saat kayma riski) → dosya reddedilir.
+    // Saat–ofset tutarlılığı (mobil: gerçek an = saat metni + o): `o` günün gerçek (IANA) ofseti olmalı; tahmini ofset hiçbir yerde kesin sayılmaz.
     const iana = ianaOfsetDk(tz, isoFn(g.t));
     if (iana !== g.o) throw new OfsetHatasi("TABAN", `${isoFn(g.t)}: o=${g.o} dk, ${tz} o gün ${iana} dk; saat metni ile ofset tutarsız (1 saat kayma riski)`);
   }

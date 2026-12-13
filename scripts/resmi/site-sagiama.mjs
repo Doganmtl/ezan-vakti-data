@@ -14,6 +14,7 @@ export const SITE = Object.freeze({
   aralikMs: 800,          // ardışık iki sayfa isteği arası en az bekleme (makul hız)
   zamanAsimiMs: 20_000,
   deneme: 2,              // sayfa başına en çok deneme
+  kesiciEsik: 8,          // art arda bu kadar genel erişim hatasından sonra çalışmada siteye istek atılmaz
   sayfaSiniri: 800,       // bir çalışmada en çok sayfa isteği (önbellek isabetleri sayılmaz)
 });
 
@@ -57,7 +58,7 @@ export const siteAdresi = (id, taban = SITE.taban) => `${taban}/${Number(id)}/x-
 export function siteKapisiKur({ fetchFn = globalThis.fetch, taban = SITE.taban, simdi = () => Date.now(), bekle = (ms) => new Promise((r) => setTimeout(r, ms)), ayar = {} } = {}) {
   const a = { ...SITE, ...ayar };
   const bellek = new Map();
-  let sonIstek = 0, istek = 0, isabet = 0, hata = 0;
+  let sonIstek = 0, istek = 0, isabet = 0, hata = 0, ardisikGenel = 0;
   async function sayfa(id) {
     let son;
     for (let d = 1; d <= a.deneme; d++) {
@@ -67,7 +68,7 @@ export function siteKapisiKur({ fetchFn = globalThis.fetch, taban = SITE.taban, 
       sonIstek = simdi(); istek++;
       try {
         const r = await fetchFn(siteAdresi(id, taban), { signal: AbortSignal.timeout(a.zamanAsimiMs), headers: { accept: "text/html" } });
-        if (!r.ok) throw new SagiamaHatasi("SITE_ERISIM", `site HTTP ${r.status}`);
+        if (!r.ok) throw Object.assign(new SagiamaHatasi("SITE_ERISIM", `site HTTP ${r.status}`), { sayfaYok: r.status >= 400 && r.status < 500 });
         return await r.text();
       } catch (e) {
         son = e instanceof SagiamaHatasi ? e : new SagiamaHatasi("SITE_ERISIM", `site okunamadı: ${e?.name ?? "hata"}`);
@@ -81,6 +82,9 @@ export function siteKapisiKur({ fetchFn = globalThis.fetch, taban = SITE.taban, 
     async oku(id) {
       const k = Number(id);
       if (bellek.has(k)) { isabet++; return bellek.get(k); }
+      // Kesici: site genelinde art arda a.kesiciEsik ağ/5xx/zaman aşımı hatası → çalışmanın kalanında istek atılmaz (uzun zaman aşımı döngüsü olmasın).
+      // Tek sayfaya özgü 4xx (sayfa yok) ve biçim hataları sayacı ARTIRMAZ: bir yerin sorunu diğer yerlerin yayınını durdurmaz.
+      if (ardisikGenel >= a.kesiciEsik) throw new SagiamaHatasi("SITE_ERISIM", "site erişim kesicisi: bu çalışmada site yanıt vermedi");
       let sonuc;
       try {
         {
@@ -88,7 +92,8 @@ export function siteKapisiKur({ fetchFn = globalThis.fetch, taban = SITE.taban, 
           const tablo = siteAyristir(html);
           sonuc = { tablo, zaman: new Date(simdi()).toISOString(), adres: siteAdresi(k, taban) };
         }
-      } catch (e) { hata++; throw e; }
+      } catch (e) { hata++; if (e instanceof SagiamaHatasi && e.kod === "SITE_ERISIM" && !e.sayfaYok) ardisikGenel++; throw e; }
+      ardisikGenel = 0;
       bellek.set(k, sonuc);
       return sonuc;
     },

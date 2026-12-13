@@ -306,7 +306,7 @@ async function resmiKaynagi() {
      */
     /** D30: site sağlaması için kullanılan Diyanet sitesi kimliği (Awqat cityId ile aynı). */
     sagiamaId: (id) => resmiId(id),
-    async dosyaUret(id, eski, { bugun, simdi, site = null }) {
+    async dosyaUret(id, eski, { bugun, simdi, siteOku = null }) {
       if (uc === "DateRange") return dateRangeYenile(id, eski, { bugun, simdi });
       if (eski?.sozlesme !== 2 || eski.kaynak?.tur !== "resmi-yillik") return null;
       const r = resmiId(id);
@@ -319,7 +319,12 @@ async function resmiKaynagi() {
       catch (e) { throw Object.assign(new Error(`doğrulama: ${e.message}`), { kod: "DOGRULAMA" }); }
       if (k.sonuc === "ortak-yok") throw new Error("Monthly yanıtı yıllık dosyayla ortak gün içermiyor");
       // D30: Monthly ↔ yayındaki fark site tarafından hücre bazında çözülür (sitede hangi API değeri görünüyorsa o); çözülemeyen D28'e kalır.
-      if (site) k = (await import("./resmi/site-sagiama.mjs")).monthlyHakemi(k, eski, site.tablo, { alindi: new Date().toISOString(), calisma });
+      if (siteOku && k.sonuc === "degisti") {
+        let site = null, erisim = null;
+        try { site = await siteOku(); } catch (e) { erisim = e.kod ?? "SITE_ERISIM"; }
+        if (site) k = (await import("./resmi/site-sagiama.mjs")).monthlyHakemi(k, eski, site.tablo, { alindi: new Date().toISOString(), calisma });
+        else k = { ...k, hakem: { degisti: 0, korundu: 0, cozulemeyen: 0, erisim } }; // site okunamadı: çözülemedi → D28 yayındakini korur
+      }
       const dogrulandi = k.sonuc === "esit" || (k.sonuc === "hakemli" && k.hakem.degisti === 0);
       return { dosya: k.dosya, tur: dogrulandi ? "dogrulandi" : "duzeltildi", karsilastirma: k };
     },
@@ -510,13 +515,10 @@ async function main() {
     }
     try {
       if (kaynaktaYok) throw new Error("kaynağın ilçe listesinde yok; kimlik korunuyor");
-      // D30: site sağlaması API isteğinden ÖNCE okunur; okunamazsa dosya bekler ve API isteği atılmaz (kota harcanmaz).
-      let siteGor = null;
-      if (siteKapi) {
-        try { siteGor = await siteKapi.oku(kaynak.sagiamaId ? kaynak.sagiamaId(ilce.id) : ilce.id); }
-        catch (e) { throw Object.assign(new Error(`site sağlaması yapılamadı (${e.kod ?? "SITE_ERISIM"}); dosya yayınlanmadan bekler, API isteği atılmadı`), { kod: "SITE" }); }
-      }
-      const uretim = kaynak.dosyaUret ? await kaynak.dosyaUret(ilce.id, eski, { bugun, simdi, site: siteGor }) : null;
+      // D30 (13 Ara 17:46 talimatı): site YALNIZ Monthly–DateRange uyuşmazlığında hakemdir; bu yüzden ancak uyuşmazlık çıkınca (tembel) okunur.
+      // Site okunamazsa yalnız o ilçenin uyuşmazlığı çözülemez → D28: yayındaki dosya korunur; uyuşmazlığı olmayan ilçeler ve diğerleri etkilenmez.
+      const siteOku = siteKapi ? async () => siteKapi.oku(kaynak.sagiamaId ? kaynak.sagiamaId(ilce.id) : ilce.id) : null;
+      const uretim = kaynak.dosyaUret ? await kaynak.dosyaUret(ilce.id, eski, { bugun, simdi, siteOku }) : null;
       if (uretim) {
         const { sozlesme2Dogrula, gecisTuru } = await import("./resmi/sozlesme2.mjs");
         try { sozlesme2Dogrula(uretim.dosya, { simdi: new Date().toISOString() }); gecisTuru(eski, uretim.dosya); gunlerDogrula(uretim.dosya.gunler, bugun); }
