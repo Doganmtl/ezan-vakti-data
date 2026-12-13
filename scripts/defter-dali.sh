@@ -18,7 +18,19 @@ case "${1:-}" in
     echo "Defter dalı: $(git -C .defter rev-parse --short HEAD)"
     ;;
   kaydet)
-    [ -d .defter ] || { echo "Defter dalı alınmamıştı; kaydedilecek bir şey yok"; exit 0; }
+    # Olay adımı, al atlandığında yalnız .defter/olaylar.json oluşturabilir.
+    # Bu dizin gerçek kota worktree'si değildir; üst deponun index'ine asla yazma.
+    if [ ! -e .defter/.git ] && [ ! -e .defter/awqat.json ] && [ ! -e .defter/awqat-kota.json ]; then
+      echo "Defter dalı alınmamıştı; kaydedilecek bir şey yok"
+      exit 0
+    fi
+    [ -f .defter/.git ] || { echo "::error::Defter worktree işareti yok veya geçersiz"; exit 1; }
+    KOK_DEFTER=$(cd .defter && pwd -P)
+    GIT_DEFTER=$(git -C .defter rev-parse --show-toplevel) || { echo "::error::Defter worktree doğrulanamadı"; exit 1; }
+    [ "$(cd "$GIT_DEFTER" && pwd -P)" = "$KOK_DEFTER" ] || { echo "::error::Defter worktree kökü uyuşmuyor"; exit 1; }
+    for f in awqat.json awqat-kota.json; do
+      [ -s ".defter/$f" ] || { echo "::error::Defterde $f yok veya boş; kaydedilmeyecek"; exit 1; }
+    done
     cd .defter
     git add awqat.json awqat-kota.json
     for f in kota-durum.json kota-durum.md uyusmazlik.json monthly-tutulan.json olaylar.json olay-kurulum.json; do [ -f "$f" ] && git add "$f"; done

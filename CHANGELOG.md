@@ -1,5 +1,9 @@
 # Değişiklik günlüğü
 
+## 14 Aralık 2026 — DateRange offline hata düzeltmesi (taslak)
+- Run 49175114470: mobil uyum testi sabit TRT/UTC gece yarısı senaryolarıyla deterministik; üretim doğrulayıcısı değişmez.
+- Defter kaydı yalnız gerçek worktree ve mevcut zorunlu dosyalarla yapılır; yalnız olay adımının açtığı dizin atlanır, gerçek eksik defter fail-closed. Yerel git fixture regresyon testi eklendi.
+
 ## 13 Aralık 2026 (gece) — D29/D30 uyum, geçersiz kılma sinyali
 - Yurt dışı: kendi saat dönüşümü kaldırıldı; saatler Awqat'tan geldiği gibi; dosyanın her günü sitede birebir eşit olmalı, sitede olmayan gün yayınlanmaz (SITE_KAPSAM, API isteği yok). `o` günün gerçek ofseti; tahmini ofset (`tahminiOfset`) yalnız kapı. Ham imza (`hamImza`) yetkisiz saat değişikliğini durdurur.
 - Site erişim (SITE), kapsam eksikliği (SITE_KAPSAM) ve gerçek uyuşmazlık (SAGLAMA) ayrı sınıf; erişim kesicisi. Türkiye'de site yalnız Monthly–DateRange uyuşmazlığında hakem (tembel okuma; D28 korunur). Site saatleri diske yazılmaz.
