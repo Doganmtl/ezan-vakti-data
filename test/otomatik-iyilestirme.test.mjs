@@ -305,7 +305,9 @@ test("workflow sözleşmesi: zamanlama, concurrency ve yayın korumaları deği�
   const dr = await fs.readFile(path.join(root, ".github/workflows/guncelle.yml"), "utf8");
   assert.match(dr, /cron: "13 23 \* \* \*"/); assert.match(dr, /cron: "13 7 \* \* \*"/); assert.match(dr, /cron: "43 17 \* \* \*"/);
   const yayin = await fs.readFile(path.join(root, "scripts/publish-data.sh"), "utf8");
-  for (const s of ["DATA_PUBLISH: stale checkout", "DATA_PUBLISH: rerun forbidden", "scripts/yayin-dogrula.mjs"]) assert.ok(yayin.includes(s), s);
+  for (const s of ["DATA_PUBLISH: stale checkout", "scripts/resmi/yayin-koruma.mjs eylem", "scripts/yayin-dogrula.mjs"]) assert.ok(yayin.includes(s), s);
+  const koruma = await fs.readFile(path.join(root, "scripts/resmi/yayin-koruma.mjs"), "utf8");
+  for (const s of ["rerun forbidden", "invalid ref", "event SHA mismatch"]) assert.ok(koruma.includes(s), s);
   const files = (await fs.readdir(path.join(root, ".github/workflows"))).sort();
   assert.deepEqual(files, ["guncelle-aylik.yml", "guncelle.yml", "gunluk.yml", "kota-oku.yml", "offline-tests.yml", "yurtdisi-katalog.yml", "yurtdisi-vakitler.yml"], "yeni (pilot/geçici) workflow yok");
 });
