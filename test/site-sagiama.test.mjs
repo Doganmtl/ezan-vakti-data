@@ -390,3 +390,18 @@ test("yayın tutarlılığı: docs/v1/gecersiz.json geçerli ve YAYINDAKİ hiçb
   const kar = new Map(meta.karantina.map((x) => [x.id, x.kod]));
   for (const k of g.kayitlar) assert.ok(["SITE_KAPSAM", "SAGLAMA"].includes(kar.get(k.vakitIlceId)), `${k.vakitIlceId} karantinada izlenmiyor`);
 });
+
+test("Türkiye geçersiz kılma üretimi: kapsam=turkiye, neden SITE_UYUSMAZ (dönüşüm yok), yalnız kanıtlı; Türkiye karşılaştırması sitedeki aynı gün/vakitle birebir", async (t) => {
+  const { uret } = await import("../scripts/resmi/gecersiz-uret.mjs");
+  const { turkiyeSiteKarsilastir } = await import("../scripts/resmi/yayin-denetim.mjs");
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "gect-")); t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  await fs.mkdir(path.join(dir, "v"));
+  for (const id of [1, 2]) await fs.writeFile(path.join(dir, "v", `${id}.json`), JSON.stringify({ surum: `sha256:${String(id).repeat(64)}` }));
+  const den = path.join(dir, "d.jsonl");
+  await fs.writeFile(den, [{ id: 1, yayinFarkli: 1, kapsam: 3 }, { id: 2, yayinFarkli: 0, kapsam: 3 }].map((x) => JSON.stringify(x)).join("\n"));
+  const r = await uret({ denetimDosyalari: [den], alan: "turkiye", vakitDizini: path.join(dir, "v"), guncelleme: "2026-12-13T00:00:00.000Z" });
+  assert.deepEqual(r.liste.kayitlar.map((x) => [x.kapsam, x.vakitIlceId, x.neden]), [["turkiye", 1, "SITE_UYUSMAZ"]]);
+  const tablo = new Map([["2026-12-14", [360, 400, 700, 800, 900, 1000]], ["2026-12-15", [361, 400, 700, 800, 900, 1000]]]);
+  const d = { gunler: [{ t: "14.12.2026", v: ["06:00", "06:40", "11:40", "13:20", "15:00", "16:40"] }, { t: "15.12.2026", v: ["06:00", "06:40", "11:40", "13:20", "15:00", "16:40"] }, { t: "16.12.2026", v: ["06:00", "06:40", "11:40", "13:20", "15:00", "16:40"] }] };
+  assert.deepEqual(turkiyeSiteKarsilastir(d, tablo), { kapsam: 2, kapsamDisi: 1, yayinEsit: 1, yayinFarkli: 1 });
+});

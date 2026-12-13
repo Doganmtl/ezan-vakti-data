@@ -21,13 +21,16 @@ const hex = (surum) => String(surum ?? "").replace(/^sha256:/, "");
  * denetim: yayin-denetim.mjs satırları ({id, yayinFarkli, kapsam, hamEsit}); surumler: Map(id → dosya.surum). Kanıt: sitede bulunan günlerden en az biri yayındaki
  * değerle birebir uyuşmuyor (yayinFarkli > 0). Kapsam dışı günler hatalı SAYILMAZ (kanıt yok).
  */
-export function gecersizListesi(denetim, surumler, { guncelleme }) {
+export function gecersizListesi(denetim, surumler, { guncelleme, alan = "yurtdisi" }) {
+  if (!KAPSAMLAR.includes(alan)) throw Error("gecersiz.alan");
   const kayitlar = [];
   for (const d of [...denetim].sort((a, b) => a.id - b.id)) {
     if (!(d.yayinFarkli > 0)) continue;
     const s = surumler.get(d.id);
     if (!s) continue;
-    kayitlar.push({ kapsam: "yurtdisi", vakitIlceId: d.id, sha256: hex(s), guncelleme: null, neden: d.hamEsit === d.kapsam ? "D29_DONUSUM" : "SITE_UYUSMAZ" });
+    // Türkiye: Awqat saati dönüştürülmez (D29), yalnız yayındaki değer sitedeki aynı gün/vakitle uyuşmuyorsa kanıtlı hatadır (SITE_UYUSMAZ).
+    const neden = alan === "yurtdisi" && d.hamEsit === d.kapsam ? "D29_DONUSUM" : "SITE_UYUSMAZ";
+    kayitlar.push({ kapsam: alan, vakitIlceId: d.id, sha256: hex(s), guncelleme: null, neden });
   }
   return gecersizDogrula({ surum: GECERSIZ_SURUM, seri: 1, guncelleme, kayitlar });
 }
