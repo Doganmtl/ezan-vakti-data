@@ -565,6 +565,13 @@ test("O6 güvenliği: Yol A günü içeren dosya eski adrese yazılamaz (şalter
   const dur = await M.durumlariOku(yd, [{ vakitIlceId: 8574, tz: "America/Chicago" }], { bugun, simdi: new Date().toISOString() });
   assert.ok(dur.get(8574).dosya, "ya dosyası okundu");
   assert.equal(JSON.stringify(dur.get(8574).dosya), JSON.stringify(JSON.parse(asil)));
+  // Yapışkan Yol A serisi: vakitler-ya'da serisi olan kimlik için eski adrese yazım (yıllık veride geçiş kalmasa bile) reddedilir; eski adres dondurulur.
+  g("reset", "-q"); await fs.writeFile(f, asil); g("add", "-A"); g("commit", "-q", "-m", "ya serisi");
+  const mf = path.join(yd, "vakit-meta.json"), meta = JSON.parse(await fs.readFile(mf, "utf8"));
+  meta.guncelleme = new Date(Date.parse(meta.guncelleme) + 1000).toISOString(); await fs.writeFile(mf, JSON.stringify(meta));
+  await fs.writeFile(f, asil + " ");
+  g("add", f, mf);
+  assert.throws(dogrula, /old address frozen/);
 });
 
 // ---- D24 kademeli çekim: karantina / geri çekilme, bakım modu, zamanlama ----

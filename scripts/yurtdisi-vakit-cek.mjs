@@ -230,7 +230,10 @@ export async function vakitCekCalistir({ secenekler, sozlesme, bugun = bugunIsta
         kotaAtlanan: kotaAtlanan.length, durdu: durdu ? durdu.kod : null } });
     M.vakitMetaDogrula(meta);
     const tasima = await M.tasimaOku(ciktiDizini);
-    const girdiler = [...yeni].sort((a, b) => a[0] - b[0]).map(([id, d]) => [M.vakitDosyaYolu(ciktiDizini, tasima, id, { yaGecisli: dosyaYolAGunuVar(d.gunler) }), d]);
+    // Yol A serisi YAPIŞKANDIR: gece yarısı geçişli gün içeren dosya ya da vakitler-ya'da zaten serisi olan kimlik → vakitler-ya (eski adres dondurulur; yıllık veride geçiş kalmasa da seri eski adrese dönmez).
+    const yaVar = (id) => fs.access(path.join(ciktiDizini, "vakitler-ya", `${id}.json`)).then(() => true, () => false);
+    const girdiler = [];
+    for (const [id, d] of [...yeni].sort((a, b) => a[0] - b[0])) girdiler.push([M.vakitDosyaYolu(ciktiDizini, tasima, id, { yaGecisli: dosyaYolAGunuVar(d.gunler) || await yaVar(id) }), d]);
     girdiler.push([path.join(ciktiDizini, "vakit-meta.json"), meta, 1]);
     await yazToplu(girdiler);
     rapor.meta = meta;
