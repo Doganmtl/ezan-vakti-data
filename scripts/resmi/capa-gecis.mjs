@@ -146,7 +146,7 @@ export function capaZinciriDogrula(defter, capalar, taban) {
  * eskiDizin: değişiklikten ÖNCEKİ yayındaki katalog (docs/v1/yurtdisi/resmi); repo: depo kökü; onay: {veren, tarih, kaynak}.
  * Zincir/taban/yerleşim kaybı denetimleri başarısızsa hiçbir şey yazılmaz.
  */
-export async function gecisKaydet({ repo, eskiDizin, gecisId, onay, kuru = false }) {
+export async function gecisKaydet({ repo, eskiDizin, gecisId, onay, anlamOnaylari = {}, kuru = false }) {
   const yeniDizin = path.join(repo, "docs/v1/yurtdisi/resmi");
   const E = await yerlesimHaritasi(eskiDizin), Y = await yerlesimHaritasi(yeniDizin);
   const em = await kat(eskiDizin, "meta.json"), ym = await kat(yeniDizin, "meta.json");
@@ -158,11 +158,17 @@ export async function gecisKaydet({ repo, eskiDizin, gecisId, onay, kuru = false
   if (defter.gecisler.some((g) => g.gecisId === gecisId)) throw Error(`capa-gecis: ${gecisId} zaten kayıtlı`);
   const eskiCapa = new Map(em.capalar.map((c) => [c.vakitIlceId, c.geonameId]));
   const degisiklikler = ym.capalar.filter((c) => eskiCapa.get(c.vakitIlceId) !== c.geonameId).map((c) => ({ vakitIlceId: c.vakitIlceId, eskiGeonameId: eskiCapa.get(c.vakitIlceId), yeniGeonameId: c.geonameId }));
+  // Coğrafi yayın güvenliği: aynı tz/DST tek başına kanıt DEĞİLDİR. Çapa ülke/tz/DST değiştiriyor ya da 250 km'den uzağa taşınıyorsa
+  // dosya aynı adreste yeni anlamla sunulamaz (eski uygulama/katalog yanlış yerleşimin saatini alır): geçiş reddedilir, yeni adres (anlam adresi) gerekir.
+  const eskiCapaTam = new Map(em.capalar.map((c) => [c.vakitIlceId, c]));
+  const anlamDegisen = ym.capalar.filter((c) => { const o = eskiCapaTam.get(c.vakitIlceId); return o && o.geonameId !== c.geonameId && (o.countryId !== c.countryId || o.tz !== c.tz || kmUzak(o, c) > 250); });
+  const onaysizAnlam = anlamDegisen.filter((c) => !String(anlamOnaylari[c.vakitIlceId] ?? "").trim());
+  if (onaysizAnlam.length) throw Error(`capa-gecis: coğrafi/zaman anlamı değişiyor (${onaysizAnlam.map((c) => c.vakitIlceId).join(",")}); kullanıcının açık, gerekçeli anlamOnaylari kaydı olmadan reddedildi (aksi halde anlam adresi gerekir)`);
   const imzaOnce = kimlikImzasi(E), imzaSonra = kimlikImzasi(Y);
   const son = tasima.gecisler.at(-1);
   if (son && son.sonraki !== imzaOnce) throw Error("capa-gecis: önceki geçişin sonraki imzası eski katalogla eşleşmiyor (zincir kopuk)");
   const yeniKayitlar = takasIsaretle(tasimaKayitlari(E, Y, gecisId));
-  const sonDefter = { ...defter, gecisler: [...defter.gecisler, { gecisId, onay, degisiklikler }] };
+  const sonDefter = { ...defter, gecisler: [...defter.gecisler, { gecisId, onay, degisiklikler, ...(Object.keys(anlamOnaylari).length ? { anlamOnaylari } : {}) }] };
   const sonTasima = { surum: 2, katalogImza: imzaSonra, gecisler: [...tasima.gecisler, { id: gecisId, onceki: imzaOnce, sonraki: imzaSonra, yayinTarihi: null }], kayitlar: [...tasima.kayitlar, ...yeniKayitlar] };
   const hatalar = gecisDefteriDogrula(sonDefter, ym.capalar, taban, sonTasima);
   if (hatalar.length) throw Error(`capa-gecis: ${hatalar.join("; ")}`);
@@ -174,4 +180,10 @@ export async function gecisKaydet({ repo, eskiDizin, gecisId, onay, kuru = false
     await fs.writeFile(tasimaYolu, JSON.stringify(sonTasima) + "\n");
   }
   return { gecisId, degisiklik: degisiklikler.length, tasimaKaydi: yeniKayitlar.length, takas: yeniKayitlar.filter((k) => k.takas).length, imzaOnce, imzaSonra };
+}
+
+function kmUzak(a, b) {
+  const r = Math.PI / 180, d = (x) => x * r;
+  const h = Math.sin(d(b.lat - a.lat) / 2) ** 2 + Math.cos(d(a.lat)) * Math.cos(d(b.lat)) * Math.sin(d(b.lon - a.lon) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
 }
