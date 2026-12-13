@@ -1,5 +1,10 @@
 # Değişiklik günlüğü
 
+## 13 Aralık 2026 (gece) — D29/D30 uyum, geçersiz kılma sinyali
+- Yurt dışı: kendi saat dönüşümü kaldırıldı; saatler Awqat'tan geldiği gibi; dosyanın her günü sitede birebir eşit olmalı, sitede olmayan gün yayınlanmaz (SITE_KAPSAM, API isteği yok). `o` günün gerçek ofseti; tahmini ofset (`tahminiOfset`) yalnız kapı. Ham imza (`hamImza`) yetkisiz saat değişikliğini durdurur.
+- Site erişim (SITE), kapsam eksikliği (SITE_KAPSAM) ve gerçek uyuşmazlık (SAGLAMA) ayrı sınıf; erişim kesicisi. Türkiye'de site yalnız Monthly–DateRange uyuşmazlığında hakem (tembel okuma; D28 korunur). Site saatleri diske yazılmaz.
+- Yeni: `scripts/resmi/gecersiz-sinyali.mjs`, `gecersiz-uret.mjs` (kuru çalışma), `yayin-denetim.mjs`; ortak vektörler `test/vektorler/gecersiz-sinyali.json`. `docs/v1/gecersiz.json` henüz YAYINLANMADI.
+
 ## 13 Aralık 2026 (akşam) — O6 erken yeniden değerlendirme, tek yayın koruması
 - `adaylariSec`: Yol A şalteri açıkken "yol-a-acik" sınıfı (GECE_YARISI_SOZLESMESI) karantinaları, girdisiz ya da şalter-kapalı parmak iziyle düşmüş olanlar dahil, vadesini beklemeden aday olur. Başka sınıf, geri çekilme süresi, D16/D24 istek sınırları ve doğrulama kapıları değişmez. Yol A durumu yalnız bu sınıfın parmak izine girer (diğer sınıflar için sabit; eski kayıtlarla uyumlu).
 - `publish-data.sh`: GitHub koruması artık `scripts/resmi/yayin-koruma.mjs eylem` çağırır; Bash/JS çift kopyası kalktı (kapsam tablosu paritesi test altında).
@@ -152,3 +157,5 @@ Kalıcı olay defteri, yayın manifesti ve güvenli kurtarma, ortak yayın kapsa
 
 ## 2026-12-11 — Taslak: Cuma hutbesi resmî kaynak geçişi
 - Hutbe okuyucusunda yalnız Diyanet resmî duyuru ve dosya bağlantıları; haricî URL reddi, çevrimdışı fixture testleri. Arşiv biçimi ve diğer dinî içerikler korunur. Cuma 05:00 workflow ve zamanlama testi güncellendi. Üretim geçişi ve çevrimdışı testlerin yürütülmesi bekliyor.
+
+- D31: gecersiz.json üreticisi Türkiye için de çalışır (`--alan turkiye`); eşikler DECISIONS.md D31 eki (1 dk tek başına neden değil; >1 dk için >=7 gün ve >=%10; >=60 dk tek günde yeter; toplu onay gerekir). API isteği yok.

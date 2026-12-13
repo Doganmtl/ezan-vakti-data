@@ -23,7 +23,8 @@ import { geceGecisiEtkin, sirali, sureklilikIhlali, YATSI_UST_SINIR_DK } from ".
 export const TEMKIN_DK = 5;
 export const SAPMA_ESIK_DK = 10;
 export const IZINLI_FARK_DK = Object.freeze([-60, 0, 60]);
-export const OFSET_YONTEMI = "gunes-oglesi+iana-tz";
+export const OFSET_YONTEMI = "ham-awqat"; // D29: saatler Awqat'tan geldiği gibi; eski yayınlarda "gunes-oglesi+iana-tz" (dönüşümlü) kalmıştır
+export const ESKI_OFSET_YONTEMI = "gunes-oglesi+iana-tz";
 /**
  * Asgari tz veritabanı (Node/ICU process.versions.tz). 2026c: Alberta (America/Edmonton) 2026'dan itibaren kalıcı UTC−6.
  * Daha eski tzdata Calgary'yi kışın −7 sanır ve doğru Diyanet verisini 1 saat geri kaydırır; bu yüzden eski tzdata ile üretim
@@ -106,31 +107,26 @@ export function gunOfseti({ iso, ogle, konum }) {
  * isoFn: "DD.MM.YYYY" → "YYYY-MM-DD". konum: { lat, lon, tz }. Dönüş: { gunler, iz } (iz: kaynak.ofset için özet).
  */
 export function ofsetDuzelt(gunler, konum, isoFn) {
+  // D29: Diyanet'in verdiği altı saat HİÇBİR koşulda değiştirilmez (kaydırma, yaz saati, yuvarlama yok). Burada yalnız KAPILAR çalışır:
+  // öğle güneş öğlesine yakın mı, veri ofseti şehrin saat dilimiyle uyumlu mu; uymayan dosya reddedilir (karantina). `o` yalnız verinin
+  // fiilî ofsetini kaydeder (üstveri; vakit üretmez).
   if (!konum || !Number.isFinite(konum.lat) || !Number.isFinite(konum.lon) || !tzGecerli(konum.tz)) throw new OfsetHatasi("KONUM", "hedefin lat/lon/tz bilgisi yok ya da geçersiz");
   const tzSurum = tzVerisiDogrula();
   const gece = geceGecisiEtkin();
-  const ham = {}, kaydirma = {};
+  const ham = {};
   const sonuc = gunler.map((g) => {
     const iso = isoFn(g.t);
-    const { hamOfset, gercekOfset, farkDk } = gunOfseti({ iso, ogle: g.v[2], konum });
-    // Yol A (kapı açıkken): ham yatsı akşamdan küçükse (kaynak gece yarısını geçmiş yazıyor) ertesi gün sayılır (+1440);
-    // kaydırma yatsıyı 24:00 ile yatsiUstSinir arasına taşırsa 00:MM yazılır. Başka her vakit eski kuralla reddedilir.
-    const ertesiHam = gece && dkSaat(g.v[5]) < dkSaat(g.v[4]);
-    const v = g.v.map((s, i) => {
-      const dk = dkSaat(s) + farkDk + (i === 5 && ertesiHam ? 1440 : 0);
-      if (i === 5 && gece && dk >= 1440 && dk - 1440 < YATSI_UST_SINIR_DK) return saatDk(dk - 1440);
-      if (dk < 0 || dk >= 1440)
-        throw new OfsetHatasi("GECE_YARISI", `${iso}: ${["imsak", "güneş", "öğle", "ikindi", "akşam", "yatsı"][i]} ${farkDk > 0 ? "+" : ""}${farkDk} dk kaydırmayla gece yarısını aşıyor; dosya yazılmaz`);
-      return saatDk(dk);
-    });
-    if (gece && !sirali(v, gece)) throw new OfsetHatasi("GECE_YARISI", `${iso}: vakitler kaydırma sonrası sıralı değil (yatsı gece geçişi kanıtı yok); dosya yazılmaz`);
+    const { hamOfset, gercekOfset } = gunOfseti({ iso, ogle: g.v[2], konum });
+    const v = [...g.v];
+    if (gece ? !sirali(v, gece) : false) throw new OfsetHatasi("GECE_YARISI", `${iso}: vakitler sıralı değil (yatsı gece geçişi kanıtı yok); dosya yazılmaz`);
     ham[hamOfset] = (ham[hamOfset] ?? 0) + 1;
-    kaydirma[farkDk] = (kaydirma[farkDk] ?? 0) + 1;
+    // `o`: şehrin o günkü gerçek (IANA) ofseti. Güneş öğlesinden TAHMİN edilen ofset (hamOfset) kesin veri değildir; yalnız kapı/tanı içindir.
+    // Saat metni + o ancak site sağlaması metnin yerel saat olduğunu kanıtlarsa doğru anı verir (bkz. hamOfsetlerDogrula); yoksa dosya yayınlanmaz.
     return g.h ? { t: g.t, v, h: g.h, o: gercekOfset } : { t: g.t, v, o: gercekOfset };
   });
   const ihlal = sureklilikIhlali(sonuc.map((x) => x.v), gece);
   if (ihlal >= 0) throw new OfsetHatasi("GECE_YARISI", `${isoFn(sonuc[ihlal].t)}: yatsı gece geçişi günden güne süreksiz (bozuk veri); dosya yazılmaz`);
-  return { gunler: sonuc, iz: { yontem: OFSET_YONTEMI, tz: konum.tz, tzVeri: tzSurum, temkinDk: TEMKIN_DK, hamOfset: ham, kaydirma } };
+  return { gunler: sonuc, iz: { yontem: OFSET_YONTEMI, tz: konum.tz, tzVeri: tzSurum, temkinDk: TEMKIN_DK, tahminiOfset: ham, ofsetKaynagi: "iana-tz", kaydirma: { 0: sonuc.length } } };
 }
 
 /** Yayın kapısı: her günün `o` değeri şehrin IANA ofsetine eşit olmalı. Uymayan ilk günde hata. */
@@ -139,6 +135,24 @@ export function ofsetlerIanaIle(gunler, tz, isoFn) {
   for (const g of gunler) {
     const iso = isoFn(g.t), beklenen = ianaOfsetDk(tz, iso);
     if (g.o !== beklenen) throw new OfsetHatasi("IANA", `${iso}: o=${g.o} ≠ ${tz} ofseti ${beklenen}`);
+  }
+  return true;
+}
+
+/**
+ * D29/D30: site sağlamasıyla (her gün birebir) onaylanmış HAM dosyanın ofset kapısı. Saatler Diyanet'in verdiği gibidir; `o` şehrin o günkü gerçek (IANA)
+ * ofsetidir (güneş öğlesinden tahmin edilen ofset kesin veri değildir). Koşullar: sagiama {aday:"ham", sonuc:"eslesti", tamFark:0, kapsamDisi:0, tamGun=toplam},
+ * ofsetKaynagi="iana-tz", her günün o'su o günün IANA ofsetine eşit. Biri sağlanmazsa OfsetHatasi.
+ */
+export function hamOfsetlerDogrula(gunler, tz, isoFn, ofsetIzi) {
+  tzVerisiDogrula();
+  const s = ofsetIzi?.sagiama;
+  if (s?.aday !== "ham" || s.sonuc !== "eslesti" || s.tamFark !== 0 || !(s.tamGun >= 1) || s.tamGun !== s.toplam || s.kapsamDisi !== 0) throw new OfsetHatasi("SAGLAMA", "ham aday için geçerli site sağlama kaydı yok");
+  if (ofsetIzi.ofsetKaynagi !== "iana-tz") throw new OfsetHatasi("SAGLAMA", "ofset kaynağı kaydı yok");
+  for (const g of gunler) {
+    // Saat–ofset tutarlılığı (mobil: gerçek an = saat metni + o): `o` günün gerçek (IANA) ofseti olmalı; tahmini ofset hiçbir yerde kesin sayılmaz.
+    const iana = ianaOfsetDk(tz, isoFn(g.t));
+    if (iana !== g.o) throw new OfsetHatasi("TABAN", `${isoFn(g.t)}: o=${g.o} dk, ${tz} o gün ${iana} dk; saat metni ile ofset tutarsız (1 saat kayma riski)`);
   }
   return true;
 }

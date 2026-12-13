@@ -22,11 +22,12 @@ import crypto from "node:crypto";
 import { vakitAdresleri } from "./capa-gecis.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { gunEkle, isoTarih, gunlerDogrula } from "../v1-dogrulama.mjs";
 import { SOZLESME, sirali as yolASirali, surumHesapla, gunlerKesintisiz, sozlesme2Dogrula, gecisTuru, zamanDogrula } from "./sozlesme2.mjs";
 import { YIL_GUN, YENILEME_ONCESI_GUN, aralikDogrula } from "./yillik.mjs";
 import { vakitDonustur } from "./awqat-adaptor.mjs";
-import { ofsetDuzelt, ofsetlerIanaIle, tzGecerli } from "./yurtdisi-ofset.mjs";
+import { ofsetDuzelt, ofsetlerIanaIle, hamOfsetlerDogrula, tzGecerli, OFSET_YONTEMI } from "./yurtdisi-ofset.mjs";
 import { taniUret, taniDogrula } from "./yurtdisi-tani.mjs";
 export { taniUret, taniDogrula };
 
@@ -60,7 +61,8 @@ export function capaKonumlari(resmiMeta) {
 }
 
 /** Yayın kapısı: dosyanın her günündeki `o`, hedefin IANA tz ofsetine eşit olmalı. */
-export const dosyaOfsetDogrula = (dosya, tz) => ofsetlerIanaIle(dosya.gunler, tz, isoTarih);
+export const dosyaOfsetDogrula = (dosya, tz) =>
+  dosya.kaynak?.ofset?.yontem === OFSET_YONTEMI ? hamOfsetlerDogrula(dosya.gunler, tz, isoTarih, dosya.kaynak.ofset) : ofsetlerIanaIle(dosya.gunler, tz, isoTarih);
 
 /**
  * Yerel katalogdan hedef listesi. Dönüş: [{ vakitIlceId, ad, adYerel, countryId, iso2, eyaletId, lat, lon, tz, aktif, yerlesim, nufus, ulkeYerlesim }]
@@ -174,7 +176,9 @@ export async function durumlariOku(ciktiDizini, hedefler, { bugun, simdi, tasima
 export const KARANTINA_DOGRULAMA_GUN = Object.freeze([30, 90, 180]);
 export const KARANTINA_HTTP_GUN = 7;
 /** Karantina kayıt kodları: ofset kapıları (yurtdisi-ofset.mjs), genel doğrulama (sıra, gün sayısı, ISO) ve geçici HTTP. */
-export const KARANTINA_KODLARI = Object.freeze(["GECE_YARISI", "SAPMA", "TABAN", "IANA", "KONUM", "TARIH", "SAAT", "TZ", "DOGRULAMA", "HTTP"]);
+export const KARANTINA_KODLARI = Object.freeze(["GECE_YARISI", "SAPMA", "TABAN", "IANA", "KONUM", "TARIH", "SAAT", "TZ", "DOGRULAMA", "HTTP", "SAGLAMA", "SITE", "SITE_KAPSAM"]);
+/** D30: SAGLAMA = hiçbir API adayı Diyanet sitesiyle eşleşmedi; SITE = site okunamadı (sağlanamayan dosya bekler, API isteği atılmaz). */
+export const KARANTINA_SITE_GUN = 1;
 const GUN_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 /** Red hatası → karantina kodu. tur "http": DateRange isteği başarısız (durdurmayan); "dogrulama": yanıt reddedildi. */
@@ -187,6 +191,7 @@ export function redKodu(hata, tur) {
 /** Bir sonraki denemeye kadar beklenecek gün: HTTP → 7; doğrulama → deneme 1: 30, 2: 90, 3+: 180. */
 export function geriCekilmeGun(kod, deneme) {
   if (kod === "HTTP") return KARANTINA_HTTP_GUN;
+  if (kod === "SITE" || kod === "SITE_KAPSAM") return KARANTINA_SITE_GUN;
   return KARANTINA_DOGRULAMA_GUN[Math.min(Math.max(deneme, 1), KARANTINA_DOGRULAMA_GUN.length) - 1];
 }
 
@@ -275,12 +280,21 @@ export function aralikIstegi(resmiId, bugun, gun = YIL_GUN) {
 }
 
 /**
- * Ham DateRange yanıtı → doğrulanmış, ofset/DST düzeltilmiş {t, v, h?, o} günleri. Fail-closed: herhangi bir gün bozuksa hata.
+ * Ham DateRange yanıtı → doğrulanmış {t, v, h?, o} günleri; saatler Awqat'tan geldiği gibi (D29: kaydırma/DST dönüşümü YOK). Fail-closed: herhangi bir gün bozuksa hata.
  * sozlesme.vakit.ofsetIso (gregorianDateLongIso8601) yalnız biçim ve tarih denetimi içindir (tarih kısmı gregorianDateShort ile
  * aynı olmalı); Awqat'ta bu ofset İstanbul'unkidir ve KULLANILMAZ. `o` ve kaydırma konumdan (lat/lon/tz) hesaplanır.
  * Dönüş: gün listesi; dizinin `ofsetIzi` özelliği kaynak.ofset için düzeltme özetini taşır.
  */
 export function aralikAyristir(ham, sozlesme, { ilk, son, resmiId, konum }) {
+  const g = aralikGunleri(ham, sozlesme, { ilk, son, resmiId });
+  const { gunler: duzeltilmis, iz } = ofsetDuzelt(g, konum, isoTarih);
+  gunlerKesintisiz(duzeltilmis, { ofsetZorunlu: true });
+  // İzlenebilirlik: Awqat'tan alınan günlerin (t + 6 saat) imzası; yayın dosyasının günleri bu imzayla birebir uyuşmalıdır (yayinDosyasiUret).
+  return Object.assign(duzeltilmis, { ofsetIzi: { ...iz, hamImza: hamImzasi(g) } });
+}
+
+/** Ham DateRange yanıtı → doğrulanmış, ofset UYGULANMAMIŞ gün listesi (Diyanet'in verdiği saatler). */
+function aralikGunleri(ham, sozlesme, { ilk, son, resmiId }) {
   if (!Array.isArray(ham)) throw Error("DateRange yanıtı liste değil");
   if (ham.length !== YIL_GUN) throw Error(`DateRange yanıtı ${YIL_GUN} gün değil (${ham.length})`);
   const isoAlani = sozlesme.vakit.ofsetIso ?? "gregorianDateLongIso8601";
@@ -293,10 +307,11 @@ export function aralikAyristir(ham, sozlesme, { ilk, son, resmiId, konum }) {
   gunlerKesintisiz(gunler);
   aralikDogrula(gunler, { ilk, son, resmiId, yanitKimlikleri: ham.map((x) => x?.cityId ?? x?.placeId) });
   gunler.sort((a, b) => (isoTarih(a.t) < isoTarih(b.t) ? -1 : 1));
-  const { gunler: duzeltilmis, iz } = ofsetDuzelt(gunler, konum, isoTarih);
-  gunlerKesintisiz(duzeltilmis, { ofsetZorunlu: true });
-  return Object.assign(duzeltilmis, { ofsetIzi: iz });
+  return gunler;
 }
+
+/** Awqat'tan gelen günlerin imzası (yalnız tarih + altı saat). Yayın dosyasının saatleri bu imzayla eşleşmezse yayın yapılmaz. */
+export const hamImzasi = (gunler) => createHash("sha256").update(gunler.map((g) => `${g.t} ${g.v.join(",")}`).join("\n")).digest("hex");
 
 /**
  * Sözleşme 2 yayın dosyası (ofsetli). İçerik ve aralık eskisiyle aynıysa eski dosya korunur, yalnız doğrulama ilerler
@@ -305,6 +320,7 @@ export function aralikAyristir(ham, sozlesme, { ilk, son, resmiId, konum }) {
 export function yayinDosyasiUret({ resmiId, gunler, alindi, calisma, eski = null, bugun, ofsetIzi = gunler.ofsetIzi ?? null }) {
   zamanDogrula(alindi, alindi, "alindi");
   const k = gunlerKesintisiz(gunler, { ofsetZorunlu: true });
+  if (ofsetIzi?.hamImza && hamImzasi(gunler) !== ofsetIzi.hamImza) throw Object.assign(Error("yayın saatleri Awqat'tan alınan ham değerlerle uyuşmuyor (D29: yetkisiz saat değişikliği); yayın yok"), { kod: "DOGRULAMA" });
   const temiz = gunler.map((g) => (g.h ? { t: g.t, v: [...g.v], h: g.h, o: g.o } : { t: g.t, v: [...g.v], o: g.o }));
   const surum = surumHesapla(temiz);
   let dosya;
