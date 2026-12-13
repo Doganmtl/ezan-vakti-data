@@ -1,5 +1,9 @@
 # Görev listesi — data
 
+## 13 Aralık 2026 — D29/D30 uyum (PR #122, taslak)
+- Yapıldı: kendi ±60/yaz saati dönüşümü kaldırıldı (yurt dışı yalnız ham Awqat); site kapısı her gün birebir (tolerans/başka yıl yok, doğrulanamayan gün yayınlanmaz); `o` = günün gerçek ofseti, tahmini ofset kesin değil; ham imza + saat–ofset kapısı; üç ayrı sınıf (SITE/SITE_KAPSAM/SAGLAMA) + kesici; Türkiye'de site yalnız uyuşmazlık hakemi (D28 korunur); `gecersiz.json` sözleşmesi, üretici (kuru çalışma) ve ortak vektörler; denetim aracı. Test 486+.
+- Açık (Dogan kararı): `docs/v1/gecersiz.json` yayını (28 kanıtlı hatalı dosya, aday liste raporlarda); 1.344 doğrulanamayan yaz saatli dosyanın politikası; Diyanet soru listesi gönderimi; #122 merge. Mobil okuyucu ve DST bir saatlik boşluk düzeltmesi mobil thread'de.
+
 ## 12 Aralık 2026 — D28 (Monthly–DateRange uyuşmazlığı tutma [genişletildi], yayın çakışması, kalıcı kota)
 - Yapıldı: dakika-tutma modülü + guncelle.mjs entegrasyonu, publish-data.sh ff-only senkronu, K00 kota temizliği, testler, belgeler.
 - Açık: ilk gerçek Monthly koşusunda `monthly-tutulan.json` oluşumu ve Actions özeti izlenecek; 95 kayıp yurt dışı çekimi zamanlanmış koşuyla yeniden çekilecek (canlı API elle tetiklenmez).
