@@ -22,6 +22,8 @@ guncelle.yml: Pazartesi/Perşembe 04:17 TR, manuel; gunluk.yml: günlük 03:07 v
 - Ortak yayın kapsamı tek tabloda (`scripts/resmi/yayin-kapsam.mjs`); `publish-data.sh` ile parity testi. Yurt dışı kapsamına `vakitler-anlam` ve `vakitler-ya` adresleri eklendi. Eski adres (`vakitler/{id}.json`) davranışı değişmedi; Yol A (gece yarısı geçişli) gün içeren dosya eski adrese (Türkiye dahil) HİÇBİR şalter durumunda yazılamaz, yalnız `vakitler-ya`ya gider (şalter kapalıyken o da reddedilir).
 - O5 (B politikası): aynı girdiyle düşen vadesi gelmiş karantina kayıtları 7 günlük dönemde sınıf başına en çok 5 kayıtla denenir; girdi (kod, tanı, kapı sürümü, Yol A durumu, katalog imzası, konum/tz) değişirse ya da kayıtta `girdi` yoksa normal vade; DIYANET_KAYNAK/GECICI/BELIRSIZ sınıfları her zaman normal vade.
 
+- Monthly yakalama (13 Aralık 2026): GitHub zamanlanmış çalıştırmaları bu depoda saatlerce gecikiyor/atlıyor (12 Ara 03:23Z çalışması 18:27Z'de başladı; 13 Ara çalışması 10 saatten fazla oluşmadı). Asıl cron (03:23Z) korunur; iki yakalama cron'u (06:03Z, 18:08Z) eklendi. `kontrol` işi kota defterinde (awqat.json) İstanbul gününe ait Monthly kaydı varsa zamanlanmış ek çalışmayı hiç başlatmaz; günde en çok bir Monthly, ek istek/Actions yok; fail-open, elle tetikleme etkilenmez.
+
 ## Önceki Claude rutinleri (arşiv kaydı; burada yeniden kurulmadı)
 Türkiye saati: 08:35 Apple Developer/App Store Connect, 08:43 Play Console, 08:51 Gmail/Outlook, 11:37 Data pipeline, 12:47 iOS GitHub, Cuma 12:23 haftalık rapor. Son günlük rutinlerde başarısızlık raporlandı; neden doğrulanmadı. Mağaza erişimi ve yeni ChatGPT otomasyonları henüz kurulmadı.
 

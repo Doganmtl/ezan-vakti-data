@@ -8,6 +8,10 @@ name: Vakitleri doğrula (resmi — Monthly)
 on:
   schedule:
     - cron: "23 3 * * *"
+    # Yakalama (13 Aralık 2026): GitHub zamanlanmış çalıştırmaları saatlerce geciktiriyor/atlıyor (12 Ara 03:23Z çalışması 18:27Z'de, 13 Ara çalışması 10 saatten fazla oluşmadı).
+    # Ek cron'lar İstanbul gününde Monthly zaten çalıştıysa `kontrol` işiyle HİÇ başlamaz (ek istek/Actions yok); günde en çok bir Monthly.
+    - cron: "3 6 * * *"
+    - cron: "8 18 * * *"
   workflow_dispatch:
     inputs:
       dilim:
@@ -27,7 +31,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      atla: ${{ steps.k.outputs.atla }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Bugün Monthly çalıştı mı (kota defteri, istek yok)
+        id: k
+        run: |
+          git fetch --no-tags --depth=1 origin refs/heads/kota-defteri && git show FETCH_HEAD:awqat.json > .defter-awqat.json || echo "defter okunamadı; normal çalışma"
+          AWQAT_DEFTER=.defter-awqat.json node scripts/resmi/monthly-bugun.mjs
   guncelle:
+    needs: kontrol
+    # Fail-open: kontrol başarısız/atlanırsa normal çalışma; yalnız "bugün zaten çalıştı" kesin ise atla.
+    if: ${{ !cancelled() && needs.kontrol.outputs.atla != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     environment: awqat-uretim
