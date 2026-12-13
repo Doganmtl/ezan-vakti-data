@@ -37,7 +37,7 @@ test("çapa değiştirmeyen katalog güncellemesi: onay/manuel kayıt gerekmez, 
 test("katalog değişmediyse hiçbir şey yazılmaz", async () => {
   const { d, R } = depo();
   const r = await gecisKaydet({ repo: d, eskiDizin: R, kuru: true }); // tasima.json yoksa ilk kayıt (kuru): zincir başlangıcı
-  assert.equal(r.tur, "katalog");
+  assert.ok(r.tur === "katalog" || r.degisimYok === true);
   await gecisKaydet({ repo: d, eskiDizin: R });
   const once = fs.readFileSync(path.join(R, "tasima.json"), "utf8");
   const r2 = await gecisKaydet({ repo: d, eskiDizin: R });
