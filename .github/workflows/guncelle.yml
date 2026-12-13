@@ -77,6 +77,7 @@ jobs:
         run: bash scripts/defter-dali.sh kaydet
 
       - name: Yayın manifesti (yazılan dosyalar)
+        id: manifest
         if: ${{ !cancelled() }}
         continue-on-error: true
         run: node scripts/resmi/yayin-manifest.mjs uret prayer yayin-manifest.json
@@ -85,16 +86,21 @@ jobs:
       # Yalnız fast-forward push; pull/rebase, force veya çakışma üzerine yazma yok.
       - name: Doğrulanmış anlık görüntüyü yayınla
         id: yayin
-        run: bash scripts/publish-data.sh prayer
+        run: |
+          set -o pipefail
+          bash scripts/publish-data.sh prayer 2>&1 | tee yayin-log.txt
 
       # Olay yönetimi (yeni workflow yok; mevcut koşuya eklenir). Bu adımlar hata verse de yayın/doğrulama sonucu DEĞİŞMEZ.
       - name: Yayın bütünlüğü (manifest ↔ main) ve güvenli kurtarma
+        id: butunluk
         if: ${{ !cancelled() && (steps.yayin.outcome == 'success' || steps.yayin.outcome == 'failure') }}
         continue-on-error: true
         env:
-          YAYIN_MANIFEST: yayin-manifest.json
+          OLAY_DEFTERI: .defter/olaylar.json
         run: |
-          [ -s yayin-manifest.json ] || { echo "manifest yok: bütünlük adımı atlandı"; exit 0; }
+          # Kurtarma YALNIZ teknik yayın hatasında yetkilidir; güvenlik/doğrulama reddi, belirsiz sonuç ve başarılı yayın kurtarma yetkisi vermez.
+          export YAYIN_SONUCU_SINIFI="$(node scripts/resmi/yayin-manifest.mjs sinifla "${{ steps.yayin.outcome }}" yayin-log.txt)"
+          echo "Yayın sonucu sınıfı: $YAYIN_SONUCU_SINIFI"
           YAYIN_SONUC=yayin-dogrulama.json node scripts/resmi/yayin-manifest.mjs kurtar prayer yayin-manifest.json
           YAYIN_SONUC=yayin-dogrulama-son.json node scripts/resmi/yayin-manifest.mjs dogrula prayer yayin-manifest.json
 
@@ -110,6 +116,8 @@ jobs:
           YAYIN_DOGRULAMA: yayin-dogrulama.json
           YAYIN_DOGRULAMA_SON: yayin-dogrulama-son.json
           YAYIN_KIND: prayer
+          YAYIN_ADIMI: ${{ steps.yayin.outcome }}
+          MANIFEST_ADIMI: ${{ steps.manifest.outcome }}
         run: |
           node scripts/resmi/olay-isle.mjs > olay.txt || true
           grep -v '^OLAY_OZET \|^::' olay.txt >> "$GITHUB_STEP_SUMMARY" || true

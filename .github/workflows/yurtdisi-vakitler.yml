@@ -95,6 +95,7 @@ jobs:
         run: bash scripts/defter-dali.sh kaydet
 
       - name: Yayın manifesti (yazılan dosyalar)
+        id: manifest
         if: ${{ !cancelled() && inputs.kuru_calis != true }}
         continue-on-error: true
         run: node scripts/resmi/yayin-manifest.mjs uret yurtdisi-vakit yayin-manifest.json
@@ -104,16 +105,21 @@ jobs:
       - name: Doğrulanmış yurt dışı vakitleri yayınla
         id: yayin
         if: ${{ !cancelled() && inputs.kuru_calis != true && (steps.cek.outcome == 'success' || steps.cek.outcome == 'failure') }}
-        run: bash scripts/publish-data.sh yurtdisi-vakit
+        run: |
+          set -o pipefail
+          bash scripts/publish-data.sh yurtdisi-vakit 2>&1 | tee yayin-log.txt
 
       # Olay yönetimi (yeni workflow yok; mevcut koşuya eklenir). Bu adımlar hata verse de yayın/doğrulama sonucu DEĞİŞMEZ.
       - name: Yayın bütünlüğü (manifest ↔ main) ve güvenli kurtarma
+        id: butunluk
         if: ${{ !cancelled() && (steps.yayin.outcome == 'success' || steps.yayin.outcome == 'failure') && inputs.kuru_calis != true }}
         continue-on-error: true
         env:
-          YAYIN_MANIFEST: yayin-manifest.json
+          OLAY_DEFTERI: .defter/olaylar.json
         run: |
-          [ -s yayin-manifest.json ] || { echo "manifest yok: bütünlük adımı atlandı"; exit 0; }
+          # Kurtarma YALNIZ teknik yayın hatasında yetkilidir; güvenlik/doğrulama reddi, belirsiz sonuç ve başarılı yayın kurtarma yetkisi vermez.
+          export YAYIN_SONUCU_SINIFI="$(node scripts/resmi/yayin-manifest.mjs sinifla "${{ steps.yayin.outcome }}" yayin-log.txt)"
+          echo "Yayın sonucu sınıfı: $YAYIN_SONUCU_SINIFI"
           YAYIN_SONUC=yayin-dogrulama.json node scripts/resmi/yayin-manifest.mjs kurtar yurtdisi-vakit yayin-manifest.json
           YAYIN_SONUC=yayin-dogrulama-son.json node scripts/resmi/yayin-manifest.mjs dogrula yurtdisi-vakit yayin-manifest.json
 
@@ -129,8 +135,9 @@ jobs:
           YAYIN_DOGRULAMA: yayin-dogrulama.json
           YAYIN_DOGRULAMA_SON: yayin-dogrulama-son.json
           YAYIN_KIND: yurtdisi-vakit
-          VAKIT_META: docs/v1/yurtdisi/vakit-meta.json
-          YURTDISI_VAKIT_DIZIN: docs/v1/yurtdisi/vakitler
+          YAYIN_ADIMI: ${{ steps.yayin.outcome }}
+          MANIFEST_ADIMI: ${{ steps.manifest.outcome }}
+          YURTDISI_KARANTINA: evet
         run: |
           node scripts/resmi/olay-isle.mjs > olay.txt || true
           grep -v '^OLAY_OZET \|^::' olay.txt >> "$GITHUB_STEP_SUMMARY" || true

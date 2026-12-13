@@ -199,14 +199,17 @@ export function karantinaGozlemleri(karantina, tohum, zaman) {
       durum: SINIFLAR[r.sinif].insanKarari ? DURUM.INSAN_KARARI : DURUM.KONTROL_ALTINDA };
   });
 }
-/** Karantinadan çıkan VE bu çalışmada yayına giren (doğrulanmış dosyası olan) konumlar kapanır; yalnız çıkmış olmak yetmez. */
-export function karantinaKapanisi(defter, karantina, yayindaIdler, zaman) {
-  const hala = new Set((karantina ?? []).map((k) => k.id)), yayinda = new Set(yayindaIdler ?? []);
+/**
+ * Karantina kapanışı (AUT-008): YEREL dosya varlığı yetmez. anaKanit(id) → { gecerli: bool, sebep? } GERÇEK main üzerinde doğrulanmış kanıttır
+ * (konum kimliği, geçerli dosya, ofset/coğrafi anlam, yeterli tarih kapsamı, güncel main vakit-meta'da karantinadan çıkmış). Kanıt yoksa kapanmaz.
+ */
+export function karantinaKapanisi(defter, karantina, anaKanit, zaman) {
+  const hala = new Set((karantina ?? []).map((k) => k.id));
   const out = [];
   for (const o of Object.values(defter.olaylar)) {
     if (o.aile !== "KARANTINA") continue;
-    const kapanacak = o.konumlar.filter((k) => !o.cozulenKonumlar.includes(k) && !hala.has(k) && yayinda.has(k));
-    if (kapanacak.length) out.push({ aile: o.aile, imza: o.imza, tur: "kapanis", anahtar: `yayin|${zaman}|${kapanacak.join(",")}`, zaman, konumlar: kapanacak, kanit: { karsilastirilabilir: true, tur: "KARANTINADAN_CIKTI_VE_YAYINDA", alindi: zaman } });
+    const kapanacak = o.konumlar.filter((k) => !o.cozulenKonumlar.includes(k) && !hala.has(k) && anaKanit(k)?.gecerli === true);
+    if (kapanacak.length) out.push({ aile: o.aile, imza: o.imza, tur: "kapanis", anahtar: `yayin|${zaman}|${kapanacak.join(",")}`, zaman, konumlar: kapanacak, kanit: { karsilastirilabilir: true, tur: "KARANTINADAN_CIKTI_MAIN_DOGRULANDI", alindi: zaman } });
   }
   return out;
 }
@@ -246,9 +249,10 @@ export function gunlukOzet({ defter, karantina = null, butunluk = null, kota = n
     `| Yeni olay | ${yeni} |`, `| Otomatik çözülen (bugün) | ${cozulen} |`, `| Kontrol altında | ${sayi(DURUM.KONTROL_ALTINDA)} |`, `| Açık | ${sayi(DURUM.ACIK)} |`, `| Doğrulama bekliyor | ${sayi(DURUM.DOGRULAMA_BEKLIYOR)} |`, `| Tekrarlayan | ${tekrar} |`,
     `| İnsan kararı gereken olay | ${insan.length} |`];
   if (karantina) satir.push(`| Karantina (toplam / insan kararı) | ${karantina.toplam} / ${karantina.insanKarariGereken} |`, `| Karantina dağılımı | ${Object.entries(karantina.sinif).map(([k, v]) => `${k}: ${v}`).join(", ") || "—"} |`);
-  if (butunluk) satir.push(`| Yayın bütünlüğü | ${butunluk.sorunVar ? `SORUN: kayıp ${butunluk.kayip.length}, farklı ${butunluk.farkli.length}` : `temiz (${butunluk.yazilan}/${butunluk.yayinda})`} |`);
+  if (butunluk?.denetimBasarisiz) satir.push(`| Yayın bütünlüğü | **DENETLENEMEDİ**: ${butunluk.sebep ?? "?"} |`);
+  else if (butunluk) satir.push(`| Yayın bütünlüğü | ${butunluk.sorunVar ? `SORUN: kayıp ${butunluk.kayip.length}, farklı ${butunluk.farkli.length}` : `temiz (${butunluk.yazilan}/${butunluk.yayinda})`} |`);
   if (kota) satir.push(`| Kota tüketimi | ${kota} |`);
-  const gercek = insan.length + (butunluk?.sorunVar ? 1 : 0);
+  const gercek = insan.length + (butunluk?.sorunVar || butunluk?.denetimBasarisiz ? 1 : 0);
   satir.push("", gercek ? `**Bugün insan müdahalesi gerekir: EVET (${gercek})**` : "**Bugün insan müdahalesi gerekir: HAYIR**", "");
   return satir.join("\n");
 }
