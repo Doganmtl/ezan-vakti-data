@@ -30,8 +30,32 @@ export async function vektorUret(repo) {
     const r2 = tasimaCoz(tasima, { vakitIlceId: r.vakitIlceId, ad: k.ad, katalogImza: g.onceki }, r.uygulanan, ctxOf(durumlar.tamam));
     vaka.push({ ad: `${k.u}:${k.g}:ikinci-kosu`, secim: { vakitIlceId: r.vakitIlceId, ad: k.ad, katalogImza: g.onceki }, uygulanan: r.uygulanan, ctx: durumlar.tamam, beklenen: { vakitIlceId: r2.vakitIlceId, durum: r2.durum, uygulanan: r2.uygulanan } });
   }
+  // Kalıcı yerleşim kimliği (g,u) ile taşıma: ad yok sayılır; adaşlar ayrışır.
+  const gVaka = [];
+  for (const k of tasima.kayitlar) for (const [dAd, c] of Object.entries(durumlar)) {
+    const secim = { vakitIlceId: k.eski, ad: "ADI-YOK-SAYILIR", g: k.g, u: k.u, katalogImza: g.onceki };
+    const r = tasimaCoz(tasima, secim, [], ctxOf(c));
+    gVaka.push({ ad: `${k.u}:${k.g}:g:${dAd}`, secim, uygulanan: [], ctx: c, beklenen: { vakitIlceId: r.vakitIlceId, durum: r.durum, uygulanan: r.uygulanan } });
+  }
+  // İmzasız eski kayıt: yayından önce/sonra yapıldığı bilinen seçimlerle (yayinTarihi doldurulmuş tasima kopyası)
+  const yayinli = structuredClone(tasima); yayinli.gecisler[0].yayinTarihi = "2027-01-05T00:00:00Z";
+  const imzasiz = [];
+  for (const k of tasima.kayitlar.filter((x) => x.takas)) for (const zaman of [undefined, "2026-12-01T00:00:00Z", "2027-01-06T00:00:00Z"]) {
+    const secim = { vakitIlceId: k.eski, ad: k.ad, ...(zaman ? { secimZamani: zaman } : {}) };
+    const r = tasimaCoz(yayinli, secim, [], ctxOf(durumlar.tamam));
+    imzasiz.push({ ad: `${k.u}:${k.g}:imzasiz:${zaman ?? "zamansiz"}`, secim, uygulanan: [], ctx: durumlar.tamam, beklenen: { vakitIlceId: r.vakitIlceId, durum: r.durum, uygulanan: r.uygulanan } });
+  }
+  // Adres seçimi: anlam × Yol A (gece yarısı geçişli) × katalog imzası
   const adres = [];
   const idler = [...new Set([...tasima.anlamlar.map((a) => a.vakitIlceId), 15787, 99999])];
-  for (const id of idler) for (const imza of [tasima.katalogImza, "eski-imza", null]) adres.push({ vakitIlceId: id, yerelKatalogImza: imza, beklenen: vakitAdresleri(tasima, id, { yerelKatalogImza: imza }) });
-  return { surum: 1, aciklama: "capa-gecis.mjs referans durum makinesi çıktıları; ctx.dosya var|yok = hedef vakit dosyası yayında mı", tasima, taşıma: vaka, adres };
+  for (const id of idler) for (const imza of [tasima.katalogImza, "eski-imza", null]) for (const yaGecisli of [false, true]) adres.push({ vakitIlceId: id, yerelKatalogImza: imza, yaGecisli, beklenen: vakitAdresleri(tasima, id, { yerelKatalogImza: imza, yaGecisli }) });
+  // Çok sürümlü anlam (aynı kimlikte birden çok anlam değişimi): her katalog sürümü kendi tarihsel adresine gider.
+  const coklu = structuredClone(tasima);
+  const a0 = coklu.anlamlar[0];
+  coklu.gecisler.push({ id: "sentetik-2", tur: "capa", onceki: coklu.katalogImza, sonraki: "sentetik-imza-2", yayinTarihi: null });
+  coklu.katalogImza = "sentetik-imza-2";
+  coklu.anlamlar.push({ ...a0, gecis: "sentetik-2", sira: 2, anlam: "ffffffffffff", adres: `yurtdisi/vakitler-anlam/${a0.vakitIlceId}-ffffffffffff.json`, eskiAdres: a0.adres, eskiDurum: "yok", eskiDosyaImza: null });
+  const cokluAdres = [];
+  for (const imza of [null, "eski-imza", tasima.gecisler[0].onceki, tasima.katalogImza, "sentetik-imza-2"]) cokluAdres.push({ vakitIlceId: a0.vakitIlceId, yerelKatalogImza: imza, beklenen: vakitAdresleri(coklu, a0.vakitIlceId, { yerelKatalogImza: imza }) });
+  return { surum: 3, aciklama: "capa-gecis.mjs referans durum makinesi çıktıları; ctx.dosya var|yok = hedef vakit dosyası yayında mı; imzasizTasima yayinTarihi 2027-01-05 olan taşıma kopyasını kullanır", tasima, imzasizTasima: yayinli, cokluSurumTasima: coklu, cokluSurumAdres: cokluAdres, taşıma: vaka, gKimlikli: gVaka, imzasiz, adres };
 }

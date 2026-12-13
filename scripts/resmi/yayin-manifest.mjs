@@ -1,3 +1,4 @@
+import { KAPSAM, yolKapsamda, yoldanId } from "./yayin-kapsam.mjs";
 // Yayın manifesti ve güvenli yayın kurtarma (C). Ağ yok (Diyanet isteği yok); yalnız git + dosya.
 //   uret:    veri adımından sonra, yayın ÖNCESİ: çalışma ağacında bu koşunun yazdığı kapsam dosyaları (+ taban SHA'ları) → manifest
 //   dogrula: yayın SONRASI: manifest ↔ origin/main'deki gerçek durum (kimlik, SHA-256, tarih kapsamı, metadata tutarlılığı)
@@ -18,16 +19,7 @@ export { eylemKorumasi, yayinSonucuSinifla };
  * Manifest kapsamı = scripts/publish-data.sh kapsamı (test iki dosyayı karşılaştırır; ayrışırsa test kırılır).
  * Yeni dizin (ör. vakitler-anlam, vakitler-ya) YALNIZ publish-data.sh kapsamına eklendiğinde buraya eklenir.
  */
-export const KAPSAM = Object.freeze({
-  prayer: { dizinler: ["docs/v1/ilceler", "docs/v1/vakitler"], dosyalar: ["docs/v1/iller.json", "docs/v1/meta.json"], vakitDizini: "docs/v1/vakitler", meta: "docs/v1/meta.json" },
-  "yurtdisi-vakit": { dizinler: ["docs/v1/yurtdisi/vakitler"], dosyalar: ["docs/v1/yurtdisi/vakit-meta.json"], vakitDizini: "docs/v1/yurtdisi/vakitler", meta: "docs/v1/yurtdisi/vakit-meta.json" },
-});
-/** Yol kapsamda mı (traversal/mutlak yol yok, yalnız .json). */
-export function yolKapsamda(kind, yol) {
-  const k = KAPSAM[kind];
-  if (!k || typeof yol !== "string" || yol.includes("..") || yol.startsWith("/") || yol.includes("\\") || yol.includes("//")) return false;
-  return k.dosyalar.includes(yol) || k.dizinler.some((d) => yol.startsWith(d + "/") && /^[A-Za-z0-9_.\-\/]+\.json$/.test(yol));
-}
+export { KAPSAM, yolKapsamda, yoldanId };
 export const MANIFEST_SURUM = 1;
 export const sha256 = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
 const git = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "buffer", maxBuffer: 256 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
@@ -42,7 +34,7 @@ export function kapsamOku(metin) {
     return { ilk: null, son: null, guncelleme: d.guncelleme ?? null, surum: d.surum ?? null };
   } catch { return null; }
 }
-const idOf = (yol) => { const m = /\/(\d+)\.json$/.exec(yol); return m ? Number(m[1]) : null; };
+const idOf = yoldanId;
 
 const HEX64 = /^[0-9a-f]{64}$/, HEX40 = /^[0-9a-f]{40}$/;
 /** Manifest şeması: kurtarma yapmadan önce HER ZAMAN doğrulanır (AUT-002). Geçersizse fırlatır. */
@@ -76,7 +68,7 @@ export function manifestUret({ kind, cwd = ".", calisma = "yerel", zaman = new D
     if (!yolKapsamda(kind, yol)) continue;
     let buf; try { buf = require_readSync(path.join(cwd, yol)); } catch { continue; } // silinmiş dosya manifeste girmez (silme zaten yasak)
     let tabanSha = null; try { tabanSha = sha256(git(cwd, "show", `HEAD:${yol}`)); } catch { /* yeni dosya */ }
-    const vakit = yol.startsWith(k.vakitDizini + "/");
+    const vakit = (k.vakitDizinleri ?? [k.vakitDizini]).some((d) => yol.startsWith(d + "/"));
     dosyalar.push({ yol, id: idOf(yol) !== null && yol !== k.meta ? idOf(yol) : null, sha256: sha256(buf), taban: tabanSha, ...(vakit ? (kapsamOku(buf.toString("utf8")) ?? {}) : {}) });
   }
   return manifestSemaDogrula({ surum: MANIFEST_SURUM, kind, zaman, calisma: String(calisma), tabanCommit: taban, dosyalar });
@@ -102,7 +94,7 @@ export async function manifestDogrula(manifest, { anaOku, anaListele, dosyaDogru
   for (const f of manifest.dosyalar) {
     const buf = anaOku(f.yol);
     if (!buf) { sonuc.kayip.push(f.yol); continue; }
-    const vakit = f.yol.startsWith(k.vakitDizini + "/");
+    const vakit = (k.vakitDizinleri ?? [k.vakitDizini]).some((d) => f.yol.startsWith(d + "/"));
     if (sha256(buf) === f.sha256) {
       if (vakit) { const kap = kapsamOku(buf.toString("utf8")); if (!kap || kap.ilk !== (f.ilk ?? null) || kap.son !== (f.son ?? null)) { sonuc.bozuk.push(f.yol); continue; } }
       sonuc.ok.push(f.yol); continue;
@@ -118,7 +110,7 @@ export async function manifestDogrula(manifest, { anaOku, anaListele, dosyaDogru
   if (manifest.kind === "yurtdisi-vakit") {
     const m = anaOku(k.meta);
     if (!m) sonuc.metaSorunu = "vakit-meta.json main'de yok";
-    else { try { const meta = JSON.parse(m.toString("utf8")); const n = anaListele(k.vakitDizini).filter((y) => /\/\d+\.json$/.test(y)).length;
+    else { try { const meta = JSON.parse(m.toString("utf8")); const n = new Set((k.vakitDizinleri ?? [k.vakitDizini]).flatMap((d) => anaListele(d)).map(yoldanId).filter((x) => x !== null)).size; // benzersiz kimlik (eski/anlam/ya adresleri tek sayılır)
       if (meta.hazir !== n) sonuc.metaSorunu = `vakit-meta.hazir=${meta.hazir} ama main'de ${n} dosya`; } catch { sonuc.metaSorunu = "vakit-meta.json ayrıştırılamadı"; } }
   }
   const sorun = sonuc.kayip.length + sonuc.farkli.length + sonuc.bozuk.length + (sonuc.metaSorunu ? 1 : 0);

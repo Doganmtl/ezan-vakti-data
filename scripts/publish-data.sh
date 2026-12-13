@@ -5,7 +5,7 @@ case "$kind" in
  prayer) scope=(docs/v1/iller.json docs/v1/ilceler docs/v1/vakitler docs/v1/meta.json);;
  daily) scope=(docs/v1/gunluk.json);;
  yurtdisi-katalog) scope=(docs/v1/yurtdisi);;
- yurtdisi-vakit) scope=(docs/v1/yurtdisi/vakitler docs/v1/yurtdisi/vakit-meta.json);;
+ yurtdisi-vakit) scope=(docs/v1/yurtdisi/vakitler docs/v1/yurtdisi/vakitler-anlam docs/v1/yurtdisi/vakitler-ya docs/v1/yurtdisi/vakit-meta.json);;
  *) exit 2;;
 esac
 yayinla() {

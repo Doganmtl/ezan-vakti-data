@@ -25,6 +25,8 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { yazToplu } from "./atomik-yaz.mjs";
 import * as M from "./resmi/yurtdisi-vakit-motor.mjs";
+import { karantinaSinifla, SINIFLAR } from "./resmi/olay-yonetimi.mjs";
+import { YATSI_GECE_GECISI_ETKIN } from "./resmi/sozlesme2.mjs";
 import { tzVerisiDogrula } from "./resmi/yurtdisi-ofset.mjs";
 
 export const VARSAYILAN_LIMIT = 50;
@@ -149,7 +151,12 @@ export async function vakitCekCalistir({ secenekler, sozlesme, bugun = bugunIsta
   // Önceki karantina; katalogdan çıkmış id'lerin kayıtları atılır (yayın kapısı karantina ⊂ hedef kümesi ister).
   const tumIdler = new Set(tumHedefler.map((h) => h.vakitIlceId));
   const karantina = new Map([...(await karantinaOku(ciktiDizini))].filter(([id]) => tumIdler.has(id)));
-  const adaylar = M.adaylariSec(hedefler, durumlar, karantina, bugun);
+  // O5 (Dogan onaylı B politikası): aynı girdiyle düşen karantina 7 günde bir kontrollü örneklemeyle denenir (sınıf politikası "her-zaman" olanlar hariç).
+  const tasimaO5 = await M.tasimaOku(ciktiDizini);
+  let tohum = null; try { tohum = JSON.parse(await fs.readFile("config/karantina-sinif-tohumu.json", "utf8")); } catch { /* tohum yok: kod/tanı kurallarıyla sınıflanır */ }
+  const girdiFn = (k, h) => M.girdiParmakIzi({ id: k.id, kod: k.kod, tani: k.tani ?? null, yolAAcik: YATSI_GECE_GECISI_ETKIN, katalogImza: tasimaO5?.katalogImza ?? "", lat: h?.lat ?? null, lon: h?.lon ?? null, tz: h?.tz ?? null });
+  const ornekleme = { politika: (k) => SINIFLAR[karantinaSinifla(k, tohum).sinif].yenidenDeneme, girdi: girdiFn };
+  const adaylar = M.adaylariSec(hedefler, durumlar, karantina, bugun, ornekleme);
   const karantinadaki = hedefler.filter((h) => durumlar.get(h.vakitIlceId)?.durum !== "taze" && M.karantinaAktif(karantina.get(h.vakitIlceId), bugun)).length;
   const sayim = { yok: 0, eski: 0, gecersiz: 0, taze: 0 };
   for (const d of durumlar.values()) sayim[d.durum]++;
@@ -206,7 +213,7 @@ export async function vakitCekCalistir({ secenekler, sozlesme, bugun = bugunIsta
         reddedilen.push({ vakitIlceId: id, sebep: `doğrulama: ${e.message}` });
         // Katman 0 tanı: ham yanıttan yalnız türetilmiş öznitelik; üretim/doğrulama hatası karantinayı etkilemez (null → alan yok).
         const tani = M.taniUret(ham, sozlesme, { resmiId: id, konum: { lat: h.lat, lon: h.lon, tz: h.tz } });
-        karantina.set(id, M.karantinayaAl(karantina.get(id), { id, kod: M.redKodu(e, "dogrulama"), bugun, tani }));
+        { const kayit = M.karantinayaAl(karantina.get(id), { id, kod: M.redKodu(e, "dogrulama"), bugun, tani }); karantina.set(id, M.karantinayaAl(karantina.get(id), { id, kod: kayit.kod, bugun, tani, girdi: girdiFn(kayit, h) })); }
         log(`  ✗ ${id} ${h.ad}: reddedildi (${e.message}); dosya yazılmadı`);
       }
     }
@@ -222,7 +229,8 @@ export async function vakitCekCalistir({ secenekler, sozlesme, bugun = bugunIsta
       sonCalisma: { runId: calisma.runId, ulke: ulke ?? null, secilen: secilen.length, yazilan: yeni.size, reddedilen: reddedilen.length,
         kotaAtlanan: kotaAtlanan.length, durdu: durdu ? durdu.kod : null } });
     M.vakitMetaDogrula(meta);
-    const girdiler = [...yeni].sort((a, b) => a[0] - b[0]).map(([id, d]) => [path.join(ciktiDizini, "vakitler", `${id}.json`), d]);
+    const tasima = await M.tasimaOku(ciktiDizini);
+    const girdiler = [...yeni].sort((a, b) => a[0] - b[0]).map(([id, d]) => [M.vakitDosyaYolu(ciktiDizini, tasima, id), d]);
     girdiler.push([path.join(ciktiDizini, "vakit-meta.json"), meta, 1]);
     await yazToplu(girdiler);
     rapor.meta = meta;

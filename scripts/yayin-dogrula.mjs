@@ -4,11 +4,13 @@ import {gecisDogrula,onayliEklemeler,kimlikGecisiDogrula} from "./kimlik.mjs";
 import {siniflandir,yayinKarari,oncelik,D06,SINIFLAR} from "./esik.mjs";
 import {sozlesme2Dogrula,gecisTuru} from "./resmi/sozlesme2.mjs";
 import {bilinenEksikDogrula,KAYNAKLAR} from "./bilinen-eksik.mjs";
+import {yolKapsamda,yoldanId} from "./resmi/yayin-kapsam.mjs";
 const git=(...args)=>execFileSync("git",args,{encoding:"utf8",maxBuffer:32*1024*1024});
 const kind=process.argv[2];
 if(!["prayer","daily","yurtdisi-katalog","yurtdisi-vakit"].includes(kind))throw Error("unknown publish kind");
 const files=git("diff","--cached","--name-only","-z","--no-renames").split("\0").filter(Boolean);
-const allowed=p=>kind==="daily"?p==="docs/v1/gunluk.json":kind==="yurtdisi-vakit"?/^docs\/v1\/yurtdisi\/(vakit-meta\.json|vakitler\/[0-9]+\.json)$/.test(p):kind==="yurtdisi-katalog"?/^docs\/v1\/yurtdisi\/(meta\.json|ulkeler\.json|ulkeler-tumu\.json|(?:eyaletler|sehirler)\/[0-9]+\.json)$/.test(p):/^docs\/v1\/(iller\.json|meta\.json|(?:ilceler|vakitler)\/[0-9]+\.json)$/.test(p);
+// Yol kuralı TEK kaynaktan (yayin-manifest.mjs KAPSAM.desenler): yayın doğrulayıcı, manifest ve kurtarma aynı tabloyu kullanır.
+const allowed=p=>kind==="daily"?p==="docs/v1/gunluk.json":kind==="yurtdisi-katalog"?/^docs\/v1\/yurtdisi\/(meta\.json|ulkeler\.json|ulkeler-tumu\.json|(?:eyaletler|sehirler)\/[0-9]+\.json)$/.test(p):yolKapsamda(kind,p);
 if(!files.length||files.some(p=>!allowed(p)))throw Error("unexpected staged path");
 if(git("diff","--cached","--no-renames","--diff-filter=D","--name-only").trim())throw Error("deletion forbidden");
 const json=(p,old=false)=>JSON.parse(git("show",(old?"HEAD:":":")+"docs/v1/"+p));
@@ -44,9 +46,24 @@ if(kind==="daily"){
  // hesaplanır ve kesişimsiz bölüm (taze + karantinaSayisi + bekleyen = toplamHedef) ile hazir birebir tutmalı.
  if(!/^\d{4}-\d{2}-\d{2}$/.test(m.gun??""))throw Error("vakit-meta.gun required (karantina)");
  for(const k of m.karantina)if(!hedef.has(k.id))throw Error("vakit-meta karantina id outside catalog: "+k.id);
- for(const p of files){const mm=p.match(/^docs\/v1\/yurtdisi\/vakitler\/([0-9]+)\.json$/);if(!mm)continue;const id=Number(mm[1]);
+ // Anlam adresi kuralları (HEAD'deki gözden geçirilmiş tasima.json + katalog imzası): yeni anlamlı kimlik eski adrese YAZILAMAZ (eski adreste dosya olmasa da),
+ // anlam dosyası yalnız en yeni anlam adresine yazılır, katalog imzası ile taşıma imzası uyuşmalı, donmuş eski adres dosyası değişmemiş olmalı.
+ const {anlamTutarliligi,vakitAdresleri}=await import("./resmi/capa-gecis.mjs");
+ const {YATSI_GECE_GECISI_ETKIN}=await import("./resmi/sozlesme2.mjs");
+ let tasima=null;try{tasima=json("yurtdisi/resmi/tasima.json",true);}catch{/* tasima yok: anlam kaydı yok */}
+ if(tasima){
+  let rm=null;try{rm=json("yurtdisi/resmi/meta.json",true);}catch{/* katalog meta yok */}
+  const crypto=await import("node:crypto");
+  const hatalar=anlamTutarliligi(tasima,{kimlikImzasi:rm?.kimlikImzasi,dosyaImzasi:a=>{try{return crypto.createHash("sha256").update(execFileSync("git",["show","HEAD:docs/v1/"+a],{maxBuffer:32*1024*1024,stdio:["ignore","pipe","ignore"]})).digest("hex").slice(0,16);}catch{return null;}}});
+  if(hatalar.length)throw Error("yurtdisi anlam tutarlılığı: "+hatalar.join("; "));
+ }
+ for(const p of files){const mm=p.match(/^docs\/v1\/yurtdisi\/(vakitler|vakitler-anlam|vakitler-ya)\/[0-9]+(?:-[0-9a-f]{12})?\.json$/);if(!mm)continue;const id=yoldanId(p),rel=p.slice("docs/v1/".length);
   if(!hedef.has(id))throw Error("yurtdisi prayer file outside catalog: "+id);
-  const cur=json(p.slice(8)),head=git("ls-tree","HEAD","--",p).trim()?json(p.slice(8),true):null;
+  const ad=vakitAdresleri(tasima,id);
+  if(mm[1]==="vakitler"&&ad.anlamli)throw Error("yurtdisi prayer file written to old address of a re-meaning id: "+id);
+  if(mm[1]==="vakitler-anlam"&&rel!==ad.yaz)throw Error("yurtdisi meaning file does not match latest meaning address: "+p);
+  if(mm[1]==="vakitler-ya"&&!YATSI_GECE_GECISI_ETKIN)throw Error("vakitler-ya publishing is closed (Yol A switch off): "+id);
+  const cur=json(rel),head=git("ls-tree","HEAD","--",p).trim()?json(rel,true):null;
   sozlesme2Dogrula(cur,{simdi:new Date(Date.now()).toISOString(),ofsetZorunlu:true});
   if(cur.kaynak.tur!=="resmi-yillik"||cur.kaynak.resmiId!==id)throw Error("yurtdisi prayer source/id mismatch: "+id);
   try{dosyaOfsetDogrula(cur,hedef.get(id));}catch(e){throw Error("yurtdisi prayer offset != IANA tz offset: "+id+" ("+e.message+")");}
