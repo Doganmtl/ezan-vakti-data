@@ -291,13 +291,13 @@ test("geçersiz kılma sinyali (mobil taslağıyla hizalı kayitlar/vakitIlceId/
   assert.equal(G.dosyaGecersizMi(g, 20, { surum: SH("z"), guncelleme: "2026-12-14T00:00:00.000Z" }), false); // aynı kimliğin yeni sürümü geçerli
   assert.equal(G.dosyaGecersizMi(g, 30, { surum: SH("c"), guncelleme: "2026-12-12T00:00:00.000Z" }), false);
   // sha256 null + guncelleme: o andan önceki her sürüm geçersiz; anlam eşleşmesi
-  const t = { surum: 1, guncelleme: "2026-12-13T18:00:00.000Z", kayitlar: [{ vakitIlceId: 5, sha256: null, guncelleme: "2026-12-13T00:00:00.000Z", anlam: "0123456789ab" }] };
+  const t = { surum: 1, seri: 1, guncelleme: "2026-12-13T18:00:00.000Z", kayitlar: [{ kapsam: "yurtdisi", vakitIlceId: 5, sha256: null, guncelleme: "2026-12-13T00:00:00.000Z", anlam: "0123456789ab" }] };
   assert.equal(G.gecersizDogrula(t), t);
   assert.equal(G.dosyaGecersizMi(t, 5, { surum: SH("q"), guncelleme: "2026-12-12T00:00:00.000Z" }, "0123456789ab"), true);
   assert.equal(G.dosyaGecersizMi(t, 5, { surum: SH("q"), guncelleme: "2026-12-13T01:00:00.000Z" }, "0123456789ab"), false);
   assert.equal(G.dosyaGecersizMi(t, 5, { surum: SH("q"), guncelleme: "2026-12-12T00:00:00.000Z" }, "ffffffffffff"), false);
-  assert.throws(() => G.gecersizDogrula({ ...g, kayitlar: [{ vakitIlceId: 1, sha256: null, guncelleme: null }] }), /birlikte null/);
-  assert.throws(() => G.gecersizDogrula({ ...g, kayitlar: [{ vakitIlceId: 1, sha256: "x", guncelleme: null }] }), /sha256/);
+  assert.throws(() => G.gecersizDogrula({ ...g, kayitlar: [{ kapsam: "yurtdisi", vakitIlceId: 1, sha256: null, guncelleme: null }] }), /birlikte null/);
+  assert.throws(() => G.gecersizDogrula({ ...g, kayitlar: [{ kapsam: "yurtdisi", vakitIlceId: 1, sha256: "x", guncelleme: null }] }), /sha256/);
 });
 
 test("siteKapisiKur kesici: ağ/5xx art arda hatada çalışma boyunca istek kesilir; tek sayfaya özgü 404 ve biçim hatası SAYAÇ ARTIRMAZ (bir yer diğerlerini durdurmaz)", async () => {
@@ -330,4 +330,46 @@ test("üç durum AYRI sınıflanır ve birbirini durdurmaz: site erişim hatası
   assert.equal(r.yazilan, 1); assert.deepEqual(kayit.aralik.sort(), [11004, 11005]); // yalnız sağlanabilen iki yer için API isteği
   assert.ok(!kayit.aralik.includes(11002) && !kayit.aralik.includes(11003) && !kayit.rezerv.includes(11002) && !kayit.rezerv.includes(11003));
   M.vakitMetaDogrula(meta);
+});
+
+// ---- gecersiz.json: ortak vektörler (Android/iOS aynı dosyayı kullanır), monotonluk, kimlik uzayları ----
+test("gecersiz.json ortak vektörleri: dosya kararı ve liste geçişi (eski sürümle ezme, silme, gevşetme, çakışan kimlik)", async () => {
+  const v = JSON.parse(await fs.readFile("test/vektorler/gecersiz-sinyali.json", "utf8"));
+  G.gecersizDogrula(v.liste);
+  for (const d of v.durumlar) assert.equal(G.dosyaGecersizMi(v.liste, d.vakitIlceId, d.dosya, d.anlam, d.kapsam), d.beklenen, d.ad);
+  for (const g of v.gecisler) {
+    if (g.beklenen === "ok") assert.doesNotThrow(() => G.gecersizGecisDogrula(g.onceki, g.yeni), g.ad); else assert.throws(() => G.gecersizGecisDogrula(g.onceki, g.yeni), g.ad);
+  }
+  assert.doesNotMatch(JSON.stringify(v), /"\d\d:\d\d"/);
+});
+
+test("gecersizBirlestir: yalnız ekler, seri monoton; değişiklik yoksa önceki aynen; önceki liste hiç bozulmaz", () => {
+  const k = (id, c) => ({ kapsam: "yurtdisi", vakitIlceId: id, sha256: c.repeat(64), guncelleme: null, neden: "D29_DONUSUM" });
+  const a = G.gecersizBirlestir(null, [k(2, "a")], { guncelleme: "2026-12-13T00:00:00.000Z" });
+  assert.equal(a.seri, 1);
+  assert.equal(G.gecersizBirlestir(a, [k(2, "a")], { guncelleme: "2026-12-14T00:00:00.000Z" }), a); // aynı kanıt tekrar: değişmez
+  const b = G.gecersizBirlestir(a, [k(1, "b")], { guncelleme: "2026-12-14T00:00:00.000Z" });
+  assert.deepEqual([b.seri, b.kayitlar.map((x) => x.vakitIlceId)], [2, [1, 2]]);
+  assert.throws(() => G.gecersizGecisDogrula(b, a), /geriye gidemez/);
+  assert.equal(a.kayitlar.length, 1); // önceki nesne değişmedi
+});
+
+test("kimlik uzayları: Türkiye ilçe kimlikleri ile yurt dışı vakitIlceId kümeleri çakışmaz; kayıt `kapsam` olmadan geçersizdir", async () => {
+  const tr = new Set((await fs.readdir("docs/v1/vakitler")).map((f) => Number(f.replace(".json", ""))));
+  const yd = (await fs.readdir("docs/v1/yurtdisi/vakitler")).map((f) => Number(f.replace(".json", "")));
+  assert.deepEqual(yd.filter((i) => tr.has(i)), []);
+  assert.throws(() => G.gecersizDogrula({ surum: 1, seri: 1, guncelleme: "2026-12-13T00:00:00.000Z", kayitlar: [{ vakitIlceId: 1, sha256: "a".repeat(64), guncelleme: null }] }), /kapsam/);
+});
+
+test("üretici (kuru çalışma): yalnız KANITLI dosyalar listelenir; katalogda olmayan kimlik hata; varsayılan dosya yazmaz", async (t) => {
+  const { uret } = await import("../scripts/resmi/gecersiz-uret.mjs");
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "gec-")); t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  await fs.mkdir(path.join(dir, "v"));
+  for (const id of [1, 2]) await fs.writeFile(path.join(dir, "v", `${id}.json`), JSON.stringify({ surum: `sha256:${String(id).repeat(64)}` }));
+  const den = path.join(dir, "d.jsonl");
+  await fs.writeFile(den, [{ id: 1, yayinFarkli: 2, kapsam: 10, hamEsit: 10 }, { id: 2, yayinFarkli: 0, kapsam: 10, hamEsit: 10 }].map((x) => JSON.stringify(x)).join("\n"));
+  const r = await uret({ denetimDosyalari: [den], vakitDizini: path.join(dir, "v"), guncelleme: "2026-12-13T00:00:00.000Z" });
+  assert.deepEqual(r.liste.kayitlar.map((x) => [x.kapsam, x.vakitIlceId]), [["yurtdisi", 1]]);
+  await fs.writeFile(den, JSON.stringify({ id: 99, yayinFarkli: 1, kapsam: 5, hamEsit: 5 }));
+  await assert.rejects(uret({ denetimDosyalari: [den], vakitDizini: path.join(dir, "v") }), /ENOENT/);
 });
