@@ -19,30 +19,30 @@ function hamGun(iso, yatsiDk, { aksam = "20:40" } = {}) {
 }
 const seri = (ilk, n, yatsi) => Array.from({ length: n }, (_, i) => hamGun(gunEkle(ilk, i), yatsi(i)));
 
-test("şalter KAPALI (YATSI_GECE_GECISI=0): yaz günü yatsı kaydırmayla 24:00'ü aşarsa eskisi gibi GECE_YARISI ile reddedilir", () => {
+test("şalter KAPALI (YATSI_GECE_GECISI=0): kaydırma yok; ham yatsı 23:04 aynen kalır, yatsı<akşam (gece geçişi) kanıtı olmayan dosya sıra kapısında reddedilir", () => {
   assert.equal(S.YATSI_GECE_GECISI_ETKIN, true);
   const eski = process.env.YATSI_GECE_GECISI; process.env.YATSI_GECE_GECISI = "0";
   try {
   assert.equal(S.geceGecisiEtkin(), false);
-  assert.throws(() => O.ofsetDuzelt(seri("2027-06-21", 1, () => 23 * 60 + 4), ES, isoTarih), (e) => e.kod === "GECE_YARISI" && /gece yarısını aşıyor/.test(e.message));
+  assert.equal(O.ofsetDuzelt(seri("2027-06-21", 1, () => 23 * 60 + 4), ES, isoTarih).gunler[0].v[5], "23:04"); // +60 uygulanmaz; 00:04 yapılmaz
   assert.throws(() => S.gunlerKesintisiz([{ t: "21.06.2027", v: ["03:00", "05:00", "13:00", "17:00", "21:00", "00:04"] }]), /vakit sırası/);
   assert.throws(() => vakitDonustur({ gregorianDateShort: "21.06.2027", fajr: "03:00", sunrise: "05:00", dhuhr: "13:00", asr: "17:00", maghrib: "21:00", isha: "00:04", gregorianDateLongIso8601: "2027-06-21T00:00:00.0000000+03:00" }, SOZ, { ofsetEkle: true }), /sıralı değil/);
   } finally { if (eski === undefined) delete process.env.YATSI_GECE_GECISI; else process.env.YATSI_GECE_GECISI = eski; }
 });
 
-test("İspanya bulgusu: kaydırma doğru yerel saate çevirir; yatsı 23:04 (kış tabanı) → CEST 00:04 gerçekten ertesi gün", () => {
+test("İspanya bulgusu: Awqat'ın verdiği yatsı (23:02..23:07) AYNEN kalır; yerel saate çevirmek için kendimiz +60 eklemeyiz (siteyle uyuşmazsa karantina)", () => {
   acik(() => {
     const gunler = seri("2027-06-18", 6, (i) => 23 * 60 + 2 + i); // 23:02..23:07 ham
     const { gunler: d } = O.ofsetDuzelt(gunler, ES, isoTarih);
-    assert.deepEqual(d.map((x) => x.v[5]), ["00:02", "00:03", "00:04", "00:05", "00:06", "00:07"]);
-    assert.ok(d.every((x) => x.o === 120 && x.v[4] === "21:40")); // diğer vakitler yalnız +60: Diyanet saati başka türlü değişmedi
+    assert.deepEqual(d.map((x) => x.v[5]), ["23:02", "23:03", "23:04", "23:05", "23:06", "23:07"]);
+    assert.ok(d.every((x) => x.o === 60 && x.v[4] === "20:40")); // hiçbir vakit değişmedi; o verinin fiilî ofseti
     S.gunlerKesintisiz(d, { ofsetZorunlu: true }); // sunucu doğrulayıcısı kabul eder
   });
 });
 
 test("açıkken: sınır geçişi (23:55 → 00:05), kış tarafı normal günler ve süreklilik kabul; 03:00 üstü ve akşam<15:00 reddedilir", () => {
   acik(() => {
-    const d = O.ofsetDuzelt(seri("2027-06-01", 6, (i) => 22 * 60 + 50 + i * 4), ES, isoTarih).gunler; // 22:50+60=23:50 … 00:10
+    const d = O.ofsetDuzelt(seri("2027-06-01", 6, (i) => 23 * 60 + 50 + i * 4 - (i > 2 ? 1440 : 0)), ES, isoTarih).gunler; // Awqat'ın kendi yazdığı 23:50 … 00:10 (kaydırma yok)
     assert.deepEqual(d.map((x) => x.v[5]), ["23:50", "23:54", "23:58", "00:02", "00:06", "00:10"]);
     S.gunlerKesintisiz(d, { ofsetZorunlu: true });
     assert.equal(S.yatsiErtesiGun(["03:00", "05:00", "13:00", "17:00", "21:00", "03:00"]), false); // 03:00 üst sınır dışı
@@ -59,10 +59,8 @@ test("gerçek bozuk veri ayrılır: rastgele sıra ihlali, süreksiz tek gün ve
     // Yatsı < akşam ama 03:00'dan büyük (gece yarısı sonrası "ilk saatler" değil).
     assert.throws(() => S.gunlerKesintisiz([{ t: "21.06.2027", v: ["03:00", "05:00", "13:00", "17:00", "21:00", "20:30"] }]), /vakit sırası/);
     // Süreksiz: komşular 22:00, tek gün 00:04 → günden güne sıçrama.
-    const g = seri("2027-06-01", 5, (i) => (i === 2 ? 23 * 60 + 4 : 21 * 60 + 0));
+    const g = seri("2027-06-01", 5, (i) => (i === 2 ? 4 : 21 * 60 + 0));
     assert.throws(() => O.ofsetDuzelt(g, ES, isoTarih), (e) => e.kod === "GECE_YARISI" && /süreksiz/.test(e.message));
-    // Yol A yalnız yatsı içindir: ikindi gibi başka bir vakit gece yarısını aşarsa kaydırma hâlâ reddedilir.
-    assert.throws(() => O.ofsetDuzelt([{ ...hamGun("2027-06-21", 1200), v: ["05:30", "07:30", O.saatDk(Math.round(O.gunesOglesiUtcDk("2027-06-21", ES.lon) + 65)), "17:00", "23:30", "23:50"] }], ES, isoTarih), /gece yarısını aşıyor/);
   });
 });
 

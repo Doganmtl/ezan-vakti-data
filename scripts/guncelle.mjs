@@ -518,7 +518,6 @@ async function main() {
       }
       const uretim = kaynak.dosyaUret ? await kaynak.dosyaUret(ilce.id, eski, { bugun, simdi, site: siteGor }) : null;
       if (uretim) {
-        if (siteGor) SG.dosyaKapisi(uretim.dosya.gunler, siteGor.tablo); // (c) eşleşmeyen dosya yayına girmez
         const { sozlesme2Dogrula, gecisTuru } = await import("./resmi/sozlesme2.mjs");
         try { sozlesme2Dogrula(uretim.dosya, { simdi: new Date().toISOString() }); gecisTuru(eski, uretim.dosya); gunlerDogrula(uretim.dosya.gunler, bugun); }
         catch (e) { throw Object.assign(new Error(`bütünlük: ${e.message}`), { kod: "DOGRULAMA" }); }
@@ -534,7 +533,6 @@ async function main() {
       gunlerDogrula(yeni.filter((g) => isoTarih(g.t) >= bugun), bugun);
       const gunler = birlestir(eski?.gunler, yeni, bugun);
       gunlerDogrula(gunler, bugun);
-      if (siteGor) SG.dosyaKapisi(gunler.filter((g) => isoTarih(g.t) >= bugun), siteGor.tablo);
       const son = gunler.at(-1);
       if (!son || isoTarih(son.t) < gunEkle(bugun, MIN_ILERI_GUN)) throw new Error(`yetersiz veri: son gün ${son?.t ?? "yok"}`);
       vakitDosyalari.set(ilce.id, { guncelleme: simdi, gunler });
@@ -627,7 +625,6 @@ async function main() {
             const eski = isler.find((x) => x.ilce.id === id).eski;
             const { sozlesme2Dogrula, gecisTuru } = await import("./resmi/sozlesme2.mjs");
             sozlesme2Dogrula(y.dosya, { simdi: new Date().toISOString() }); gecisTuru(eski, y.dosya); gunlerDogrula(y.dosya.gunler, bugun);
-            if (siteKapi) SG.dosyaKapisi(y.dosya.gunler, (await siteKapi.oku(kaynak.sagiamaId(id))).tablo); // D30: kurtarma adayı da site sağlamasından geçer
           }
         } catch (e) {
           throw new Error(`Doğrulama durduruldu: otomatik iyileştirme adayı bütünlük doğrulamasını geçemedi (${e.message}). Hiçbir dosya değiştirilmedi.`);

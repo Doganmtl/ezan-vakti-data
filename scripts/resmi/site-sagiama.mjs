@@ -15,10 +15,6 @@ export const SITE = Object.freeze({
   zamanAsimiMs: 20_000,
   deneme: 2,              // sayfa başına en çok deneme
   sayfaSiniri: 800,       // bir çalışmada en çok sayfa isteği (önbellek isabetleri sayılmaz)
-  enAzTamGun: 7,          // aynı yıldan en az bu kadar gün karşılaştırılmadan sağlama geçerli sayılmaz
-  enCokTamGun: 60,
-  caprazTolDk: 20,        // yıllar arası (aynı takvim günü) karşılaştırmada tolerans; adaylar ≥60 dk ayrıdır
-  caprazOrnek: 12,
 });
 
 export class SagiamaHatasi extends Error {
@@ -102,60 +98,31 @@ export function siteKapisiKur({ fetchFn = globalThis.fetch, taban = SITE.taban, 
 const isoGun = (t) => { const [d, m, y] = t.split("."); return `${y}-${m}-${d}`; };
 const gunDk = (g) => g.v.map(dkSaat);
 
-/** Aynı yıl/aynı tarih karşılaştırması (tam eşitlik). Dönüş: { karsilastirilan, farkli, azami } — saat değeri içermez. */
-export function tamKarsilastir(gunler, tablo, { enCok = SITE.enCokTamGun } = {}) {
-  let karsilastirilan = 0, farkli = 0, azami = 0;
-  for (const g of gunler) {
-    if (karsilastirilan >= enCok) break;
-    const s = tablo.get(isoGun(g.t));
-    if (!s) continue;
-    karsilastirilan++;
-    const d = Math.max(...gunDk(g).map((x, i) => Math.abs(x - s[i])));
-    if (d > 0) farkli++;
-    azami = Math.max(azami, d);
-  }
-  return { karsilastirilan, farkli, azami };
-}
-
-/** Yıllar arası: aynı takvim gününün site satırı (dosya yılından farklı bir yıl). karsilastirilabilir(isoDosya, isoSite) false ise gün atlanır. */
-function caprazSatir(tablo, iso, karsilastirilabilir) {
-  const md = iso.slice(5);
-  if (md === "02-29") return null;
-  for (const y of new Set([...tablo.keys()].map((k) => k.slice(0, 4)))) {
-    const s = `${y}-${md}`;
-    if (s !== iso && tablo.has(s) && (!karsilastirilabilir || karsilastirilabilir(iso, s))) return tablo.get(s);
-  }
-  return null;
-}
-
 /**
- * Aday dosya içeriklerinden hangisinin sitede görünen değerlerle eşleştiğine karar verir.
- * adaylar: [{ ad, gunler: [{t:"DD.MM.YYYY", v:[6 saat]}] }] (öncelik sırasıyla). tablo: siteAyristir çıktısı.
- * 1) TAM: dosya günlerinden sitede AYNI tarihi bulunanlar birebir eşit olmalı (≥ enAzTamGun gün).
- * 2) Birden fazla aday tam eşleşirse (pencerede aynı değerler) adayların farklı olduğu günlerde yıllar arası kıyas (tolerans caprazTolDk).
- * Dönüş: { sonuc: "eslesti"|"eslesmedi"|"saglanamadi", aday?, tam: {...}, capraz?: {...} } — hiçbir saat değeri içermez.
+ * D29/D30 tam doğrulama: dosyanın HER günü sitede AYNI tarihle ve altı vakit için BİREBİR aynı olmalı. Tolerans yok, başka yıl kıyası yok.
+ * Sitede olmayan gün "doğrulanamadı" sayılır (doğrulanmış sayılmaz). Dönüş: { toplam, karsilastirilan, farkli, kapsamDisi } — saat değeri içermez.
  */
-export function adayKarar(adaylar, tablo, { karsilastirilabilir = null, enAz = SITE.enAzTamGun, caprazTol = SITE.caprazTolDk, ornek = SITE.caprazOrnek } = {}) {
-  const tam = adaylar.map((c) => ({ ad: c.ad, ...tamKarsilastir(c.gunler, tablo) }));
-  if (tam.every((t) => t.karsilastirilan < enAz)) return { sonuc: "saglanamadi", sebep: "site ile yeterli ortak gün yok", tam };
-  const uygun = adaylar.filter((c, i) => tam[i].karsilastirilan >= enAz && tam[i].farkli === 0);
-  if (uygun.length === 0) return { sonuc: "eslesmedi", sebep: "hiçbir aday sitedeki değerlerle eşleşmedi", tam };
-  if (uygun.length === 1) return { sonuc: "eslesti", aday: uygun[0].ad, tam };
-  // Birden fazla aday pencerede aynı: adayların birbirinden farklı olduğu günlerde yıllar arası kıyas.
-  const ref = uygun[0].gunler, fark = [];
-  for (let i = 0; i < ref.length; i++) if (uygun.some((c) => c.gunler[i].v.join() !== ref[i].v.join())) fark.push(i);
-  if (!fark.length) return { sonuc: "eslesti", aday: uygun[0].ad, tam, capraz: { gun: 0, sebep: "adaylar aynı" } };
-  const adim = Math.max(1, Math.floor(fark.length / ornek)), secilen = [];
-  for (let i = 0; i < fark.length && secilen.length < ornek; i += adim) {
-    const g = ref[fark[i]], s = caprazSatir(tablo, isoGun(g.t), karsilastirilabilir);
-    if (s) secilen.push({ idx: fark[i], s });
+export function tamDogrula(gunler, tablo) {
+  let karsilastirilan = 0, farkli = 0, kapsamDisi = 0;
+  for (const g of gunler) {
+    const s = tablo.get(isoGun(g.t));
+    if (!s) { kapsamDisi++; continue; }
+    karsilastirilan++;
+    if (gunDk(g).some((x, i) => x !== s[i])) farkli++;
   }
-  if (secilen.length < 3) return { sonuc: "saglanamadi", sebep: "yıllar arası kıyas için karşılaştırılabilir gün yok", tam };
-  const capraz = uygun.map((c) => ({ ad: c.ad, azami: Math.max(...secilen.map(({ idx, s }) => Math.max(...gunDk(c.gunler[idx]).map((x, j) => Math.abs(x - s[j]))))) }));
-  const iyi = capraz.filter((c) => c.azami <= caprazTol);
-  if (iyi.length === 1) return { sonuc: "eslesti", aday: iyi[0].ad, tam, capraz: { gun: secilen.length, adaylar: capraz } };
-  return { sonuc: iyi.length === 0 ? "eslesmedi" : "eslesti", ...(iyi.length ? { aday: iyi[0].ad } : { sebep: "yıllar arası kıyasta hiçbir aday eşleşmedi" }), tam, capraz: { gun: secilen.length, adaylar: capraz } };
+  return { toplam: gunler.length, karsilastirilan, farkli, kapsamDisi };
 }
+
+/** Ham adayın kararı: yalnız TÜM günler sitede var ve birebir eşitse "eslesti". */
+export function hamKarar(gunler, tablo) {
+  const tam = tamDogrula(gunler, tablo);
+  if (tam.farkli > 0) return { sonuc: "eslesmedi", sebep: `${tam.farkli}/${tam.karsilastirilan} gün sitedeki değerle uyuşmuyor`, tam };
+  if (tam.kapsamDisi > 0) return { sonuc: "saglanamadi", sebep: `${tam.kapsamDisi}/${tam.toplam} gün sitede yok (doğrulanamaz)`, tam };
+  return { sonuc: "eslesti", aday: "ham", tam };
+}
+
+/** İstek ÖNCESİ kapsam denetimi: verilen tarihlerin (ISO) hepsi sitede var mı? Eksik gün sayısını döndürür (API isteği gerekmeden karar için). */
+export function eksikSiteGunu(isoGunler, tablo) { let n = 0; for (const d of isoGunler) if (!tablo.has(d)) n++; return n; }
 
 /**
  * Monthly ↔ yayındaki (DateRange) uyuşmazlığında HÜCRE bazında hakem: sitede hangi API değeri görünüyorsa o seçilir.
@@ -184,18 +151,18 @@ export function gunHakemi(eskiGunler, yeniGunler, tablo) {
 
 /** Kayda/günlüğe yazılabilir sağlama özeti (D11: saat değeri yok). */
 export function sagiamaOzeti(karar, zaman) {
-  const t = karar.tam?.find((x) => x.ad === karar.aday) ?? karar.tam?.[0] ?? {};
-  return { kaynak: "diyanet-site", zaman, sonuc: karar.sonuc, ...(karar.aday ? { aday: karar.aday } : {}), tamGun: t.karsilastirilan ?? 0, tamFark: t.farkli ?? 0, azamiDk: t.azami ?? 0, ...(karar.capraz ? { capraz: karar.capraz.gun } : {}) };
+  const t = karar.tam ?? {};
+  return { kaynak: "diyanet-site", zaman, sonuc: karar.sonuc, ...(karar.aday ? { aday: karar.aday } : {}), toplam: t.toplam ?? 0, tamGun: t.karsilastirilan ?? 0, tamFark: t.farkli ?? 0, kapsamDisi: t.kapsamDisi ?? 0 };
 }
 
 /**
- * Dosya kapısı (c): dosyanın günlerinden sitede AYNI tarihi bulunanlar birebir eşit olmalı ve en az enAzTamGun gün karşılaştırılmalı.
- * Uyuşmazlık → SagiamaHatasi("SAGLAMA"); ortak gün yetersiz → SagiamaHatasi("SITE_KAPSAM"). Dönüş: { karsilastirilan, farkli, azami } (saat değeri yok).
+ * Dosya kapısı: dosyanın TÜM günleri sitede aynı tarihle birebir eşit olmalı. Uyuşmazlık → SagiamaHatasi("SAGLAMA");
+ * sitede olmayan gün → SagiamaHatasi("SITE_KAPSAM") (doğrulanamayan veri yayınlanmaz).
  */
 export function dosyaKapisi(gunler, tablo) {
-  const t = tamKarsilastir(gunler, tablo);
-  if (t.karsilastirilan < SITE.enAzTamGun) throw new SagiamaHatasi("SITE_KAPSAM", `site ile yeterli ortak gün yok (${t.karsilastirilan} < ${SITE.enAzTamGun})`);
-  if (t.farkli > 0) throw new SagiamaHatasi("SAGLAMA", `site sağlaması: ${t.farkli}/${t.karsilastirilan} gün sitedeki değerle uyuşmuyor (en büyük ${t.azami} dk); dosya yayınlanmadı`);
+  const t = tamDogrula(gunler, tablo);
+  if (t.farkli > 0) throw new SagiamaHatasi("SAGLAMA", `site sağlaması: ${t.farkli}/${t.karsilastirilan} gün sitedeki değerle uyuşmuyor; dosya yayınlanmadı`);
+  if (t.kapsamDisi > 0) throw new SagiamaHatasi("SITE_KAPSAM", `${t.kapsamDisi}/${t.toplam} gün sitede yok (doğrulanamaz); dosya yayınlanmadı`);
   return t;
 }
 

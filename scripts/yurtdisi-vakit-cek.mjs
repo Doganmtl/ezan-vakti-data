@@ -27,8 +27,9 @@ import { yazToplu } from "./atomik-yaz.mjs";
 import * as M from "./resmi/yurtdisi-vakit-motor.mjs";
 import { karantinaSinifla, SINIFLAR } from "./resmi/olay-yonetimi.mjs";
 import { YATSI_GECE_GECISI_ETKIN, dosyaYolAGunuVar } from "./resmi/sozlesme2.mjs";
-import { tzVerisiDogrula, ianaOfsetDk } from "./resmi/yurtdisi-ofset.mjs";
-import { siteKapisiKur, adayKarar, sagiamaOzeti } from "./resmi/site-sagiama.mjs";
+import { tzVerisiDogrula } from "./resmi/yurtdisi-ofset.mjs";
+import { gunEkle } from "./v1-dogrulama.mjs";
+import { siteKapisiKur, hamKarar, eksikSiteGunu, sagiamaOzeti } from "./resmi/site-sagiama.mjs";
 
 export const VARSAYILAN_LIMIT = 50;
 /** Zamanlanmış (cron) çalışmanın yer sayısı: 100 DateRange + giriş + Quota/My = 102 HTTP ≤ 110 (D24). */
@@ -148,7 +149,7 @@ export async function vakitCekCalistir({ secenekler, sozlesme, bugun = bugunIsta
   const tumHedefler = await M.hedefleriOku(katalogDizini);
   const hedefler = M.ulkeSuz(tumHedefler, ulke);
   const baslangic = simdi();
-  const durumlar = await M.durumlariOku(ciktiDizini, hedefler, { bugun, simdi: baslangic, sagiamaGerekli: !!siteKapi });
+  const durumlar = await M.durumlariOku(ciktiDizini, hedefler, { bugun, simdi: baslangic });
   // Önceki karantina; katalogdan çıkmış id'lerin kayıtları atılır (yayın kapısı karantina ⊂ hedef kümesi ister).
   const tumIdler = new Set(tumHedefler.map((h) => h.vakitIlceId));
   const karantina = new Map([...(await karantinaOku(ciktiDizini))].filter(([id]) => tumIdler.has(id)));
@@ -182,6 +183,8 @@ export async function vakitCekCalistir({ secenekler, sozlesme, bugun = bugunIsta
   // Eski tz veritabanı (IANA ofsetleri yanlış) → kota kapısından ÖNCE dur; istek yok, dosyaya dokunulmaz.
   tzVerisiDogrula();
 
+  // D30: site sağlaması olmadan yurt dışı yayını YOKTUR (kapatma anahtarı yok). Kota kapısından önce durur; istek atılmaz.
+  if (!siteKapi) throw Object.assign(new Error("site sağlama kapısı yok; yayın ve API isteği yapılmadı"), { kod: "SITE_KAPISI_YOK" });
   const kapi = await kapiKur();
   const yeni = new Map(), reddedilen = [], kotaAtlanan = [];
   let durdu = null, secilen = [];
@@ -194,11 +197,23 @@ export async function vakitCekCalistir({ secenekler, sozlesme, bugun = bugunIsta
     // D30: site sağlaması API isteğinden ÖNCE hazırlanır. Site okunamayan yer karantinada bekler (kod SITE, 1 gün); onun için DateRange isteği
     // ve kota rezervasyonu yapılmaz. Site değerleri yalnız bellekte karşılaştırma içindir; hiçbir dosyaya/kayda yazılmaz.
     const siteler = new Map();
-    if (siteKapi) {
+    {
       const kalan = [];
       for (const h of secilen) {
-        try { siteler.set(h.vakitIlceId, await siteKapi.oku(h.vakitIlceId)); kalan.push(h); }
-        catch (e) {
+        try {
+          const s = await siteKapi.oku(h.vakitIlceId);
+          // D29/D30: istenecek DateRange penceresinin her günü sitede yoksa veri doğrulanamaz; API isteği ATILMAZ (kota harcanmaz), konum karantinada bekler.
+          const pen = M.aralikIstegi(h.vakitIlceId, bugun), isolar = [];
+          for (let d = pen.ilk; d <= pen.son; d = gunEkle(d, 1)) isolar.push(d);
+          const eksik = eksikSiteGunu(isolar, s.tablo);
+          if (eksik > 0) {
+            reddedilen.push({ vakitIlceId: h.vakitIlceId, sebep: `site kapsamı: ${eksik}/${isolar.length} gün doğrulanamaz` });
+            karantina.set(h.vakitIlceId, M.karantinayaAl(karantina.get(h.vakitIlceId), { id: h.vakitIlceId, kod: "SITE_KAPSAM", bugun }));
+            log(`  ⏸ ${h.vakitIlceId} ${h.ad}: ${eksik}/${isolar.length} gün sitede yok (doğrulanamaz); API isteği atılmadı`);
+            continue;
+          }
+          siteler.set(h.vakitIlceId, s); kalan.push(h);
+        } catch (e) {
           reddedilen.push({ vakitIlceId: h.vakitIlceId, sebep: `site sağlanamadı: ${e.kod ?? "SITE_ERISIM"}` });
           karantina.set(h.vakitIlceId, M.karantinayaAl(karantina.get(h.vakitIlceId), { id: h.vakitIlceId, kod: "SITE", bugun }));
           log(`  ⏸ ${h.vakitIlceId} ${h.ad}: site sağlaması yapılamadı (${e.kod ?? "SITE_ERISIM"}); API isteği atılmadı, karantinada bekliyor`);
@@ -226,31 +241,28 @@ export async function vakitCekCalistir({ secenekler, sozlesme, bugun = bugunIsta
       }
       try {
         const konum = { lat: h.lat, lon: h.lon, tz: h.tz };
-        let gunler;
-        if (siteKapi) {
-          // D30: iki API adayı (dönüşümlü / ham) sitedeki değerlerle karşılaştırılır; eşleşen yayınlanır, hiçbiri eşleşmezse dosya yazılmaz.
-          const a = M.aralikAdaylari(ham, sozlesme, { ilk: g.ilk, son: g.son, resmiId: id, konum });
-          const adaylar = [a.donusum && { ad: "donusum", gunler: a.donusum }, a.ham && { ad: "ham", gunler: a.ham }].filter(Boolean);
+        // D29: saatler Awqat'tan geldiği gibi; D30: HER gün sitedeki aynı tarihle birebir eşit olmalı (tolerans/başka yıl yok), aksi halde yayın yok.
+        const gunler = M.aralikAyristir(ham, sozlesme, { ilk: g.ilk, son: g.son, resmiId: id, konum });
+        {
           const s = siteler.get(id);
-          const karar = adayKarar(adaylar, s.tablo, { karsilastirilabilir: (iF, iS) => ianaOfsetDk(h.tz, iF) === ianaOfsetDk(h.tz, iS) });
+          const karar = hamKarar(gunler, s.tablo);
           const ozet = sagiamaOzeti(karar, s.zaman);
-          if (karar.sonuc !== "eslesti") throw Object.assign(Error(`site sağlaması ${karar.sonuc}: ${karar.sebep} (tam ${ozet.tamGun} gün, ${ozet.tamFark} farklı, en büyük ${ozet.azamiDk} dk)`), { kod: karar.sonuc === "saglanamadi" ? "SITE" : "SAGLAMA" });
-          gunler = karar.aday === "ham" ? a.ham : a.donusum;
+          if (karar.sonuc !== "eslesti") throw Object.assign(Error(`site sağlaması ${karar.sonuc}: ${karar.sebep}`), { kod: karar.sonuc === "saglanamadi" ? "SITE_KAPSAM" : "SAGLAMA" });
           gunler.ofsetIzi = { ...gunler.ofsetIzi, sagiama: ozet };
-          log(`  ≈ ${id} ${h.ad}: site sağlaması → ${karar.aday} (tam ${ozet.tamGun} gün${ozet.capraz ? `, yıllar arası ${ozet.capraz}` : ""})`);
-        } else gunler = M.aralikAyristir(ham, sozlesme, { ilk: g.ilk, son: g.son, resmiId: id, konum });
+          log(`  ≈ ${id} ${h.ad}: site sağlaması geçti (${ozet.tamGun}/${ozet.toplam} gün birebir)`);
+        }
         const eski = durumlar.get(id)?.dosya ?? null;
         const alindi = simdi();
         const { dosya, tur } = M.yayinDosyasiUret({ resmiId: id, gunler, alindi, calisma, eski, bugun });
         yeni.set(id, dosya);
         karantina.delete(id);
-        durumlar.set(id, M.dosyaDurumu(dosya, { bugun, simdi: alindi, tz: h.tz, sagiamaGerekli: !!siteKapi }));
+        durumlar.set(id, M.dosyaDurumu(dosya, { bugun, simdi: alindi, tz: h.tz }));
         log(`  ✓ ${id} ${h.iso2 ?? h.countryId} ${h.ad}: ${tur} (${dosya.gecerlilik.ilk}..${dosya.gecerlilik.son})`);
       } catch (e) {
         reddedilen.push({ vakitIlceId: id, sebep: `doğrulama: ${e.message}` });
         // Katman 0 tanı: ham yanıttan yalnız türetilmiş öznitelik; üretim/doğrulama hatası karantinayı etkilemez (null → alan yok).
         // Site sağlaması reddinde (SAGLAMA/SITE) tanı üretilmez: sınıf kod'dan gelir, tanı kuralı gece yarısı sınıfına yanlış yönlendirmesin.
-        const tani = e.kod === "SAGLAMA" || e.kod === "SITE" ? null : M.taniUret(ham, sozlesme, { resmiId: id, konum: { lat: h.lat, lon: h.lon, tz: h.tz } });
+        const tani = e.kod === "SAGLAMA" || e.kod === "SITE" || e.kod === "SITE_KAPSAM" ? null : M.taniUret(ham, sozlesme, { resmiId: id, konum: { lat: h.lat, lon: h.lon, tz: h.tz } });
         { const kayit = M.karantinayaAl(karantina.get(id), { id, kod: M.redKodu(e, "dogrulama"), bugun, tani }); karantina.set(id, M.karantinayaAl(karantina.get(id), { id, kod: kayit.kod, bugun, tani, girdi: girdiFn(kayit, h) })); }
         log(`  ✗ ${id} ${h.ad}: reddedildi (${e.message}); dosya yazılmadı`);
       }
@@ -262,7 +274,7 @@ export async function vakitCekCalistir({ secenekler, sozlesme, bugun = bugunIsta
     // Kısmi ilerleme tutarlı kaydedilir: geçerli yeni dosyalar + çalışma SONRASI duruma göre vakit-meta.json (tek atomik toplu yazım).
     const bitis = simdi();
     const meta = M.vakitMetaUret({ hedefler: tumHedefler === hedefler ? hedefler : tumHedefler,
-      durumlar: tumHedefler === hedefler ? durumlar : new Map([...(await M.durumlariOku(ciktiDizini, tumHedefler, { bugun, simdi: bitis, sagiamaGerekli: !!siteKapi })), ...durumlar]),
+      durumlar: tumHedefler === hedefler ? durumlar : new Map([...(await M.durumlariOku(ciktiDizini, tumHedefler, { bugun, simdi: bitis })), ...durumlar]),
       simdi: bitis, gun: bugun, karantina, hataSayisi: reddedilen.length,
       sonCalisma: { runId: calisma.runId, ulke: ulke ?? null, secilen: secilen.length, yazilan: yeni.size, reddedilen: reddedilen.length,
         kotaAtlanan: kotaAtlanan.length, durdu: durdu ? durdu.kod : null } });
@@ -297,8 +309,8 @@ async function ana() {
   const rapor = await vakitCekCalistir({ secenekler, sozlesme, bugun,
     calisma: { runId: env.GITHUB_RUN_ID ?? "yerel", commit: env.GITHUB_SHA ?? null },
     kapiKur: () => resmiKapiKur({ env, sozlesme, bugun }),
-    // D30: Diyanet sitesi sağlaması (yalnız SITE_SAGLAMA=1 iş akışlarında; test ve yerel çalışma ağsız kalır).
-    siteKapi: env.SITE_SAGLAMA === "1" ? siteKapisiKur({}) : null });
+    // D30: Diyanet sitesi sağlaması (üretim hattında HER ZAMAN açık; kapatma anahtarı yoktur).
+    siteKapi: siteKapisiKur({}) });
   if (rapor.kuruCalis) {
     console.log(`KURU_CALIS toplam hedef ${rapor.toplamHedef}, aday ${rapor.aday}, bu çalışmada seçilecek ${rapor.secilecek} (limit ${secenekler.limit}); HTTP isteği: ${rapor.http}`);
     console.log(`Kapsam dışı (lat/lon/tz çapası yok, çekilmez): ${rapor.kapsamDisi}`);

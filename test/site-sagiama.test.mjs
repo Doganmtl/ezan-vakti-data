@@ -25,9 +25,9 @@ function hamYanit(g, konum) {
   });
 }
 /** Sahte site tablosu: 2026-01-01..2027-02-28. mod: "dst" (yaz saatli saat, Diyanet sitesi gibi) | "ham" (DST'siz) | "bozuk" (+7 dk). */
-function siteHtml(konum, mod) {
+function siteHtml(konum, mod, bitis = "2028-03-01") {
   const satir = [];
-  for (let d = "2026-01-01"; d <= "2027-02-28"; d = gunEkle(d, 1)) {
+  for (let d = "2026-01-01"; d <= bitis; d = gunEkle(d, 1)) {
     const taban = kis(konum.tz, d), fark = mod === "dst" ? O.ianaOfsetDk(konum.tz, d) - taban : 0;
     const v = dkler(konum, d, taban).map((x) => O.saatDk(x + fark + (mod === "bozuk" ? 7 : 0)));
     const [y, m, g] = d.split("-").map(Number);
@@ -35,23 +35,24 @@ function siteHtml(konum, mod) {
   }
   return `<html><body>${"x".repeat(1200)}<table><tbody>${satir.join("\n")}</tbody></table></body></html>`;
 }
-const siteKapisi = (mod, hata = null) => ({ async oku(id) { if (hata) throw new S.SagiamaHatasi(hata, "site yok"); return { tablo: S.siteAyristir(siteHtml(BERLIN, mod)), zaman: "2026-12-13T17:00:00.000Z", adres: S.siteAdresi(id) }; } });
+const KOLKATA = { lat: 28.6139, lon: 77.209, tz: "Asia/Kolkata" };
+const siteKapisi = (mod, hata = null, konum = BERLIN) => ({ async oku(id) { if (hata) throw new S.SagiamaHatasi(hata, "site yok"); return { tablo: S.siteAyristir(siteHtml(konum, mod)), zaman: "2026-12-13T17:00:00.000Z", adres: S.siteAdresi(id) }; } });
 
-async function kurulum(t) {
+async function kurulum(t, konum = BERLIN) {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), "sagiama-")); t.after(() => fs.rm(dir, { recursive: true, force: true }));
   const k = path.join(dir, "katalog"), yaz = async (p, d) => { await fs.mkdir(path.dirname(path.join(k, p)), { recursive: true }); await fs.writeFile(path.join(k, p), JSON.stringify(d)); };
   await yaz("ulkeler.json", [{ id: 13, ad: "Almanya", adYerel: "ALMANYA", iso2: "DE" }]);
   await yaz("eyaletler/13.json", [{ id: 850, ad: "BERLIN", adYerel: "BERLIN" }]);
   await yaz("sehirler/850.json", [{ ad: "BERLIN", adYerel: "BERLIN", vakitIlceId: 11002 }]);
   await yaz("resmi/sehirler/13.json", [{ id: 1, vakitIlceId: 11002, nufus: 100 }]);
-  await yaz("resmi/meta.json", { surum: 1, capalar: [{ vakitIlceId: 11002, ...BERLIN }] });
+  await yaz("resmi/meta.json", { surum: 1, capalar: [{ vakitIlceId: 11002, ...konum }] });
   return { k, c: path.join(dir, "cikti") };
 }
 const zaman = () => { let n = Date.parse("2026-12-04T10:00:00Z"); return () => new Date((n += 1000)).toISOString(); };
-async function calistir(t, siteKapi) {
-  const { k, c } = await kurulum(t), kayit = { aralik: [], rezerv: [] };
+async function calistir(t, siteKapi, konum = BERLIN) {
+  const { k, c } = await kurulum(t, konum), kayit = { aralik: [], rezerv: [] };
   const kapiKur = async () => ({ istemci: { toplamIstek: 0 }, async kotaIzni() { return 100; }, parametreIzni: () => ({ izin: true }), async oncedenYaz(ids) { kayit.rezerv.push(...ids); },
-    async aralik(g) { kayit.aralik.push(g.cityId); return hamYanit(g, BERLIN); }, async kaydet() {} });
+    async aralik(g) { kayit.aralik.push(g.cityId); return hamYanit(g, konum); }, async kaydet() {} });
   const r = await vakitCekCalistir({ secenekler: { limit: 50, ulke: null, kuruCalis: false, katalogDizini: k, ciktiDizini: c }, sozlesme: SOZ, bugun: BUGUN, simdi: zaman(), kapiKur, log: () => {}, siteKapi });
   const oku = async (f) => JSON.parse(await fs.readFile(path.join(c, f), "utf8"));
   return { r, kayit, c, oku };
@@ -66,20 +67,17 @@ test("siteAyristir: tablo satırlarını (Türkçe ay adları, HTML varlıkları
   assert.equal(S.siteAyristir(siteHtml(BERLIN, "ham").replace(/Ağustos/g, "&#286;ustos&#x20;")).has("2026-08-05"), false); // tanınmayan ay satırı atlanır, sayfa yine ayrışır
 });
 
-test("adayKarar: sitede dönüşümlü saat görünüyorsa dönüşümlü, ham saat görünüyorsa ham seçilir (kış penceresinde ikisi aynı; yıllar arası kıyas ayırır)", () => {
-  const ham = JSON.parse(JSON.stringify(hamYanit({ cityId: 1, ilk: gunEkle(BUGUN, -1) }, BERLIN)));
-  const a = M.aralikAdaylari(ham, SOZ, { ilk: gunEkle(BUGUN, -1), son: gunEkle(BUGUN, 363), resmiId: 1, konum: BERLIN });
-  assert.ok(a.donusum && a.ham);
-  const ad = [{ ad: "donusum", gunler: a.donusum }, { ad: "ham", gunler: a.ham }];
-  const kabul = (iF, iS) => O.ianaOfsetDk("Europe/Berlin", iF) === O.ianaOfsetDk("Europe/Berlin", iS);
-  assert.equal(S.adayKarar(ad, S.siteAyristir(siteHtml(BERLIN, "dst")), { karsilastirilabilir: kabul }).aday, "donusum");
-  assert.equal(S.adayKarar(ad, S.siteAyristir(siteHtml(BERLIN, "ham")), { karsilastirilabilir: kabul }).aday, "ham");
-  const kotu = S.adayKarar(ad, S.siteAyristir(siteHtml(BERLIN, "bozuk")), { karsilastirilabilir: kabul });
-  assert.equal(kotu.sonuc, "eslesmedi"); assert.ok(kotu.tam.every((x) => x.farkli > 0));
-  // Özet saat değeri taşımaz (D11).
-  assert.doesNotMatch(JSON.stringify(S.sagiamaOzeti(S.adayKarar(ad, S.siteAyristir(siteHtml(BERLIN, "dst")), { karsilastirilabilir: kabul }), "2026-12-13T17:00:00.000Z")), /"\d\d:\d\d"/);
-  // Ortak gün yoksa sağlanamaz.
-  assert.equal(S.adayKarar(ad, new Map()).sonuc, "saglanamadi");
+test("hamKarar: yalnız TÜM günler sitede var ve birebir eşitse eşleşir; tolerans yok, başka yıl kıyası yok, sitede olmayan gün doğrulanmış sayılmaz", () => {
+  const tablo = S.siteAyristir(siteHtml(BERLIN, "ham"));
+  const gun = (d) => ({ t: kisa(d), v: dkler(BERLIN, d, 60).map(O.saatDk) });
+  const gunler = Array.from({ length: 30 }, (_, i) => gun(gunEkle("2027-07-01", i)));
+  assert.equal(S.hamKarar(gunler, tablo).sonuc, "eslesti");
+  const bir = gunler.map((g, i) => (i === 3 ? { ...g, v: g.v.map((x, j) => (j === 2 ? O.saatDk(O.saatDk && Number(x.slice(0, 2)) * 60 + Number(x.slice(3)) + 1) : x)) } : g));
+  const k = S.hamKarar(bir, tablo); assert.equal(k.sonuc, "eslesmedi"); assert.equal(k.tam.farkli, 1); // 1 dk bile eşit sayılmaz
+  const kisaTablo = S.siteAyristir(siteHtml(BERLIN, "ham", "2027-07-10"));
+  const kap = S.hamKarar(gunler, kisaTablo); assert.equal(kap.sonuc, "saglanamadi"); assert.equal(kap.tam.kapsamDisi, 20); // sitede olmayan gün doğrulanmadı
+  assert.equal(S.eksikSiteGunu(["2027-07-01", "2029-01-01"], tablo), 1);
+  assert.doesNotMatch(JSON.stringify(k), /"\d\d:\d\d"/);
 });
 
 test("gunHakemi: Monthly–yayındaki farkında sitede hangi API değeri görünüyorsa o seçilir; ikisi de yoksa çözülemeyen olarak bildirilir", () => {
@@ -119,50 +117,52 @@ test("siteKapisiKur: hız sınırı, yalnız bellek önbelleği (diske yazmaz), 
   await assert.rejects(sinirli.oku(2), (e) => e.kod === "SITE_SINIR");
 });
 
-test("ham aday: Diyanet'in verdiği saatler değiştirilmeden yazılır, o verinin fiilî ofsetidir; sağlama kaydı olmadan ofset kapısı reddeder", () => {
+test("ofsetDuzelt (D29): saatler HİÇBİR koşulda değişmez; yaz saatli günde de ham kalır, o verinin fiilî ofsetidir, kaydırma kaydı hep 0", () => {
   const g = Array.from({ length: 3 }, (_, i) => { const d = gunEkle("2027-07-10", i); return { t: kisa(d), v: dkler(BERLIN, d, 60).map(O.saatDk) }; });
-  const ham = O.ofsetDuzelt(g, BERLIN, isoTarih, { ham: true });
-  assert.deepEqual(ham.gunler.map((x) => x.v), g.map((x) => x.v)); assert.deepEqual(ham.gunler.map((x) => x.o), [60, 60, 60]);
-  assert.deepEqual(ham.iz.kaydirma, { 0: 3 });
-  const don = O.ofsetDuzelt(g, BERLIN, isoTarih);
-  assert.deepEqual(don.gunler.map((x) => x.o), [120, 120, 120]); assert.notDeepEqual(don.gunler[0].v, g[0].v);
-  assert.throws(() => O.hamOfsetlerDogrula(ham.gunler, "Europe/Berlin", isoTarih, ham.iz), /sağlama kaydı yok/);
-  const iz = { ...ham.iz, sagiama: { aday: "ham", sonuc: "eslesti", tamGun: 20, tamFark: 0 } };
-  assert.equal(O.hamOfsetlerDogrula(ham.gunler, "Europe/Berlin", isoTarih, iz), true);
-  assert.throws(() => O.hamOfsetlerDogrula(ham.gunler.map((x) => ({ ...x, o: 90 })), "Europe/Berlin", isoTarih, { ...iz, hamOfset: { 90: 3 } }), /izinli değil/);
+  const r = O.ofsetDuzelt(g, BERLIN, isoTarih);
+  assert.deepEqual(r.gunler.map((x) => x.v), g.map((x) => x.v)); assert.deepEqual(r.gunler.map((x) => x.o), [60, 60, 60]);
+  assert.deepEqual(r.iz.kaydirma, { 0: 3 }); assert.equal(r.iz.yontem, O.OFSET_YONTEMI);
+  assert.throws(() => O.hamOfsetlerDogrula(r.gunler, "Europe/Berlin", isoTarih, r.iz), /sağlama kaydı yok/);
+  const w = Array.from({ length: 3 }, (_, i) => { const d = gunEkle("2027-01-10", i); return { t: kisa(d), v: dkler(BERLIN, d, 60).map(O.saatDk) }; });
+  const rw = O.ofsetDuzelt(w, BERLIN, isoTarih), iz = { ...rw.iz, sagiama: { aday: "ham", sonuc: "eslesti", toplam: 3, tamGun: 3, tamFark: 0, kapsamDisi: 0 } };
+  assert.equal(O.hamOfsetlerDogrula(rw.gunler, "Europe/Berlin", isoTarih, iz), true);
+  assert.throws(() => O.hamOfsetlerDogrula(rw.gunler, "Europe/Berlin", isoTarih, { ...iz, sagiama: { ...iz.sagiama, toplam: 4, kapsamDisi: 1 } }), /sağlama kaydı yok/); // doğrulanmayan gün varsa kayıt geçersiz
+  assert.throws(() => O.hamOfsetlerDogrula(rw.gunler.map((x) => ({ ...x, o: 90 })), "Europe/Berlin", isoTarih, { ...iz, hamOfset: { 90: 3 } }), /tutarsız/);
 });
 
-test("yurt dışı akışı (siteKapi açık): sitede yaz saatli değer görünüyorsa dönüşümlü dosya yayınlanır, kayıtta yalnız türetilmiş sağlama özeti vardır", async (t) => {
-  const { r, c, oku } = await calistir(t, siteKapisi("dst"));
+test("yurt dışı akışı: site Awqat ham saatiyle birebir aynıysa dosya yayınlanır; saatler Diyanet'in verdiği gibi, kaydırma yok, sağlama kaydında yalnız sayılar", async (t) => {
+  const { r, oku } = await calistir(t, siteKapisi("ham", null, KOLKATA), KOLKATA);
   assert.equal(r.yazilan, 1); assert.equal(r.reddedilen.length, 0);
   const d = await oku("vakitler/11002.json");
-  assert.equal(d.kaynak.ofset.sagiama.aday, "donusum"); assert.equal(d.kaynak.ofset.sagiama.tamFark, 0);
-  assert.equal(d.gunler.find((x) => x.t === "01.07.2027").o, 120);
-  M.dosyaOfsetDogrula(d, "Europe/Berlin");
+  assert.equal(d.kaynak.ofset.sagiama.aday, "ham"); assert.equal(d.kaynak.ofset.sagiama.kapsamDisi, 0); assert.equal(d.kaynak.ofset.sagiama.tamGun, 365);
+  assert.deepEqual([...new Set(d.gunler.map((x) => x.o))], [330]); assert.deepEqual(d.kaynak.ofset.kaydirma, { 0: 365 });
+  const hamGun = hamYanit({ cityId: 11002, ilk: gunEkle(BUGUN, -1) }, KOLKATA).find((x) => x.gregorianDateShort === "01.07.2027");
+  assert.equal(d.gunler.find((x) => x.t === "01.07.2027").v[2], hamGun.dhuhr); // API'nin öğlesi değişmeden
   assert.doesNotMatch(JSON.stringify(d.kaynak), /"\d\d:\d\d"/);
-  assert.ok(c);
+  M.dosyaOfsetDogrula(d, "Asia/Kolkata");
 });
 
-test("yurt dışı akışı: sitede DST'siz (ham) değer görünüyorsa ham aday yayınlanır; saatler Diyanet'in verdiği gibi, o = ham ofset; kapılar geçer", async (t) => {
-  const { r, oku } = await calistir(t, siteKapisi("ham"));
-  assert.equal(r.yazilan, 1); assert.equal(r.reddedilen.length, 0);
-  const d = await oku("vakitler/11002.json");
-  assert.equal(d.kaynak.ofset.sagiama.aday, "ham");
-  assert.deepEqual([...new Set(d.gunler.map((x) => x.o))], [60]);
-  assert.deepEqual(d.kaynak.ofset.kaydirma, { 0: 365 });
-  const hamGun = hamYanit({ cityId: 11002, ilk: gunEkle(BUGUN, -1) }, BERLIN).find((x) => x.gregorianDateShort === "01.07.2027");
-  assert.equal(d.gunler.find((x) => x.t === "01.07.2027").v[2], hamGun.dhuhr); // Diyanet'in API'de verdiği öğle, değişmeden
-  M.dosyaOfsetDogrula(d, "Europe/Berlin");
-  assert.equal(M.dosyaDurumu(d, { bugun: BUGUN, simdi: "2026-12-05T00:00:00.000Z", tz: "Europe/Berlin" }).durum, "taze");
-});
-
-test("yurt dışı akışı: hiçbir API adayı siteyle eşleşmezse dosya yazılmaz, karantina SAGLAMA (tanısız, saat değeri yok), koşu durmaz", async (t) => {
-  const { r, oku } = await calistir(t, siteKapisi("bozuk"));
+test("yurt dışı akışı: sitede yaz saatli (yerel) değer görünüyorsa ham değer eşleşmez → dosya YAZILMAZ, kendi +60 dönüşümümüz seçilmez; karantina SAGLAMA, koşu durmaz", async (t) => {
+  const { r, oku } = await calistir(t, siteKapisi("dst"));
   assert.equal(r.yazilan, 0); assert.equal(r.durdu, null); assert.equal(r.reddedilen.length, 1);
   await assert.rejects(oku("vakitler/11002.json"));
   const meta = await oku("vakit-meta.json"), k = meta.karantina[0];
   assert.deepEqual([k.id, k.kod, k.tani], [11002, "SAGLAMA", undefined]);
   assert.doesNotMatch(JSON.stringify(meta.karantina), /"\d\d:\d\d"/);
+});
+
+test("yurt dışı akışı: bozuk (+7 dk) site değeri → karantina SAGLAMA", async (t) => {
+  const { r, oku } = await calistir(t, siteKapisi("bozuk"));
+  assert.equal(r.yazilan, 0); assert.equal((await oku("vakit-meta.json")).karantina[0].kod, "SAGLAMA");
+});
+
+test("yurt dışı akışı: site 2027'nin tamamını göstermiyorsa (doğrulanamayan gün) API isteği ve kota rezervasyonu YOK, SITE_KAPSAM karantinası; veri varsayılmaz", async (t) => {
+  const kisaSite = { async oku() { return { tablo: S.siteAyristir(siteHtml(BERLIN, "ham", "2027-02-28")), zaman: "2026-12-13T17:00:00.000Z", adres: "x" }; } };
+  const { r, kayit, oku } = await calistir(t, kisaSite);
+  assert.deepEqual(kayit.aralik, []); assert.deepEqual(kayit.rezerv, []); assert.equal(r.yazilan, 0);
+  const k = (await oku("vakit-meta.json")).karantina[0];
+  assert.deepEqual([k.id, k.kod, k.sonrakiDeneme], [11002, "SITE_KAPSAM", gunEkle(BUGUN, 1)]);
+  await assert.rejects(oku("vakitler/11002.json"));
 });
 
 test("yurt dışı akışı: site okunamazsa API isteği ve kota rezervasyonu YOK, yer karantinada (SITE, 1 gün) bekler, koşu durmaz", async (t) => {
@@ -173,21 +173,15 @@ test("yurt dışı akışı: site okunamazsa API isteği ve kota rezervasyonu YO
   assert.deepEqual([k.id, k.kod, k.sonrakiDeneme], [11002, "SITE", gunEkle(BUGUN, 1)]);
 });
 
-test("sabit kaydırmalı yayın dosyası (Sahalin 16022) sağlama açıkken taze sayılmaz ve yeniden üretilmeye aday olur; kapalıyken eskisi gibi taze; yaz saati grubu etkilenmez", async () => {
+test("eski yayınlar yeniden çekime SÜRÜLMEZ (kota): dönüşümlü eski dosyaların durumu tarih kuralıyla belirlenir; denetim ayrı araçla yapılır", async () => {
   const sahalin = JSON.parse(await fs.readFile("docs/v1/yurtdisi/vakitler/16022.json", "utf8"));
-  assert.deepEqual(Object.keys(sahalin.kaynak.ofset.kaydirma), ["60"]);
-  const ek = { bugun: "2026-12-13", simdi: "2026-12-13T18:00:00.000Z", tz: "Asia/Sakhalin" };
-  assert.equal(M.dosyaDurumu(sahalin, ek).durum, "taze");
-  const d = M.dosyaDurumu(sahalin, { ...ek, sagiamaGerekli: true });
-  assert.equal(d.durum, "eski"); assert.ok(d.dosya); // yayında kalır (hazır sayılır), yalnız yenileme adayı
-  const berlin = JSON.parse(await fs.readFile("docs/v1/yurtdisi/vakitler/10122.json", "utf8"));
-  assert.equal(M.dosyaDurumu(berlin, { bugun: "2026-12-13", simdi: "2026-12-13T18:00:00.000Z", tz: "Europe/Berlin", sagiamaGerekli: true }).durum, "taze");
+  assert.equal(M.dosyaDurumu(sahalin, { bugun: "2026-12-13", simdi: "2026-12-13T18:00:00.000Z", tz: "Asia/Sakhalin" }).durum, "taze");
 });
 
 test("karantina sınıfı: SAGLAMA → Diyanet kaynak, SITE → geçici teknik (tanı sınıfı bozmaz)", async () => {
   const { karantinaSinifla } = await import("../scripts/resmi/olay-yonetimi.mjs");
   assert.equal(karantinaSinifla({ id: 1, kod: "SAGLAMA" }).sinif, "DIYANET_KAYNAK");
-  assert.equal(karantinaSinifla({ id: 1, kod: "SITE" }).sinif, "GECICI_TEKNIK");
+  assert.equal(karantinaSinifla({ id: 1, kod: "SITE" }).sinif, "GECICI_TEKNIK"); assert.equal(karantinaSinifla({ id: 1, kod: "SITE_KAPSAM" }).sinif, "GECICI_TEKNIK");
   assert.ok(M.KARANTINA_KODLARI.includes("SAGLAMA") && M.KARANTINA_KODLARI.includes("SITE"));
   assert.equal(M.geriCekilmeGun("SITE", 1), 1); assert.equal(M.geriCekilmeGun("SAGLAMA", 1), 30);
 });
@@ -237,16 +231,47 @@ test("Türkiye Monthly hakemi: site yayındaki değeri gösteriyorsa yayındaki 
   assert.equal(S.monthlyHakemi({ sonuc: "esit" }, eski, new Map(), ek).sonuc, "esit");
 });
 
-test("dosyaKapisi: aynı tarihler birebir eşit olmalı; fark → SAGLAMA, yetersiz ortak gün → SITE_KAPSAM; Türkiye DateRange yenilemesi de bu kapıdan geçer", async () => {
+test("dosyaKapisi: aynı tarihler birebir eşit olmalı; fark → SAGLAMA, yetersiz ortak gün → SITE_KAPSAM; Türkiye yolu bu kapıyı KULLANMAZ: orada site yalnız Monthly–DateRange uyuşmazlığında hakemdir", async () => {
   const eski = await trEski(), yeni = JSON.parse(JSON.stringify(eski));
   const gun = isoTarih(eski.gunler[5].t);
   const sag = S.dosyaKapisi(eski.gunler, trSite(eski)); assert.equal(sag.farkli, 0); assert.ok(sag.karsilastirilan >= 7);
   assert.throws(() => S.dosyaKapisi(eski.gunler, trSite(eski, { [gun]: { 0: 1 } })), (e) => e.kod === "SAGLAMA" && /1\/\d+ gün/.test(e.message) && !/\d\d:\d\d/.test(e.message));
   assert.throws(() => S.dosyaKapisi(eski.gunler, new Map()), (e) => e.kod === "SITE_KAPSAM");
+  assert.throws(() => S.dosyaKapisi(eski.gunler, new Map([...trSite(eski)].slice(0, 20))), (e) => e.kod === "SITE_KAPSAM"); // sitede olmayan gün doğrulanmış sayılmaz
   assert.equal(yeni.gunler.length, 365);
 });
 
-test("iş akışları: üç veri hattında (DateRange, Monthly, yurt dışı) SITE_SAGLAMA=1; belgelerde D30 kuralı yazılı", async () => {
-  for (const f of ["guncelle.yml", "guncelle-aylik.yml", "yurtdisi-vakitler.yml"]) assert.match(await fs.readFile(`.github/workflows/${f}`, "utf8"), /SITE_SAGLAMA: "1"/, f);
+test("iş akışları: Türkiye hatlarında (DateRange, Monthly) SITE_SAGLAMA=1 (yurt dışında kapatma anahtarı yok); belgelerde D30 kuralı yazılı", async () => {
+  for (const f of ["guncelle.yml", "guncelle-aylik.yml"]) assert.match(await fs.readFile(`.github/workflows/${f}`, "utf8"), /SITE_SAGLAMA: "1"/, f);
   for (const f of ["DECISIONS.md", "CLAUDE.md", "AGENTS.md"]) assert.match(await fs.readFile(f, "utf8"), /D30/, f);
+});
+
+// ---- D29 izlenebilirlik / yetkisiz saat değişikliği regresyonu ----
+test("yayın kapısı: yayınlanacak saatler Awqat'tan alınan ham imzayla birebir uyuşmalı; +1 dk ya da +60 dk değiştirilmiş gün yayını durdurur", () => {
+  const g = Array.from({ length: 30 }, (_, i) => { const d = gunEkle("2027-07-01", i); return { t: kisa(d), v: dkler(BERLIN, d, 60).map(O.saatDk) }; });
+  const r = O.ofsetDuzelt(g, BERLIN, isoTarih), iz = { ...r.iz, hamImza: M.hamImzasi(g) };
+  const ortak = { resmiId: 11002, alindi: "2026-12-13T10:00:00.000Z", calisma: { runId: "t", commit: null }, bugun: "2026-12-13" };
+  const sakla = (gunler) => Object.assign(gunler, { ofsetIzi: iz });
+  const dk = (hhmm, n) => O.saatDk(Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3)) + n);
+  const oynak = (n) => r.gunler.map((x, i) => (i === 4 ? { ...x, v: x.v.map((y, j) => (j === 3 ? dk(y, n) : y)) } : x));
+  for (const n of [1, 60]) assert.throws(() => M.yayinDosyasiUret({ ...ortak, gunler: sakla(oynak(n)), ofsetIzi: iz }), /ham değerlerle uyuşmuyor/, `+${n} dk`);
+  assert.equal(M.hamImzasi(g), M.hamImzasi(r.gunler)); // değiştirilmemiş saatler imzayı korur
+});
+
+test("Türkiye yolu saat değiştirmez: vakitDonustur yalnız HH:MM'e keser, değer eklemez/çıkarmaz", async () => {
+  const { vakitDonustur } = await import("../scripts/resmi/awqat-adaptor.mjs");
+  const g = { gregorianDateShort: "20.12.2026", gregorianDateLongIso8601: "2026-12-20T00:00:00.0000000+03:00", fajr: "06:15:00", sunrise: "07:55", dhuhr: "12:40", asr: "14:50", maghrib: "17:20", isha: "18:49", hijriDateLong: "x" };
+  const r = vakitDonustur(g, SOZ);
+  assert.deepEqual(r.v, ["06:15", "07:55", "12:40", "14:50", "17:20", "18:49"]);
+});
+
+test("saat–ofset tutarlılık kapısı: ham saat + günün gerçek (IANA) ofseti uyuşmuyorsa dosya reddedilir (alarm/geri sayım 1 saat kayar)", () => {
+  const g = Array.from({ length: 3 }, (_, i) => { const d = gunEkle("2027-07-10", i); return { t: kisa(d), v: dkler(BERLIN, d, 60).map(O.saatDk) }; });
+  const r = O.ofsetDuzelt(g, BERLIN, isoTarih), sg = { aday: "ham", sonuc: "eslesti", toplam: 3, tamGun: 3, tamFark: 0, kapsamDisi: 0 };
+  // Temmuz: Berlin gerçek ofset 120, ham ofset 60 → tutarsız → ret
+  assert.throws(() => O.hamOfsetlerDogrula(r.gunler, "Europe/Berlin", isoTarih, { ...r.iz, sagiama: sg }), /tutarsız/);
+  // Kış: ham 60 = gerçek 60 → geçer
+  const k = Array.from({ length: 3 }, (_, i) => { const d = gunEkle("2027-01-10", i); return { t: kisa(d), v: dkler(BERLIN, d, 60).map(O.saatDk) }; });
+  const rk = O.ofsetDuzelt(k, BERLIN, isoTarih);
+  assert.equal(O.hamOfsetlerDogrula(rk.gunler, "Europe/Berlin", isoTarih, { ...rk.iz, sagiama: sg }), true);
 });

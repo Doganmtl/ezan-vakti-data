@@ -31,3 +31,5 @@ Vakit yalnız Diyanet'ten gelir. Bir vakit değeri asla tahmin edilmez, yorumlan
 
 ## D30 — Diyanet SİTESİ sağlama kuralı (Dogan, 13 Aralık 2026; sabit, tüm veri)
 Veri yalnız Diyanet API'sinden gelir; Diyanet sitesinden ASLA veri alınmaz, site yalnız SAĞLAMA aracıdır (scripts/resmi/site-sagiama.mjs). Hangi API değerinin yayınlanacağı sitedeki değerle eşleşmeye göre seçilir (Monthly/DateRange, ofsetli/ham); hiçbiri eşleşmezse dosya yayına girmez. Site değeri hiçbir dosya/kayıt/rapora yazılmaz. Site erişilemezse dosya karantinada bekler (API isteği atılmaz). Kapsam: Türkiye + yurt dışı, tüm yayın yolları.
+
+**13 Aralık 17:46 kesin talimatı:** Awqat'ın saatleri hiçbir koşulda değiştirilmez (kendi ofset/yaz saati dönüşümü yok); ham değer ile dönüşümlü değer "iki aday" değildir. Yurt dışında dosyanın her günü sitede aynı tarihle birebir eşit olmalıdır (tolerans ve başka yıl kıyası yok); sitede olmayan gün doğrulanmış sayılmaz ve yayınlanmaz. Türkiye'de site yalnız Monthly–DateRange uyuşmazlığında hakemdir. Site saatleri hiçbir yere yazılmaz.
