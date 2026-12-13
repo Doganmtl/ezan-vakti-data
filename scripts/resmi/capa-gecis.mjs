@@ -86,7 +86,9 @@ export function tasimaCoz(tasima, secim, uygulanan = [], ctx = {}) {
     if (damgaIndeksi >= i) { yapildi.add(g.id); continue; } // seçim bu geçişten sonraki katalogla yapılmış: zaten yeni
     if (damga !== null && !sira.some((x) => x.onceki === damga || x.sonraki === damga)) { durumlar[g.id] = "belirsiz"; break; } // tanınmayan katalog imzası
     const hedefler = new Map();
-    for (const k of tasima.kayitlar) if (k.gecis === g.id && k.eski === id && adNorm(k.ad) === adNorm(secim.ad)) hedefler.set(k.yeni, k);
+    // Yerleşim kimliği (g) kayıtlı seçimde varsa ad yerine KESİN kimlik esas alınır (aynı adlı yerleşimler ayrışır); yoksa ad+eski kimlik.
+    const gKesin = Number.isSafeInteger(secim.g) && secim.g > 0;
+    for (const k of tasima.kayitlar) if (k.gecis === g.id && k.eski === id && (gKesin ? k.g === secim.g && (secim.u === undefined || k.u === secim.u) : adNorm(k.ad) === adNorm(secim.ad))) hedefler.set(k.yeni, k);
     if (hedefler.size === 0) { yapildi.add(g.id); continue; }
     const kayitlar = [...hedefler.values()];
     const eskiSecim = damga === null && g.yayinTarihi && secim.secimZamani && secim.secimZamani < g.yayinTarihi; // imzasız seçim, katalog yayınından ÖNCE yapılmış
@@ -208,12 +210,18 @@ export const anlamAdresi = (vakitIlceId, anlam) => `yurtdisi/vakitler-anlam/${va
  * yaz: yayın hattının yazacağı adres. oku: istemcinin okuyacağı adres; yeni katalogdaki istemci yeni adresi okur ve yoksa eskiye DÜŞMEZ (dosya-bekliyor);
  * eski katalogdaki istemci eski adresi okur.
  */
-export function vakitAdresleri(tasima, vakitIlceId, { yerelKatalogImza = null } = {}) {
+export function vakitAdresleri(tasima, vakitIlceId, { yerelKatalogImza = null, yaGecisli = false } = {}) {
   const a = [...(tasima?.anlamlar ?? [])].reverse().find((x) => x.vakitIlceId === vakitIlceId);
   const eski = `yurtdisi/vakitler/${vakitIlceId}.json`;
-  if (!a) return { yaz: eski, oku: eski, anlamli: false };
+  const ya = `yurtdisi/vakitler-ya/${vakitIlceId}.json`;
+  if (!a) {
+    // Anlamsız kimlik: gece yarısı geçişli (Yol A) seri ayrı adrese; istemci önce vakitler-ya'yı dener, 404'te vakitler'e düşer.
+    return { yaz: yaGecisli ? ya : eski, oku: eski, okuSirasi: [ya, eski], anlamli: false };
+  }
   const yeniKatalog = yerelKatalogImza !== null && yerelKatalogImza === tasima.katalogImza;
-  return { yaz: a.adres, oku: yeniKatalog ? a.adres : eski, anlamli: true, eskiyeDusme: false };
+  // Anlamlı kimlik: anlam adresi önceliklidir ve gece yarısı geçişli günleri de taşıyabilir (yalnız yeni katalogdaki, Yol A bilen istemci okur).
+  // Eski katalogdaki istemci eski adresi okur; yeni katalogdaki istemci anlam adresinde dosya yoksa ESKİYE/vakitler-ya'ya DÜŞMEZ.
+  return { yaz: a.adres, oku: yeniKatalog ? a.adres : eski, okuSirasi: yeniKatalog ? [a.adres] : [eski], anlamli: true, eskiyeDusme: false };
 }
 
 /** Tutarlılık: katalog imzası, taşıma dosyası, anlam kayıtları ve (varsa) vakit dosyaları. Eski adres dosyası donmuşsa içeriği değişmemiş olmalı. */
