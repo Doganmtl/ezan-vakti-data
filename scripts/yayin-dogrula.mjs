@@ -49,7 +49,7 @@ if(kind==="daily"){
  // Anlam adresi kuralları (HEAD'deki gözden geçirilmiş tasima.json + katalog imzası): yeni anlamlı kimlik eski adrese YAZILAMAZ (eski adreste dosya olmasa da),
  // anlam dosyası yalnız en yeni anlam adresine yazılır, katalog imzası ile taşıma imzası uyuşmalı, donmuş eski adres dosyası değişmemiş olmalı.
  const {anlamTutarliligi,vakitAdresleri}=await import("./resmi/capa-gecis.mjs");
- const {YATSI_GECE_GECISI_ETKIN}=await import("./resmi/sozlesme2.mjs");
+ const {YATSI_GECE_GECISI_ETKIN,sirali:siraliYolA}=await import("./resmi/sozlesme2.mjs");
  let tasima=null;try{tasima=json("yurtdisi/resmi/tasima.json",true);}catch{/* tasima yok: anlam kaydı yok */}
  if(tasima){
   let rm=null;try{rm=json("yurtdisi/resmi/meta.json",true);}catch{/* katalog meta yok */}
@@ -72,7 +72,7 @@ if(kind==="daily"){
   try{dosyaOfsetDogrula(cur,hedef.get(id));}catch(e){throw Error("yurtdisi prayer offset != IANA tz offset: "+id+" ("+e.message+")");}
   const tur=gecisTuru(head,cur),z=tur==="dogrulandi"?cur.dogrulama.zaman:cur.guncelleme;
   if(stamp(z)>Date.parse(m.guncelleme))throw Error("yurtdisi prayer file newer than vakit-meta: "+id);
-  gunlerDogrula(cur.gunler,today,14);}
+  gunlerDogrula(cur.gunler,today,14,mm[1]==="vakitler-ya"?{siraliFn:siraliYolA}:{});}
  {const hl=[...hedef].map(([vakitIlceId,tz])=>({vakitIlceId,tz}));
   const d=await durumlariOku("docs/v1/yurtdisi",hl,{bugun:m.gun,simdi:m.guncelleme});
   const r=vakitMetaUret({hedefler:hl,durumlar:d,simdi:m.guncelleme,gun:m.gun,karantina:m.karantina});

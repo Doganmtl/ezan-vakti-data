@@ -154,11 +154,15 @@ export async function vakitCekCalistir({ secenekler, sozlesme, bugun = bugunIsta
   // O5 (Dogan onaylı B politikası): aynı girdiyle düşen karantina 7 günde bir kontrollü örneklemeyle denenir (sınıf politikası "her-zaman" olanlar hariç).
   const tasimaO5 = await M.tasimaOku(ciktiDizini);
   let tohum = null; try { tohum = JSON.parse(await fs.readFile("config/karantina-sinif-tohumu.json", "utf8")); } catch { /* tohum yok: kod/tanı kurallarıyla sınıflanır */ }
+  // Yol A kapı sürümü: 13 Ara 2026'da gün doğrulaması (gunlerDogrula) Yol A'yı tanımıyordu; düzeltmeden sonra bu sınıfın kayıtları yeniden değerlendirilir. Gece yarısı kapısında yeni düzeltme olursa artırılır.
+  const YOL_A_KAPI_SURUMU = "2";
   const politikaFn = (k) => SINIFLAR[karantinaSinifla(k, tohum).sinif].yenidenDeneme;
   // Yol A durumu yalnız tetikleyicisi buna bağlı sınıfın ("yol-a-acik") parmak izine girer; diğer sınıflar için sabit false (şalter açılınca değişmez).
-  const girdiFn = (k, h) => M.girdiParmakIzi({ id: k.id, kod: k.kod, tani: k.tani ?? null, yolAAcik: politikaFn(k) === "yol-a-acik" ? YATSI_GECE_GECISI_ETKIN : false, katalogImza: tasimaO5?.katalogImza ?? "", lat: h?.lat ?? null, lon: h?.lon ?? null, tz: h?.tz ?? null });
+  const girdiFn = (k, h) => M.girdiParmakIzi({ id: k.id, kod: k.kod, tani: k.tani ?? null, yolAAcik: politikaFn(k) === "yol-a-acik" ? YATSI_GECE_GECISI_ETKIN : false, kapiSurumu: politikaFn(k) === "yol-a-acik" ? YOL_A_KAPI_SURUMU : M.KAPI_SURUMU, katalogImza: tasimaO5?.katalogImza ?? "", lat: h?.lat ?? null, lon: h?.lon ?? null, tz: h?.tz ?? null });
   // Erken yeniden değerlendirme (Dogan onaylı O6): Yol A şalteri açıkken, şalter kapalıyken düşmüş (girdisiz ya da parmak izi farklı) "yol-a-acik" sınıfı kayıtları vadesini beklemez.
-  const erkenFn = (k, h) => YATSI_GECE_GECISI_ETKIN && politikaFn(k) === "yol-a-acik" && (!k.girdi || girdiFn(k, h) !== k.girdi);
+  // Sıra ihlali yatsıda değil imsak/güneşte ise (tani.s.k === 1: yüksek enlem yaz günü imsak değeri) Yol A ile ilgisi yoktur; erken denenmez.
+  const yatsiDisiIhlal = (k) => Number.isInteger(k.tani?.s?.k) && k.tani.s.k !== 5;
+  const erkenFn = (k, h) => YATSI_GECE_GECISI_ETKIN && politikaFn(k) === "yol-a-acik" && !yatsiDisiIhlal(k) && (!k.girdi || girdiFn(k, h) !== k.girdi);
   const ornekleme = { politika: politikaFn, girdi: girdiFn, erken: erkenFn };
   const adaylar = M.adaylariSec(hedefler, durumlar, karantina, bugun, ornekleme);
   const karantinadaki = hedefler.filter((h) => durumlar.get(h.vakitIlceId)?.durum !== "taze" && M.karantinaAktif(karantina.get(h.vakitIlceId), bugun)).length;
