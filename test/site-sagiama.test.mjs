@@ -175,8 +175,8 @@ test("yurt dışı akışı: site okunamazsa API isteği ve kota rezervasyonu YO
 });
 
 test("eski yayınlar yeniden çekime SÜRÜLMEZ (kota): dönüşümlü eski dosyaların durumu tarih kuralıyla belirlenir; denetim ayrı araçla yapılır", async () => {
-  const sahalin = JSON.parse(await fs.readFile("docs/v1/yurtdisi/vakitler/16022.json", "utf8"));
-  assert.equal(M.dosyaDurumu(sahalin, { bugun: "2026-12-13", simdi: "2026-12-13T18:00:00.000Z", tz: "Asia/Sakhalin" }).durum, "taze");
+  const berlin = JSON.parse(await fs.readFile("docs/v1/yurtdisi/vakitler/10122.json", "utf8"));
+  assert.equal(M.dosyaDurumu(berlin, { bugun: "2026-12-13", simdi: "2026-12-13T18:00:00.000Z", tz: "Europe/Berlin" }).durum, "taze");
 });
 
 test("karantina sınıfı: SAGLAMA → Diyanet kaynak, SITE → geçici teknik (tanı sınıfı bozmaz)", async () => {
@@ -372,4 +372,21 @@ test("üretici (kuru çalışma): yalnız KANITLI dosyalar listelenir; katalogda
   assert.deepEqual(r.liste.kayitlar.map((x) => [x.kapsam, x.vakitIlceId]), [["yurtdisi", 1]]);
   await fs.writeFile(den, JSON.stringify({ id: 99, yayinFarkli: 1, kapsam: 5, hamEsit: 5 }));
   await assert.rejects(uret({ denetimDosyalari: [den], vakitDizini: path.join(dir, "v") }), /ENOENT/);
+});
+
+test("yayın tutarlılığı: docs/v1/gecersiz.json geçerli ve YAYINDAKİ hiçbir vakit dosyası listedeki geçersiz sürümde değil (kanıtlı hatalı dosya sunucudan çekilmiş olmalı)", async () => {
+  const g = G.gecersizDogrula(JSON.parse(await fs.readFile("docs/v1/gecersiz.json", "utf8")));
+  assert.ok(g.kayitlar.length >= 28);
+  const dizinler = { yurtdisi: ["docs/v1/yurtdisi/vakitler", "docs/v1/yurtdisi/vakitler-ya", "docs/v1/yurtdisi/vakitler-anlam"], turkiye: ["docs/v1/vakitler"] };
+  for (const k of g.kayitlar) for (const d of dizinler[k.kapsam]) {
+    let adlar = []; try { adlar = await fs.readdir(d); } catch { continue; }
+    for (const ad of adlar.filter((x) => x.startsWith(`${k.vakitIlceId}.json`) || x.startsWith(`${k.vakitIlceId}-`))) {
+      const dosya = JSON.parse(await fs.readFile(path.join(d, ad), "utf8"));
+      assert.equal(G.dosyaGecersizMi(g, k.vakitIlceId, dosya, undefined, k.kapsam), false, `${d}/${ad} geçersiz sürüm yayında`);
+    }
+  }
+  // Sunucuda çekilen kimlikler yeniden yayına girerse (yeni sürüm) liste onu etkilemez; eski sürüm geri gelirse test başarısız olur.
+  const meta = JSON.parse(await fs.readFile("docs/v1/yurtdisi/vakit-meta.json", "utf8"));
+  const kar = new Map(meta.karantina.map((x) => [x.id, x.kod]));
+  for (const k of g.kayitlar) assert.ok(["SITE_KAPSAM", "SAGLAMA"].includes(kar.get(k.vakitIlceId)), `${k.vakitIlceId} karantinada izlenmiyor`);
 });

@@ -1,0 +1,287 @@
+{
+ "surum": 1,
+ "seri": 1,
+ "guncelleme": "2026-12-13T18:59:53.747Z",
+ "kayitlar": [
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 9078,
+   "sha256": "440adb20bd3c1ab80e38af663619221c0f8596d51eeeebc813a80e5d49f36ec8",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 12059,
+   "sha256": "bc87867679ef297eab157377c598ff9e68f00ade6482e7e1066778539b66e6a5",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 12100,
+   "sha256": "cd3eebe9765e5c62fea28332f80aac0a015bb469235cb7b6da3a20b06eb12160",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 12103,
+   "sha256": "deb7f9c81cc1dc6f993d8f4e32f8cdb1cc4ca5bb931bb27d46f59142ce19fe80",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 12120,
+   "sha256": "6b06947720ee696c89079d4f6fa36eb88419108cc2e6b93cc4d66376cca6e503",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 12171,
+   "sha256": "56dff0be438f112859d54861fac23bea8348a71629d9bd6f98ea88b9c9702ebe",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 12172,
+   "sha256": "c2dd838d27467e4433faee0138333f9009817ce9e55606557a1e6c70158364d8",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 12173,
+   "sha256": "17e78ee6eb912ea01840b21efe7a15cbfd7c0294d754df3522f634559ed476f3",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 12192,
+   "sha256": "517ef3ed541eeeeec4d4fdbc74a72f0e0fcb7468b736250821602dbe183850b3",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 12401,
+   "sha256": "d02fe87edb3b90065fe133383ae7b56cf854e53de9bb74a4cb429e5c67a16826",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 15134,
+   "sha256": "aee6952384834097cef88c56e9510868f59cf01675a12722f2bacecfefe53c7c",
+   "guncelleme": null,
+   "neden": "SITE_UYUSMAZ"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 15135,
+   "sha256": "c5586433078dc250283fc70ffc347b4e6b0743435f32b9ed1d2af167e49f9783",
+   "guncelleme": null,
+   "neden": "SITE_UYUSMAZ"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 15136,
+   "sha256": "e02b184e6e8268671e54a3c566aed4b72a4d7c8bad43b9bfea639fe119bd4604",
+   "guncelleme": null,
+   "neden": "SITE_UYUSMAZ"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 15137,
+   "sha256": "7f102c0a63f105c82495aae29ded6b8a2328d3a8ea96670e06ce783f4abb5b02",
+   "guncelleme": null,
+   "neden": "SITE_UYUSMAZ"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 15138,
+   "sha256": "28dc203f9601873796659f9f95abf7a19abbe3300d78d52dccf1bd80e4be7656",
+   "guncelleme": null,
+   "neden": "SITE_UYUSMAZ"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 15139,
+   "sha256": "d4094154ffccc7bfec8c15b9106d55916f001175d26a3becb25531836dbe0f2d",
+   "guncelleme": null,
+   "neden": "SITE_UYUSMAZ"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 15140,
+   "sha256": "4e34dacd3775fa50a0e2b2127f0622e34376dee165eb83db7c34945c254ad834",
+   "guncelleme": null,
+   "neden": "SITE_UYUSMAZ"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 15141,
+   "sha256": "03d2fe6b1f7740978dc35030711467df3a5dbb99b8894cf030255bd7d0353541",
+   "guncelleme": null,
+   "neden": "SITE_UYUSMAZ"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 15143,
+   "sha256": "8baf0828499ad7cd268b4f9d7eccbccdef951c6fca0df4bb2edf1cbb6a9a4602",
+   "guncelleme": null,
+   "neden": "SITE_UYUSMAZ"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 15144,
+   "sha256": "86fc4ab020cce78653fb2fa5507961c37bc1294f222556c985d776746249f60d",
+   "guncelleme": null,
+   "neden": "SITE_UYUSMAZ"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 15146,
+   "sha256": "b9d6319da5dea7481cb1326fd49230345b33ad38711a5fb01d1235e30591bc90",
+   "guncelleme": null,
+   "neden": "SITE_UYUSMAZ"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 15147,
+   "sha256": "0bbf228e3a1ca18ba0ad63b2438da762732d997053c8b8a3bef876778b9a585c",
+   "guncelleme": null,
+   "neden": "SITE_UYUSMAZ"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 15358,
+   "sha256": "0f8d8dff7d90552d46da417b22aff25ee2ad5529646860f98b7c084db9774601",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 15372,
+   "sha256": "52ed691f5167fc4d2e519c1c9ad14eb6af76f900c72ddd65515714dffea93e02",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 15384,
+   "sha256": "240d577a93fab293e186dbc2c5fed0f5b619d518c313b0169036b41a7231112a",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 16022,
+   "sha256": "096817e9274e2b3c95912ccbaff6d11274ffc632f1d90b37c7264c9ee2c9aec2",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 16043,
+   "sha256": "9c95ff8762d586ec4d78ac2b610d4ebbce108a169a1cf1be82c840832561d43c",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 16056,
+   "sha256": "e591099c46b8d0b0513f5b4cbf7c69488477d1f4a79c2f7a4ba69573cb604720",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 16094,
+   "sha256": "8e4fd029d3da0e21480833bba3263abdffc818327edaa6dae1c4c413ad45cb1a",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 16116,
+   "sha256": "53ca03ae0710a0f9c0f639e9d998e639f95f314d8031751237fe513b95488f77",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 16124,
+   "sha256": "d2b153cae8876432683acf40468d91ab4004e4ff81004f7c4d9d9cc1e3ffd8a5",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 16143,
+   "sha256": "8783e5169a0a7b94e44a606962e5c0fe2f45e62d7bc243a60fcc0ee7e5c64149",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 16145,
+   "sha256": "78f4c69444092f1a483e1cf40ccfe4e5bec71c766272d3a9f7acdcbe2ae38359",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 16158,
+   "sha256": "3fc0525f2ea0ae678608437d569eb18d5fbe459fe895eec2708403dfb7f23ffc",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 16171,
+   "sha256": "e7a6f7130954b02dfb895f3d7c4f0bde19a47393b4c203012144e97741a594b0",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 16331,
+   "sha256": "32949d2d4387a11aac4d342e8a87e61109a86ecee9983ba21bb4c7f48fe93dec",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 16332,
+   "sha256": "fe3d7c25558e5b578bdf3a0f0a16867a6f9a36d8f93742a5ddc878a5608af362",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 16422,
+   "sha256": "379f0726dd721697bb67bb99e3e893fca623d75600e89944bd3286ea261059e6",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 16483,
+   "sha256": "ee56bf0d8cc42afcb317ca38eb67a925bc2f7fbad94504ac900ecfb5a0588ef4",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  },
+  {
+   "kapsam": "yurtdisi",
+   "vakitIlceId": 16492,
+   "sha256": "b3782d765e20d4d7db17a910b94ddbb152844ffb515c7adf2dd5e9bce8fb6cea",
+   "guncelleme": null,
+   "neden": "D29_DONUSUM"
+  }
+ ]
+}
