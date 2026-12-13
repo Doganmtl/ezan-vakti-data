@@ -113,5 +113,6 @@ test("kota-oku.yml: manual only, awqat-uretim, shared concurrency, durable ledge
 test("D24 schedule: DateRange 3×/day, Monthly 1×/day, manual dispatch kept, scheduled runs use default group sizes",async()=>{
  const dr=await wf("guncelle.yml"),ml=await wf("guncelle-aylik.yml");
  assert.deepEqual([...dr.matchAll(/- cron: "([^"]+)"/g)].map(m=>m[1]),["13 23 * * *","13 7 * * *","43 17 * * *"]);
- assert.deepEqual([...ml.matchAll(/- cron: "([^"]+)"/g)].map(m=>m[1]),["23 3 * * *"]);
+ // Monthly günde en çok 1 çalışma: asıl cron 03:23Z; GitHub gecikme/atlamasına karşı iki yakalama cron'u, İstanbul gününde Monthly zaten çalıştıysa `kontrol` işiyle hiç başlamaz (test/monthly-bugun.test.mjs).
+ assert.deepEqual([...ml.matchAll(/- cron: "([^"]+)"/g)].map(m=>m[1]),["23 3 * * *","3 6 * * *","8 18 * * *"]);assert.match(ml,/needs: kontrol/);assert.match(ml,/monthly-bugun\.mjs/);
  for(const s of [dr,ml]){assert.match(s,/\n  workflow_dispatch:\n/);assert.match(s,/DILIM_BOYUTU: \$\{\{ inputs\.dilim \|\| '(100|30)' \}\}/);}});
