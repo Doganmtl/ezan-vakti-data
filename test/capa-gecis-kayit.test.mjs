@@ -123,11 +123,36 @@ test("O5 (B): aynı girdili vadesi gelmiş karantina 7 günlük kontrollü örne
   // parmak izi olmayan eski kayıtlar normal vadeyle aday; her-zaman politikası örneklenmez
   assert.equal(M.adaylariSec(hedefler, durumlar, hedefler.map((h) => kayit(h.vakitIlceId, "GECE_YARISI")), bugun, orn).length, 12);
   assert.equal(M.adaylariSec(hedefler, durumlar, hedefler.map((h) => kayit(h.vakitIlceId, "DOGRULAMA", fp({ id: h.vakitIlceId, kod: "DOGRULAMA" }, h))), bugun, orn).length, 12);
-  // vadesi gelmemiş kayıt hiçbir koşulda aday olmaz
+  // vadesi gelmemiş kayıt, erken yeniden değerlendirme tetikleyicisi (orn.erken) yokken hiçbir koşulda aday olmaz
   assert.equal(M.adaylariSec(hedefler, durumlar, kar.map((k) => ({ ...k, sonrakiDeneme: "2027-01-01" })), bugun, orn).length, 0);
   // karantina kaydı: parmak izi biçimi doğrulanır
   assert.throws(() => M.karantinaDogrula([{ ...kar[0], girdi: "zz" }]));
   assert.equal(M.karantinayaAl(null, { id: 5, kod: "GECE_YARISI", bugun, girdi: "0123456789abcdef" }).girdi, "0123456789abcdef");
+});
+
+test("O6 erken yeniden değerlendirme: yalnız 'yol-a-acik' sınıfı ve yalnız şalter açıkken; vadesi gelmemiş kayıt aday olur, diğer sınıf/süre/örnekleme kuralları değişmez", async () => {
+  const M = await import("../scripts/resmi/yurtdisi-vakit-motor.mjs");
+  const bugun = "2026-12-14";
+  const hedefler = Array.from({ length: 8 }, (_, i) => ({ vakitIlceId: 200 + i, lat: 1, lon: 2, tz: "Europe/Madrid" }));
+  const durumlar = new Map(hedefler.map((h) => [h.vakitIlceId, { durum: "eksik" }]));
+  const pol = (k) => (k.kod === "GECE_YARISI" ? "yol-a-acik" : "yeniden-deneme");
+  const fp = (acik) => (k, h) => M.girdiParmakIzi({ id: k.id, kod: k.kod, yolAAcik: pol(k) === "yol-a-acik" ? acik : false, katalogImza: "K", lat: h.lat, lon: h.lon, tz: h.tz });
+  const aktif = (id, kod, girdi) => ({ id, kod, ilkRed: "2026-12-13", sonRed: "2026-12-13", deneme: 1, sonrakiDeneme: "2027-01-12", ...(girdi ? { girdi } : {}) });
+  const kapaliFp = fp(false), acikFp = fp(true);
+  const erken = (acik) => (k, h) => acik && pol(k) === "yol-a-acik" && (!k.girdi || acikFp(k, h) !== k.girdi);
+  const gece = hedefler.slice(0, 3).map((h, i) => aktif(h.vakitIlceId, "GECE_YARISI", i === 0 ? undefined : kapaliFp({ id: h.vakitIlceId, kod: "GECE_YARISI" }, h)));
+  const diger = hedefler.slice(3, 6).map((h) => aktif(h.vakitIlceId, "DOGRULAMA", kapaliFp({ id: h.vakitIlceId, kod: "DOGRULAMA" }, h)));
+  const kar = [...gece, ...diger];
+  const ids = (o) => M.adaylariSec(hedefler, durumlar, kar, bugun, o).map((h) => h.vakitIlceId);
+  // şalter kapalı: erken yok → hepsi aktif karantina, aday yok
+  assert.deepEqual(ids({ politika: pol, girdi: kapaliFp, erken: erken(false) }), [206, 207]);
+  // şalter açık: yalnız gece yarısı sınıfı (girdisiz + eski parmak izli) erken aday; diğer sınıf karantinada kalır
+  assert.deepEqual(ids({ politika: pol, girdi: acikFp, erken: erken(true) }), [200, 201, 202, 206, 207]);
+  // erken aday tekrar reddedilip yeni parmak izi alınca (şalter açık girdisi) yeniden aday olmaz
+  const yeni = gece.map((k, i) => ({ ...k, girdi: acikFp(k, hedefler[i]) }));
+  assert.deepEqual(M.adaylariSec(hedefler, durumlar, [...yeni, ...diger], bugun, { politika: pol, girdi: acikFp, erken: erken(true) }).map((h) => h.vakitIlceId), [206, 207]);
+  // erken verilmezse davranış değişmez
+  assert.deepEqual(ids({ politika: pol, girdi: acikFp }), [206, 207]);
 });
 
 test("taşıma çözümleyici (sentetik geçiş): imzalı seçim taşınır, tekrar değiştirmez; katalog/dosya yoksa bekler; GeoNames kimlikli eşleşme adaşı ayırır", async () => {
