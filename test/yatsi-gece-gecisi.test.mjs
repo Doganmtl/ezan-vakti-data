@@ -85,3 +85,19 @@ test("MOBİL UYUM KANITI: yayındaki okuyucu (eskiOkuyucuKabul) yatsı<akşam g�
   assert.equal(S.eskiOkuyucuKabul(dosya("22:30"), new Date().toISOString()), true);
   assert.equal(S.eskiOkuyucuKabul(dosya("00:04"), new Date().toISOString()), false);
 });
+
+test("gunlerDogrula: Yol A günü yalnız siraliFn verilirse (yurt dışı vakitler-ya yolu) kabul edilir; varsayılan kesin artan sıra (yayındaki mobil okuyucu kuralı) korunur; yayinDosyasiUret Yol A günlü dosyayı üretir", async () => {
+  const { gunlerDogrula } = await import("../scripts/v1-dogrulama.mjs");
+  const bugun = "2027-06-10";
+  const eski = process.env.YATSI_GECE_GECISI; process.env.YATSI_GECE_GECISI = "1";
+  try {
+    const gunler = Array.from({ length: 15 }, (_, i) => ({ t: kisa(gunEkle(bugun, i)), v: ["03:00", "05:30", "14:00", "18:30", "21:40", "00:10"], o: 120 }));
+    assert.throws(() => gunlerDogrula(gunler, bugun, 14), /vakit sırası/, "varsayılan: kesin artan");
+    assert.doesNotThrow(() => gunlerDogrula(gunler, bugun, 14, { siraliFn: S.sirali }));
+    const bozuk = gunler.map((g, i) => (i === 3 ? { ...g, v: ["03:00", "05:30", "14:00", "18:30", "21:40", "17:00"] } : g)); // kanıt kümesi dışı (yatsı<akşam ama gece değil)
+    assert.throws(() => gunlerDogrula(bozuk, bugun, 14, { siraliFn: S.sirali }), /vakit sırası/);
+    const M = await import("../scripts/resmi/yurtdisi-vakit-motor.mjs");
+    const dosya = M.yayinDosyasiUret({ resmiId: 8574, gunler, alindi: "2027-06-10T10:00:00.000Z", calisma: { runId: "t", commit: null }, bugun, ofsetIzi: null });
+    assert.equal(dosya.dosya.gunler.length, 15);
+  } finally { if (eski === undefined) delete process.env.YATSI_GECE_GECISI; else process.env.YATSI_GECE_GECISI = eski; }
+});
