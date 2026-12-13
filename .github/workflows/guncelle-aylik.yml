@@ -90,6 +90,9 @@ jobs:
           # D28 (revize): Monthly–DateRange uyuşmazlığı (büyüklük/sayı fark etmez) → yayındaki veri korunur, ek istek yok, koşu durmaz;
           # kayıt kota-defteri dalında, özet Actions'ta. Bozuk/geçersiz veri için güvenlik kapıları aynen durdurur.
           TUTMA_UYUSMAZLIK: evet
+          # D30 (Dogan, 13 Ara 2026): Diyanet SİTESİ yalnız sağlama aracıdır (veri asla siteden alınmaz); hangi API değerinin yayınlanacağını belirler,
+          # eşleşmeyen/sağlanamayan dosya yayına girmez. Kapatmak için bu satır silinir (eski davranış).
+          SITE_SAGLAMA: "1"
           AWQAT_TUTULAN_DEFTERI: .defter/monthly-tutulan.json
           TUTULAN_OZET: tutulan-ozet.json
           KARSILASTIRMA_OZET: karsilastirma-ozet.json
