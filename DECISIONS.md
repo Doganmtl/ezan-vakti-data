@@ -112,3 +112,10 @@ Veri kaynağı yalnız ezan-vakti-data (GitHub Pages) ve Diyanet'tir. Kaldırıl
 - Karar: Kanıtlanmış hatalı dosya sürümleri `docs/v1/gecersiz.json` ile geçersiz kılınır. Biçim: `{surum:1, seri, guncelleme, kayitlar:[{kapsam:"yurtdisi"|"turkiye", vakitIlceId, sha256:<hex>|null, guncelleme:ISO|null, anlam?, neden?}]}`. `sha256` doluysa dosya.surum eşitse, null ve `guncelleme` doluysa dosya.guncelleme daha eskiyse geçersiz; ikisi null olamaz.
 - Güvenlik: yalnız KANITLI (sitede bulunan günde yayındaki değer uyuşmuyor) dosyalar girer; `kapsam` Türkiye/yurt dışı kimlik uzaylarını ayırır; liste yalnız genişler, `seri` monotondur, istemci eski seriyi yok sayar, kayıt silinemez (üretici ve doğrulayıcı reddeder); geçersizlik her okumada uygulanır (önbellekten yeniden etkinleşme yok).
 - Durum: sözleşme, üretici (varsayılan kuru çalışma) ve ortak vektörler hazır; dosyanın yayını Dogan'ın ayrı onayına bağlı. Vakit değerlerine dokunulmaz.
+
+### D31 eki — Türkiye geçersiz kılma eşikleri (Dogan, 13 Aralık 2026 19:31)
+- 1 dakikalık fark tek başına geçersiz kılma nedeni DEĞİLDİR (D28: yayındaki dosya korunur).
+- Sistematik hata: sitede bulunan günlerde >1 dk uyuşmazlık, karşılaştırılan günlerin en az 7'sinde VE en az %10'unda → inceleme adayı (iki koşul birlikte).
+- Ciddi sapma: tek günde bile ≥60 dk fark → 7 gün beklenmeden inceleme adayı.
+- Geçersizlik yalnız hatalı dosyanın SHA-256 sürümünü kapsar; eski denetim yeni dosyayı geçersiz kılmaz.
+- Türkiye adayları toplu raporla Dogan'a sunulur; onaysız Türkiye kaydı yazılmaz (`--toplu-onay-var` bayrağı olmadan `--yaz` reddedilir). Site yalnız doğrulama aracı; API isteği yok.
