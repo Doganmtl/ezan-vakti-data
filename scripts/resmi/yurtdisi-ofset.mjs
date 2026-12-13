@@ -105,14 +105,17 @@ export function gunOfseti({ iso, ogle, konum }) {
  * Ham gün listesini ({t: "DD.MM.YYYY", v: [6 saat], h?}) düzeltir: v farkDk kadar kaydırılır, o = gercekOfset.
  * isoFn: "DD.MM.YYYY" → "YYYY-MM-DD". konum: { lat, lon, tz }. Dönüş: { gunler, iz } (iz: kaynak.ofset için özet).
  */
-export function ofsetDuzelt(gunler, konum, isoFn) {
+export function ofsetDuzelt(gunler, konum, isoFn, { ham: hamAday = false } = {}) {
   if (!konum || !Number.isFinite(konum.lat) || !Number.isFinite(konum.lon) || !tzGecerli(konum.tz)) throw new OfsetHatasi("KONUM", "hedefin lat/lon/tz bilgisi yok ya da geçersiz");
   const tzSurum = tzVerisiDogrula();
   const gece = geceGecisiEtkin();
   const ham = {}, kaydirma = {};
   const sonuc = gunler.map((g) => {
     const iso = isoFn(g.t);
-    const { hamOfset, gercekOfset, farkDk } = gunOfseti({ iso, ogle: g.v[2], konum });
+    const { hamOfset, gercekOfset, farkDk: donusumFarki } = gunOfseti({ iso, ogle: g.v[2], konum });
+    // D30 HAM ADAY: Diyanet'in API'de verdiği saatler DEĞİŞTİRİLMEDEN (fark 0) ve gerçek ofset yerine verinin fiilî ofsetiyle (hamOfset) yazılır.
+    // Yalnız site sağlaması ham adayı seçerse yayınlanır (scripts/resmi/site-sagiama.mjs); kapılar aynen uygulanır.
+    const farkDk = hamAday ? 0 : donusumFarki;
     // Yol A (kapı açıkken): ham yatsı akşamdan küçükse (kaynak gece yarısını geçmiş yazıyor) ertesi gün sayılır (+1440);
     // kaydırma yatsıyı 24:00 ile yatsiUstSinir arasına taşırsa 00:MM yazılır. Başka her vakit eski kuralla reddedilir.
     const ertesiHam = gece && dkSaat(g.v[5]) < dkSaat(g.v[4]);
@@ -126,7 +129,8 @@ export function ofsetDuzelt(gunler, konum, isoFn) {
     if (gece && !sirali(v, gece)) throw new OfsetHatasi("GECE_YARISI", `${iso}: vakitler kaydırma sonrası sıralı değil (yatsı gece geçişi kanıtı yok); dosya yazılmaz`);
     ham[hamOfset] = (ham[hamOfset] ?? 0) + 1;
     kaydirma[farkDk] = (kaydirma[farkDk] ?? 0) + 1;
-    return g.h ? { t: g.t, v, h: g.h, o: gercekOfset } : { t: g.t, v, o: gercekOfset };
+    const o = hamAday ? hamOfset : gercekOfset;
+    return g.h ? { t: g.t, v, h: g.h, o } : { t: g.t, v, o };
   });
   const ihlal = sureklilikIhlali(sonuc.map((x) => x.v), gece);
   if (ihlal >= 0) throw new OfsetHatasi("GECE_YARISI", `${isoFn(sonuc[ihlal].t)}: yatsı gece geçişi günden güne süreksiz (bozuk veri); dosya yazılmaz`);
@@ -139,6 +143,26 @@ export function ofsetlerIanaIle(gunler, tz, isoFn) {
   for (const g of gunler) {
     const iso = isoFn(g.t), beklenen = ianaOfsetDk(tz, iso);
     if (g.o !== beklenen) throw new OfsetHatasi("IANA", `${iso}: o=${g.o} ≠ ${tz} ofseti ${beklenen}`);
+  }
+  return true;
+}
+
+/**
+ * D30: site sağlamasıyla seçilmiş HAM aday dosyasının ofset kapısı. Saatler Diyanet'in verdiği gibidir; `o` verinin fiilî ofsetidir (IANA ofseti değil).
+ * Koşullar: kayıtta sagiama {aday:"ham", sonuc:"eslesti", tamFark:0, tamGun ≥ 7}; her günün o'su kaynak.ofset.hamOfset'in TEK anahtarına eşit;
+ * IANA ofsetiyle fark izinli kümede (−60/0/+60). Bunlardan biri sağlanmazsa OfsetHatasi.
+ */
+export function hamOfsetlerDogrula(gunler, tz, isoFn, ofsetIzi) {
+  tzVerisiDogrula();
+  const s = ofsetIzi?.sagiama;
+  if (s?.aday !== "ham" || s.sonuc !== "eslesti" || s.tamFark !== 0 || !(s.tamGun >= 7)) throw new OfsetHatasi("SAGLAMA", "ham aday için geçerli site sağlama kaydı yok");
+  const anahtar = Object.keys(ofsetIzi.hamOfset ?? {});
+  if (anahtar.length !== 1) throw new OfsetHatasi("SAGLAMA", "ham aday tek sabit ofset taşımalı");
+  const ham = Number(anahtar[0]);
+  for (const g of gunler) {
+    if (g.o !== ham) throw new OfsetHatasi("IANA", `${isoFn(g.t)}: o=${g.o} ≠ ham ofset ${ham}`);
+    const fark = ianaOfsetDk(tz, isoFn(g.t)) - ham;
+    if (!IZINLI_FARK_DK.includes(fark)) throw new OfsetHatasi("TABAN", `${isoFn(g.t)}: ham ofset ${ham} dk, ${tz} ${ham + fark} dk; fark ${fark} dk izinli değil`);
   }
   return true;
 }

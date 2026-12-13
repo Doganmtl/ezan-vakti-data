@@ -100,3 +100,10 @@ Veri kaynağı yalnız ezan-vakti-data (GitHub Pages) ve Diyanet'tir. Kaldırıl
 - Gerekçe: 13 Aralık'ta Polonya/Slovakya/Ukrayna için "boş vakit" ve kanıtsız "ertesi güne kayma" önerildi; komşu yayındaki veri (Bukowno, temmuz imsak ~03:06) bunu desteklemedi. Bu 32 kayıt Diyanet veri anomalisi olarak karantinada kalır.
 - Bekleyen (onay yok, uygulanmadı): sınıflandırıcı bu kayıtları "gece yarısı" yerine "Diyanet veri anomalisi" sınıfına alabilir (yalnız etiket; değer üretmez).
 
+
+## D30 — Diyanet sitesi SAĞLAMA kuralı: sabit ve kendi kendine işler (13 Aralık 2026, Dogan)
+- Karar: Veri YALNIZ Diyanet API'sinden (Awqat) gelir; Diyanet sitesinden ASLA veri alınmaz, site yalnız sağlama aracıdır. Hangi API değerinin yayınlanacağı (Monthly mi DateRange mi, ofsetli mi ham mı) sitede görünen değerle eşleşmeye göre belirlenir; hiçbiri eşleşmezse dosya yayına girmez (karantina/bekleme). Sitedeki değer dosyaya, karantina kaydına, günlüğe ya da rapora yazılmaz (D11: yalnız gün sayısı, eşleşen aday, en büyük sapma).
+- Kapsam (kalıcı, tüm veri): Türkiye ve yurt dışı; Monthly, DateRange, yurt dışı yıllık, kurtarma ve yeniden deneme yolları. Site erişilemezse sağlanamayan dosya karantinada bekler (yurt dışı kod SITE, 1 gün; API isteği atılmaz); yayın durmaz. Bu koşul sabittir (Dogan).
+- Mekanizma: scripts/resmi/site-sagiama.mjs (hız sınırlı 0,8 sn, önbellekli, çalışma başına sayfa sınırlı okuyucu; aynı tarihte birebir eşitlik; aday ayrımı için yıllar arası kıyas). Yurt dışı: iki API adayı ("donusum" yaz saati dönüşümlü, "ham" Diyanet'in verdiği saatler, o = fiilî ofset). Türkiye Monthly: uyuşmazlık hücre bazında sitede görünen API değerine göre çözülür; çözülemeyen D28'e kalır; her yenileme/kurtarma dosyası kapıdan geçer.
+- Korunanlar: D24 kota, D26 eşleme, doğrulama kapıları, D28, altın kural (D29). Etkinleştirme: iş akışlarında SITE_SAGLAMA=1 (satır silinirse eski davranış).
+- Bilinen sınır: site yıllık tabloda yalnız takvim yılını gösterir; sağlama aynı yıldan ortak günlerle yapılır, yaz saati ayrımı yıllar arası kıyasla.
