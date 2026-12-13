@@ -94,8 +94,49 @@ jobs:
         if: always()
         run: bash scripts/defter-dali.sh kaydet
 
+      - name: Yayın manifesti (yazılan dosyalar)
+        if: ${{ !cancelled() && inputs.kuru_calis != true }}
+        continue-on-error: true
+        run: node scripts/resmi/yayin-manifest.mjs uret yurtdisi-vakit yayin-manifest.json
+
       # Kısmi ilerleme (kota duruşu, reddedilen yanıt) da yayınlanır: yayin-dogrula her dosyayı yeniden doğrular.
       # Kuru çalışmada commit/push yok.
       - name: Doğrulanmış yurt dışı vakitleri yayınla
+        id: yayin
         if: ${{ !cancelled() && inputs.kuru_calis != true && (steps.cek.outcome == 'success' || steps.cek.outcome == 'failure') }}
         run: bash scripts/publish-data.sh yurtdisi-vakit
+
+      # Olay yönetimi (yeni workflow yok; mevcut koşuya eklenir). Bu adımlar hata verse de yayın/doğrulama sonucu DEĞİŞMEZ.
+      - name: Yayın bütünlüğü (manifest ↔ main) ve güvenli kurtarma
+        if: ${{ !cancelled() && (steps.yayin.outcome == 'success' || steps.yayin.outcome == 'failure') && inputs.kuru_calis != true }}
+        continue-on-error: true
+        env:
+          YAYIN_MANIFEST: yayin-manifest.json
+        run: |
+          [ -s yayin-manifest.json ] || { echo "manifest yok: bütünlük adımı atlandı"; exit 0; }
+          YAYIN_SONUC=yayin-dogrulama.json node scripts/resmi/yayin-manifest.mjs kurtar yurtdisi-vakit yayin-manifest.json
+          YAYIN_SONUC=yayin-dogrulama-son.json node scripts/resmi/yayin-manifest.mjs dogrula yurtdisi-vakit yayin-manifest.json
+
+      - name: Olay yönetimi
+        if: ${{ !cancelled() && inputs.kuru_calis != true }}
+        continue-on-error: true
+        env:
+          OLAY_DEFTERI: .defter/olaylar.json
+          OLAY_KURULUM: .defter/olay-kurulum.json
+          AWQAT_TUTULAN_DEFTERI: .defter/monthly-tutulan.json
+          AWQAT_UYUSMAZLIK_DEFTERI: .defter/uyusmazlik.json
+          KOTA_DURUM: .defter/kota-durum.json
+          YAYIN_DOGRULAMA: yayin-dogrulama.json
+          YAYIN_DOGRULAMA_SON: yayin-dogrulama-son.json
+          YAYIN_KIND: yurtdisi-vakit
+          VAKIT_META: docs/v1/yurtdisi/vakit-meta.json
+          YURTDISI_VAKIT_DIZIN: docs/v1/yurtdisi/vakitler
+        run: |
+          node scripts/resmi/olay-isle.mjs > olay.txt || true
+          grep -v '^OLAY_OZET \|^::' olay.txt >> "$GITHUB_STEP_SUMMARY" || true
+          grep '^::\|^OLAY_OZET ' olay.txt || true
+
+      - name: Defteri kaydet (olay defteri)
+        if: always()
+        continue-on-error: true
+        run: bash scripts/defter-dali.sh kaydet

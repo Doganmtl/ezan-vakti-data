@@ -482,6 +482,7 @@ async function main() {
   if (kaynak.oncedenYaz) await kaynak.oncedenYaz(secilen);
   let planliKullanilamaz = 0, hizmetDoldu = false, kotaAtlanan = 0;
   const sozlesme2Durum = { yenilendi: [], dogrulandi: [], duzeltildi: [] }, karsilastirmalar = [];
+  karsilastirmaKaynagi = { karsilastirmalar, alindi: () => new Date().toISOString() };
   uyusmazlikOzeti = null;
 
   // 2c) Vakitler
@@ -671,12 +672,18 @@ async function main() {
 // Defter her durumda yazılır (başarısız çalışmanın istekleri de günlük tavana sayılır).
 let defterKaynagi = null;
 let uyusmazlikOzeti = null;
+let karsilastirmaKaynagi = null; // olay yönetimi: karşılaştırma kanıtı (yalnız rapor; veri akışını etkilemez)
 let tutulanOzeti = null; // D28: uyuşmazlık nedeniyle korunan ilçeler (Actions özeti için)
 // çalışma sonunda UYUSMAZLIK_OZET dosyasına (başarısız çalışmada da) yazılır
 main().catch((e) => {
   console.error(`HATA: ${e.message}`);
   process.exitCode = 1;
 }).finally(async () => {
+  if (karsilastirmaKaynagi && process.env.KARSILASTIRMA_OZET) {
+    // Yalnız GERÇEK karşılaştırma sonuçları kanıttır: "esit" ve "degisti"; "tutuldu"/"ortak-yok" kanıt DEĞİLDİR. Hata raporu veri akışını etkilemez.
+    const kanitlar = karsilastirmaKaynagi.karsilastirmalar.filter((k) => ["esit", "degisti"].includes(k.sonuc) && k.ortak).map((k) => ({ id: k.id, sonuc: k.sonuc, ilk: k.ortak.ilk, son: k.ortak.son, gun: k.ortak.gun, alindi: k.dosya?.dogrulama?.zaman ?? karsilastirmaKaynagi.alindi(), calisma: process.env.GITHUB_RUN_ID ?? "yerel" }));
+    await fs.writeFile(process.env.KARSILASTIRMA_OZET, JSON.stringify({ surum: 1, kanitlar }, null, 1) + "\n").catch(() => {});
+  }
   if (tutulanOzeti && process.env.TUTULAN_OZET) await fs.writeFile(process.env.TUTULAN_OZET, JSON.stringify(tutulanOzeti, null, 1) + "\n").catch(() => {});
   if (uyusmazlikOzeti && process.env.UYUSMAZLIK_OZET) await fs.writeFile(process.env.UYUSMAZLIK_OZET, JSON.stringify(uyusmazlikOzeti, null, 1) + "\n").catch(() => {});
   if (defterKaynagi?.istemci && process.env.AWQAT_DEFTER) {

@@ -73,6 +73,7 @@ jobs:
           TUTMA_UYUSMAZLIK: evet
           AWQAT_TUTULAN_DEFTERI: .defter/monthly-tutulan.json
           TUTULAN_OZET: tutulan-ozet.json
+          KARSILASTIRMA_OZET: karsilastirma-ozet.json
           DILIM_BOYUTU: ${{ inputs.dilim || '30' }}
           AWQAT_EMAIL: ${{ secrets.AWQAT_EMAIL }}
           AWQAT_PASSWORD: ${{ secrets.AWQAT_PASSWORD }}
@@ -82,6 +83,11 @@ jobs:
       - name: Defteri kaydet
         if: always()
         run: bash scripts/defter-dali.sh kaydet
+
+      - name: Yayın manifesti (yazılan dosyalar)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: node scripts/resmi/yayin-manifest.mjs uret prayer yayin-manifest.json
 
       # Eski checkout, rerun, yanlış dal/olay ve eşzamanlı güncelleme korumaları publish-data.sh içinde.
       # Yalnız fast-forward push; pull/rebase, force veya çakışma üzerine yazma yok.
@@ -98,6 +104,35 @@ jobs:
           YAYIN_SONUCU: ${{ steps.yayin.outcome }}
           ONCEKI_COMMIT: ${{ github.sha }}
         run: node scripts/resmi/uyusmazlik-kapat.mjs
+
+      # Olay yönetimi (yeni workflow yok; mevcut koşuya eklenir). Bu adımlar hata verse de yayın/doğrulama sonucu DEĞİŞMEZ.
+      - name: Yayın bütünlüğü (manifest ↔ main) ve güvenli kurtarma
+        if: ${{ !cancelled() && (steps.yayin.outcome == 'success' || steps.yayin.outcome == 'failure') }}
+        continue-on-error: true
+        env:
+          YAYIN_MANIFEST: yayin-manifest.json
+        run: |
+          [ -s yayin-manifest.json ] || { echo "manifest yok: bütünlük adımı atlandı"; exit 0; }
+          YAYIN_SONUC=yayin-dogrulama.json node scripts/resmi/yayin-manifest.mjs kurtar prayer yayin-manifest.json
+          YAYIN_SONUC=yayin-dogrulama-son.json node scripts/resmi/yayin-manifest.mjs dogrula prayer yayin-manifest.json
+
+      - name: Olay yönetimi
+        if: always()
+        continue-on-error: true
+        env:
+          OLAY_DEFTERI: .defter/olaylar.json
+          OLAY_KURULUM: .defter/olay-kurulum.json
+          AWQAT_TUTULAN_DEFTERI: .defter/monthly-tutulan.json
+          AWQAT_UYUSMAZLIK_DEFTERI: .defter/uyusmazlik.json
+          KOTA_DURUM: .defter/kota-durum.json
+          YAYIN_DOGRULAMA: yayin-dogrulama.json
+          YAYIN_DOGRULAMA_SON: yayin-dogrulama-son.json
+          YAYIN_KIND: prayer
+          KARSILASTIRMA_OZET: karsilastirma-ozet.json
+        run: |
+          node scripts/resmi/olay-isle.mjs > olay.txt || true
+          grep -v '^OLAY_OZET \|^::' olay.txt >> "$GITHUB_STEP_SUMMARY" || true
+          grep '^::\|^OLAY_OZET ' olay.txt || true
 
       - name: Defteri kaydet (yayın sonrası)
         if: always()

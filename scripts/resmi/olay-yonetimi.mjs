@@ -7,13 +7,13 @@ export const DURUM = Object.freeze({ ACIK: "ACIK", KONTROL_ALTINDA: "KONTROL_ALT
 
 /** Sınıf başına güvenli prosedür. insanKarari: rutin otomasyonla çözülemez, Dogan'ın kararı gerekir. */
 export const SINIFLAR = Object.freeze({
-  GECE_YARISI_SOZLESMESI: { ad: "Gece yarısı veri sözleşmesi", prosedur: "Yol A şalteri (YATSI_GECE_GECISI_ETKIN) mobil yayından sonra onayla açılır; açıldığında bu sınıf yeniden değerlendirilir.", yenidenDeneme: "yol-a-acik", insanKarari: false },
-  COGRAFI_CAPA: { ad: "Coğrafi çapa uyuşmazlığı", prosedur: "Çevrimdışı çapa aday seçici (D26 kuralları aynen); net aday toplu onaya hazırlanır, belirsiz aday zorla yayınlanmaz.", yenidenDeneme: "capa-degisti", insanKarari: false },
-  DIYANET_KAYNAK: { ad: "Diyanet kaynak doğrulaması", prosedur: "Kaynak verisi değişmiş olabilir: normal karantina süresinde yeniden denenir; kural gevşetilmez.", yenidenDeneme: "her-zaman", insanKarari: false },
-  KUTUP: { ad: "Kutup bölgesi", prosedur: "Diyanet ne verirse o; eksik vakit boş gösterimi mobil sözleşmeye bağlıdır.", yenidenDeneme: "sozlesme-degisti", insanKarari: true },
-  SAAT_DILIMI: { ad: "Saat dilimi uyuşmazlığı", prosedur: "Çapa saat dilimi kararı Dogan'ındır (katalog değişikliği onay ister).", yenidenDeneme: "karar-sonrasi", insanKarari: true },
-  GECICI_TEKNIK: { ad: "Geçici teknik hata", prosedur: "Sonraki zamanlanmış koşuda aynı yolla yeniden denenir.", yenidenDeneme: "her-zaman", insanKarari: false },
-  BELIRSIZ: { ad: "Belirsiz kök neden", prosedur: "Otomatik işlem yok; kanıt toplandıkça sınıflanır.", yenidenDeneme: "her-zaman", insanKarari: true },
+  GECE_YARISI_SOZLESMESI: { ad: "Gece yarısı veri sözleşmesi", prosedur: "Yol A şalteri (YATSI_GECE_GECISI_ETKIN) mobil yayından sonra onayla açılır; açıldığında bu sınıf yeniden değerlendirilir.", yenidenDeneme: "yol-a-acik", insanKarari: false, bagimlilik: { mobil: true, diyanet: false }, otomatik: "kosullu", onay: "Yol A şalterini açmak (üretim şalteri) açık onay ister" },
+  COGRAFI_CAPA: { ad: "Coğrafi çapa uyuşmazlığı", prosedur: "Çevrimdışı çapa aday seçici (D26 kuralları aynen); net aday toplu onaya hazırlanır, belirsiz aday zorla yayınlanmaz.", yenidenDeneme: "capa-degisti", insanKarari: false, bagimlilik: { mobil: false, diyanet: false }, otomatik: "hazirlik", onay: "Çapa değişikliği toplu onay ister (D26 aynen)" },
+  DIYANET_KAYNAK: { ad: "Diyanet kaynak doğrulaması", prosedur: "Kaynak verisi değişmiş olabilir: normal karantina süresinde yeniden denenir; kural gevşetilmez.", yenidenDeneme: "her-zaman", insanKarari: false, bagimlilik: { mobil: false, diyanet: true }, otomatik: "kosullu", onay: null },
+  KUTUP: { ad: "Kutup bölgesi", prosedur: "Diyanet ne verirse o; eksik vakit boş gösterimi mobil sözleşmeye bağlıdır.", yenidenDeneme: "sozlesme-degisti", insanKarari: true, bagimlilik: { mobil: true, diyanet: false }, otomatik: "hayir", onay: "Mobil sözleşme kararı" },
+  SAAT_DILIMI: { ad: "Saat dilimi uyuşmazlığı", prosedur: "Çapa saat dilimi kararı Dogan'ındır (katalog değişikliği onay ister).", yenidenDeneme: "karar-sonrasi", insanKarari: true, bagimlilik: { mobil: false, diyanet: false }, otomatik: "hayir", onay: "Saat dilimi kararı Dogan'ındır" },
+  GECICI_TEKNIK: { ad: "Geçici teknik hata", prosedur: "Sonraki zamanlanmış koşuda aynı yolla yeniden denenir.", yenidenDeneme: "her-zaman", insanKarari: false, bagimlilik: { mobil: false, diyanet: false }, otomatik: "evet", onay: null },
+  BELIRSIZ: { ad: "Belirsiz kök neden", prosedur: "Otomatik işlem yok; kanıt toplandıkça sınıflanır.", yenidenDeneme: "her-zaman", insanKarari: true, bagimlilik: { mobil: false, diyanet: false }, otomatik: "hayir", onay: "Kanıt gelene kadar karar yok" },
 });
 
 const IZINLI = [-60, 0, 60];
@@ -36,15 +36,32 @@ export function karantinaSinifla(k, tohum = null) {
   return { sinif: "BELIRSIZ", kanit: "yok" };
 }
 
+const GUVEN_SIRA = { yok: 0, dusuk: 1, orta: 2, yuksek: 3 };
+const KANIT_GUVEN = { "analiz-tohumu": "orta", "tani-gece-kesin": "yuksek", "tani-gece-olasi": "dusuk", "tani-ofset": "orta", "tani-kimlik": "orta", kod: "dusuk", "kod-dusuk": "dusuk", yok: "yok" };
+
+/** Karantina kaydı için tam sınıflandırma: kök neden, güven, kanıt, önerilen çözüm, otomatik çözülebilirlik, bağımlılıklar, insan kararı, sonraki değerlendirme.
+ *  Düşük/yok güven KESİN kök neden değildir (kokNedenKesin=false) ve hiçbir otomatik prosedür seçmez. Sınıflandırma yayın izni VERMEZ (yayinIzni=false). */
+export function karantinaZengin(k, tohum = null) {
+  const r = karantinaSinifla(k, tohum), s = SINIFLAR[r.sinif];
+  let guven = tohum?.guven?.[String(k.id)] && r.kanit === "analiz-tohumu" ? tohum.guven[String(k.id)] : KANIT_GUVEN[r.kanit] ?? "yok";
+  const kesin = GUVEN_SIRA[guven] >= GUVEN_SIRA.orta;
+  return { id: k.id, kokNedenSinifi: r.sinif, kokNeden: s.ad, guven, kokNedenKesin: kesin, kanit: r.kanit, onerilenCozum: s.prosedur,
+    otomatikCozulebilir: kesin ? s.otomatik : "hayir",
+    bagimlilik: { insanKarari: s.insanKarari || !kesin, mobilGelistirme: s.bagimlilik.mobil, diyanetKaynagi: s.bagimlilik.diyanet },
+    onay: s.onay, sonrakiDegerlendirme: { kosul: s.yenidenDeneme, tarih: k.sonrakiDeneme ?? null }, yayinIzni: false };
+}
+
 export function karantinaDagilimi(karantina, tohum = null, { bugun = null } = {}) {
   const sinif = {}, kanit = {}, liste = [];
   for (const k of karantina ?? []) {
-    const r = karantinaSinifla(k, tohum);
-    sinif[r.sinif] = (sinif[r.sinif] ?? 0) + 1;
-    kanit[r.kanit] = (kanit[r.kanit] ?? 0) + 1;
-    liste.push({ id: k.id, sinif: r.sinif, kanit: r.kanit, insanKarari: SINIFLAR[r.sinif].insanKarari, sonrakiDeneme: k.sonrakiDeneme, vadesiGeldi: !!bugun && k.sonrakiDeneme <= bugun });
+    const z = karantinaZengin(k, tohum);
+    sinif[z.kokNedenSinifi] = (sinif[z.kokNedenSinifi] ?? 0) + 1;
+    kanit[z.kanit] = (kanit[z.kanit] ?? 0) + 1;
+    liste.push({ ...z, sinif: z.kokNedenSinifi, insanKarari: z.bagimlilik.insanKarari, sonrakiDeneme: k.sonrakiDeneme, vadesiGeldi: !!bugun && k.sonrakiDeneme <= bugun });
   }
-  return { toplam: liste.length, sinif, kanit, insanKarariGereken: liste.filter((x) => x.insanKarari).length, liste };
+  const guven = {}; for (const x of liste) guven[x.guven] = (guven[x.guven] ?? 0) + 1;
+  return { toplam: liste.length, sinif, kanit, guven, insanKarariGereken: liste.filter((x) => x.insanKarari).length, mobilBagimli: liste.filter((x) => x.bagimlilik.mobilGelistirme).length,
+    diyanetBagimli: liste.filter((x) => x.bagimlilik.diyanetKaynagi).length, kesinOlmayan: liste.filter((x) => !x.kokNedenKesin).length, liste };
 }
 
 /** O5 ÖNİZLEME (davranış değiştirmez): ret girdisi değişmediyse yeniden deneme "boş" olur. Parmak izi sınıf+kod+tanı+kapı sürümü+Yol A durumu. */
@@ -69,71 +86,129 @@ export function yenidenDenemeOnizleme(dagilim, karantina, onceki = {}, baglam = 
 /** Olay kimliği = kök neden parmak izi: aynı imza aynı olaydır (tekrar sayısı artar, yeni olay açılmaz). */
 export const olayId = (aile, imza) => "O-" + crypto.createHash("sha256").update(`${aile}|${imza}`).digest("hex").slice(0, 12);
 
-export const defterBos = () => ({ surum: 1, olaylar: {} });
+export const OLAY_SURUM = 2;
+export const SINIR = Object.freeze({ anahtar: 50, cozumGecmisi: 30, kanit: 30 });
+export const defterBos = () => ({ surum: OLAY_SURUM, olaylar: {} });
+
+const olayBos = (g) => ({ id: olayId(g.aile, g.imza), aile: g.aile, imza: g.imza, kokNeden: g.kokNeden ?? null, durum: DURUM.ACIK, ilkGorulme: g.zaman, sonGorulme: g.zaman, tekrar: 0,
+  konumlar: [], konumDurum: {}, cozulenKonumlar: [], anahtarlar: [], kapanisAnahtarlari: [], cozumGecmisi: [], kanitlar: [], kurtarmaDenemeleri: [], cozum: null });
+export const kapaliKonumlar = (konumlar, kd) => konumlar.filter((k) => kd?.[k]?.d === "kapali");
+const sirala = (a) => [...new Set(a)].sort((x, y) => x - y);
 
 /**
  * Gözlemleri deftere işler. İdempotent: aynı (olay, anahtar) ikinci kez sayılmaz.
- * gozlem: { aile, imza, anahtar, zaman, konumlar:[id], durum?, cozum? }
- * D28 tutulan olay KONTROL_ALTINDA kalır; yalnız gerçek eşitlik gözleminde (durum: COZULDU) kapanır.
+ *  tespit  (varsayılan): { aile, imza, kokNeden?, anahtar, zaman, konumlar, durum? }  → konum açılır/yeniden açılır, tekrar sayılır.
+ *  kapanis: { tur: "kapanis", aile, imza, anahtar, zaman, konumlar, kanit }  → YALNIZ karşılaştırılabilir kanıtla (kanit.karsilastirilabilir === true)
+ *           ve yalnız olayda zaten bulunan konumlar için; tüm konumlar kapanınca olay COZULDU olur.
+ * D28 tutulan olay KONTROL_ALTINDA kalır; doğrudan COZULDU durumu gözlemle verilemez.
  */
 export function gozlemIsle(defter, gozlemler) {
+  if (defter?.surum !== OLAY_SURUM) throw new Error("olay defteri şema sürümü uyumsuz (önce göç ettirin)");
   const olaylar = { ...defter.olaylar };
   for (const g of gozlemler) {
+    if (g.durum === DURUM.COZULDU) throw new Error("COZULDU durumu doğrudan verilemez: kanıtlı kapanış gerekir");
     const id = olayId(g.aile, g.imza);
-    const o = olaylar[id] ?? { id, aile: g.aile, imza: g.imza, durum: DURUM.ACIK, ilkGorulme: g.zaman, sonGorulme: g.zaman, tekrar: 0, konumlar: [], anahtarlar: [], cozum: null };
-    if (o.anahtarlar.includes(g.anahtar)) { olaylar[id] = o; continue; }
-    const yeni = { ...o, tekrar: o.tekrar + 1, sonGorulme: g.zaman > o.sonGorulme ? g.zaman : o.sonGorulme, ilkGorulme: g.zaman < o.ilkGorulme ? g.zaman : o.ilkGorulme,
-      konumlar: [...new Set([...o.konumlar, ...(g.konumlar ?? [])])].sort((a, b) => a - b), anahtarlar: [...o.anahtarlar, g.anahtar].slice(-50) };
-    if (g.durum) {
-      if (g.durum === DURUM.COZULDU && !g.cozum) throw new Error("COZULDU gözlemi çözüm kaydı olmadan işlenemez");
-      yeni.durum = g.durum; if (g.cozum) yeni.cozum = g.cozum;
-    } else if (o.durum === DURUM.COZULDU) yeni.durum = DURUM.ACIK; // çözülen sorun geri geldi: yeniden açılır (tekrar sayılır)
+    const o = olaylar[id] ?? olayBos(g);
+    if (o.anahtarlar.includes(g.anahtar) || (o.kapanisAnahtarlari ?? []).includes(g.anahtar)) { olaylar[id] = o; continue; }
+    const kapanisMi = g.tur === "kapanis";
+    const yeni = { ...o, anahtarlar: kapanisMi ? o.anahtarlar : [...o.anahtarlar, g.anahtar].slice(-SINIR.anahtar), kapanisAnahtarlari: kapanisMi ? [...(o.kapanisAnahtarlari ?? []), g.anahtar].slice(-SINIR.anahtar) : (o.kapanisAnahtarlari ?? []), kokNeden: o.kokNeden ?? g.kokNeden ?? null,
+      sonGorulme: g.zaman > o.sonGorulme ? g.zaman : o.sonGorulme, ilkGorulme: g.zaman < o.ilkGorulme ? g.zaman : o.ilkGorulme };
+    if (g.tur === "kapanis") {
+      if (g.kanit?.karsilastirilabilir !== true) throw new Error("kapanış karşılaştırılabilir doğrulama kanıtı gerektirir");
+      const kapanan = sirala((g.konumlar ?? []).filter((k) => o.konumlar.includes(k)));
+      if (!kapanan.length) { olaylar[id] = { ...o, kapanisAnahtarlari: yeni.kapanisAnahtarlari }; continue; } // olayda olmayan konum kapatılamaz
+      yeni.konumDurum = { ...o.konumDurum, ...Object.fromEntries(kapanan.map((k) => [k, { d: "kapali", z: g.zaman }])) };
+      yeni.cozulenKonumlar = kapaliKonumlar(yeni.konumlar, yeni.konumDurum);
+      yeni.cozumGecmisi = [...o.cozumGecmisi, { zaman: g.zaman, konumlar: kapanan, tur: g.kanit.tur ?? "?" }].slice(-SINIR.cozumGecmisi);
+      yeni.kanitlar = [...o.kanitlar, { zaman: g.zaman, ...g.kanit }].slice(-SINIR.kanit);
+      const hepsi = yeni.konumlar.every((k) => yeni.cozulenKonumlar.includes(k));
+      if (hepsi) { yeni.durum = DURUM.COZULDU; yeni.cozum = { tur: g.kanit.tur, zaman: g.zaman, dogrulandi: true, kanit: g.kanit }; }
+      else yeni.durum = o.durum === DURUM.COZULDU ? DURUM.KONTROL_ALTINDA : o.durum;
+    } else {
+      yeni.tekrar = o.tekrar + 1;
+      yeni.konumlar = sirala([...o.konumlar, ...(g.konumlar ?? [])]);
+      yeni.konumDurum = { ...o.konumDurum, ...Object.fromEntries((g.konumlar ?? []).map((k) => [k, { d: "acik", z: g.zaman }])) }; // yeniden görülen konum yeniden açılır
+      yeni.cozulenKonumlar = kapaliKonumlar(yeni.konumlar, yeni.konumDurum);
+      yeni.durum = g.durum ?? (o.durum === DURUM.COZULDU ? DURUM.ACIK : o.durum);
+      if (o.durum === DURUM.COZULDU) { yeni.cozum = null; yeni.yenidenAcilma = (o.yenidenAcilma ?? 0) + 1; }
+    }
     olaylar[id] = yeni;
   }
-  return { surum: 1, olaylar };
+  return { surum: OLAY_SURUM, olaylar };
 }
 
-/** Çözüm kütüphanesi: daha önce DOĞRULANMIŞ çözümü olan imza için güvenli prosedür önerisi (yalnız öneri; uygulama mevcut mekanizmalarla). */
+/** İnsan kararı / durum geçişi (kurtarma sınırı, bozuk kanıt vb.). COZULDU'ya geçiş buradan yapılamaz. */
+export function durumAyarla(defter, id, durum, { zaman, sebep }) {
+  if (durum === DURUM.COZULDU) throw new Error("COZULDU yalnız kanıtlı kapanışla olur");
+  const o = defter.olaylar[id]; if (!o) throw new Error("olay yok");
+  return { ...defter, olaylar: { ...defter.olaylar, [id]: { ...o, durum, durumNotu: { zaman, sebep } } } };
+}
+
+/** Çözüm kütüphanesi: daha önce DOĞRULANMIŞ çözümü olan imza için kayıt (yalnız öneri; uygulama prosedür kütüphanesi koşullarına bağlıdır). */
 export function cozumOner(defter, aile, imza) {
   const o = defter.olaylar[olayId(aile, imza)];
   return o?.cozum?.dogrulandi ? o.cozum : null;
 }
 
-/** monthly-tutulan.json (D28) → gözlemler. İmza: vakit adı + yön; ilçe başına olay ayrı değil, aile imzasıyla birleşir. */
+const dkOf = (s) => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(s)); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
 const VAKIT = ["İmsak", "Güneş", "Öğle", "İkindi", "Akşam", "Yatsı"];
+export const DAKIKA_KOK_NEDEN = "Monthly–DateRange vakit yuvarlama farkı (D28: yayındaki veri korundu)";
+
+/** monthly-tutulan.json (D28) → tespit gözlemleri (KONTROL_ALTINDA). İmza: vakit adı + yön; konum başına anahtar. */
 export function monthlyTutulanGozlemleri(kayit) {
   const out = [];
   for (const [id, v] of Object.entries(kayit?.ilceler ?? {})) {
-    const yon = (v.azamiDakika ?? 1) >= 0 && String(v.yeni) > String(v.eski) ? "+" : "-";
-    out.push({ aile: "DAKIKA_SAPMASI", imza: `${VAKIT[v.vakit] ?? v.vakit}|${yon}${v.azamiDakika ?? "?"}dk`, anahtar: `${id}|${v.tarih}|${v.eski}>${v.yeni}|${v.sayi}`, zaman: v.sonTespit, konumlar: [Number(id)], durum: DURUM.KONTROL_ALTINDA });
+    const e = dkOf(v.eski), y = dkOf(v.yeni);
+    const yon = e === null || y === null ? "?" : y > e ? "+" : y < e ? "-" : "0";
+    out.push({ aile: "DAKIKA_SAPMASI", imza: `${VAKIT[v.vakit] ?? v.vakit}|${yon}`, kokNeden: DAKIKA_KOK_NEDEN, anahtar: `${id}|${v.tarih}|${v.eski}>${v.yeni}|${v.sayi}`, zaman: v.sonTespit, konumlar: [Number(id)], durum: DURUM.KONTROL_ALTINDA });
   }
   return out;
 }
 
 /**
- * Gerçek eşitlik: aynı ilçenin sonraki Monthly doğrulaması eşit çıktıysa (esitIlceler) o ilçenin sapma tutması kapanır.
- * Dönüş: gözlemler (COZULDU) — ancak o olayın TÜM konumları eşitse olay çözülür; bir kısmı eşitse olay KONTROL_ALTINDA kalır.
+ * Gerçek eşitlik kanıtı → kapanış gözlemleri. kanitlar: [{ id, sonuc, ilk, son, alindi, calisma }] (aylik-dogrulama.karsilastir çıktısından).
+ * Kapanır YALNIZ: sonuc "esit" + karşılaştırma penceresi tutulan tarihi kapsıyor + kanıt, son tespitten SONRA alınmış.
+ * "ortak-yok", "tutuldu", "degisti", kanıtı olmayan/kontrol edilmeyen konum: eşit KABUL EDİLMEZ.
  */
-export function esitlikKapanisi(defter, kayit, esitIlceler, zaman) {
-  const esit = new Set(esitIlceler.map(Number));
+export function esitlikKapanisi(kayit, kanitlar, zaman) {
+  const kn = new Map((kanitlar ?? []).map((k) => [Number(k.id), k]));
   const out = [];
-  const gruplar = new Map();
-  for (const g of monthlyTutulanGozlemleri(kayit)) {
-    const id = olayId(g.aile, g.imza);
-    gruplar.set(id, [...(gruplar.get(id) ?? []), g]);
-  }
-  for (const [, gs] of gruplar) {
-    if (!gs.every((g) => esit.has(g.konumlar[0]))) continue;
-    out.push({ ...gs[0], anahtar: `esit|${zaman}|${gs.map((g) => g.konumlar[0]).join(",")}`, konumlar: gs.map((g) => g.konumlar[0]), zaman, durum: DURUM.COZULDU, cozum: { tur: "MONTHLY_ESITLIK", zaman, dogrulandi: true } });
+  for (const [id, v] of Object.entries(kayit?.ilceler ?? {})) {
+    const k = kn.get(Number(id));
+    if (!k || k.sonuc !== "esit" || !k.ilk || !k.son || !k.alindi) continue;
+    if (!(k.ilk <= v.tarih && v.tarih <= k.son)) continue;       // tutulan tarih karşılaştırma kapsamında değil
+    if (!(Date.parse(k.alindi) > Date.parse(v.sonTespit))) continue; // kanıt tespitten eski/aynı çalışma: sayılmaz
+    const g = monthlyTutulanGozlemleri({ ilceler: { [id]: v } })[0];
+    out.push({ aile: g.aile, imza: g.imza, tur: "kapanis", anahtar: `esit|${id}|${k.alindi}`, zaman, konumlar: [Number(id)],
+      kanit: { karsilastirilabilir: true, tur: "MONTHLY_ESITLIK", ilk: k.ilk, son: k.son, alindi: k.alindi, calisma: String(k.calisma ?? "") } });
   }
   return out;
 }
 
-/** D25 uyusmazlik.json eski olaylarını D28 sonrası görünüme çevirir: MANUAL_REVIEW_REQUIRED + D28 öncesi → KONTROL_ALTINDA (çözülmüş SAYILMAZ). */
+/** D25 uyusmazlik.json eski olaylarını D28 sonrası görünüme çevirir: MANUAL_REVIEW_REQUIRED → KONTROL_ALTINDA (çözülmüş SAYILMAZ). */
 export function eskiUyusmazlikGozlemleri(uyusmazlik) {
-  return (uyusmazlik?.olaylar ?? []).map((o) => ({ aile: "DAKIKA_SAPMASI", imza: `eski-${o.id}`, anahtar: `${o.id}|${o.tespitSayisi ?? 1}`, zaman: o.sonTespit ?? o.ilkTespit, konumlar: (o.ilceler ?? []).map((i) => i.id),
-    durum: o.durum === "MANUAL_REVIEW_REQUIRED" ? DURUM.KONTROL_ALTINDA : o.durum === "AUTO_RECOVERY_SUCCESS" || o.durum === "PUBLISHED" ? DURUM.COZULDU : DURUM.ACIK,
-    ...(o.durum === "AUTO_RECOVERY_SUCCESS" || o.durum === "PUBLISHED" ? { cozum: { tur: "D25_KURTARMA", dogrulandi: true, zaman: o.sonTespit } } : {}) }));
+  return (uyusmazlik?.olaylar ?? []).map((o) => ({ aile: "DAKIKA_SAPMASI", imza: `eski-${o.id}`, kokNeden: "D28 öncesi Monthly–DateRange farkı (D25 kaydı)", anahtar: `${o.id}|${o.tespitSayisi ?? 1}`, zaman: o.sonTespit ?? o.ilkTespit, konumlar: (o.ilceler ?? []).map((i) => i.id),
+    durum: o.durum === "MANUAL_REVIEW_REQUIRED" ? DURUM.KONTROL_ALTINDA : DURUM.ACIK }));
+}
+
+/** vakit-meta karantinası → tespit gözlemleri. İnsan kararı gereken sınıf INSAN_KARARI, diğerleri KONTROL_ALTINDA (karantina kapısı zaten tutuyor). */
+export function karantinaGozlemleri(karantina, tohum, zaman) {
+  return (karantina ?? []).map((k) => {
+    const r = karantinaSinifla(k, tohum);
+    return { aile: "KARANTINA", imza: r.sinif, kokNeden: SINIFLAR[r.sinif].ad, anahtar: `${k.id}|${k.ilkRed}`, zaman: k.sonRed ? `${k.sonRed}T00:00:00.000Z` : zaman, konumlar: [k.id],
+      durum: SINIFLAR[r.sinif].insanKarari ? DURUM.INSAN_KARARI : DURUM.KONTROL_ALTINDA };
+  });
+}
+/** Karantinadan çıkan VE bu çalışmada yayına giren (doğrulanmış dosyası olan) konumlar kapanır; yalnız çıkmış olmak yetmez. */
+export function karantinaKapanisi(defter, karantina, yayindaIdler, zaman) {
+  const hala = new Set((karantina ?? []).map((k) => k.id)), yayinda = new Set(yayindaIdler ?? []);
+  const out = [];
+  for (const o of Object.values(defter.olaylar)) {
+    if (o.aile !== "KARANTINA") continue;
+    const kapanacak = o.konumlar.filter((k) => !o.cozulenKonumlar.includes(k) && !hala.has(k) && yayinda.has(k));
+    if (kapanacak.length) out.push({ aile: o.aile, imza: o.imza, tur: "kapanis", anahtar: `yayin|${zaman}|${kapanacak.join(",")}`, zaman, konumlar: kapanacak, kanit: { karsilastirilabilir: true, tur: "KARANTINADAN_CIKTI_VE_YAYINDA", alindi: zaman } });
+  }
+  return out;
 }
 
 // ---- Yayın bütünlüğü (O3) ----
