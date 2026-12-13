@@ -1,5 +1,8 @@
 # Değişiklik günlüğü
 
+## 13 Aralık 2026 — Operasyon olay yönetimi ve ortak yayın altyapısı
+Kalıcı olay defteri, yayın manifesti ve güvenli kurtarma, ortak yayın kapsam tablosu (vakitler-anlam/vakitler-ya adresleri), Yol A dosyası eski adrese yazılamaz kuralı, O5 kontrollü örnekleme. Kota/D24/D26/D28 ve doğrulama eşikleri değişmedi; Yol A şalteri kapalı. Ayrıntı: AUTOMATIONS.md.
+
 ## 2026-12-12 (akşam) — D28 genişletildi: bütün Monthly–DateRange uyuşmazlıkları
 - Uyuşmazlığın büyüklüğü, vakit/tarih sayısı ve ilçe sayısı ne olursa olsun yayındaki geçerli dosya korunur; Monthly üzerine yazmaz, ek DateRange yok, diğer ilçeler engellenmez, koşu durmaz. D12 durdurması ve D25 kurtarması bu uyuşmazlıklar için artık tetiklenmez (kod yerinde; `TUTMA_UYUSMAZLIK` satırı kaldırılırsa geri gelir). Bozuk/geçersiz veri güvenlik kapıları aynen duruyor.
 - `dakika-tutma.mjs`: koşul "tek vakit ≤1 dk" kaldırıldı, kayda fark sayısı ve en büyük fark eklendi; env `TUTMA_1DK` → `TUTMA_UYUSMAZLIK`.

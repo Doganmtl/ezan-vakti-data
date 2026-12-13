@@ -16,6 +16,12 @@ guncelle.yml: Pazartesi/Perşembe 04:17 TR, manuel; gunluk.yml: günlük 03:07 v
 - Reddedilen yer `vakit-meta.json` `karantina` listesine girer (doğrulama 30/90/180 gün, geçici HTTP 7 gün); `hataSayisi`/`karantinaSayisi` ve uyarı satırları izlenir. Red olan çalışma çıkış 2 ile kırmızı görünür; geçerli dosyalar yine yayınlanır.
 - Dolum tahmini: 3.688 bekleyen yer / 400 yer/gün ≈ 10 gün. İlk tazeleme dalgası dosyalar alındıktan ~233 gün sonra (2027 Temmuz sonu); aynı cron yakalar.
 
+### Operasyon olay yönetimi ve yayın bütünlüğü (13 Aralık 2026, Dogan onaylı kapsam)
+- Mevcut workflow'lara adım eklendi (yeni workflow/zamanlanmış görev yok): yayın manifesti, yayın sonrası bütünlük denetimi ve güvenli kurtarma (yeni Diyanet isteği YOK; main'e ff-only, ≤3 deneme, sonra INSAN_KARARI), kalıcı olay defteri (`kota-defteri` dalında `olaylar.json`; atomik yazım, sürümlü, idempotent, bozuk defter sıfırlanmaz), karantina sınıflandırması (7 sınıf, güven düzeyi; yayın izni vermez).
+- Kota defteri eşzamanlı yazımda üç yönlü birleşir; birleşemezse `kota-guvenilmez.json` işareti canlı isteği durdurur (fail-closed).
+- Ortak yayın kapsamı tek tabloda (`scripts/resmi/yayin-kapsam.mjs`); `publish-data.sh` ile parity testi. Yurt dışı kapsamına `vakitler-anlam` ve `vakitler-ya` adresleri eklendi. Eski adres (`vakitler/{id}.json`) davranışı değişmedi; Yol A (gece yarısı geçişli) gün içeren dosya eski adrese (Türkiye dahil) HİÇBİR şalter durumunda yazılamaz, yalnız `vakitler-ya`ya gider (şalter kapalıyken o da reddedilir).
+- O5 (B politikası): aynı girdiyle düşen vadesi gelmiş karantina kayıtları 7 günlük dönemde sınıf başına en çok 5 kayıtla denenir; girdi (kod, tanı, kapı sürümü, Yol A durumu, katalog imzası, konum/tz) değişirse ya da kayıtta `girdi` yoksa normal vade; DIYANET_KAYNAK/GECICI/BELIRSIZ sınıfları her zaman normal vade.
+
 ## Önceki Claude rutinleri (arşiv kaydı; burada yeniden kurulmadı)
 Türkiye saati: 08:35 Apple Developer/App Store Connect, 08:43 Play Console, 08:51 Gmail/Outlook, 11:37 Data pipeline, 12:47 iOS GitHub, Cuma 12:23 haftalık rapor. Son günlük rutinlerde başarısızlık raporlandı; neden doğrulanmadı. Mağaza erişimi ve yeni ChatGPT otomasyonları henüz kurulmadı.
 
