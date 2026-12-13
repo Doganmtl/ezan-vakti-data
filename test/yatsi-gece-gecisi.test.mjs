@@ -78,10 +78,19 @@ test("ham kaynak yatsıyı gece yarısı sonrası yazıyorsa ('00:20' ya da '24:
 });
 
 test("MOBİL UYUM KANITI: yayındaki okuyucu (eskiOkuyucuKabul) yatsı<akşam günü içeren dosyayı reddeder → şalter bu yüzden KAPALI", () => {
-  const bugun = new Date().toISOString().slice(0, 10), yarin = gunEkle(bugun, 1);
-  const dosya = (yatsi) => ({ guncelleme: new Date().toISOString(), gunler: [bugun, yarin].map((d) => ({ t: kisa(d), v: ["03:00", "05:00", "13:00", "17:00", "21:00", yatsi] })) });
-  assert.equal(S.eskiOkuyucuKabul(dosya("22:30"), new Date().toISOString()), true);
-  assert.equal(S.eskiOkuyucuKabul(dosya("00:04"), new Date().toISOString()), false);
+  // TRT gece yarısından önce, hemen sonra ve UTC tarihi henüz değişmemişken.
+  for (const [simdi, bugun, yarin] of [
+    ["2026-12-13T20:59:59.000Z", "2026-12-13", "2026-12-14"],
+    ["2026-12-13T21:00:00.000Z", "2026-12-14", "2026-12-15"],
+    ["2026-12-13T22:55:29.000Z", "2026-12-14", "2026-12-15"],
+    ["2026-12-14T00:00:00.000Z", "2026-12-14", "2026-12-15"],
+  ]) {
+    const dosya = (yatsi, tarihler = [bugun, yarin]) => ({ guncelleme: simdi, gunler: tarihler.map((d) => ({ t: kisa(d), v: ["03:00", "05:00", "13:00", "17:00", "21:00", yatsi] })) });
+    assert.equal(S.eskiOkuyucuKabul(dosya("22:30"), simdi), true, simdi);
+    assert.equal(S.eskiOkuyucuKabul(dosya("00:04"), simdi), false, simdi);
+    const utc = simdi.slice(0, 10);
+    if (utc !== bugun) assert.equal(S.eskiOkuyucuKabul(dosya("22:30", [utc, gunEkle(utc, 1)]), simdi), false, simdi);
+  }
 });
 
 test("gunlerDogrula: Yol A günü yalnız siraliFn verilirse (yurt dışı vakitler-ya yolu) kabul edilir; varsayılan kesin artan sıra (yayındaki mobil okuyucu kuralı) korunur; yayinDosyasiUret Yol A günlü dosyayı üretir", async () => {
