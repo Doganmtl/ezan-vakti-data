@@ -95,3 +95,8 @@ Veri kaynağı yalnız ezan-vakti-data (GitHub Pages) ve Diyanet'tir. Kaldırıl
 - **Yayın çakışması:** `publish-data.sh` güncel main'i alır. Main, bu yayının kapsamındaki dosyalara dokunmadan ilerlediyse (kod, belge, başka veri kapsamı) checkout yalnız ff-only ileri sarılır, doğrulama güncel HEAD'e karşı yapılır ve veri yayınlanır; kapsam dosyası main'de değiştiyse yayın reddedilir ("stale checkout"). Force push, rebase, pull ve yayındaki veriyi ezme yoktur. Gerekçe: 12 Ara run 48995531820'de 95 yurt dışı çekim, koşu sırasında main'e giren kapsam dışı iki commit nedeniyle atıldı.
 - **Kalıcı kota (D24 revize, K00 çevrimdışı çalışmasından alındı):** geçici artırılmış kota kavramı koddan, ayardan, testten ve belgeden kaldırıldı (`artirilmisDonemPlanlamada`, `ilk15GunUcParametreGunluk`, `hesapAcilis` vb. yasaklı anahtar: yapılandırmada bulunursa hata). Kural: hizmet+parametre başına günlük en çok 10, DateRange yer başına aylık 10, kaynak Quota/My, düşük bildirilen sınır geçerli, kota bilinmiyorsa istek yok.
 
+## D29 — Altın kural: vakit değeri yalnız Diyanet'ten, değiştirilmez (13 Aralık 2026, Dogan)
+- Karar: Vakit değeri asla tahmin/yorum/kaydırma/boş bırakma ile üretilmez; en ufak şüphede karantina; internet yalnız kontrol. Yol A, Diyanet'in verdiği değeri DEĞİŞTİRMEDEN ertesi güne ait sayan kapalı kanıt kümesidir; kapsamı genişletilmez.
+- Gerekçe: 13 Aralık'ta Polonya/Slovakya/Ukrayna için "boş vakit" ve kanıtsız "ertesi güne kayma" önerildi; komşu yayındaki veri (Bukowno, temmuz imsak ~03:06) bunu desteklemedi. Bu 32 kayıt Diyanet veri anomalisi olarak karantinada kalır.
+- Bekleyen (onay yok, uygulanmadı): sınıflandırıcı bu kayıtları "gece yarısı" yerine "Diyanet veri anomalisi" sınıfına alabilir (yalnız etiket; değer üretmez).
+
