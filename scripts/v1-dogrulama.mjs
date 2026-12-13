@@ -19,7 +19,8 @@ export function listeDogrula(liste, gorulen = new Set()) {
     gorulen.add(x.id);
   }
 }
-export function gunlerDogrula(gunler, bugun, ileri=14) {
+// siraliFn (isteğe bağlı): gün içi sıra denetimi; verilmezse kesin artan sıra (yayındaki mobil okuyucuların kuralı). Yol A (yatsı gece geçişi) yalnız yurt dışı vakitler-ya yolunda sozlesme2.sirali ile verilir.
+export function gunlerDogrula(gunler, bugun, ileri=14, { siraliFn = null } = {}) {
   if (!Array.isArray(gunler) || !gunler.length) throw Error("boş vakit listesi");
   const tarihler=new Set();
   for (const g of gunler) {
@@ -27,7 +28,7 @@ export function gunlerDogrula(gunler, bugun, ileri=14) {
     if (tarihler.has(t)) throw Error("tekrarlanan tarih");
     tarihler.add(t);
     if (!Array.isArray(g.v) || g.v.length!==6 || g.v.some(s=>typeof s!=="string" || !/^([01]\d|2[0-3]):[0-5]\d$/.test(s))) throw Error("geçersiz vakit");
-    if (g.v.some((s,i)=>i>0 && s<=g.v[i-1])) throw Error("vakit sırası");
+    if (siraliFn ? !siraliFn(g.v) : g.v.some((s,i)=>i>0 && s<=g.v[i-1])) throw Error("vakit sırası");
     if (g.h!==undefined && typeof g.h!=="string") throw Error("geçersiz hicri tarih");
   }
   for(let i=0;i<=ileri;i++) if(!tarihler.has(gunEkle(bugun,i))) throw Error("eksik gün: "+gunEkle(bugun,i));

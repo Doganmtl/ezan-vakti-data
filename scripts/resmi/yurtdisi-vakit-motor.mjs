@@ -23,7 +23,7 @@ import { vakitAdresleri } from "./capa-gecis.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { gunEkle, isoTarih, gunlerDogrula } from "../v1-dogrulama.mjs";
-import { SOZLESME, surumHesapla, gunlerKesintisiz, sozlesme2Dogrula, gecisTuru, zamanDogrula } from "./sozlesme2.mjs";
+import { SOZLESME, sirali as yolASirali, surumHesapla, gunlerKesintisiz, sozlesme2Dogrula, gecisTuru, zamanDogrula } from "./sozlesme2.mjs";
 import { YIL_GUN, YENILEME_ONCESI_GUN, aralikDogrula } from "./yillik.mjs";
 import { vakitDonustur } from "./awqat-adaptor.mjs";
 import { ofsetDuzelt, ofsetlerIanaIle, tzGecerli } from "./yurtdisi-ofset.mjs";
@@ -316,7 +316,7 @@ export function yayinDosyasiUret({ resmiId, gunler, alindi, calisma, eski = null
       gecerlilik: { ilk: k.ilk, son: k.son }, duzeltmeler: [], dogrulama: null, surum };
   sozlesme2Dogrula(dosya, { simdi: alindi, ofsetZorunlu: true });
   const tur = gecisTuru(eski?.sozlesme === SOZLESME ? eski : null, dosya);
-  gunlerDogrula(dosya.gunler, bugun, 14);
+  gunlerDogrula(dosya.gunler, bugun, 14, { siraliFn: yolASirali }); // Yol A günü varsa dosya vakitler-ya'ya gider; sirali, şalter kapalıyken kesin artan sırayı şart koşar
   return { dosya, tur };
 }
 
