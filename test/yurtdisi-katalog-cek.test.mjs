@@ -270,6 +270,7 @@ test("yayin-dogrula.mjs (fail-closed): eyaletSayisi=0 veya sehirSayisi=0 ise yur
     "scripts/esik.mjs",
     "scripts/bilinen-eksik.mjs",
     "scripts/resmi/sozlesme2.mjs",
+    "scripts/resmi/yayin-kapsam.mjs",
     "scripts/resmi/yurtdisi-katalog.mjs",
   ]) {
     await fs.copyFile(f, path.join(dir, f));

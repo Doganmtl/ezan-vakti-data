@@ -19,6 +19,7 @@
 //   Sözleşme 2'de her gün 6 vakti aynı takvim gününde, 00:00–23:59 ve kesin artan sırada tutar; vakti 23:59/00:00'a
 //   sıkıştırmak namazı gerçek vaktinden önce/sonra gösterir. Bu yüzden kırpma ya da ertesi güne taşıma yapılmaz (fail-closed).
 //   Bir günün 24 saatlik yerel saati DST geçiş anına göre değil, o günün yerel öğlesindeki ofsete göre verilir.
+import { geceGecisiEtkin, sirali, sureklilikIhlali, YATSI_UST_SINIR_DK } from "./sozlesme2.mjs";
 export const TEMKIN_DK = 5;
 export const SAPMA_ESIK_DK = 10;
 export const IZINLI_FARK_DK = Object.freeze([-60, 0, 60]);
@@ -107,20 +108,28 @@ export function gunOfseti({ iso, ogle, konum }) {
 export function ofsetDuzelt(gunler, konum, isoFn) {
   if (!konum || !Number.isFinite(konum.lat) || !Number.isFinite(konum.lon) || !tzGecerli(konum.tz)) throw new OfsetHatasi("KONUM", "hedefin lat/lon/tz bilgisi yok ya da geçersiz");
   const tzSurum = tzVerisiDogrula();
+  const gece = geceGecisiEtkin();
   const ham = {}, kaydirma = {};
   const sonuc = gunler.map((g) => {
     const iso = isoFn(g.t);
     const { hamOfset, gercekOfset, farkDk } = gunOfseti({ iso, ogle: g.v[2], konum });
+    // Yol A (kapı açıkken): ham yatsı akşamdan küçükse (kaynak gece yarısını geçmiş yazıyor) ertesi gün sayılır (+1440);
+    // kaydırma yatsıyı 24:00 ile yatsiUstSinir arasına taşırsa 00:MM yazılır. Başka her vakit eski kuralla reddedilir.
+    const ertesiHam = gece && dkSaat(g.v[5]) < dkSaat(g.v[4]);
     const v = g.v.map((s, i) => {
-      const dk = dkSaat(s) + farkDk;
+      const dk = dkSaat(s) + farkDk + (i === 5 && ertesiHam ? 1440 : 0);
+      if (i === 5 && gece && dk >= 1440 && dk - 1440 < YATSI_UST_SINIR_DK) return saatDk(dk - 1440);
       if (dk < 0 || dk >= 1440)
         throw new OfsetHatasi("GECE_YARISI", `${iso}: ${["imsak", "güneş", "öğle", "ikindi", "akşam", "yatsı"][i]} ${farkDk > 0 ? "+" : ""}${farkDk} dk kaydırmayla gece yarısını aşıyor; dosya yazılmaz`);
       return saatDk(dk);
     });
+    if (gece && !sirali(v, gece)) throw new OfsetHatasi("GECE_YARISI", `${iso}: vakitler kaydırma sonrası sıralı değil (yatsı gece geçişi kanıtı yok); dosya yazılmaz`);
     ham[hamOfset] = (ham[hamOfset] ?? 0) + 1;
     kaydirma[farkDk] = (kaydirma[farkDk] ?? 0) + 1;
     return g.h ? { t: g.t, v, h: g.h, o: gercekOfset } : { t: g.t, v, o: gercekOfset };
   });
+  const ihlal = sureklilikIhlali(sonuc.map((x) => x.v), gece);
+  if (ihlal >= 0) throw new OfsetHatasi("GECE_YARISI", `${isoFn(sonuc[ihlal].t)}: yatsı gece geçişi günden güne süreksiz (bozuk veri); dosya yazılmaz`);
   return { gunler: sonuc, iz: { yontem: OFSET_YONTEMI, tz: konum.tz, tzVeri: tzSurum, temkinDk: TEMKIN_DK, hamOfset: ham, kaydirma } };
 }
 

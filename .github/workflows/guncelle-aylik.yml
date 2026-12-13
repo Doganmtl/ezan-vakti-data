@@ -73,6 +73,7 @@ jobs:
           TUTMA_UYUSMAZLIK: evet
           AWQAT_TUTULAN_DEFTERI: .defter/monthly-tutulan.json
           TUTULAN_OZET: tutulan-ozet.json
+          KARSILASTIRMA_OZET: karsilastirma-ozet.json
           DILIM_BOYUTU: ${{ inputs.dilim || '30' }}
           AWQAT_EMAIL: ${{ secrets.AWQAT_EMAIL }}
           AWQAT_PASSWORD: ${{ secrets.AWQAT_PASSWORD }}
@@ -83,11 +84,19 @@ jobs:
         if: always()
         run: bash scripts/defter-dali.sh kaydet
 
+      - name: Yayın manifesti (yazılan dosyalar)
+        id: manifest
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: node scripts/resmi/yayin-manifest.mjs uret prayer yayin-manifest.json
+
       # Eski checkout, rerun, yanlış dal/olay ve eşzamanlı güncelleme korumaları publish-data.sh içinde.
       # Yalnız fast-forward push; pull/rebase, force veya çakışma üzerine yazma yok.
       - name: Doğrulanmış anlık görüntüyü yayınla
         id: yayin
-        run: bash scripts/publish-data.sh prayer
+        run: |
+          set -o pipefail
+          bash scripts/publish-data.sh prayer 2>&1 | tee yayin-log.txt
 
       # D25: doğrulanmış otomatik iyileştirme olayı yayın sonucuna göre PUBLISHED / RECOVERY_FAILED olur ve deftere yazılır.
       - name: Uyuşmazlık olayını kapat
@@ -98,6 +107,40 @@ jobs:
           YAYIN_SONUCU: ${{ steps.yayin.outcome }}
           ONCEKI_COMMIT: ${{ github.sha }}
         run: node scripts/resmi/uyusmazlik-kapat.mjs
+
+      # Olay yönetimi (yeni workflow yok; mevcut koşuya eklenir). Bu adımlar hata verse de yayın/doğrulama sonucu DEĞİŞMEZ.
+      - name: Yayın bütünlüğü (manifest ↔ main) ve güvenli kurtarma
+        id: butunluk
+        if: ${{ !cancelled() && (steps.yayin.outcome == 'success' || steps.yayin.outcome == 'failure') }}
+        continue-on-error: true
+        env:
+          OLAY_DEFTERI: .defter/olaylar.json
+        run: |
+          # Kurtarma YALNIZ teknik yayın hatasında yetkilidir; güvenlik/doğrulama reddi, belirsiz sonuç ve başarılı yayın kurtarma yetkisi vermez.
+          export YAYIN_SONUCU_SINIFI="$(node scripts/resmi/yayin-manifest.mjs sinifla "${{ steps.yayin.outcome }}" yayin-log.txt)"
+          echo "Yayın sonucu sınıfı: $YAYIN_SONUCU_SINIFI"
+          YAYIN_SONUC=yayin-dogrulama.json node scripts/resmi/yayin-manifest.mjs kurtar prayer yayin-manifest.json
+          YAYIN_SONUC=yayin-dogrulama-son.json node scripts/resmi/yayin-manifest.mjs dogrula prayer yayin-manifest.json
+
+      - name: Olay yönetimi
+        if: always()
+        continue-on-error: true
+        env:
+          OLAY_DEFTERI: .defter/olaylar.json
+          OLAY_KURULUM: .defter/olay-kurulum.json
+          AWQAT_TUTULAN_DEFTERI: .defter/monthly-tutulan.json
+          AWQAT_UYUSMAZLIK_DEFTERI: .defter/uyusmazlik.json
+          KOTA_DURUM: .defter/kota-durum.json
+          YAYIN_DOGRULAMA: yayin-dogrulama.json
+          YAYIN_DOGRULAMA_SON: yayin-dogrulama-son.json
+          YAYIN_KIND: prayer
+          YAYIN_ADIMI: ${{ steps.yayin.outcome }}
+          MANIFEST_ADIMI: ${{ steps.manifest.outcome }}
+          KARSILASTIRMA_OZET: karsilastirma-ozet.json
+        run: |
+          node scripts/resmi/olay-isle.mjs > olay.txt || true
+          grep -v '^OLAY_OZET \|^::' olay.txt >> "$GITHUB_STEP_SUMMARY" || true
+          grep '^::\|^OLAY_OZET ' olay.txt || true
 
       - name: Defteri kaydet (yayın sonrası)
         if: always()

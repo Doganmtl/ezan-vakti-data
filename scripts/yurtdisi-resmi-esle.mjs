@@ -190,6 +190,11 @@ export async function uret(argv = process.argv.slice(2)) {
   katalog.meta.toplam = Object.fromEntries(["resmiEyalet", "resmiSehir", "diyanetSehir", "capalananDiyanet", "capalananIkincil", "capalananSozluk", "capalananTolerans", "dogrudan", "yakinKonum", "eslesmeyen"].map((k) => [k, katalog.meta.istatistikler.reduce((n, u) => n + u[k], 0)]));
   Object.assign(katalog.meta, resmiKatalogDogrula(katalog, yerel.diyanetVerisi));
   const out = path.join(REPO, "docs/v1/yurtdisi/resmi");
+  // Katalog kimlik imzası/taşıma zinciri otomasyonu: yazmadan ÖNCEKİ katalog yedeklenir; yazımdan sonra gecisKaydet imzayı, taşıma kayıtlarını ve (varsa) anlam adreslerini üretir.
+  // Çapa değiştirmeyen güncelleme onay istemez; çapa değişimi CAPA_ONAY_VEREN/CAPA_ONAY_TARIH/CAPA_GECIS_ID olmadan reddedilir ve katalog eski haline döner.
+  const yedek = await fs.mkdtemp(path.join(os.tmpdir(), "resmi-yedek-"));
+  const eskiVar = await fs.stat(path.join(out, "meta.json")).then(() => true, () => false);
+  if (eskiVar) await fs.cp(out, yedek, { recursive: true });
   const dosyalar = new Map([["ulkeler.json", katalog.ulkeler], ["meta.json", katalog.meta]]);
   for (const u of katalog.ulkeler) { dosyalar.set(`eyaletler/${u.id}.json`, katalog.eyaletler[u.id]); dosyalar.set(`sehirler/${u.id}.json`, katalog.sehirler[u.id]); }
   let bayt = 0;
@@ -198,6 +203,13 @@ export async function uret(argv = process.argv.slice(2)) {
     await fs.mkdir(path.dirname(hedef), { recursive: true });
     await fs.writeFile(hedef + ".part", metin, "utf8"); await fs.rename(hedef + ".part", hedef);
     bayt += Buffer.byteLength(metin);
+  }
+  if (eskiVar) {
+    const { gecisKaydet } = await import("./resmi/capa-gecis.mjs");
+    const onay = process.env.CAPA_ONAY_VEREN ? { veren: process.env.CAPA_ONAY_VEREN, tarih: process.env.CAPA_ONAY_TARIH ?? "", kaynak: process.env.CAPA_ONAY_KAYNAK ?? "ortam" } : undefined;
+    try { katalog.gecis = await gecisKaydet({ repo: REPO, eskiDizin: yedek, gecisId: process.env.CAPA_GECIS_ID || undefined, onay }); }
+    catch (e) { await fs.rm(out, { recursive: true, force: true }); await fs.cp(yedek, out, { recursive: true }); throw new Error(`katalog geri alındı: ${e.message}`); }
+    finally { await fs.rm(yedek, { recursive: true, force: true }); }
   }
   console.log(JSON.stringify({ ...katalog.meta.toplam, maksMesafeKm: Math.max(...katalog.meta.istatistikler.map((i) => i.maksMesafeKm)), yerelAdKaynaklari: katalog.meta.yerelAdKaynaklari,
     caprazTzIhlali: katalog.meta.caprazTzIhlali, kirikIdSayisi: katalog.meta.kirikIdSayisi, kktcGuneyIhlali: katalog.meta.kktcGuneyIhlali, bozukAdSayisi: katalog.meta.bozukAdSayisi, komsuIhlali: katalog.meta.komsuIhlali, dosya: dosyalar.size, bayt, geonamesDizini: dizin }));
