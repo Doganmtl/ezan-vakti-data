@@ -25,3 +25,6 @@ Bu bölüm eski devir ve karar kayıtlarından önceliklidir.
 - Veri kaynağı yalnız ezan-vakti-data (GitHub Pages) ve Diyanet'tir. Kaldırılmış üçüncü taraf kaynaklar, sağlayıcılar ve ayna adresleri yeniden eklenmez, belgeye geri yazılmaz; yeni dış kaynak yalnız kullanıcı onayıyla eklenir.
 
 Platforma özel ayrıntılar ARCHITECTURE.md ve TASKS.md içindedir. CLAUDE.md ile çelişki oluşursa dur ve kullanıcıya bildir. Bu belge bir teknik güvenlik mekanizması değildir; GitHub korumaları ve kullanıcı onayı ayrıca geçerlidir.
+
+## ALTIN KURAL — namaz vakti verisi (Dogan, 13 Aralık 2026; ASLA ÇİĞNENMEZ)
+Vakit yalnız Diyanet'ten gelir. Bir vakit değeri asla tahmin edilmez, yorumlanmaz, kaydırılmaz ve boş bırakılmaz. En ufak şüphede ilgili konum karantinaya alınır. İnternet kaynakları yalnız KONTROL içindir, sisteme veri bağlanmaz. Yeni kural/öneri önce bu kurala ve komşu konumların gerçek Diyanet verisine karşı denetlenir; kanıtsız hipotez çözüm olarak sunulmaz. Doğrulanamayan Diyanet veri anomalileri (ör. yüksek enlemde tek günlük imsak sapması) karantinada kalır, kural yazılarak "düzeltilmez".
