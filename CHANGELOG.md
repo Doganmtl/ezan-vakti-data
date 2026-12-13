@@ -157,3 +157,5 @@ Kalıcı olay defteri, yayın manifesti ve güvenli kurtarma, ortak yayın kapsa
 
 ## 2026-12-11 — Taslak: Cuma hutbesi resmî kaynak geçişi
 - Hutbe okuyucusunda yalnız Diyanet resmî duyuru ve dosya bağlantıları; haricî URL reddi, çevrimdışı fixture testleri. Arşiv biçimi ve diğer dinî içerikler korunur. Cuma 05:00 workflow ve zamanlama testi güncellendi. Üretim geçişi ve çevrimdışı testlerin yürütülmesi bekliyor.
+
+- D31: gecersiz.json üreticisi Türkiye için de çalışır (`--alan turkiye`); eşikler DECISIONS.md D31 eki (1 dk tek başına neden değil; >1 dk için >=7 gün ve >=%10; >=60 dk tek günde yeter; toplu onay gerekir). API isteği yok.

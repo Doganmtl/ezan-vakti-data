@@ -390,3 +390,31 @@ test("yayın tutarlılığı: docs/v1/gecersiz.json geçerli ve YAYINDAKİ hiçb
   const kar = new Map(meta.karantina.map((x) => [x.id, x.kod]));
   for (const k of g.kayitlar) assert.ok(["SITE_KAPSAM", "SAGLAMA"].includes(kar.get(k.vakitIlceId)), `${k.vakitIlceId} karantinada izlenmiyor`);
 });
+
+test("Türkiye geçersiz kılma: 1 dk tek başına neden değil (D28); >1 dk için >=7 gün VE >=%10; >=60 dk tek günde yeter; sınır durumları", async (t) => {
+  const { uret } = await import("../scripts/resmi/gecersiz-uret.mjs");
+  const { turkiyeSiteKarsilastir } = await import("../scripts/resmi/yayin-denetim.mjs");
+  const { turkiyeAdayMi } = await import("../scripts/resmi/gecersiz-sinyali.mjs");
+  // karşılaştırma sınıfları
+  const tablo = new Map([["2026-12-14", [360, 400, 700, 800, 900, 1000]], ["2026-12-15", [360, 400, 700, 800, 900, 1000]], ["2026-12-16", [360, 400, 700, 800, 900, 1000]], ["2026-12-17", [360, 400, 700, 800, 900, 1000]]]);
+  const gun = (t, v) => ({ t, v });
+  const T = ["06:00", "06:40", "11:40", "13:20", "15:00", "16:40"];
+  const d = { gunler: [gun("14.12.2026", T), gun("15.12.2026", ["06:01", ...T.slice(1)]), gun("16.12.2026", ["06:05", ...T.slice(1)]), gun("17.12.2026", ["07:00", ...T.slice(1)]), gun("18.12.2026", T)] };
+  assert.deepEqual(turkiyeSiteKarsilastir(d, tablo), { kapsam: 4, kapsamDisi: 1, yayinEsit: 1, yayinFarkli: 3, bir: 1, buyuk: 2, ciddi: 1 });
+  // eşikler
+  assert.equal(turkiyeAdayMi({ kapsam: 30, bir: 30, buyuk: 0, ciddi: 0 }), false, "yalnız 1 dk: asla");
+  assert.equal(turkiyeAdayMi({ kapsam: 30, buyuk: 6, ciddi: 0 }), false, "6 gün < 7");
+  assert.equal(turkiyeAdayMi({ kapsam: 30, buyuk: 7, ciddi: 0 }), true, "7 gün ve %23");
+  assert.equal(turkiyeAdayMi({ kapsam: 365, buyuk: 7, ciddi: 0 }), false, "7 gün ama %10'un altı");
+  assert.equal(turkiyeAdayMi({ kapsam: 70, buyuk: 7, ciddi: 0 }), true, "tam %10 sınırı");
+  assert.equal(turkiyeAdayMi({ kapsam: 30, buyuk: 1, ciddi: 1 }), true, "60 dk: 7 gün beklenmez");
+  assert.equal(turkiyeAdayMi({ kapsam: 0, buyuk: 7, ciddi: 0 }), false);
+  // üretici
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "gect-")); t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  await fs.mkdir(path.join(dir, "v"));
+  for (const id of [1, 2, 3]) await fs.writeFile(path.join(dir, "v", `${id}.json`), JSON.stringify({ surum: `sha256:${String(id).repeat(64)}` }));
+  const den = path.join(dir, "d.jsonl");
+  await fs.writeFile(den, [{ id: 1, kapsam: 30, buyuk: 0, bir: 30, ciddi: 0, yayinFarkli: 30 }, { id: 2, kapsam: 30, buyuk: 1, ciddi: 1, yayinFarkli: 1 }, { id: 3, kapsam: 30, buyuk: 7, ciddi: 0, yayinFarkli: 7 }].map((x) => JSON.stringify(x)).join("\n"));
+  const r = await uret({ denetimDosyalari: [den], alan: "turkiye", vakitDizini: path.join(dir, "v"), guncelleme: "2026-12-13T00:00:00.000Z" });
+  assert.deepEqual(r.liste.kayitlar.map((x) => [x.kapsam, x.vakitIlceId, x.neden, x.sha256 === String(x.vakitIlceId).repeat(64)]), [["turkiye", 2, "SITE_UYUSMAZ", true], ["turkiye", 3, "SITE_UYUSMAZ", true]]);
+});
