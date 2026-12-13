@@ -68,6 +68,11 @@ jobs:
           # (ayrı workflow tetiklenmez: veri-guncelleme concurrency grubunda kendini bekleyip kilitlenme olmaz).
           AWQAT_UYUSMAZLIK_DEFTERI: .defter/uyusmazlik.json
           UYUSMAZLIK_OZET: uyusmazlik-ozet.json
+          # D28 (revize): Monthly–DateRange uyuşmazlığı (büyüklük/sayı fark etmez) → yayındaki veri korunur, ek istek yok, koşu durmaz;
+          # kayıt kota-defteri dalında, özet Actions'ta. Bozuk/geçersiz veri için güvenlik kapıları aynen durdurur.
+          TUTMA_UYUSMAZLIK: evet
+          AWQAT_TUTULAN_DEFTERI: .defter/monthly-tutulan.json
+          TUTULAN_OZET: tutulan-ozet.json
           DILIM_BOYUTU: ${{ inputs.dilim || '30' }}
           AWQAT_EMAIL: ${{ secrets.AWQAT_EMAIL }}
           AWQAT_PASSWORD: ${{ secrets.AWQAT_PASSWORD }}
@@ -103,7 +108,9 @@ jobs:
         env:
           AWQAT_DEFTER: .defter/awqat.json
           UYUSMAZLIK_OZET: uyusmazlik-ozet.json
+          TUTULAN_OZET: tutulan-ozet.json
         run: |
+          node scripts/resmi/dakika-tutma.mjs >> "$GITHUB_STEP_SUMMARY" || true
           node scripts/resmi/operasyon-raporu.mjs > ozet.txt || true
           grep -v '^OPERASYON_OZET ' ozet.txt >> "$GITHUB_STEP_SUMMARY" || true
           grep '^OPERASYON_OZET ' ozet.txt || true

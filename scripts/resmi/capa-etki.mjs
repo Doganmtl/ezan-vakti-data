@@ -8,7 +8,7 @@ import { yakinCapaBul, komsuIhlalleri } from "./yurtdisi-resmi-esle-motor.mjs";
 const sj = (x) => JSON.stringify(x);
 
 /** katalog: { meta, ulkeler, sehirler: {ulkeId: [...]}, eyaletler }. degisiklikler: [{ vakitIlceId, yeniGeonameId }]. */
-export function capaEtkisi(katalog, degisiklikler) {
+export function capaEtkisi(katalog, degisiklikler, { cikti = false } = {}) {
   const { meta, ulkeler, sehirler } = katalog;
   const yil = meta.yil;
   const uretimdeDusen = new Set(Object.values(sehirler).flat().filter((s) => s.sebep === "kendi-diyanet-kaydi-capasiz").map((s) => s.id));
@@ -58,22 +58,26 @@ export function capaEtkisi(katalog, degisiklikler) {
       if (i < 0 || !yer || yer.eyaletId === null) { eksik.push({ ...d, neden: i < 0 ? "hedef-yok" : !yer ? "yeni-capa-katalogda-yok" : "yeni-capa-admin1-yok" }); continue; }
       yeni[i] = { ...yeni[i], geonameId: yer.id, ad: yer.ad, lat: yer.lat, lon: yer.lon, tz: yer.tz, admin1: yer.admin1Kodu.slice(3), nufus: yer.nufus, eslemeSeviyesi: 0, capaYontemi: "sozluk-ayni-ad", adaySayisi: 1, capaKaynagi: "cities5000" };
     }
-    const degisen = [];
+    const degisen = [], yeniSehirler = {};
     for (const u of ulkeler) {
       const out = esleHesapla(yeni, u.id), prod = sehirler[u.id];
+      yeniSehirler[u.id] = out;
       out.forEach((s, i) => { if (sj(s) !== sj(prod[i])) degisen.push({ ulke: u.id, id: s.id, ad: s.ad, nufus: s.nufus, once: prod[i].eslesti ? { vakitIlceId: prod[i].vakitIlceId, yontem: prod[i].eslemeYontemi } : null, sonra: s.eslesti ? { vakitIlceId: s.vakitIlceId, yontem: s.eslemeYontemi } : null }); });
     }
     const hedefler = new Set(liste.map((d) => d.vakitIlceId));
+    const hedefSonraSayi = (h) => Object.values(yeniSehirler).flat().filter((x) => x.vakitIlceId === h).length;
     return {
+      ...(cikti ? { _yeniCapalar: yeni, _yeniSehirler: yeniSehirler } : {}),
       eksik, toplamDegisen: degisen.length,
       kayip: degisen.filter((d) => d.once && !d.sonra).length, yeniEslesen: degisen.filter((d) => !d.once && d.sonra).length, yonDegisen: degisen.filter((d) => d.once && d.sonra).length,
       kayipOrnek: degisen.filter((d) => d.once && !d.sonra).slice(0, 5).map((d) => `${d.id} ${d.ad}`),
       hedefOnce: Object.fromEntries([...hedefler].map((h) => [h, Object.values(sehirler).flat().filter((s) => s.vakitIlceId === h).length])),
-      hedefSonra: Object.fromEntries([...hedefler].map((h) => [h, ulkeler.flatMap((u) => esleHesapla(yeni, u.id)).filter((s) => s.vakitIlceId === h).length])),
+      hedefSonra: Object.fromEntries([...hedefler].map((h) => [h, hedefSonraSayi(h)])),
     };
   };
   for (const d of degisiklikler) sonuc.degisiklikler.push({ ...d, ...uygula([d]) });
   sonuc.toplu = uygula(degisiklikler);
+  if (cikti) { sonuc.yeniCapalar = sonuc.toplu._yeniCapalar; sonuc.yeniSehirler = sonuc.toplu._yeniSehirler; delete sonuc.toplu._yeniCapalar; delete sonuc.toplu._yeniSehirler; }
   sonuc.kapi = sonuc.toplu.kayip === 0 && sonuc.toplu.eksik.length === 0 && sonuc.degisiklikler.every((x) => x.kayip === 0 && x.eksik.length === 0);
   return sonuc;
 }
