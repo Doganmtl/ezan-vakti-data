@@ -103,7 +103,9 @@
    "PrayerTime/DateRange|16252": 3,
    "PrayerTime/DateRange|14642": 3,
    "PrayerTime/DateRange|12314": 3,
-   "PrayerTime/DateRange|16442": 3
+   "PrayerTime/DateRange|16442": 3,
+   "DailyContent": 1,
+   "DailyContent|": 1
   },
   "ay": {
    "PrayerTime/DateRange": 3605,
@@ -207,8 +209,8 @@
    "PrayerTime/DateRange|9921": 1,
    "PrayerTime/DateRange|9922": 1,
    "PrayerTime/DateRange|9923": 1,
-   "DailyContent": 16,
-   "DailyContent|": 16,
+   "DailyContent": 17,
+   "DailyContent|": 17,
    "PrayerTime/DateRange|17877": 1,
    "PrayerTime/DateRange|20069": 1,
    "PrayerTime/DateRange|9244": 1,
@@ -4542,8 +4544,8 @@
    "PrayerTime/DateRange|9494": 1,
    "PrayerTime/DateRange|9495": 1,
    "PrayerTime/DateRange|9496": 1,
-   "DailyContent": 19,
-   "DailyContent|": 19,
+   "DailyContent": 20,
+   "DailyContent|": 20,
    "PrayerTime/DateRange|9497": 1,
    "PrayerTime/DateRange|9498": 1,
    "PrayerTime/DateRange|9499": 1,
@@ -8808,16 +8810,5 @@
  },
  "uyusmazlikKurulum": {
   "zaman": "2026-12-12T18:31:08.636Z"
- },
- "rezervasyonlar": [
-  {
-   "calisma": "49113947329",
-   "gun": "2026-12-13",
-   "zaman": "2026-12-13T13:17:01.419Z",
-   "kota": {
-    "DailyContent": 1,
-    "DailyContent|": 1
-   }
-  }
- ]
+ }
 }
