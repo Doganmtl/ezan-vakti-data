@@ -23,14 +23,18 @@ test("her taşıma kaydı çözülür, tekrar çalıştırma değiştirmez, yeni
   let belirsiz = 0;
   for (const k of tasima.kayitlar) {
     const r = tasimaCoz(tasima, { vakitIlceId: k.eski, ad: k.ad });
-    if (r.durum === "belirsiz") { belirsiz++; continue; }
+    const adas = tasima.kayitlar.some((x) => x.eski === k.eski && x.ad === k.ad && x.yeni !== k.yeni);
+    if (adas) { assert.equal(r.durum, "belirsiz"); assert.equal(r.vakitIlceId, k.eski); belirsiz++; continue; }
+    assert.equal(k.yeni === k.eski, false, "adaşsız kayıt taşınmalı");
     assert.equal(r.vakitIlceId, k.yeni); assert.equal(r.durum, "tasindi");
     const r2 = tasimaCoz(tasima, { vakitIlceId: r.vakitIlceId, ad: k.ad }, r.uygulanan);
     assert.equal(r2.vakitIlceId, k.yeni); assert.equal(r2.durum, "ayni");
     const yeniKurulum = tasimaCoz(tasima, { vakitIlceId: k.eski, ad: k.ad }, tasima.gecisler);
     assert.equal(yeniKurulum.vakitIlceId, k.eski);
   }
-  assert.equal(belirsiz, 0, "gerçek katalogda belirsiz taşıma olmamalı");
+  assert.ok(belirsiz >= 2, "Bahawalnagar adaşları belirsiz kalmalı");
+  const b = tasima.kayitlar.filter((k) => k.ad === "Bahawalnagar");
+  assert.ok(b.some((k) => k.eski === 15786 && k.yeni === 15786), "kalan adaş kaydı");
 });
 
 test("aynı ad+eski kimlik: iki yerleşim → belirsiz, seçim kalır; zincir iki geçişte", () => {

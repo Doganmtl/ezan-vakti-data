@@ -30,7 +30,21 @@ export function tasimaKayitlari(eskiHarita, yeniHarita, gecisId) {
     if (!y) throw Error(`capa-gecis: yerleşim kaybı ${anahtar}`);
     if (y.vakitIlceId !== e.vakitIlceId) kayitlar.push({ g: Number(anahtar.split(":")[1]), u: Number(anahtar.split(":")[0]), ad: e.ad, eski: e.vakitIlceId, yeni: y.vakitIlceId, gecis: gecisId });
   }
-  return kayitlar.sort((a, b) => a.u - b.u || a.g - b.g);
+  // Kalan adaşlar: aynı ülke+ad+eski kimlikte olup taşınmayan yerleşim, telefondan ayırt edilemez → "yeni = eski" kaydı çözümleyiciyi
+  // "belirsiz"e düşürür (seçim yerinde kalır, zorla eşleştirme yok).
+  const anahtar = (k) => `${k.u}|${String(k.ad).normalize("NFC").trim().toLocaleLowerCase("tr")}|${k.eski}`;
+  const tasinanlar = new Set(kayitlar.map(anahtar));
+  const tasinanId = new Set(kayitlar.map((k) => `${k.u}:${k.g}`));
+  const kalanlar = [];
+  for (const [ak, e] of eskiHarita) {
+    const [u, g] = ak.split(":").map(Number);
+    if (tasinanId.has(ak)) continue;
+    const y = yeniHarita.get(ak);
+    if (y.vakitIlceId !== e.vakitIlceId) continue;
+    const k = { g, u, ad: e.ad, eski: e.vakitIlceId, yeni: e.vakitIlceId, gecis: gecisId };
+    if (tasinanlar.has(anahtar(k))) kalanlar.push(k);
+  }
+  return [...kayitlar, ...kalanlar].sort((a, b) => a.u - b.u || a.g - b.g);
 }
 
 /**
