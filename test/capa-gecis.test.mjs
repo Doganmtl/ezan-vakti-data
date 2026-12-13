@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { tasimaCoz, capaFarklari, gecisDefteriDogrula, tasimaKayitlari, kimlikImzasi } from "../scripts/resmi/capa-gecis.mjs";
+import { vakitAdresleri, anlamTutarliligi, eskiAdresKullanilabilir, anlamKimligi, tasimaCoz, capaFarklari, gecisDefteriDogrula, tasimaKayitlari, kimlikImzasi } from "../scripts/resmi/capa-gecis.mjs";
 
 const oku = (p) => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.url), "utf8"));
 const defter = oku("config/capa-gecis.json"), taban = oku("config/capa-taban.json");
@@ -94,4 +94,36 @@ test("kimlik imzası: katalog meta imzası taşıma dosyasıyla aynı; değişen
 test("yerleşim kaybı taşıma üretimini durdurur", () => {
   const e = new Map([["1:5", { ad: "A", vakitIlceId: 1 }]]);
   assert.throws(() => tasimaKayitlari(e, new Map(), "deneme-1"), /yerleşim kaybı/);
+});
+
+test("anlam adresi: coğrafi anlamı değişen kimlikler (genel kural) yeni sürümlü adrese yazılır, eski adres ezilmez", () => {
+  const ids = tasima.anlamlar.map((a) => a.vakitIlceId).sort();
+  assert.deepEqual(ids, [12473, 12558, 13070]);
+  for (const a of tasima.anlamlar) {
+    assert.match(a.adres, new RegExp(`^yurtdisi/vakitler-anlam/${a.vakitIlceId}-[0-9a-f]{12}$`.replace("$", "\\.json$")));
+    const yeniK = vakitAdresleri(tasima, a.vakitIlceId, { yerelKatalogImza: tasima.katalogImza });
+    assert.equal(yeniK.yaz, a.adres); assert.equal(yeniK.oku, a.adres); assert.equal(yeniK.eskiyeDusme, false);
+    const eskiK = vakitAdresleri(tasima, a.vakitIlceId, { yerelKatalogImza: "eski" });
+    assert.equal(eskiK.oku, a.eskiAdres); assert.equal(eskiK.yaz, a.adres, "yayın hattı eski adrese yeni anlamı yazmaz");
+    assert.equal(vakitAdresleri(tasima, a.vakitIlceId).oku, a.eskiAdres, "imzasız/eski istemci eski adresi okur");
+  }
+  assert.equal(vakitAdresleri(tasima, 15787, { yerelKatalogImza: tasima.katalogImza }).yaz, "yurtdisi/vakitler/15787.json", "anlamı değişmeyen kimlik aynı adreste (konum-yalniz)");
+});
+
+test("anlam tutarlılığı: katalog/taşıma imzası, adres biçimi, ezilmiş eski dosya yakalanır", () => {
+  assert.deepEqual(anlamTutarliligi(tasima, { kimlikImzasi: meta.kimlikImzasi }), []);
+  assert.match(anlamTutarliligi(tasima, { kimlikImzasi: "baska" }).join("|"), /katalog imzası uyuşmuyor/);
+  const t = structuredClone(tasima); t.anlamlar[0].adres = "yurtdisi/vakitler/1.json";
+  assert.match(anlamTutarliligi(t, { kimlikImzasi: meta.kimlikImzasi }).join("|"), /tutarsız/);
+  const dondur = structuredClone(tasima); Object.assign(dondur.anlamlar[0], { eskiDurum: "dondurulur", eskiDosyaImza: "aaaa" });
+  assert.match(anlamTutarliligi(dondur, { kimlikImzasi: meta.kimlikImzasi, dosyaImzasi: () => "bbbb" }).join("|"), /ezilmiş/);
+  assert.deepEqual(anlamTutarliligi(dondur, { kimlikImzasi: meta.kimlikImzasi, dosyaImzasi: () => "aaaa" }), []);
+});
+
+test("donmuş eski adres güncelliğini yitirince kullanılmaz; anlam kimliği çapa yerleşimine bağlı", () => {
+  assert.equal(eskiAdresKullanilabilir("2027-06-01", "2027-06-01"), true);
+  assert.equal(eskiAdresKullanilabilir("2027-06-01", "2027-06-02"), false);
+  assert.equal(eskiAdresKullanilabilir(null, "2027-01-01"), false);
+  const c = { vakitIlceId: 1, geonameId: 2, countryId: 3, tz: "Europe/Paris" };
+  assert.notEqual(anlamKimligi(c), anlamKimligi({ ...c, geonameId: 9 }), "aynı tz, farklı yerleşim = farklı anlam");
 });

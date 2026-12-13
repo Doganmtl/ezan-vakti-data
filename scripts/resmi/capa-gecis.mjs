@@ -146,7 +146,7 @@ export function capaZinciriDogrula(defter, capalar, taban) {
  * eskiDizin: değişiklikten ÖNCEKİ yayındaki katalog (docs/v1/yurtdisi/resmi); repo: depo kökü; onay: {veren, tarih, kaynak}.
  * Zincir/taban/yerleşim kaybı denetimleri başarısızsa hiçbir şey yazılmaz.
  */
-export async function gecisKaydet({ repo, eskiDizin, gecisId, onay, anlamOnaylari = {}, kuru = false }) {
+export async function gecisKaydet({ repo, eskiDizin, gecisId, onay, kuru = false }) {
   const yeniDizin = path.join(repo, "docs/v1/yurtdisi/resmi");
   const E = await yerlesimHaritasi(eskiDizin), Y = await yerlesimHaritasi(yeniDizin);
   const em = await kat(eskiDizin, "meta.json"), ym = await kat(yeniDizin, "meta.json");
@@ -162,15 +162,23 @@ export async function gecisKaydet({ repo, eskiDizin, gecisId, onay, anlamOnaylar
   // dosya aynı adreste yeni anlamla sunulamaz (eski uygulama/katalog yanlış yerleşimin saatini alır): geçiş reddedilir, yeni adres (anlam adresi) gerekir.
   const eskiCapaTam = new Map(em.capalar.map((c) => [c.vakitIlceId, c]));
   const anlamDegisen = ym.capalar.filter((c) => { const o = eskiCapaTam.get(c.vakitIlceId); return o && o.geonameId !== c.geonameId && (o.countryId !== c.countryId || o.tz !== c.tz || kmUzak(o, c) > 250); });
-  const onaysizAnlam = anlamDegisen.filter((c) => !String(anlamOnaylari[c.vakitIlceId] ?? "").trim());
-  if (onaysizAnlam.length) throw Error(`capa-gecis: coğrafi/zaman anlamı değişiyor (${onaysizAnlam.map((c) => c.vakitIlceId).join(",")}); kullanıcının açık, gerekçeli anlamOnaylari kaydı olmadan reddedildi (aksi halde anlam adresi gerekir)`);
+  const anlamlar = [];
+  for (const c of anlamDegisen) {
+    const o = eskiCapaTam.get(c.vakitIlceId);
+    const eskiAdres = `yurtdisi/vakitler/${c.vakitIlceId}.json`;
+    let eskiDosyaImza = null;
+    try { eskiDosyaImza = createHash("sha256").update(await fs.readFile(path.join(repo, "docs/v1", eskiAdres))).digest("hex").slice(0, 16); } catch { /* eski adreste dosya yok */ }
+    const anlam = anlamKimligi(c);
+    anlamlar.push({ gecis: gecisId, vakitIlceId: c.vakitIlceId, anlam, adres: anlamAdresi(c.vakitIlceId, anlam), eskiAdres, eskiDurum: eskiDosyaImza ? "dondurulur" : "yok", eskiDosyaImza,
+      eski: { geonameId: o.geonameId, countryId: o.countryId, tz: o.tz }, yeni: { geonameId: c.geonameId, countryId: c.countryId, tz: c.tz }, neden: kmUzak(o, c) > 250 ? "uzaklik>250km" : "ulke/tz" });
+  }
   const imzaOnce = kimlikImzasi(E), imzaSonra = kimlikImzasi(Y);
   const son = tasima.gecisler.at(-1);
   if (son && son.sonraki !== imzaOnce) throw Error("capa-gecis: önceki geçişin sonraki imzası eski katalogla eşleşmiyor (zincir kopuk)");
   const yeniKayitlar = takasIsaretle(tasimaKayitlari(E, Y, gecisId));
-  const sonDefter = { ...defter, gecisler: [...defter.gecisler, { gecisId, onay, degisiklikler, ...(Object.keys(anlamOnaylari).length ? { anlamOnaylari } : {}) }] };
-  const sonTasima = { surum: 2, katalogImza: imzaSonra, gecisler: [...tasima.gecisler, { id: gecisId, onceki: imzaOnce, sonraki: imzaSonra, yayinTarihi: null }], kayitlar: [...tasima.kayitlar, ...yeniKayitlar] };
-  const hatalar = gecisDefteriDogrula(sonDefter, ym.capalar, taban, sonTasima);
+  const sonDefter = { ...defter, gecisler: [...defter.gecisler, { gecisId, onay, degisiklikler }] };
+  const sonTasima = { surum: 2, katalogImza: imzaSonra, gecisler: [...tasima.gecisler, { id: gecisId, onceki: imzaOnce, sonraki: imzaSonra, yayinTarihi: null }], kayitlar: [...tasima.kayitlar, ...yeniKayitlar], anlamlar: [...(tasima.anlamlar ?? []), ...anlamlar] };
+  const hatalar = [...gecisDefteriDogrula(sonDefter, ym.capalar, taban, sonTasima), ...anlamTutarliligi(sonTasima, { kimlikImzasi: imzaSonra })];
   if (hatalar.length) throw Error(`capa-gecis: ${hatalar.join("; ")}`);
   if (!kuru) {
     ym.kimlikImzasi = imzaSonra;
@@ -179,11 +187,53 @@ export async function gecisKaydet({ repo, eskiDizin, gecisId, onay, anlamOnaylar
     await fs.writeFile(tabanYolu, JSON.stringify(taban) + "\n");
     await fs.writeFile(tasimaYolu, JSON.stringify(sonTasima) + "\n");
   }
-  return { gecisId, degisiklik: degisiklikler.length, tasimaKaydi: yeniKayitlar.length, takas: yeniKayitlar.filter((k) => k.takas).length, imzaOnce, imzaSonra };
+  return { gecisId, anlamAdresi: anlamlar.length, degisiklik: degisiklikler.length, tasimaKaydi: yeniKayitlar.length, takas: yeniKayitlar.filter((k) => k.takas).length, imzaOnce, imzaSonra };
 }
 
 function kmUzak(a, b) {
   const r = Math.PI / 180, d = (x) => x * r;
   const h = Math.sin(d(b.lat - a.lat) / 2) ** 2 + Math.cos(d(a.lat)) * Math.cos(d(b.lat)) * Math.sin(d(b.lon - a.lon) / 2) ** 2;
   return 12742 * Math.asin(Math.sqrt(h));
+}
+
+/** Coğrafi anlam kimliği: kimlik + çapa yerleşimi + ülke + tz. Aynı tz/DST tek başına güvence değildir; çapa yerleşimi anlamın parçasıdır. */
+export function anlamKimligi(c) {
+  return createHash("sha256").update(`${c.vakitIlceId}|${c.geonameId}|${c.countryId}|${c.tz}`).digest("hex").slice(0, 12);
+}
+export const anlamAdresi = (vakitIlceId, anlam) => `yurtdisi/vakitler-anlam/${vakitIlceId}-${anlam}.json`;
+
+/**
+ * Vakit dosyası adresleri (yayın + istemci için tek kural). Anlamı değişen kimlik için YENİ adres `vakitler-anlam/{id}-{anlam}.json`;
+ * eski adres (`vakitler/{id}.json`) yeni anlamla ASLA yazılmaz/ezilmez (eski katalog/uygulama kendi anlamını görür).
+ * yaz: yayın hattının yazacağı adres. oku: istemcinin okuyacağı adres; yeni katalogdaki istemci yeni adresi okur ve yoksa eskiye DÜŞMEZ (dosya-bekliyor);
+ * eski katalogdaki istemci eski adresi okur.
+ */
+export function vakitAdresleri(tasima, vakitIlceId, { yerelKatalogImza = null } = {}) {
+  const a = [...(tasima?.anlamlar ?? [])].reverse().find((x) => x.vakitIlceId === vakitIlceId);
+  const eski = `yurtdisi/vakitler/${vakitIlceId}.json`;
+  if (!a) return { yaz: eski, oku: eski, anlamli: false };
+  const yeniKatalog = yerelKatalogImza !== null && yerelKatalogImza === tasima.katalogImza;
+  return { yaz: a.adres, oku: yeniKatalog ? a.adres : eski, anlamli: true, eskiyeDusme: false };
+}
+
+/** Tutarlılık: katalog imzası, taşıma dosyası, anlam kayıtları ve (varsa) vakit dosyaları. Eski adres dosyası donmuşsa içeriği değişmemiş olmalı. */
+export function anlamTutarliligi(tasima, { kimlikImzasi: katalogImza, dosyaImzasi = () => null } = {}) {
+  const hatalar = [];
+  if (katalogImza !== undefined && tasima.katalogImza !== katalogImza) hatalar.push(`katalog imzası uyuşmuyor (${tasima.katalogImza} ≠ ${katalogImza})`);
+  const gecisIds = new Set((tasima.gecisler ?? []).map((g) => g.id));
+  const gorulen = new Set();
+  for (const a of tasima.anlamlar ?? []) {
+    if (!gecisIds.has(a.gecis)) hatalar.push(`anlam kaydı bilinmeyen geçişte: ${a.vakitIlceId}`);
+    if (a.adres !== anlamAdresi(a.vakitIlceId, a.anlam)) hatalar.push(`anlam adresi tutarsız: ${a.vakitIlceId}`);
+    if (a.adres === a.eskiAdres) hatalar.push(`yeni adres eski adresle aynı: ${a.vakitIlceId}`);
+    if (gorulen.has(a.adres)) hatalar.push(`tekrarlanan anlam adresi: ${a.adres}`);
+    gorulen.add(a.adres);
+    if (a.eskiDurum === "dondurulur" && dosyaImzasi(a.eskiAdres) !== a.eskiDosyaImza) hatalar.push(`eski adres dosyası değişmiş (ezilmiş): ${a.eskiAdres}`);
+  }
+  return hatalar;
+}
+
+/** Donmuş eski adres güncelliğini yitirirse (dosyanın son günü geçti) eski anlamla bile yanlış/eskimiş vakit gösterilmez: yalnız yeni katalog + yeni adres yolu kalır. */
+export function eskiAdresKullanilabilir(dosyaSonGun, bugun) {
+  return typeof dosyaSonGun === "string" && /^\d{4}-\d{2}-\d{2}$/.test(dosyaSonGun) && bugun <= dosyaSonGun;
 }
