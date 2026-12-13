@@ -19,12 +19,15 @@ function hamGun(iso, yatsiDk, { aksam = "20:40" } = {}) {
 }
 const seri = (ilk, n, yatsi) => Array.from({ length: n }, (_, i) => hamGun(gunEkle(ilk, i), yatsi(i)));
 
-test("şalter varsayılan KAPALI: yaz günü yatsı kaydırmayla 24:00'ü aşarsa eskisi gibi GECE_YARISI ile reddedilir", () => {
-  assert.equal(S.YATSI_GECE_GECISI_ETKIN, false);
+test("şalter KAPALI (YATSI_GECE_GECISI=0): yaz günü yatsı kaydırmayla 24:00'ü aşarsa eskisi gibi GECE_YARISI ile reddedilir", () => {
+  assert.equal(S.YATSI_GECE_GECISI_ETKIN, true);
+  const eski = process.env.YATSI_GECE_GECISI; process.env.YATSI_GECE_GECISI = "0";
+  try {
   assert.equal(S.geceGecisiEtkin(), false);
   assert.throws(() => O.ofsetDuzelt(seri("2027-06-21", 1, () => 23 * 60 + 4), ES, isoTarih), (e) => e.kod === "GECE_YARISI" && /gece yarısını aşıyor/.test(e.message));
   assert.throws(() => S.gunlerKesintisiz([{ t: "21.06.2027", v: ["03:00", "05:00", "13:00", "17:00", "21:00", "00:04"] }]), /vakit sırası/);
   assert.throws(() => vakitDonustur({ gregorianDateShort: "21.06.2027", fajr: "03:00", sunrise: "05:00", dhuhr: "13:00", asr: "17:00", maghrib: "21:00", isha: "00:04", gregorianDateLongIso8601: "2027-06-21T00:00:00.0000000+03:00" }, SOZ, { ofsetEkle: true }), /sıralı değil/);
+  } finally { if (eski === undefined) delete process.env.YATSI_GECE_GECISI; else process.env.YATSI_GECE_GECISI = eski; }
 });
 
 test("İspanya bulgusu: kaydırma doğru yerel saate çevirir; yatsı 23:04 (kış tabanı) → CEST 00:04 gerçekten ertesi gün", () => {

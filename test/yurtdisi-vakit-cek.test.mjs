@@ -248,6 +248,8 @@ test("gece yarısı kuralı: kaydırma yatsıyı ≥24:00'e ya da imsakı <00:00
   const st = { lat: 59.32938, lon: 18.06871, tz: "Europe/Stockholm" };
   const g = M.aralikIstegi(1, BUGUN), ayr = (h, konum) => M.aralikAyristir(h, SOZ, { ilk: g.ilk, son: g.son, resmiId: 1, konum });
   const yazGunu = "2027-06-21";
+  const eskiEnv = process.env.YATSI_GECE_GECISI; process.env.YATSI_GECE_GECISI = "0"; // şalter açık olsa da kapalı davranış korunur
+  try {
   assert.throws(() => ayr(hamYanit(g, st, { yatsi: { iso: yazGunu, saat: "23:30" } }), st), (e) => e.kod === "GECE_YARISI" && /yatsı \+60/.test(e.message) && !/23:30/.test(e.message)); // D11: ham saat mesaja girmez
   // Sınır: 22:59 + 60 = 23:59 kabul edilir.
   const sinir = ayr(hamYanit(g, st, { yatsi: { iso: yazGunu, saat: "22:59" } }), st);
@@ -257,6 +259,7 @@ test("gece yarısı kuralı: kaydırma yatsıyı ≥24:00'e ya da imsakı <00:00
   assert.throws(() => ayr(hamYanit(g, ch, { taban: (d) => kisOfseti(ch.tz, d) + 60, imsak: { iso: kisGunu, saat: "00:30" } }), ch), (e) => e.kod === "GECE_YARISI" && /imsak/.test(e.message));
   // Kural birim düzeyinde: ofsetDuzelt hiçbir zaman 24:00 ya da negatif saat üretmez.
   assert.throws(() => O.ofsetDuzelt([{ t: "21.06.2027", v: ["01:00", "02:00", O.saatDk(Math.round(O.gunesOglesiUtcDk(yazGunu, st.lon) + 65)), "16:00", "22:00", "23:59"] }], st, isoTarih), /gece yarısını aşıyor/);
+  } finally { if (eskiEnv === undefined) delete process.env.YATSI_GECE_GECISI; else process.env.YATSI_GECE_GECISI = eskiEnv; }
 });
 
 test("güneş öğlesi ve IANA ofset yardımcıları; eski tz veritabanı fail-closed", () => {
@@ -497,7 +500,7 @@ test("yayin-dogrula.mjs yurtdisi-vakit: geçerli kısmi yayını kabul eder; kat
   assert.throws(dogrula, /outside catalog/);
 });
 
-test("yayin-dogrula.mjs yurtdisi-vakit: anlamı değişen kimlik eski adrese yazılamaz (eski adreste dosya olmasa da); yalnız en yeni anlam adresi kabul; vakitler-ya şalter kapalıyken reddedilir", async (t) => {
+test("yayin-dogrula.mjs yurtdisi-vakit: anlamı değişen kimlik eski adrese yazılamaz (eski adreste dosya olmasa da); yalnız en yeni anlam adresi kabul; vakitler-ya adresi şalter açıkken 'kapalı' gerekçesiyle reddedilmez", async (t) => {
   const dir = await geciciDizin(t, "yd-vakit-anlam-");
   const g = (...a) => execFileSync("git", a, { cwd: dir, stdio: "pipe", encoding: "utf8" });
   g("init", "-q", "--initial-branch=main"); g("config", "user.name", "Test"); g("config", "user.email", "test@example.invalid"); g("config", "core.autocrlf", "false");
@@ -531,10 +534,10 @@ test("yayin-dogrula.mjs yurtdisi-vakit: anlamı değişen kimlik eski adrese yaz
   await fs.rm(eskiYol); const yanlis = path.join(yd, "vakitler-anlam/8574-ffffffffffff.json"); await fs.mkdir(path.dirname(yanlis), { recursive: true }); await fs.writeFile(yanlis, icerik);
   g("rm", "-q", "-f", "--cached", "--ignore-unmatch", "docs/v1/yurtdisi/vakitler/8574.json"); stage();
   assert.throws(dogrula, /does not match latest meaning address/);
-  // vakitler-ya: Yol A şalteri kapalı → reddedilir.
+  // vakitler-ya: Yol A şalteri AÇIK (13 Ara 2026) → 'kapalı' gerekçesiyle reddedilmez (fikstürün meta sayısı farklı olduğundan başka kontrole takılabilir).
   await fs.rm(yanlis); const ya = path.join(yd, "vakitler-ya/8574.json"); await fs.mkdir(path.dirname(ya), { recursive: true }); await fs.writeFile(ya, icerik);
   g("rm", "-q", "-f", "--cached", "--ignore-unmatch", "docs/v1/yurtdisi/vakitler-anlam/8574-ffffffffffff.json"); stage();
-  assert.throws(dogrula, /vakitler-ya publishing is closed/);
+  assert.throws(dogrula, (e) => !/vakitler-ya publishing is closed/.test(String(e)));
 });
 
 test("O6 güvenliği: Yol A günü içeren dosya eski adrese yazılamaz (şalter durumundan bağımsız); motor onu vakitler-ya'ya yönlendirir ve okur; eski adres dosyası korunur", async (t) => {

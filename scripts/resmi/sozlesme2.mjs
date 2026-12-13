@@ -59,13 +59,14 @@ export function zamanDogrula(z, simdi, ad) {
 //   (b) yatsı < akşam (gece yarısı sonrası) ya da kaynak "24:MM" yazıyor;
 //   (c) komşu günlerle süreklilik: genişletilmiş yatsı (dk, ertesi gün = +1440) günden güne ≤ gunlukSureklilikDk değişir.
 // Kanıt yoksa gerçek bozuk veridir (rastgele sıra ihlali): reddedilir. Diyanet saati asla değiştirilmez.
-// ETKIN=false iken davranış öncekiyle birebir aynıdır (yayındaki mobil okuyucular böyle bir dosyayı reddeder).
+// ETKIN=false iken davranış öncekiyle birebir aynıdır; ETKIN=true iken gece geçişli dosya yalnız vakitler-ya adresine yazılır.
 /**
- * ANA ŞALTER — KAPALI (false). Yayındaki Android/iOS okuyucuları (PrayerDataPolicy.valid, ResmiYillik.dogrula/doğrula)
- * gün içinde kesin artan sırayı şart koşar ve böyle bir dosyayı KOMPLE reddeder; mobil okuyucu Ocak 2027'de düzelmeden
- * true yapılmaz. Ortam değişkeni YATSI_GECE_GECISI=1/0 yalnız test ve yerel deneme içindir.
+ * ANA ŞALTER — AÇIK (true; Dogan onayı, 13 Ara 2026). Yayındaki Android/iOS okuyucuları (PrayerDataPolicy.valid,
+ * ResmiYillik.dogrula) gün içinde kesin artan sırayı şart koşar ve gece geçişli bir dosyayı KOMPLE reddeder. Bu yüzden
+ * gece geçişli dosya YALNIZ `vakitler-ya/{id}.json` adresine yazılır (yayin-dogrula: eski adres + Yol A günü reddedilir;
+ * vakitler-ya serisi olan kimlikte eski adres donar). Ortam değişkeni YATSI_GECE_GECISI=1/0 yalnız test ve yerel deneme içindir.
  */
-export const YATSI_GECE_GECISI_ETKIN = false;
+export const YATSI_GECE_GECISI_ETKIN = true;
 export const YATSI_UST_SINIR_DK = 180;
 export const AKSAM_ASGARI_DK = 900;
 export const GUNLUK_SUREKLILIK_DK = 30;
