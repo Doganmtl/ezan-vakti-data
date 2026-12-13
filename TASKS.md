@@ -1,5 +1,10 @@
 # Görev listesi — data
 
+## 14 Aralık 2026 — Run 49175114470 (ChatGPT, ayrı taslak)
+- Kapsam: UTC/TRT test fixture ve alınmamış kota worktree'sinin kaydetme koruması; veri, doğrulama ve kota politikası değişmez.
+- Kabul: TRT gece yarısı ve UTC ayrışması testleri, sahte dizin/gerçek eksik defter testleri, tüm offline suite. Tam suite ve merge kullanıcı onayı bekler; canlı istek ve tetikleme yok.
+- Risk: gerçek bozuk defter hata vermeye devam eder; olay yönetimi kapsam genişletmesi bu göreve dahil değildir. Geri dönüş: taslak PR kapatılır; birleşirse ayrı revert PR, geçmiş yeniden yazılmaz.
+
 ## 13 Aralık 2026 — D29/D30 uyum (PR #122, taslak)
 - Yapıldı: kendi ±60/yaz saati dönüşümü kaldırıldı (yurt dışı yalnız ham Awqat); site kapısı her gün birebir (tolerans/başka yıl yok, doğrulanamayan gün yayınlanmaz); `o` = günün gerçek ofseti, tahmini ofset kesin değil; ham imza + saat–ofset kapısı; üç ayrı sınıf (SITE/SITE_KAPSAM/SAGLAMA) + kesici; Türkiye'de site yalnız uyuşmazlık hakemi (D28 korunur); `gecersiz.json` sözleşmesi, üretici (kuru çalışma) ve ortak vektörler; denetim aracı. Test 486+.
 - Açık (Dogan kararı): `docs/v1/gecersiz.json` yayını (28 kanıtlı hatalı dosya, aday liste raporlarda); 1.344 doğrulanamayan yaz saatli dosyanın politikası; Diyanet soru listesi gönderimi; #122 merge. Mobil okuyucu ve DST bir saatlik boşluk düzeltmesi mobil thread'de.
