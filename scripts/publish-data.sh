@@ -5,7 +5,7 @@ case "$kind" in
  prayer) scope=(docs/v1/iller.json docs/v1/ilceler docs/v1/vakitler docs/v1/meta.json);;
  daily) scope=(docs/v1/gunluk.json);;
  yurtdisi-katalog) scope=(docs/v1/yurtdisi);;
- yurtdisi-vakit) scope=(docs/v1/yurtdisi/vakitler docs/v1/yurtdisi/vakit-meta.json);;
+ yurtdisi-vakit) scope=(docs/v1/yurtdisi/vakitler docs/v1/yurtdisi/vakitler-anlam docs/v1/yurtdisi/vakitler-ya docs/v1/yurtdisi/vakit-meta.json);;
  *) exit 2;;
 esac
 yayinla() {
@@ -40,7 +40,13 @@ if [ "$base" != "$remote" ]; then
 fi
 # No pre-staged files; stage only intended outputs.
 git diff --cached --quiet || { echo "DATA_PUBLISH: unexpected staged changes" >&2; exit 1; }
-git add -- "${scope[@]}"
+# Henüz hiç var olmamış kapsam dizinleri (ör. vakitler-anlam, vakitler-ya) `git add` pathspec hatası verir: yalnız diskte ya da izlenen yolları ekle (izlenen ama silinmiş yol eklenir → silme doğrulayıcıda reddedilir).
+addscope=()
+for p in "${scope[@]}"; do
+  if [ -e "$p" ] || git ls-files --error-unmatch -- "$p" >/dev/null 2>&1; then addscope+=("$p"); fi
+done
+[ "${#addscope[@]}" -gt 0 ] || { echo "DATA_PUBLISH: no changes"; exit 0; }
+git add -- "${addscope[@]}"
 if git diff --cached --quiet; then
   echo "DATA_PUBLISH: no changes"
   exit 0

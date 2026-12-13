@@ -94,8 +94,56 @@ jobs:
         if: always()
         run: bash scripts/defter-dali.sh kaydet
 
+      - name: Yayın manifesti (yazılan dosyalar)
+        id: manifest
+        if: ${{ !cancelled() && inputs.kuru_calis != true }}
+        continue-on-error: true
+        run: node scripts/resmi/yayin-manifest.mjs uret yurtdisi-vakit yayin-manifest.json
+
       # Kısmi ilerleme (kota duruşu, reddedilen yanıt) da yayınlanır: yayin-dogrula her dosyayı yeniden doğrular.
       # Kuru çalışmada commit/push yok.
       - name: Doğrulanmış yurt dışı vakitleri yayınla
+        id: yayin
         if: ${{ !cancelled() && inputs.kuru_calis != true && (steps.cek.outcome == 'success' || steps.cek.outcome == 'failure') }}
-        run: bash scripts/publish-data.sh yurtdisi-vakit
+        run: |
+          set -o pipefail
+          bash scripts/publish-data.sh yurtdisi-vakit 2>&1 | tee yayin-log.txt
+
+      # Olay yönetimi (yeni workflow yok; mevcut koşuya eklenir). Bu adımlar hata verse de yayın/doğrulama sonucu DEĞİŞMEZ.
+      - name: Yayın bütünlüğü (manifest ↔ main) ve güvenli kurtarma
+        id: butunluk
+        if: ${{ !cancelled() && (steps.yayin.outcome == 'success' || steps.yayin.outcome == 'failure') && inputs.kuru_calis != true }}
+        continue-on-error: true
+        env:
+          OLAY_DEFTERI: .defter/olaylar.json
+        run: |
+          # Kurtarma YALNIZ teknik yayın hatasında yetkilidir; güvenlik/doğrulama reddi, belirsiz sonuç ve başarılı yayın kurtarma yetkisi vermez.
+          export YAYIN_SONUCU_SINIFI="$(node scripts/resmi/yayin-manifest.mjs sinifla "${{ steps.yayin.outcome }}" yayin-log.txt)"
+          echo "Yayın sonucu sınıfı: $YAYIN_SONUCU_SINIFI"
+          YAYIN_SONUC=yayin-dogrulama.json node scripts/resmi/yayin-manifest.mjs kurtar yurtdisi-vakit yayin-manifest.json
+          YAYIN_SONUC=yayin-dogrulama-son.json node scripts/resmi/yayin-manifest.mjs dogrula yurtdisi-vakit yayin-manifest.json
+
+      - name: Olay yönetimi
+        if: ${{ !cancelled() && inputs.kuru_calis != true }}
+        continue-on-error: true
+        env:
+          OLAY_DEFTERI: .defter/olaylar.json
+          OLAY_KURULUM: .defter/olay-kurulum.json
+          AWQAT_TUTULAN_DEFTERI: .defter/monthly-tutulan.json
+          AWQAT_UYUSMAZLIK_DEFTERI: .defter/uyusmazlik.json
+          KOTA_DURUM: .defter/kota-durum.json
+          YAYIN_DOGRULAMA: yayin-dogrulama.json
+          YAYIN_DOGRULAMA_SON: yayin-dogrulama-son.json
+          YAYIN_KIND: yurtdisi-vakit
+          YAYIN_ADIMI: ${{ steps.yayin.outcome }}
+          MANIFEST_ADIMI: ${{ steps.manifest.outcome }}
+          YURTDISI_KARANTINA: evet
+        run: |
+          node scripts/resmi/olay-isle.mjs > olay.txt || true
+          grep -v '^OLAY_OZET \|^::' olay.txt >> "$GITHUB_STEP_SUMMARY" || true
+          grep '^::\|^OLAY_OZET ' olay.txt || true
+
+      - name: Defteri kaydet (olay defteri)
+        if: always()
+        continue-on-error: true
+        run: bash scripts/defter-dali.sh kaydet

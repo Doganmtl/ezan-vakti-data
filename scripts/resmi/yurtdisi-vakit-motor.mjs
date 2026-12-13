@@ -18,6 +18,8 @@
 //    sonrakiDeneme gününe kadar aday olmaz (doğrulama redleri 30/90/180 gün, geçici HTTP redleri 7 gün). Başarılı çekim kaydı
 //    siler. Böylece kalıcı red, aylık 10'luk DateRange hakkını ve çalışma başı 100'lük dilimi tüketmez; her şey taze ya da
 //    karantinadaysa aday 0 → giriş/Quota/DateRange isteği yok.
+import crypto from "node:crypto";
+import { vakitAdresleri } from "./capa-gecis.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { gunEkle, isoTarih, gunlerDogrula } from "../v1-dogrulama.mjs";
@@ -143,12 +145,26 @@ export function dosyaDurumu(dosya, { bugun, simdi, tz }) {
 }
 
 /** Hedef dosyalarını okur (yoksa null; JSON bozuksa "gecersiz"). Dönüş: Map(vakitIlceId → durum). */
-export async function durumlariOku(ciktiDizini, hedefler, { bugun, simdi }) {
+/** Taşıma kaydı (varsa): ciktiDizini/resmi/tasima.json. Yok/okunamıyorsa anlam adresi yok sayılır (eski davranış). */
+export async function tasimaOku(ciktiDizini) {
+  try { return await okuJson(path.join(ciktiDizini, "resmi", "tasima.json")); } catch { return null; }
+}
+/** Bir kimliğin vakit dosyasının YAZILACAK/OKUNACAK yolu (yayın hattı adresi; anlamı değişen kimlik → vakitler-anlam). Tek kural: capa-gecis.vakitAdresleri. */
+export function vakitDosyaYolu(ciktiDizini, tasima, vakitIlceId, { yaGecisli = false } = {}) {
+  const adres = vakitAdresleri(tasima, vakitIlceId, { yaGecisli }).yaz; // "yurtdisi/…" docs/v1 köküne göre; Yol A günü içeren dosya yalnız vakitler-ya (veya anlam adresi)
+  return path.join(ciktiDizini, adres.replace(/^yurtdisi\//, ""));
+}
+export async function durumlariOku(ciktiDizini, hedefler, { bugun, simdi, tasima }) {
   const m = new Map();
+  if (tasima === undefined) tasima = await tasimaOku(ciktiDizini);
   for (const h of hedefler) {
     let d = null, bozuk = false;
-    try { d = await okuJson(path.join(ciktiDizini, "vakitler", `${h.vakitIlceId}.json`)); }
-    catch (e) { bozuk = e.code !== "ENOENT"; }
+    // Okuma sırası vakitAdresleri'ndedir: anlamsız kimlik için önce vakitler-ya (Yol A serisi), yoksa vakitler; anlamlı kimlik için yalnız anlam adresi.
+    const _a = vakitAdresleri(tasima, h.vakitIlceId); // sunucu anlamlı kimlikte en yeni anlam adresini okur (istemci konumuna göre değil)
+    for (const adres of _a.anlamli ? [_a.yaz] : _a.okuSirasi) {
+      try { d = await okuJson(path.join(ciktiDizini, adres.replace(/^yurtdisi\//, ""))); bozuk = false; break; }
+      catch (e) { bozuk = e.code !== "ENOENT"; if (bozuk) break; }
+    }
     m.set(h.vakitIlceId, bozuk ? { durum: "gecersiz", sebep: "okunamadı" } : dosyaDurumu(d, { bugun, simdi, tz: h.tz }));
   }
   return m;
@@ -175,10 +191,12 @@ export function geriCekilmeGun(kod, deneme) {
 }
 
 /** Yeni red sonrası karantina kaydı (önceki kayıt varsa deneme artar, ilkRed korunur). Saf. */
-export function karantinayaAl(onceki, { id, kod, bugun, tani = null }) {
+export function karantinayaAl(onceki, { id, kod, bugun, tani = null, girdi = null }) {
   if (!GUN_RE.test(bugun)) throw Error(`karantina: geçersiz gün ${bugun}`);
   const deneme = (onceki?.deneme ?? 0) + 1;
   const kayit = { id, kod, ilkRed: onceki?.ilkRed ?? bugun, sonRed: bugun, deneme, sonrakiDeneme: gunEkle(bugun, geriCekilmeGun(kod, deneme)) };
+  // O5: ret anındaki girdi parmak izi (isteğe bağlı; yoksa kayıt eski davranışla yeniden denenir).
+  if (typeof girdi === "string" && /^[0-9a-f]{16}$/.test(girdi)) kayit.girdi = girdi;
   // Katman 0 tanısı isteğe bağlıdır; geçersizse kayda EKLENMEZ (karantina kaydı/süreleri tanıdan etkilenmez). Eski tanı taşınmaz.
   if (tani !== null && tani !== undefined) { try { kayit.tani = taniDogrula(tani); } catch { /* tanı düşer, karantina korunur */ } }
   return kayit;
@@ -205,6 +223,7 @@ export function karantinaDogrula(liste) {
     for (const a of ["ilkRed", "sonRed", "sonrakiDeneme"]) if (!GUN_RE.test(k[a] ?? "")) throw Error(`vakit-meta.karantina.${a} (${k.id})`);
     if (!Number.isSafeInteger(k.deneme) || k.deneme < 1) throw Error(`vakit-meta.karantina.deneme (${k.id})`);
     if (!(k.ilkRed <= k.sonRed && k.sonRed < k.sonrakiDeneme)) throw Error(`vakit-meta.karantina günleri tutarsız (${k.id})`);
+    if (k.girdi !== undefined && !/^[0-9a-f]{16}$/.test(k.girdi)) throw Error(`vakit-meta.karantina.girdi (${k.id})`);
     if (k.tani !== undefined) { try { taniDogrula(k.tani); } catch (e) { throw Error(`vakit-meta.karantina.${e.message} (${k.id})`); } }
   }
   return liste;
@@ -213,11 +232,37 @@ export function karantinaDogrula(liste) {
 /**
  * Aday listesi (öncelik sırası korunur): taze olmayan ve aktif karantinada (bugun < sonrakiDeneme) olmayan her hedef.
  * karantina: Map(id → kayıt) ya da kayıt dizisi; verilmezse karantina yok sayılır.
+ * ornekleme (O5, Dogan onaylı B politikası; yalnız verilirse): vadesi gelmiş karantina kaydı, ret anındaki girdi parmak iziyle AYNI girdideyse ve sınıf politikası
+ * "her-zaman" değilse yalnız 7 günlük dönemde kontrollü örnekleme ile aday olur (sınıf başına en çok ORNEKLEME_BOYUT kayıt, deterministik sıra). Girdi değiştiyse
+ * (kapı/çapa/katalog/Yol A/tanı), parmak izi yoksa ya da politika "her-zaman" ise normal vade kuralı aynen geçerlidir. Hiçbir doğrulama/eşik gevşemez.
+ * ornekleme: { politika(kayit) → yenidenDeneme dizgesi, girdi(kayit, hedef) → parmak izi, boyut? }
  */
-export function adaylariSec(hedefler, durumlar, karantina = new Map(), bugun = null) {
+export const ORNEKLEME_GUN = 7, ORNEKLEME_BOYUT = 5, KAPI_SURUMU = "1";
+export function adaylariSec(hedefler, durumlar, karantina = new Map(), bugun = null, ornekleme = null) {
   const km = karantina instanceof Map ? karantina : karantinaHaritasi(karantina);
   if (km.size && !GUN_RE.test(bugun ?? "")) throw Error("adaylariSec: karantina için bugun zorunlu");
-  return hedefler.filter((h) => durumlar.get(h.vakitIlceId)?.durum !== "taze" && !karantinaAktif(km.get(h.vakitIlceId), bugun));
+  const adaylar = hedefler.filter((h) => durumlar.get(h.vakitIlceId)?.durum !== "taze" && !karantinaAktif(km.get(h.vakitIlceId), bugun));
+  if (!ornekleme || !km.size) return adaylar;
+  const donem = Math.floor(Date.UTC(...bugun.split("-").map((x, i) => (i === 1 ? Number(x) - 1 : Number(x)))) / 86_400_000 / ORNEKLEME_GUN);
+  const bekleyen = new Map(); // sınıf politikası → aynı girdili vadesi gelmiş kayıtlar
+  const atla = new Set();
+  for (const h of adaylar) {
+    const k = km.get(h.vakitIlceId);
+    if (!k || !k.girdi) continue;
+    const pol = ornekleme.politika(k);
+    if (pol === "her-zaman" || ornekleme.girdi(k, h) !== k.girdi) continue;
+    const grup = bekleyen.get(pol) ?? []; grup.push(h.vakitIlceId); bekleyen.set(pol, grup);
+  }
+  for (const ids of bekleyen.values()) {
+    const sirali = [...ids].sort((x, y) => { const f = (i) => crypto.createHash("sha256").update(`${donem}|${i}`).digest("hex"); return f(x) < f(y) ? -1 : f(x) > f(y) ? 1 : x - y; });
+    for (const id of sirali.slice(ornekleme.boyut ?? ORNEKLEME_BOYUT)) atla.add(id);
+  }
+  return adaylar.filter((h) => !atla.has(h.vakitIlceId));
+}
+
+/** O5 girdi parmak izi: aynı id/kod/tanı/kapı sürümü/Yol A durumu/katalog imzası/konum+tz ise ret girdisi aynıdır. */
+export function girdiParmakIzi({ id, kod, tani = null, kapiSurumu = KAPI_SURUMU, yolAAcik = false, katalogImza = "", lat = null, lon = null, tz = null }) {
+  return crypto.createHash("sha256").update(JSON.stringify([id, kod, tani, kapiSurumu, !!yolAAcik, katalogImza, lat, lon, tz])).digest("hex").slice(0, 16);
 }
 
 /** DateRange gövdesi (365 gün; başlangıç İstanbul günü + BASLANGIC_KAYMASI_GUN). */

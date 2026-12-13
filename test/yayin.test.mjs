@@ -16,7 +16,7 @@ async function setup(t,prayer=false){
  git(dir,"init","--bare","--initial-branch=main",remote);
  git(dir,"clone",remote,a);git(a,"config","user.name","Test");git(a,"config","user.email","test@example.invalid");
  await fs.mkdir(path.join(a,"docs/v1"),{recursive:true});await fs.mkdir(path.join(a,"scripts"));
- for(const f of ["publish-data.sh","yayin-dogrula.mjs","v1-dogrulama.mjs","kimlik.mjs","esik.mjs","bilinen-eksik.mjs","resmi/sozlesme2.mjs","resmi/tirnak-duzenle.mjs"]){await fs.mkdir(path.dirname(path.join(a,"scripts",f)),{recursive:true});await fs.copyFile(path.join(root,"scripts",f),path.join(a,"scripts",f));}
+ for(const f of ["publish-data.sh","yayin-dogrula.mjs","v1-dogrulama.mjs","kimlik.mjs","esik.mjs","bilinen-eksik.mjs","resmi/sozlesme2.mjs","resmi/tirnak-duzenle.mjs","resmi/yayin-kapsam.mjs"]){await fs.mkdir(path.dirname(path.join(a,"scripts",f)),{recursive:true});await fs.copyFile(path.join(root,"scripts",f),path.join(a,"scripts",f));}
  await fs.mkdir(path.join(a,"config"));await fs.writeFile(path.join(a,"config/bilinen-eksik.json"),JSON.stringify({surum:1,kaynaklar:{ayna:[],resmi:[]}}));
  const data={guncelleme:"2026-11-26T00:00:00Z",gunler:[{t:"2026-11-26"}]};
  const write=async(cwd,file,value)=>{const dest=path.join(cwd,"docs/v1",file);await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,JSON.stringify(value));};
@@ -132,4 +132,14 @@ test("D28: ilerleyen main'de GITHUB_SHA korumasıyla birlikte de çalışır; ç
  s.publish(s.b,{GITHUB_ACTIONS:"true",GITHUB_REF:"refs/heads/main",GITHUB_EVENT_NAME:"schedule",GITHUB_RUN_ATTEMPT:"1",GITHUB_SHA:eski});
  assert.equal(JSON.parse(git(s.remote,"show","main:docs/v1/gunluk.json")).guncelleme,"2026-11-26T05:00:00Z");
  assert.equal(git(s.remote,"show","main:KOD.mjs"),"1");
+});
+
+test("kapsamdaki dizin hiç yoksa (vakitler-anlam, vakitler-ya) yayın pathspec hatasıyla ölmez; yalnız var olan yollar eklenir",async t=>{
+ const s=await setup(t);
+ await s.write(s.a,"yurtdisi/vakit-meta.json",{x:1});await s.write(s.a,"yurtdisi/vakitler/1.json",{x:1});
+ git(s.a,"add",".");git(s.a,"commit","-m","yd");git(s.a,"push","origin","main");
+ const out=execFileSync("bash",["scripts/publish-data.sh","yurtdisi-vakit"],{cwd:s.a,stdio:"pipe",env:{...process.env,GITHUB_ACTIONS:"false"}}).toString();
+ assert.match(out,/no changes/);
+ await fs.writeFile(path.join(s.a,"docs/v1/yurtdisi/vakitler/2.json"),"{}");
+ assert.throws(()=>execFileSync("bash",["scripts/publish-data.sh","yurtdisi-vakit"],{cwd:s.a,stdio:"pipe",env:{...process.env,GITHUB_ACTIONS:"false"}}),e=>!/pathspec/.test(String(e.stderr)),"doğrulayıcı reddeder ama pathspec hatası yok");
 });

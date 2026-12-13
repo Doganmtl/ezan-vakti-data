@@ -176,7 +176,7 @@ async function kur(t) {
   const iyilestirme = (ek = {}) => ({ ...resmi("Monthly"), ILCE_LISTESI: HEDEF.join(","), DILIM_BOYUTU: "30", AWQAT_UYUSMAZLIK_DEFTERI: dosyalar.uyusmazlik, AWQAT_KOTA_DEFTERI: dosyalar.kota, AWQAT_DEFTER: dosyalar.awqat, UYUSMAZLIK_OZET: dosyalar.ozet, ...ek });
   const guncelle = (env = {}) => exec(process.execPath, [path.join(root, "scripts/guncelle.mjs")], { cwd: root, timeout: 90000, env: { ...base, ...env } });
   await fs.mkdir(path.join(repo, "scripts/resmi"), { recursive: true }); await fs.mkdir(path.join(repo, "config"));
-  for (const f of ["yayin-dogrula.mjs", "v1-dogrulama.mjs", "kimlik.mjs", "esik.mjs", "bilinen-eksik.mjs", "resmi/sozlesme2.mjs"]) await fs.copyFile(path.join(root, "scripts", f), path.join(repo, "scripts", f));
+  for (const f of ["yayin-dogrula.mjs", "v1-dogrulama.mjs", "kimlik.mjs", "esik.mjs", "bilinen-eksik.mjs", "resmi/sozlesme2.mjs", "resmi/yayin-kapsam.mjs"]) await fs.copyFile(path.join(root, "scripts", f), path.join(repo, "scripts", f));
   await fs.writeFile(path.join(repo, "config/bilinen-eksik.json"), JSON.stringify({ surum: 1, kaynaklar: { ayna: [], resmi: [] } }));
   git(dir, "init", "--initial-branch=main", repo); git(repo, "config", "user.name", "T"); git(repo, "config", "user.email", "t@example.invalid");
   const dogrula = () => { git(repo, "add", "-A", "docs"); return exec(process.execPath, ["scripts/yayin-dogrula.mjs", "prayer"], { cwd: repo }); };
