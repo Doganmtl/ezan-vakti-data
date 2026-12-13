@@ -1,5 +1,10 @@
 # Değişiklik günlüğü
 
+## 13 Aralık 2026 (akşam) — O6 erken yeniden değerlendirme, tek yayın koruması
+- `adaylariSec`: Yol A şalteri açıkken "yol-a-acik" sınıfı (GECE_YARISI_SOZLESMESI) karantinaları, girdisiz ya da şalter-kapalı parmak iziyle düşmüş olanlar dahil, vadesini beklemeden aday olur. Başka sınıf, geri çekilme süresi, D16/D24 istek sınırları ve doğrulama kapıları değişmez. Yol A durumu yalnız bu sınıfın parmak izine girer (diğer sınıflar için sabit; eski kayıtlarla uyumlu).
+- `publish-data.sh`: GitHub koruması artık `scripts/resmi/yayin-koruma.mjs eylem` çağırır; Bash/JS çift kopyası kalktı (kapsam tablosu paritesi test altında).
+- Kullanılmayan paralel referans model `yayin-uyumluluk.mjs` (ve testi) kaldırıldı: hiçbir üretim kodu içe aktarmıyordu; üretim yolu `capa-gecis.mjs` + `yayin-dogrula.mjs`.
+
 ## 13 Aralık 2026 — Operasyon olay yönetimi ve ortak yayın altyapısı
 Kalıcı olay defteri, yayın manifesti ve güvenli kurtarma, ortak yayın kapsam tablosu (vakitler-anlam/vakitler-ya adresleri), Yol A dosyası eski adrese yazılamaz kuralı, O5 kontrollü örnekleme. Kota/D24/D26/D28 ve doğrulama eşikleri değişmedi; Yol A şalteri kapalı. Ayrıntı: AUTOMATIONS.md.
 

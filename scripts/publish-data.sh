@@ -10,13 +10,8 @@ case "$kind" in
 esac
 yayinla() {
 base=$(git rev-parse HEAD)
-# GitHub Actions must be an original main schedule/manual run, not a rerun.
-if [ "${GITHUB_ACTIONS:-}" = true ]; then
-  [ "${GITHUB_REF:-}" = refs/heads/main ] || { echo "DATA_PUBLISH: invalid ref" >&2; exit 1; }
-  case "${GITHUB_EVENT_NAME:-}" in schedule|workflow_dispatch) ;; *) exit 1;; esac
-  [ "${GITHUB_RUN_ATTEMPT:-}" = 1 ] || { echo "DATA_PUBLISH: rerun forbidden" >&2; exit 1; }
-  [ "${GITHUB_SHA:-}" = "$base" ] || { echo "DATA_PUBLISH: event SHA mismatch" >&2; exit 1; }
-fi
+# GitHub Actions must be an original main schedule/manual run, not a rerun (kurallar TEK yerde: scripts/resmi/yayin-koruma.mjs; yerel/test ortamında izin).
+node scripts/resmi/yayin-koruma.mjs eylem "$base" || exit 1
 # Yayın çakışması (D28): main koşu sırasında ilerlediyse (ör. yalnız kod/belge/başka veri kapsamı), koşunun ürettiği
 # veri yok sayılmaz. Güncel main alınır; main, BU yayının kapsamındaki dosyalara dokunmadıysa checkout yalnız
 # ileri sarılır (ff-only, çalışma ağacındaki yeni veri korunur) ve doğrulama güncel HEAD'e karşı yapılır.
