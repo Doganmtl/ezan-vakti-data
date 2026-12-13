@@ -304,7 +304,9 @@ async function resmiKaynagi() {
      *  DateRange: yıllık resmi dosya ("yenilendi"; içerik aynıysa yalnız doğrulama: "dogrulandi").
      *  Monthly + yıllık dosya: karşılaştırma ("dogrulandi" | "duzeltildi"); ortak gün yoksa kaynak hatası.
      */
-    async dosyaUret(id, eski, { bugun, simdi }) {
+    /** D30: site sağlaması için kullanılan Diyanet sitesi kimliği (Awqat cityId ile aynı). */
+    sagiamaId: (id) => resmiId(id),
+    async dosyaUret(id, eski, { bugun, simdi, siteOku = null }) {
       if (uc === "DateRange") return dateRangeYenile(id, eski, { bugun, simdi });
       if (eski?.sozlesme !== 2 || eski.kaynak?.tur !== "resmi-yillik") return null;
       const r = resmiId(id);
@@ -316,7 +318,15 @@ async function resmiKaynagi() {
       try { k = A.karsilastir(eski, ay, { alindi: new Date().toISOString(), calisma, simdi }); }
       catch (e) { throw Object.assign(new Error(`doğrulama: ${e.message}`), { kod: "DOGRULAMA" }); }
       if (k.sonuc === "ortak-yok") throw new Error("Monthly yanıtı yıllık dosyayla ortak gün içermiyor");
-      return { dosya: k.dosya, tur: k.sonuc === "esit" ? "dogrulandi" : "duzeltildi", karsilastirma: k };
+      // D30: Monthly ↔ yayındaki fark site tarafından hücre bazında çözülür (sitede hangi API değeri görünüyorsa o); çözülemeyen D28'e kalır.
+      if (siteOku && k.sonuc === "degisti") {
+        let site = null, erisim = null;
+        try { site = await siteOku(); } catch (e) { erisim = e.kod ?? "SITE_ERISIM"; }
+        if (site) k = (await import("./resmi/site-sagiama.mjs")).monthlyHakemi(k, eski, site.tablo, { alindi: new Date().toISOString(), calisma });
+        else k = { ...k, hakem: { degisti: 0, korundu: 0, cozulemeyen: 0, erisim } }; // site okunamadı: çözülemedi → D28 yayındakini korur
+      }
+      const dogrulandi = k.sonuc === "esit" || (k.sonuc === "hakemli" && k.hakem.degisti === 0);
+      return { dosya: k.dosya, tur: dogrulandi ? "dogrulandi" : "duzeltildi", karsilastirma: k };
     },
 
     // ---- Otomatik iyileştirme (D25): yalnız Monthly çalışmasında; mantık ve durum makinesi scripts/resmi/uyusmazlik.mjs ----
@@ -477,6 +487,11 @@ async function main() {
     bekle = new Set([...T0.beklemedekiler(await T0.kayitOku(process.env.AWQAT_TUTULAN_DEFTERI), simdi)].filter((id) => adaylar.some((a) => a.id === id) && !zorunlu.has(id)));
     if (bekle.size) console.log(`uyuşmazlık nedeniyle bekleme süresindeki ilçeler dilime alınmadı: ${[...bekle].join(",")}`);
   }
+  // D30: Diyanet sitesi sağlaması (yalnız SITE_SAGLAMA=1; veri ASLA siteden alınmaz, site yalnız hangi API değerinin yayınlanacağını doğrular).
+  const SG = await import("./resmi/site-sagiama.mjs");
+  const siteTaban = process.env.SITE_TABAN && /^http:\/\/127\.0\.0\.1:\d+$/.test(process.env.SITE_TABAN) ? process.env.SITE_TABAN : undefined; // yalnız yerel test sunucusu
+  const siteKapi = process.env.SITE_SAGLAMA === "1" ? SG.siteKapisiKur({ taban: siteTaban }) : null;
+  const siteOzeti = { saglanamadi: [], eslesmedi: [] };
   const kalanBoyut = boyut === undefined ? undefined : boyut - zorunlu.size;
   const secilen = new Set([...(kalanBoyut !== undefined && kalanBoyut < 1 ? [] : dilimSec(adaylar.filter((a) => !zorunlu.has(a.id) && !bekle.has(a.id)), kalanBoyut)), ...zorunlu]);
   if (kaynak.oncedenYaz) await kaynak.oncedenYaz(secilen);
@@ -500,7 +515,10 @@ async function main() {
     }
     try {
       if (kaynaktaYok) throw new Error("kaynağın ilçe listesinde yok; kimlik korunuyor");
-      const uretim = kaynak.dosyaUret ? await kaynak.dosyaUret(ilce.id, eski, { bugun, simdi }) : null;
+      // D30 (13 Ara 17:46 talimatı): site YALNIZ Monthly–DateRange uyuşmazlığında hakemdir; bu yüzden ancak uyuşmazlık çıkınca (tembel) okunur.
+      // Site okunamazsa yalnız o ilçenin uyuşmazlığı çözülemez → D28: yayındaki dosya korunur; uyuşmazlığı olmayan ilçeler ve diğerleri etkilenmez.
+      const siteOku = siteKapi ? async () => siteKapi.oku(kaynak.sagiamaId ? kaynak.sagiamaId(ilce.id) : ilce.id) : null;
+      const uretim = kaynak.dosyaUret ? await kaynak.dosyaUret(ilce.id, eski, { bugun, simdi, siteOku }) : null;
       if (uretim) {
         const { sozlesme2Dogrula, gecisTuru } = await import("./resmi/sozlesme2.mjs");
         try { sozlesme2Dogrula(uretim.dosya, { simdi: new Date().toISOString() }); gecisTuru(eski, uretim.dosya); gunlerDogrula(uretim.dosya.gunler, bugun); }
@@ -532,6 +550,8 @@ async function main() {
         continue;
       }
       uyarilar.push(`${il.ad}/${ilce.ad} (${ilce.id}): ${e.message}`);
+      if (e.kod === "SITE" || e.kod === "SITE_KAPSAM") { siteOzeti.saglanamadi.push(ilce.id); console.log(`::warning title=Site sağlaması yapılamadı::${ilce.id}: ${e.message}`); }
+      if (e.kod === "SAGLAMA") { siteOzeti.eslesmedi.push(ilce.id); console.log(`::warning title=Site sağlaması eşleşmedi::${ilce.id}: ${e.message}`); }
       if (e.kod === "KOTA" || e.kod === "YETKI" || e.kod === "GIRIS" || e.kod === "DOGRULAMA" || e.kod === "KOTA_KORUMA" && /toplam/.test(e.message)) {
         throw new Error(`Resmi kaynak durduruldu (${e.kod}): ${e.message}. Hiçbir dosya değiştirilmedi.`);
       }
@@ -630,6 +650,7 @@ async function main() {
       throw new Error(`Doğrulama durduruldu: ${durdurSebep}. Farklı ilçeler: ${farkli().map((k) => k.id).join(",")}. Örnek: ${JSON.stringify(ornek)}. Hiçbir dosya değiştirilmedi.`);
     }
   }
+  if (siteKapi) console.log(`SITE_SAGLAMA_OZET ${JSON.stringify({ ...siteKapi.istatistik(), saglanamadi: siteOzeti.saglanamadi.length, eslesmedi: siteOzeti.eslesmedi.length, ilceler: [...siteOzeti.saglanamadi, ...siteOzeti.eslesmedi].slice(0, 50) })}`);
   const karar = yayinKarari({ toplam: toplamIlce, ...durum, planliKullanilamaz }, { maxKaynakHatasi: MAX_HATALI_ILCE_ORANI, maxKullanilamaz: MAX_KRITIK_ILCE_ORANI });
   console.log(`Karar: ${JSON.stringify(karar)}`);
   if (karar.kritikUyari) {

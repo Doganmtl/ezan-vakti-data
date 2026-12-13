@@ -137,3 +137,7 @@ test("malformed quota (no date field) is fail-closed: no prayer requests, nothin
   res.writeHead(500);res.end("{}");});
  await new Promise(ok=>srv2.listen(0,"127.0.0.1",ok));t.after(()=>new Promise(ok=>srv2.close(ok)));
  await assert.rejects(s.run({...env,AWQAT_BASE_URL:"http://127.0.0.1:"+srv2.address().port}),/Quota\/My okunamadı/);assert.deepEqual(await snap(s.out),before);});
+test("D30: site YALNIZ Monthly–DateRange uyuşmazlığında hakem; uyuşmazlık yoksa erişilemeyen site yayını ENGELLEMEZ (tembel okuma), site hatası çalışmayı düşürmez",async t=>{
+ const s=await setup(t);await s.run();await s.writeTable(()=>true);s.hits.monthly=0;
+ await s.run({...s.resmi,SITE_SAGLAMA:"1",SITE_TABAN:"http://127.0.0.1:9"}); // site erişilemez; sağlama gerektiren uyuşmazlık yok
+ assert.equal(s.hits.monthly,81);});

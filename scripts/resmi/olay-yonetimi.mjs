@@ -33,6 +33,9 @@ export function karantinaSinifla(k, tohum = null) {
   if (k.kod === "TABAN") return { sinif: "COGRAFI_CAPA", kanit: "kod" };
   if (k.kod === "DOGRULAMA") return { sinif: "DIYANET_KAYNAK", kanit: "kod-dusuk" };
   if (k.kod === "GECICI" || k.kod === "AG") return { sinif: "GECICI_TEKNIK", kanit: "kod" };
+  // D30 site sağlaması: SAGLAMA = hiçbir API adayı sitedekiyle eşleşmedi (Diyanet kaynak sorunu), SITE = site okunamadı (geçici teknik).
+  if (k.kod === "SAGLAMA") return { sinif: "DIYANET_KAYNAK", kanit: "kod-dusuk" };
+  if (k.kod === "SITE" || k.kod === "SITE_KAPSAM") return { sinif: "GECICI_TEKNIK", kanit: "kod" };
   return { sinif: "BELIRSIZ", kanit: "yok" };
 }
 
