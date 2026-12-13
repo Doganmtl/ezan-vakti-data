@@ -100,17 +100,19 @@ test("gunHakemi: Monthly–yayındaki farkında sitede hangi API değeri görün
   assert.equal(S.gunHakemi([{ t: "20.12.2030", v: gun(dogru)[0].v }], [{ t: "20.12.2030", v: gun(degis(dogru, 0, 1))[0].v }], t).cozulemeyen.length, 1);
 });
 
-test("siteKapisiKur: hız sınırı, bellek önbelleği, disk önbelleği, hata ve sayfa sınırı; site değerleri diske yalnız sağlama önbelleğine yazılır", async (t) => {
+test("siteKapisiKur: hız sınırı, yalnız bellek önbelleği (diske yazmaz), hata ve sayfa sınırı", async (t) => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), "sagiama-onb-")); t.after(() => fs.rm(dir, { recursive: true, force: true }));
   let saat = 1_000_000, istek = 0; const beklemeler = [];
   const html = siteHtml(BERLIN, "ham");
   const fetchFn = async () => { istek++; return { ok: true, status: 200, text: async () => html }; };
-  const kapi = S.siteKapisiKur({ fetchFn, onbellekDizini: dir, simdi: () => saat, bekle: async (ms) => { beklemeler.push(ms); saat += ms; } });
+  const kapi = S.siteKapisiKur({ fetchFn, simdi: () => saat, bekle: async (ms) => { beklemeler.push(ms); saat += ms; } });
   await kapi.oku(9206); await kapi.oku(9206); await kapi.oku(9207);
   assert.equal(istek, 2); assert.equal(kapi.istatistik().onbellekIsabet, 1);
   assert.ok(beklemeler.some((ms) => ms > 0)); // ardışık iki sayfa arası bekleme
-  const k2 = S.siteKapisiKur({ fetchFn, onbellekDizini: dir, simdi: () => saat, bekle: async () => {} }); await k2.oku(9206);
-  assert.equal(istek, 2); // diskten
+  const k2 = S.siteKapisiKur({ fetchFn, simdi: () => saat, bekle: async () => {} }); await k2.oku(9206);
+  assert.equal(istek, 3); // yeni kapı: diskten değil siteden
+  assert.deepEqual(await fs.readdir(dir), []); // hiçbir dosya yazılmadı
+  assert.ok(!/onbellekDizini|writeFile/.test(await fs.readFile(new URL("../scripts/resmi/site-sagiama.mjs", import.meta.url), "utf8")));
   const hataKapi = S.siteKapisiKur({ fetchFn: async () => ({ ok: false, status: 503, text: async () => "" }), simdi: () => saat, bekle: async () => {} });
   await assert.rejects(hataKapi.oku(1), (e) => e.kod === "SITE_ERISIM");
   const sinirli = S.siteKapisiKur({ fetchFn, simdi: () => saat, bekle: async () => {}, ayar: { sayfaSiniri: 1 } }); await sinirli.oku(1);

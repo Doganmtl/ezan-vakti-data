@@ -298,7 +298,7 @@ async function ana() {
     calisma: { runId: env.GITHUB_RUN_ID ?? "yerel", commit: env.GITHUB_SHA ?? null },
     kapiKur: () => resmiKapiKur({ env, sozlesme, bugun }),
     // D30: Diyanet sitesi sağlaması (yalnız SITE_SAGLAMA=1 iş akışlarında; test ve yerel çalışma ağsız kalır).
-    siteKapi: env.SITE_SAGLAMA === "1" ? siteKapisiKur({ onbellekDizini: env.SITE_ONBELLEK ?? null }) : null });
+    siteKapi: env.SITE_SAGLAMA === "1" ? siteKapisiKur({}) : null });
   if (rapor.kuruCalis) {
     console.log(`KURU_CALIS toplam hedef ${rapor.toplamHedef}, aday ${rapor.aday}, bu çalışmada seçilecek ${rapor.secilecek} (limit ${secenekler.limit}); HTTP isteği: ${rapor.http}`);
     console.log(`Kapsam dışı (lat/lon/tz çapası yok, çekilmez): ${rapor.kapsamDisi}`);

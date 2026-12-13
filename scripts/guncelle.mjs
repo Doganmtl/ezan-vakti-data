@@ -485,7 +485,7 @@ async function main() {
   // D30: Diyanet sitesi sağlaması (yalnız SITE_SAGLAMA=1; veri ASLA siteden alınmaz, site yalnız hangi API değerinin yayınlanacağını doğrular).
   const SG = await import("./resmi/site-sagiama.mjs");
   const siteTaban = process.env.SITE_TABAN && /^http:\/\/127\.0\.0\.1:\d+$/.test(process.env.SITE_TABAN) ? process.env.SITE_TABAN : undefined; // yalnız yerel test sunucusu
-  const siteKapi = process.env.SITE_SAGLAMA === "1" ? SG.siteKapisiKur({ taban: siteTaban, onbellekDizini: process.env.SITE_ONBELLEK ?? null }) : null;
+  const siteKapi = process.env.SITE_SAGLAMA === "1" ? SG.siteKapisiKur({ taban: siteTaban }) : null;
   const siteOzeti = { saglanamadi: [], eslesmedi: [] };
   const kalanBoyut = boyut === undefined ? undefined : boyut - zorunlu.size;
   const secilen = new Set([...(kalanBoyut !== undefined && kalanBoyut < 1 ? [] : dilimSec(adaylar.filter((a) => !zorunlu.has(a.id) && !bekle.has(a.id)), kalanBoyut)), ...zorunlu]);

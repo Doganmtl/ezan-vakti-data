@@ -15,7 +15,6 @@ export const SITE = Object.freeze({
   zamanAsimiMs: 20_000,
   deneme: 2,              // sayfa başına en çok deneme
   sayfaSiniri: 800,       // bir çalışmada en çok sayfa isteği (önbellek isabetleri sayılmaz)
-  onbellekSaat: 20,       // diskte önbellek ömrü
   enAzTamGun: 7,          // aynı yıldan en az bu kadar gün karşılaştırılmadan sağlama geçerli sayılmaz
   enCokTamGun: 60,
   caprazTolDk: 20,        // yıllar arası (aynı takvim günü) karşılaştırmada tolerans; adaylar ≥60 dk ayrıdır
@@ -57,10 +56,9 @@ export const siteAdresi = (id, taban = SITE.taban) => `${taban}/${Number(id)}/x-
 
 /**
  * Hız sınırlı, önbellekli site okuyucusu. oku(id) → { tablo, zaman, adres } ya da SagiamaHatasi (SITE_ERISIM | SITE_BICIM | SITE_SINIR).
- * Aynı çalışmada aynı kimlik bir kez istenir. onbellekDizini verilirse ham tablo (yalnız ayrıştırılmış sayılar) diskte onbellekSaat boyunca tutulur;
- * onbellek yayın kapsamı dışındadır (Actions cache/yerel) ve sağlama dışında hiçbir şeye veri sağlamaz.
+ * Aynı çalışmada aynı kimlik bir kez istenir. Site saatleri YALNIZ bellekte tutulur (çalışma bitince silinir); diske/depoya/önbelleğe yazılmaz.
  */
-export function siteKapisiKur({ fetchFn = globalThis.fetch, taban = SITE.taban, onbellekDizini = null, simdi = () => Date.now(), bekle = (ms) => new Promise((r) => setTimeout(r, ms)), ayar = {} } = {}) {
+export function siteKapisiKur({ fetchFn = globalThis.fetch, taban = SITE.taban, simdi = () => Date.now(), bekle = (ms) => new Promise((r) => setTimeout(r, ms)), ayar = {} } = {}) {
   const a = { ...SITE, ...ayar };
   const bellek = new Map();
   let sonIstek = 0, istek = 0, isabet = 0, hata = 0;
@@ -89,17 +87,10 @@ export function siteKapisiKur({ fetchFn = globalThis.fetch, taban = SITE.taban, 
       if (bellek.has(k)) { isabet++; return bellek.get(k); }
       let sonuc;
       try {
-        if (onbellekDizini) {
-          try {
-            const d = JSON.parse(await fs.readFile(path.join(onbellekDizini, `${k}.json`), "utf8"));
-            if (Date.parse(d.zaman) > simdi() - a.onbellekSaat * 3_600_000 && Array.isArray(d.satirlar)) { sonuc = { tablo: new Map(d.satirlar), zaman: d.zaman, adres: siteAdresi(k, taban) }; isabet++; }
-          } catch { /* onbellek yok/bozuk: siteden oku */ }
-        }
-        if (!sonuc) {
+        {
           const html = await sayfa(k);
           const tablo = siteAyristir(html);
           sonuc = { tablo, zaman: new Date(simdi()).toISOString(), adres: siteAdresi(k, taban) };
-          if (onbellekDizini) { try { await fs.mkdir(onbellekDizini, { recursive: true }); await fs.writeFile(path.join(onbellekDizini, `${k}.json`), JSON.stringify({ zaman: sonuc.zaman, satirlar: [...tablo] })); } catch { /* onbellek yazılamadı: önemsiz */ } }
         }
       } catch (e) { hata++; throw e; }
       bellek.set(k, sonuc);
