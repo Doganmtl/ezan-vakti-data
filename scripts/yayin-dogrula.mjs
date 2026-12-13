@@ -61,6 +61,7 @@ if(kind==="daily"){
   if(!hedef.has(id))throw Error("yurtdisi prayer file outside catalog: "+id);
   const ad=vakitAdresleri(tasima,id);
   if(mm[1]==="vakitler"&&ad.anlamli)throw Error("yurtdisi prayer file written to old address of a re-meaning id: "+id);
+  if(mm[1]==="vakitler"&&git("ls-tree","HEAD","--","docs/v1/yurtdisi/vakitler-ya/"+id+".json").trim())throw Error("old address frozen: id has a vakitler-ya series (sticky Yol A routing): "+id);
   if(mm[1]==="vakitler-anlam"&&rel!==ad.yaz)throw Error("yurtdisi meaning file does not match latest meaning address: "+p);
   if(mm[1]==="vakitler-ya"&&!YATSI_GECE_GECISI_ETKIN)throw Error("vakitler-ya publishing is closed (Yol A switch off): "+id);
   const cur=json(rel),head=git("ls-tree","HEAD","--",p).trim()?json(rel,true):null;
