@@ -4,6 +4,7 @@
 // Hiçbir vakit saati, kota, eşleştirme (D26) veya karantina kuralına dokunmaz; yalnız kimlik haritası.
 import fs from "node:fs/promises";
 import path from "node:path";
+import { createHash } from "node:crypto";
 
 export const TASIMA_SURUM = 1;
 
@@ -47,25 +48,57 @@ export function tasimaKayitlari(eskiHarita, yeniHarita, gecisId) {
   return [...kayitlar, ...kalanlar].sort((a, b) => a.u - b.u || a.g - b.g);
 }
 
+/** Katalog kimlik imzası: eşleşmiş her yerleşimin "ülke:geonameId:vakitIlceId" satırlarının sıralı özeti. Katalog, tasima.json ve istemci önbelleği bununla bağlanır. */
+export function kimlikImzasi(harita) {
+  const satirlar = [...harita].map(([k, v]) => `${k}:${v.vakitIlceId}`).sort();
+  return createHash("sha256").update(satirlar.join("\n")).digest("hex").slice(0, 16);
+}
+
+/** Takas/zincir: aynı geçişte bir kimlik hem taşıma kaynağı hem hedefi ise (A→B ve B→C ya da B→A) o kimlikteki imzasız (eski sürüm) seçim, geçişten önce mi sonra mı yapıldığı bilinmedikçe kesin ayırt edilemez → takas=true. */
+export function takasIsaretle(kayitlar) {
+  const tasinan = kayitlar.filter((k) => k.yeni !== k.eski);
+  const yeniler = new Set(tasinan.map((k) => `${k.gecis}|${k.yeni}`)), eskiler = new Set(tasinan.map((k) => `${k.gecis}|${k.eski}`));
+  return kayitlar.map((k) => (yeniler.has(`${k.gecis}|${k.eski}`) || eskiler.has(`${k.gecis}|${k.yeni}`) ? { ...k, takas: true } : k));
+}
+
 /**
- * İstemci çözümleyici (saf; Android/iOS aynı kuralı uygular). Girdi: kayıtlı seçim {vakitIlceId, ad}, tasima.json (gecisler sırası + kayitlar)
- * ve istemcinin uyguladığı geçişler `uygulanan` (dizi). Her geçiş seçime EN ÇOK BİR KEZ uygulanır ve uygulandı diye kaydedilir; böylece
- * aynı ad+eski kimlikli başka bir yerleşimin kaydı, taşınmış seçimi ikinci kez kaydırmaz (idempotans, zincir güvenliği).
- * Çıktı: {vakitIlceId, uygulanan, durum}; durum "ayni" | "tasindi" | "belirsiz" (aynı eski kimlik+ad birden çok farklı yeni kimlik → ZORLA EŞLEŞTİRME YOK,
- * seçim kalır, geçiş işaretlenir). Yeni kurulum/yeni seçimde istemci `uygulanan`ı tasima.gecisler ile doldurur.
+ * İstemci çözümleyici (saf; Android/iOS aynı durum makinesini uygular).
+ * tasima: {katalogImza, gecisler:[{id, onceki, sonraki}], kayitlar}; secim: {vakitIlceId, ad, katalogImza?} (seçim anındaki katalog imzası; eski kayıtta yok; secimZamani ISO — imzasız seçim katalog yayınından önceyse takas kaydında da taşınır);
+ * uygulanan: işlenmiş geçiş id'leri; ctx: {yerelKatalogImza, dosyaVar(id)→true|false|null}.
+ * Durumlar (geçiş başına): "uygulandi" | "belirsiz" | "dosya-bekliyor" | "katalog-bekliyor"; tasima yoksa/okunamadıysa "bekliyor".
+ * Yalnız "uygulandi" ve "gerek yok" geçişleri uygulanan listesine girer; belirsiz/bekleyen geçiş başarılı sayılmaz ve seçim DEĞİŞMEZ.
+ * Kurallar: eksik/eski/tutarsız katalogla taşıma yok; seçim, geçişin "sonraki" katalog imzasıyla yapılmışsa zaten yeni sayılır (taşıma yok);
+ * imzasız (eski sürüm) seçim takas kaydında → belirsiz; hedef vakit dosyası yoksa → dosya-bekliyor; zorla eşleştirme yok.
  */
-export function tasimaCoz(tasima, secim, uygulanan = []) {
+export function tasimaCoz(tasima, secim, uygulanan = [], ctx = {}) {
   const adNorm = (s) => String(s ?? "").normalize("NFC").trim().toLocaleLowerCase("tr");
   const yapildi = new Set(uygulanan);
-  let id = secim.vakitIlceId, durum = "ayni";
-  for (const gecis of tasima.gecisler ?? []) {
-    if (yapildi.has(gecis)) continue;
-    yapildi.add(gecis);
-    const hedefler = new Set(tasima.kayitlar.filter((k) => k.gecis === gecis && k.eski === id && adNorm(k.ad) === adNorm(secim.ad)).map((k) => k.yeni));
-    if (hedefler.size === 1) { [id] = hedefler; durum = "tasindi"; }
-    else if (hedefler.size > 1) { durum = "belirsiz"; }
+  let id = secim.vakitIlceId;
+  if (!tasima || !Array.isArray(tasima.kayitlar)) return { vakitIlceId: id, uygulanan: [...yapildi], durum: "bekliyor", durumlar: {} };
+  const durumlar = {};
+  const sira = tasima.gecisler ?? [];
+  const damga = secim.katalogImza ?? null;
+  const damgaIndeksi = damga === null ? -1 : sira.findIndex((g) => g.sonraki === damga);
+  for (let i = 0; i < sira.length; i++) {
+    const g = sira[i];
+    if (yapildi.has(g.id)) continue;
+    if (!ctx.yerelKatalogImza || ctx.yerelKatalogImza !== tasima.katalogImza) { durumlar[g.id] = "katalog-bekliyor"; break; }
+    if (damgaIndeksi >= i) { yapildi.add(g.id); continue; } // seçim bu geçişten sonraki katalogla yapılmış: zaten yeni
+    if (damga !== null && !sira.some((x) => x.onceki === damga || x.sonraki === damga)) { durumlar[g.id] = "belirsiz"; break; } // tanınmayan katalog imzası
+    const hedefler = new Map();
+    for (const k of tasima.kayitlar) if (k.gecis === g.id && k.eski === id && adNorm(k.ad) === adNorm(secim.ad)) hedefler.set(k.yeni, k);
+    if (hedefler.size === 0) { yapildi.add(g.id); continue; }
+    const kayitlar = [...hedefler.values()];
+    const eskiSecim = damga === null && g.yayinTarihi && secim.secimZamani && secim.secimZamani < g.yayinTarihi; // imzasız seçim, katalog yayınından ÖNCE yapılmış
+    if (hedefler.size > 1 || (damga === null && !eskiSecim && kayitlar.some((k) => k.takas))) { durumlar[g.id] = "belirsiz"; break; }
+    const [yeni] = hedefler.keys();
+    if (yeni === id) { yapildi.add(g.id); continue; }
+    if (ctx.dosyaVar?.(yeni) !== true) { durumlar[g.id] = "dosya-bekliyor"; break; }
+    id = yeni; yapildi.add(g.id); durumlar[g.id] = "uygulandi";
   }
-  return { vakitIlceId: id, uygulanan: [...yapildi], durum };
+  const bekleyen = Object.values(durumlar).find((d) => d !== "uygulandi");
+  const durum = bekleyen ?? (Object.values(durumlar).includes("uygulandi") ? "uygulandi" : "ayni");
+  return { vakitIlceId: id, uygulanan: [...yapildi], durum, durumlar };
 }
 
 /** Çapa tabanı: vakitIlceId → geonameId (donmuş referans). Defterde onaylı olmayan her fark hatadır. */
@@ -78,7 +111,7 @@ export function capaFarklari(capalar, taban) {
   return farklar;
 }
 
-/** Defter denetimi: her çapa farkı onaylı bir geçişte (eskiGeonameId=taban, yeniGeonameId=şimdi) yer almalı; onay kaydı Dogan/tarih içermeli. */
+/** Defter denetimi: tabandan farklı her çapa defterde onaylı bir geçiş zincirinin sonu olmalı (zincir ayrıca doğrulanır); her geçişin onay kaydı olmalı. */
 export function gecisDefteriDogrula(defter, capalar, taban, tasima = null) {
   const hatalar = [];
   const ids = new Set();
@@ -87,9 +120,58 @@ export function gecisDefteriDogrula(defter, capalar, taban, tasima = null) {
     ids.add(g.gecisId);
     if (!g.onay?.veren || !/^\d{4}-\d{2}-\d{2}$/.test(g.onay?.tarih ?? "")) hatalar.push(`onay kaydı eksik ${g.gecisId}`);
   }
-  const onayli = new Map();
-  for (const g of defter.gecisler ?? []) for (const d of g.degisiklikler ?? []) onayli.set(`${d.vakitIlceId}:${d.eskiGeonameId}:${d.yeniGeonameId}`, g.gecisId);
-  for (const f of capaFarklari(capalar, taban)) if (!onayli.has(`${f.vakitIlceId}:${f.taban}:${f.simdi}`)) hatalar.push(`onaysız çapa değişimi ${f.vakitIlceId}: ${f.taban}→${f.simdi}`);
+  const defterde = new Set();
+  for (const g of defter.gecisler ?? []) for (const d of g.degisiklikler ?? []) defterde.add(d.vakitIlceId);
+  for (const f of capaFarklari(capalar, taban)) if (!defterde.has(f.vakitIlceId)) hatalar.push(`onaysız çapa değişimi ${f.vakitIlceId}: ${f.taban}→${f.simdi}`);
   if (tasima) for (const k of tasima.kayitlar ?? []) if (!ids.has(k.gecis)) hatalar.push(`taşıma kaydı defterde yok: ${k.gecis}`);
+  hatalar.push(...capaZinciriDogrula(defter, capalar, taban));
   return hatalar;
+}
+
+/** Ardışık değişiklik: her vakit kimliği için defterdeki değişiklikler (taban → … → şimdi) zincir kurmalı, kendine dönmemeli ve sonuç yayındaki çapaya eşit olmalı. */
+export function capaZinciriDogrula(defter, capalar, taban) {
+  const hatalar = [];
+  const son = new Map(Object.entries(taban).map(([k, v]) => [Number(k), v]));
+  for (const g of defter.gecisler ?? []) for (const d of g.degisiklikler ?? []) {
+    if (d.eskiGeonameId === d.yeniGeonameId) hatalar.push(`${g.gecisId}: ${d.vakitIlceId} kendine dönüyor`);
+    if (son.get(d.vakitIlceId) !== d.eskiGeonameId) hatalar.push(`${g.gecisId}: ${d.vakitIlceId} zincir kopuk (beklenen ${son.get(d.vakitIlceId)}, defter ${d.eskiGeonameId})`);
+    son.set(d.vakitIlceId, d.yeniGeonameId);
+  }
+  for (const c of capalar) if (son.get(c.vakitIlceId) !== undefined && son.get(c.vakitIlceId) !== c.geonameId) hatalar.push(`${c.vakitIlceId}: defter sonucu ${son.get(c.vakitIlceId)} ≠ katalog ${c.geonameId}`);
+  return hatalar;
+}
+
+/**
+ * Kalıcı otomasyon girişi: yeni bir çapa geçişini deftere, tasima.json'a ve meta.kimlikImzasi'na işler (ekleyerek; önceki geçişler korunur).
+ * eskiDizin: değişiklikten ÖNCEKİ yayındaki katalog (docs/v1/yurtdisi/resmi); repo: depo kökü; onay: {veren, tarih, kaynak}.
+ * Zincir/taban/yerleşim kaybı denetimleri başarısızsa hiçbir şey yazılmaz.
+ */
+export async function gecisKaydet({ repo, eskiDizin, gecisId, onay, kuru = false }) {
+  const yeniDizin = path.join(repo, "docs/v1/yurtdisi/resmi");
+  const E = await yerlesimHaritasi(eskiDizin), Y = await yerlesimHaritasi(yeniDizin);
+  const em = await kat(eskiDizin, "meta.json"), ym = await kat(yeniDizin, "meta.json");
+  const defterYolu = path.join(repo, "config/capa-gecis.json"), tabanYolu = path.join(repo, "config/capa-taban.json"), tasimaYolu = path.join(yeniDizin, "tasima.json");
+  const oku = async (y, v) => { try { return JSON.parse(await fs.readFile(y, "utf8")); } catch { return v; } };
+  const defter = await oku(defterYolu, { surum: 1, gecisler: [] });
+  const taban = await oku(tabanYolu, Object.fromEntries(em.capalar.map((c) => [c.vakitIlceId, c.geonameId])));
+  const tasima = await oku(tasimaYolu, { surum: 2, gecisler: [], kayitlar: [] });
+  if (defter.gecisler.some((g) => g.gecisId === gecisId)) throw Error(`capa-gecis: ${gecisId} zaten kayıtlı`);
+  const eskiCapa = new Map(em.capalar.map((c) => [c.vakitIlceId, c.geonameId]));
+  const degisiklikler = ym.capalar.filter((c) => eskiCapa.get(c.vakitIlceId) !== c.geonameId).map((c) => ({ vakitIlceId: c.vakitIlceId, eskiGeonameId: eskiCapa.get(c.vakitIlceId), yeniGeonameId: c.geonameId }));
+  const imzaOnce = kimlikImzasi(E), imzaSonra = kimlikImzasi(Y);
+  const son = tasima.gecisler.at(-1);
+  if (son && son.sonraki !== imzaOnce) throw Error("capa-gecis: önceki geçişin sonraki imzası eski katalogla eşleşmiyor (zincir kopuk)");
+  const yeniKayitlar = takasIsaretle(tasimaKayitlari(E, Y, gecisId));
+  const sonDefter = { ...defter, gecisler: [...defter.gecisler, { gecisId, onay, degisiklikler }] };
+  const sonTasima = { surum: 2, katalogImza: imzaSonra, gecisler: [...tasima.gecisler, { id: gecisId, onceki: imzaOnce, sonraki: imzaSonra, yayinTarihi: null }], kayitlar: [...tasima.kayitlar, ...yeniKayitlar] };
+  const hatalar = gecisDefteriDogrula(sonDefter, ym.capalar, taban, sonTasima);
+  if (hatalar.length) throw Error(`capa-gecis: ${hatalar.join("; ")}`);
+  if (!kuru) {
+    ym.kimlikImzasi = imzaSonra;
+    await fs.writeFile(path.join(yeniDizin, "meta.json"), JSON.stringify(ym) + "\n");
+    await fs.writeFile(defterYolu, JSON.stringify(sonDefter, null, 1) + "\n");
+    await fs.writeFile(tabanYolu, JSON.stringify(taban) + "\n");
+    await fs.writeFile(tasimaYolu, JSON.stringify(sonTasima) + "\n");
+  }
+  return { gecisId, degisiklik: degisiklikler.length, tasimaKaydi: yeniKayitlar.length, takas: yeniKayitlar.filter((k) => k.takas).length, imzaOnce, imzaSonra };
 }
