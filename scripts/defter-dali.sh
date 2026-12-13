@@ -12,17 +12,54 @@ case "${1:-}" in
     for f in awqat.json awqat-kota.json; do
       [ -s ".defter/$f" ] || { echo "::error::$DAL dalında $f yok; istek gönderilmeyecek"; exit 1; }
     done
+    if [ -e .defter/kota-guvenilmez.json ]; then
+      echo "::error::kota-guvenilmez.json var: önceki eşzamanlı yazımda kota/HTTP sayacı güvenle birleştirilemedi; yeni canlı istek gönderilmeyecek (insan kararıyla kaldırılır)"; exit 1
+    fi
     echo "Defter dalı: $(git -C .defter rev-parse --short HEAD)"
     ;;
   kaydet)
     [ -d .defter ] || { echo "Defter dalı alınmamıştı; kaydedilecek bir şey yok"; exit 0; }
     cd .defter
     git add awqat.json awqat-kota.json
-    for f in kota-durum.json kota-durum.md uyusmazlik.json monthly-tutulan.json; do [ -f "$f" ] && git add "$f"; done
+    for f in kota-durum.json kota-durum.md uyusmazlik.json monthly-tutulan.json olaylar.json olay-kurulum.json; do [ -f "$f" ] && git add "$f"; done
     if git diff --cached --quiet; then echo "Defter değişmedi"; exit 0; fi
     git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
       commit -q -m "defter: ${GITHUB_WORKFLOW:-yerel} #${GITHUB_RUN_ID:-0}"
-    git push origin "HEAD:refs/heads/$DAL"
+    if ! git push origin "HEAD:refs/heads/$DAL"; then
+      # Eşzamanlı yazım (non-fast-forward; concurrency grubu normalde engeller). Sayaçlar ÜÇ YÖNLÜ birleştirilir (kayıpsız, çoğaltmasız);
+      # herhangi biri güvenle birleştirilemezse yalnız olay defteri + "kota güvenilmez" işareti yazılır, adım kırmızı biter ve
+      # sonraki çalışmalar `al` adımında durur (YENİ canlı istek gönderilmez) — işaret insan kararıyla kaldırılır.
+      echo "::warning::Defter push reddedildi (eşzamanlı yazım); üç yönlü birleştirme deneniyor"
+      OURS=$(git rev-parse HEAD); BASE=$(git rev-parse HEAD~1); KOK=$OLDPWD
+      DEFTERLER="awqat.json awqat-kota.json kota-durum.json kota-durum.md uyusmazlik.json monthly-tutulan.json"
+      TMP=$(mktemp -d)
+      for f in $DEFTERLER olaylar.json olay-kurulum.json; do git show "$OURS:$f" > "$TMP/ours.$f" 2>/dev/null || rm -f "$TMP/ours.$f"; git show "$BASE:$f" > "$TMP/base.$f" 2>/dev/null || rm -f "$TMP/base.$f"; done
+      for deneme in 1 2 3; do
+        git fetch --no-tags --depth=1 origin "$DAL"
+        git reset -q --hard FETCH_HEAD
+        BIRLESTIRILEMEDI=0
+        for f in $DEFTERLER; do
+          [ -f "$TMP/ours.$f" ] || continue
+          B=-; [ -f "$TMP/base.$f" ] && B="$TMP/base.$f"
+          R=-; [ -f "$f" ] && R="$f"
+          if node "$KOK/scripts/resmi/defter-birlestir.mjs" "$f" "$B" "$TMP/ours.$f" "$R" "$TMP/out.$f"; then
+            [ -f "$TMP/out.$f" ] && { cp "$TMP/out.$f" "$f"; rm -f "$TMP/out.$f"; git add "$f"; }
+          else BIRLESTIRILEMEDI=1; fi
+        done
+        if [ -f "$TMP/ours.olaylar.json" ]; then node "$KOK/scripts/resmi/olay-birlestir.mjs" "$TMP/ours.olaylar.json" olaylar.json && git add olaylar.json || echo "::error::olay defteri birleştirilemedi (bozuk/yeni şema); değiştirilmedi"; fi
+        [ -f "$TMP/ours.olay-kurulum.json" ] && [ ! -f olay-kurulum.json ] && { cp "$TMP/ours.olay-kurulum.json" olay-kurulum.json; git add olay-kurulum.json; }
+        if [ "$BIRLESTIRILEMEDI" = 1 ]; then
+          printf '{"surum":1,"zaman":"%s","calisma":"%s","sebep":"eszamanli yazimda kota/HTTP sayaci guvenle birlestirilemedi"}\n' "$(date -u +%FT%TZ)" "${GITHUB_RUN_ID:-0}" > kota-guvenilmez.json
+          git add kota-guvenilmez.json
+        fi
+        git diff --cached --quiet || git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "defter (birleştirme): ${GITHUB_WORKFLOW:-yerel} #${GITHUB_RUN_ID:-0}"
+        if git push origin "HEAD:refs/heads/$DAL"; then
+          if [ "$BIRLESTIRILEMEDI" = 1 ]; then echo "::error::Kota/HTTP sayaçları birleştirilemedi; kota-guvenilmez.json yazıldı, yeni canlı istek gönderilmeyecek. İnsan kararı gerekir"; exit 1; fi
+          echo "Defter birleştirilerek kaydedildi: $(git rev-parse --short HEAD)"; exit 0
+        fi
+      done
+      echo "::error::Defter 3 denemede kaydedilemedi"; exit 1
+    fi
     echo "Defter kaydedildi: $(git rev-parse --short HEAD)"
     ;;
   *) echo "kullanım: $0 al|kaydet" >&2; exit 2 ;;

@@ -452,7 +452,7 @@ test("yurtdisi-vakitler.yml: 4/gün D24 cron (canlı, 100 yer), elle varsayılan
   assert.match(al, /if: \$\{\{ inputs\.kuru_calis != true \}\}/);
   assert.match(yayin, /inputs\.kuru_calis != true/);
   const pub = await fs.readFile("scripts/publish-data.sh", "utf8");
-  assert.match(pub, /yurtdisi-vakit\) scope=\(docs\/v1\/yurtdisi\/vakitler docs\/v1\/yurtdisi\/vakit-meta\.json\);;/);
+  assert.match(pub, /yurtdisi-vakit\) scope=\(docs\/v1\/yurtdisi\/vakitler docs\/v1\/yurtdisi\/vakitler-anlam docs\/v1\/yurtdisi\/vakitler-ya docs\/v1\/yurtdisi\/vakit-meta\.json\);;/);
 });
 
 test("yayin-dogrula.mjs yurtdisi-vakit: geçerli kısmi yayını kabul eder; katalog dışı, kimliği bozuk ya da metasız yayını reddeder", async (t) => {
@@ -495,6 +495,76 @@ test("yayin-dogrula.mjs yurtdisi-vakit: geçerli kısmi yayını kabul eder; kat
   // Katalog dışı kimlik reddedilir.
   await fs.copyFile(f, path.join(yd, "vakitler", "99999.json")); g("add", "-A", "docs/v1/yurtdisi/vakitler");
   assert.throws(dogrula, /outside catalog/);
+});
+
+test("yayin-dogrula.mjs yurtdisi-vakit: anlamı değişen kimlik eski adrese yazılamaz (eski adreste dosya olmasa da); yalnız en yeni anlam adresi kabul; vakitler-ya şalter kapalıyken reddedilir", async (t) => {
+  const dir = await geciciDizin(t, "yd-vakit-anlam-");
+  const g = (...a) => execFileSync("git", a, { cwd: dir, stdio: "pipe", encoding: "utf8" });
+  g("init", "-q", "--initial-branch=main"); g("config", "user.name", "Test"); g("config", "user.email", "test@example.invalid"); g("config", "core.autocrlf", "false");
+  await fs.cp("scripts", path.join(dir, "scripts"), { recursive: true });
+  const yd = path.join(dir, "docs/v1/yurtdisi");
+  await fs.cp(await katalogKur(dir), yd, { recursive: true });
+  await fs.rm(path.join(dir, "katalog"), { recursive: true });
+  const adres = "yurtdisi/vakitler-anlam/8574-0123456789ab.json";
+  await fs.mkdir(path.join(yd, "resmi"), { recursive: true });
+  await fs.writeFile(path.join(yd, "resmi/tasima.json"), JSON.stringify({ surum: 2, katalogImza: "imza-1", gecisler: [{ id: "g1", tur: "capa", onceki: "imza-0", sonraki: "imza-1", yayinTarihi: null }], kayitlar: [],
+    anlamlar: [{ gecis: "g1", vakitIlceId: 8574, sira: 1, anlam: "0123456789ab", adres, eskiAdres: "yurtdisi/vakitler/8574.json", eskiDurum: "yok", eskiDosyaImza: null }] }));
+  g("add", "-A"); g("commit", "-q", "-m", "taban");
+  const bugun = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(new Date());
+  const r = await vakitCekCalistir({ secenekler: secenek(yd, yd, { limit: 2 }), sozlesme: SOZ, bugun, kapiKur: sahteKapi(yeniKayit()), log: () => {} });
+  assert.ok(r.yazilan >= 1);
+  const dogrula = () => execFileSync(process.execPath, ["scripts/yayin-dogrula.mjs", "yurtdisi-vakit"], { cwd: dir, stdio: "pipe", encoding: "utf8" });
+  for (const d of ["vakitler-anlam", "vakitler-ya"]) await fs.mkdir(path.join(yd, d), { recursive: true });
+  const stage = () => g("add", "-A", "--ignore-errors", "docs/v1/yurtdisi/vakitler", "docs/v1/yurtdisi/vakitler-anlam", "docs/v1/yurtdisi/vakitler-ya", "docs/v1/yurtdisi/vakit-meta.json");
+  // Motor 8574'ü anlam adresine yazar (eski adrese değil).
+  const yeniYol = path.join(dir, "docs/v1", adres), eskiYol = path.join(yd, "vakitler/8574.json");
+  const anlamdaVar = await fs.stat(yeniYol).then(() => true, () => false);
+  if (anlamdaVar) { assert.equal(await fs.stat(eskiYol).then(() => true, () => false), false, "anlamlı kimlik eski adrese yazılmadı"); stage(); assert.match(dogrula(), /staged snapshot validated/); }
+  // Dosyayı eski adrese koy (eski adreste önceden dosya yoktu): reddedilir.
+  const kaynak = anlamdaVar ? yeniYol : eskiYol;
+  const icerik = await fs.readFile(kaynak, "utf8");
+  await fs.mkdir(path.dirname(eskiYol), { recursive: true }); await fs.writeFile(eskiYol, icerik);
+  if (anlamdaVar) await fs.rm(yeniYol); else await fs.mkdir(path.dirname(yeniYol), { recursive: true });
+  g("rm", "-q", "-f", "--cached", "--ignore-unmatch", "docs/v1/" + adres); stage();
+  assert.throws(dogrula, /old address of a re-meaning id: 8574/);
+  // Yanlış anlam adresi (en yeni adresle eşleşmeyen) reddedilir.
+  await fs.rm(eskiYol); const yanlis = path.join(yd, "vakitler-anlam/8574-ffffffffffff.json"); await fs.mkdir(path.dirname(yanlis), { recursive: true }); await fs.writeFile(yanlis, icerik);
+  g("rm", "-q", "-f", "--cached", "--ignore-unmatch", "docs/v1/yurtdisi/vakitler/8574.json"); stage();
+  assert.throws(dogrula, /does not match latest meaning address/);
+  // vakitler-ya: Yol A şalteri kapalı → reddedilir.
+  await fs.rm(yanlis); const ya = path.join(yd, "vakitler-ya/8574.json"); await fs.mkdir(path.dirname(ya), { recursive: true }); await fs.writeFile(ya, icerik);
+  g("rm", "-q", "-f", "--cached", "--ignore-unmatch", "docs/v1/yurtdisi/vakitler-anlam/8574-ffffffffffff.json"); stage();
+  assert.throws(dogrula, /vakitler-ya publishing is closed/);
+});
+
+test("O6 güvenliği: Yol A günü içeren dosya eski adrese yazılamaz (şalter durumundan bağımsız); motor onu vakitler-ya'ya yönlendirir ve okur; eski adres dosyası korunur", async (t) => {
+  const dir = await geciciDizin(t, "yd-vakit-ya-");
+  const g = (...a) => execFileSync("git", a, { cwd: dir, stdio: "pipe", encoding: "utf8" });
+  g("init", "-q", "--initial-branch=main"); g("config", "user.name", "Test"); g("config", "user.email", "test@example.invalid"); g("config", "core.autocrlf", "false");
+  await fs.cp("scripts", path.join(dir, "scripts"), { recursive: true });
+  const yd = path.join(dir, "docs/v1/yurtdisi");
+  await fs.cp(await katalogKur(dir), yd, { recursive: true });
+  await fs.rm(path.join(dir, "katalog"), { recursive: true });
+  g("add", "-A"); g("commit", "-q", "-m", "taban");
+  const bugun = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(new Date());
+  await vakitCekCalistir({ secenekler: secenek(yd, yd, { limit: 2 }), sozlesme: SOZ, bugun, kapiKur: sahteKapi(yeniKayit()), log: () => {} });
+  const dogrula = () => execFileSync(process.execPath, ["scripts/yayin-dogrula.mjs", "yurtdisi-vakit"], { cwd: dir, stdio: "pipe", encoding: "utf8" });
+  g("add", "docs/v1/yurtdisi/vakitler", "docs/v1/yurtdisi/vakit-meta.json");
+  assert.match(dogrula(), /staged snapshot validated/);
+  const f = path.join(yd, "vakitler", "8574.json"), asil = await fs.readFile(f, "utf8"), d = JSON.parse(asil);
+  d.gunler[0].v[5] = "00:20"; // akşam 15:00 sonrası, yatsı gece yarısını aşıyor
+  await fs.writeFile(f, JSON.stringify(d)); g("add", f);
+  assert.throws(dogrula, /Yol A day in old-address file/);
+  // Motor yönlendirmesi: Yol A günü olan dosya vakitler-ya'ya gider; okuma önce ya'yı dener.
+  const { dosyaYolAGunuVar } = await import("../scripts/resmi/sozlesme2.mjs");
+  assert.equal(dosyaYolAGunuVar(d.gunler), true); assert.equal(dosyaYolAGunuVar(JSON.parse(asil).gunler), false);
+  assert.equal(M.vakitDosyaYolu("D", null, 8574, { yaGecisli: true }), path.join("D", "vakitler-ya/8574.json"));
+  assert.equal(M.vakitDosyaYolu("D", null, 8574, { yaGecisli: false }), path.join("D", "vakitler/8574.json"));
+  const ya = path.join(yd, "vakitler-ya"); await fs.mkdir(ya, { recursive: true }); await fs.writeFile(path.join(ya, "8574.json"), asil);
+  await fs.writeFile(f, asil + " "); // eski adres dosyası ayrı kalır
+  const dur = await M.durumlariOku(yd, [{ vakitIlceId: 8574, tz: "America/Chicago" }], { bugun, simdi: new Date().toISOString() });
+  assert.ok(dur.get(8574).dosya, "ya dosyası okundu");
+  assert.equal(JSON.stringify(dur.get(8574).dosya), JSON.stringify(JSON.parse(asil)));
 });
 
 // ---- D24 kademeli çekim: karantina / geri çekilme, bakım modu, zamanlama ----
@@ -565,7 +635,7 @@ test("kalıcı red karantinaya girer, sonraki çalışmalarda istenmez (0 HTTP b
   assert.deepEqual(kayit.aralik, [8574, 11002, 8573, 11003]); assert.equal(r.reddedilen.length, 1); assert.equal(cikisKodu(r), 2);
   let meta = M.vakitMetaDogrula(await oku(path.join(c, "vakit-meta.json")));
   // Katman 0 tanısı isteğe bağlı ek alandır; karantina çekirdeği (kod/süre/deneme) değişmez.
-  assert.deepEqual(meta.karantina.map(({ tani, ...k }) => k), [{ id: 11002, kod: "GECE_YARISI", ilkRed: BUGUN, sonRed: BUGUN, deneme: 1, sonrakiDeneme: gunEkle(BUGUN, 30) }]);
+  assert.deepEqual(meta.karantina.map(({ tani, girdi, ...k }) => k), [{ id: 11002, kod: "GECE_YARISI", ilkRed: BUGUN, sonRed: BUGUN, deneme: 1, sonrakiDeneme: gunEkle(BUGUN, 30) }]);
   assert.equal(meta.karantina[0].tani.n, "kesin"); assert.equal(meta.karantina[0].tani.e, 1);
   assert.ok(!/\d{1,2}:\d{2}/.test(JSON.stringify(meta.karantina)), "tanıda saat deseni yok");
   assert.deepEqual([meta.toplamHedef, meta.hazir, meta.taze, meta.karantinaSayisi, meta.bekleyen, meta.gun], [4, 3, 3, 1, 0, BUGUN]);
@@ -583,7 +653,7 @@ test("kalıcı red karantinaya girer, sonraki çalışmalarda istenmez (0 HTTP b
   ({ r, kayit } = await calis(g30, geceYarisiUret(11002)));
   assert.deepEqual(kayit.aralik, [11002]);
   meta = M.vakitMetaDogrula(await oku(path.join(c, "vakit-meta.json")));
-  assert.deepEqual(meta.karantina.map(({ tani, ...k }) => k), [{ id: 11002, kod: "GECE_YARISI", ilkRed: BUGUN, sonRed: g30, deneme: 2, sonrakiDeneme: gunEkle(g30, 90) }]);
+  assert.deepEqual(meta.karantina.map(({ tani, girdi, ...k }) => k), [{ id: 11002, kod: "GECE_YARISI", ilkRed: BUGUN, sonRed: g30, deneme: 2, sonrakiDeneme: gunEkle(g30, 90) }]);
   // 4) 120. gün: süre doldu, kaynak artık geçerli → yazılır, karantina kaydı silinir.
   const g120 = gunEkle(g30, 90);
   ({ r, kayit } = await calis(g120, (g) => hamYanit(g, KONUM[g.cityId])));

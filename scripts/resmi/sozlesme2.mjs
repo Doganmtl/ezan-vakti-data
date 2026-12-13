@@ -52,6 +52,82 @@ export function zamanDogrula(z, simdi, ad) {
   return Date.parse(z);
 }
 
+// Yol A — yatsının gece yarısını aşması (Dogan kararı, 12 Ara 2026).
+// Veri formatı DEĞİŞMEZ (d/x alanı, sözleşme 3 yok): gece yarısından sonra kalan yatsı "00:MM" yazılır ve
+// "ertesi günün ilk saatleri" sayılır. Yalnız yatsı (6. vakit) için, kapalı kanıt kümesiyle kabul edilir:
+//   (a) gün içi ilk 5 vakit kesin artan, akşam ≥ aksamAsgariDk (öğleden sonra), yatsı < yatsiUstSinirDk;
+//   (b) yatsı < akşam (gece yarısı sonrası) ya da kaynak "24:MM" yazıyor;
+//   (c) komşu günlerle süreklilik: genişletilmiş yatsı (dk, ertesi gün = +1440) günden güne ≤ gunlukSureklilikDk değişir.
+// Kanıt yoksa gerçek bozuk veridir (rastgele sıra ihlali): reddedilir. Diyanet saati asla değiştirilmez.
+// ETKIN=false iken davranış öncekiyle birebir aynıdır (yayındaki mobil okuyucular böyle bir dosyayı reddeder).
+/**
+ * ANA ŞALTER — KAPALI (false). Yayındaki Android/iOS okuyucuları (PrayerDataPolicy.valid, ResmiYillik.dogrula/doğrula)
+ * gün içinde kesin artan sırayı şart koşar ve böyle bir dosyayı KOMPLE reddeder; mobil okuyucu Ocak 2027'de düzelmeden
+ * true yapılmaz. Ortam değişkeni YATSI_GECE_GECISI=1/0 yalnız test ve yerel deneme içindir.
+ */
+export const YATSI_GECE_GECISI_ETKIN = false;
+export const YATSI_UST_SINIR_DK = 180;
+export const AKSAM_ASGARI_DK = 900;
+export const GUNLUK_SUREKLILIK_DK = 30;
+
+/** Kapı açık mı? Ortam değişkeni (test/yerel deneme) yapılandırmayı geçersiz kılar. */
+export function geceGecisiEtkin() {
+  const e = process.env.YATSI_GECE_GECISI;
+  if (e === "1") return true;
+  if (e === "0") return false;
+  return YATSI_GECE_GECISI_ETKIN;
+}
+
+const dk = (s) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3, 5));
+const SAAT24 = /^24:[0-5]\d$/;
+
+/** Ham saat metni geçerli mi? "24:MM" yalnız yatsı (indeks 5) için ve kapı açıkken kabul edilir. */
+export const saatGecerli = (s, indeks, gece = geceGecisiEtkin()) => SAAT.test(s) || (gece && indeks === 5 && SAAT24.test(s));
+/** Kaynak yatsıyı "24:MM" yazıyorsa (kapı açıkken) "00:MM" yapar: aynı an, ertesi günün ilk saatleri. Başka her şey aynen kalır. */
+export const yatsiSaatiNormallestir = (s, indeks, gece = geceGecisiEtkin()) => (gece && indeks === 5 && SAAT24.test(s) ? `00:${s.slice(3)}` : s);
+/** Dakikaya çevirir; yatsı için "24:MM" → 1440+MM (genişletilmiş). */
+export const saatDakika = (s) => (SAAT24.test(s) ? 1440 + Number(s.slice(3, 5)) : dk(s));
+
+/** Günün yatsısı ertesi güne geçmiş mi? (a)+(b) koşulları; süreklilik (c) seri düzeyinde ayrıca denetlenir. */
+export function yatsiErtesiGun(v) {
+  if (!Array.isArray(v) || v.length !== 6) return false;
+  const m = v.map(saatDakika);
+  for (let i = 1; i < 5; i++) if (!(m[i] > m[i - 1])) return false;
+  if (m[4] < AKSAM_ASGARI_DK) return false;
+  if (m[5] >= 1440) return m[5] - 1440 < YATSI_UST_SINIR_DK; // "24:MM"
+  return m[5] < m[4] && m[5] < YATSI_UST_SINIR_DK;            // "00:MM".."02:59", akşamdan küçük
+}
+
+/** Dosyada gece yarısını aşan yatsılı (Yol A) en az bir gün var mı? Eski okuyucular böyle bir dosyayı komple reddeder → yalnız vakitler-ya adresine gidebilir. */
+export const dosyaYolAGunuVar = (gunler) => Array.isArray(gunler) && gunler.some((g) => yatsiErtesiGun(g.v));
+
+/** Günün 6 vakti sıralı mı? Kapalıyken: kesin artan. Açıkken: kesin artan ya da yatsıErtesiGun. */
+export function sirali(v, gece = geceGecisiEtkin()) {
+  const m = v.map(saatDakika);
+  if (m.every((x, i) => i === 0 || x > m[i - 1])) return true;
+  return gece && yatsiErtesiGun(v);
+}
+
+/** Genişletilmiş yatsı dakikası (ertesi gün = +1440). */
+export function yatsiGenisletilmis(v) {
+  const y = saatDakika(v[5]);
+  return y >= 1440 ? y : y < saatDakika(v[4]) ? y + 1440 : y;
+}
+
+/**
+ * Seri sürekliliği: ardışık günlerden en az biri ertesi-gün yatsılıysa genişletilmiş yatsı farkı ≤ eşik olmalı.
+ * Dönüş: ihlal eden ilk günün indeksi ya da -1. (Kapı kapalıysa hiç denetlenmez, -1.)
+ */
+export function sureklilikIhlali(gunVakitleri, gece = geceGecisiEtkin()) {
+  if (!gece) return -1;
+  for (let i = 1; i < gunVakitleri.length; i++) {
+    const a = gunVakitleri[i - 1], b = gunVakitleri[i];
+    if (!(yatsiErtesiGun(a) || yatsiErtesiGun(b))) continue;
+    if (Math.abs(yatsiGenisletilmis(b) - yatsiGenisletilmis(a)) > GUNLUK_SUREKLILIK_DK) return i;
+  }
+  return -1;
+}
+
 /** Gün listesi: geçerli, tekrarsız, kesintisiz; opsiyonel ofset (o) ve DST tutarlılığını doğrular; [ilk, son] döner. */
 export function gunlerKesintisiz(gunler, { ofsetZorunlu = false } = {}) {
   if (!Array.isArray(gunler) || !gunler.length) throw Error("boş vakit listesi");
@@ -59,7 +135,7 @@ export function gunlerKesintisiz(gunler, { ofsetZorunlu = false } = {}) {
   const satirlar = gunler.map((g) => {
     const d = isoTarih(g?.t);
     if (!Array.isArray(g.v) || g.v.length !== 6 || g.v.some((s) => typeof s !== "string" || !SAAT.test(s))) throw Error(`${d}: geçersiz vakit`);
-    if (g.v.some((s, i) => i > 0 && s <= g.v[i - 1])) throw Error(`${d}: vakit sırası`);
+    if (!sirali(g.v)) throw Error(`${d}: vakit sırası`);
     if (g.h !== undefined && (typeof g.h !== "string" || g.h.length > 60)) throw Error(`${d}: geçersiz hicri tarih`);
     if (g.o !== undefined) {
       if (!Number.isSafeInteger(g.o) || g.o < OFSET_MIN || g.o > OFSET_MAX || g.o % 15 !== 0) throw Error(`${d}: geçersiz ofset (${g.o})`);
@@ -67,8 +143,10 @@ export function gunlerKesintisiz(gunler, { ofsetZorunlu = false } = {}) {
     } else {
       ofsetsiz++;
     }
-    return { d, o: g.o };
+    return { d, o: g.o, v: g.v };
   }).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
+  const ihlal = sureklilikIhlali(satirlar.map((x) => x.v)); // yalnız Yol A kapısı açıkken denetlenir
+  if (ihlal >= 0) throw Error(`${satirlar[ihlal].d}: yatsı gece geçişi günden güne süreksiz (bozuk veri)`);
   if (ofsetli > 0 && ofsetsiz > 0) throw Error("ofset alanı tüm günlerde tutarlı olmalı");
   if (ofsetZorunlu && ofsetli !== satirlar.length) throw Error("yurt dışı vakit dosyasında ofset (o) zorunlu");
   let dstGecis = 0;
