@@ -24,14 +24,18 @@ export function dosyaSiniflandir(dosya) {
   return { sinif, gun: dosya.gunler.length, kaydirmaGun: sifirdan, yon: [...anahtarlar].join("/"), kaydirma, taban };
 }
 
-/** Türkiye: yayındaki her gün sitedeki aynı tarih/vakitle birebir karşılaştırılır (yalnız sayılar; dönüşüm/ham türetme yok). */
+/** Türkiye: yayındaki her gün sitedeki aynı tarih/vakitle birebir karşılaştırılır (yalnız sayılar; dönüşüm/ham türetme yok).
+ *  Gün farkı = o günün altı vaktindeki en büyük mutlak dakika farkı: bir=1 dk, buyuk>1 dk, ciddi>=60 dk (Dogan 13 Ara 19:31). */
 export function turkiyeSiteKarsilastir(dosya, tablo) {
-  const s = { kapsam: 0, kapsamDisi: 0, yayinEsit: 0, yayinFarkli: 0 };
+  const s = { kapsam: 0, kapsamDisi: 0, yayinEsit: 0, yayinFarkli: 0, bir: 0, buyuk: 0, ciddi: 0 };
   for (const g of dosya.gunler) {
     const sat = tablo.get(isoGun(g.t));
     if (!sat) { s.kapsamDisi++; continue; }
     s.kapsam++;
-    if (g.v.map(dk).every((x, j) => x === sat[j])) s.yayinEsit++; else s.yayinFarkli++;
+    const fark = Math.max(...g.v.map((x, j) => Math.abs(dk(x) - sat[j])));
+    if (fark === 0) { s.yayinEsit++; continue; }
+    s.yayinFarkli++;
+    if (fark === 1) s.bir++; else { s.buyuk++; if (fark >= 60) s.ciddi++; }
   }
   return s;
 }
