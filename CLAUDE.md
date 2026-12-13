@@ -28,5 +28,8 @@ Platform: Node.js 24, GitHub Pages https://doganmtl.github.io/ezan-vakti-data. s
 
 Görev başında planı ve etkilenen dosyaları sun; sonunda commit, test çıktısı, kalan riskler ve sonraki adımı raporla. Diyanet API geçişinden önce gerçek sözleşmeyi kullanıcıdan güvenli kanalla al; örnek endpoint uydurma.
 
+## ALTIN KURAL — namaz vakti verisi (Dogan, 13 Aralık 2026; ASLA ÇİĞNENMEZ)
+Vakit yalnız Diyanet'ten gelir. Bir vakit değeri asla tahmin edilmez, yorumlanmaz, kaydırılmaz ve boş bırakılmaz. En ufak şüphede ilgili konum karantinaya alınır. İnternet kaynakları yalnız KONTROL içindir, sisteme veri bağlanmaz. Yeni kural/öneri önce bu kurala ve komşu konumların gerçek Diyanet verisine karşı denetlenir; kanıtsız hipotez çözüm olarak sunulmaz. Doğrulanamayan Diyanet veri anomalileri (ör. yüksek enlemde tek günlük imsak sapması) karantinada kalır, kural yazılarak "düzeltilmez".
+
 ## Devir — 26 Kasım 2026
 Draft PR #2 feature/diyanet-api-preparation, önce HEAD ve CI doğrula, DIYANET-GECIS.md oku. Main d844d86 ve develop dd5d6d4 denetim anında ayrışmış (1/1); günlük içerik commitini koru, kullanıcı onayı olmadan birleştirme. P0: mirror 403 (run 45792782563), meta 19 Kasım, Mihalgazi 33292. 19 offline test başarılı (45839107799); yayın scripti üretime bağlı değil. Resmi sözleşme ve yeniden yayın izni, mock adaptör, token/rate limit, kimlik haritası, shadow dataset; kaynak tarihleri ve ham satırlar doğrulanmadan üretim yok. Canlı API/secret/merge ayrı onay. ChatGPT yazmayı bitirince tek görev sahibi ol.
