@@ -1,5 +1,8 @@
-// Yayın/kurtarma güvenlik kuralları TEK yerde (AUT-003). publish-data.sh'in GitHub koruması ile aynı kurallar; test/olay-yonetimi.test.mjs
-// publish-data.sh'i aynı ortam tablosuyla çalıştırıp iki uygulamanın ayrışmadığını denetler.
+// Yayın/kurtarma güvenlik kuralları TEK yerde (AUT-003). publish-data.sh'in GitHub koruması artık bu dosyadaki `eylemKorumasi`yı
+// çağırır (CLI: `node scripts/resmi/yayin-koruma.mjs eylem <baslangicHEAD>`); iki kopya kalmadı. test/olay-yonetimi.test.mjs
+// betiği aynı ortam tablosuyla çalıştırıp davranışı denetler.
+import { realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 /** Yalnız main'deki ÖZGÜN schedule/workflow_dispatch koşusu, yeniden çalıştırma değil. Dönüş: null (izin) ya da ret nedeni. Yerel/test ortamında null. */
 export function eylemKorumasi(env, { koşuHead = null, tabanCommit = null } = {}) {
@@ -26,3 +29,11 @@ export function yayinSonucuSinifla(outcome, log = "") {
   if (/! \[(remote )?rejected\]|failed to push|unable to access|Could not resolve host|Connection (reset|timed out|refused)|RPC failed|the remote end hung up|HTTP 5\d\d|error: failed to push/i.test(L)) return "teknik";
   return "belirsiz";
 }
+
+// CLI: publish-data.sh çağırır. İzin → çıkış 0; ret → "DATA_PUBLISH: <neden>" stderr + çıkış 1 (fail-closed: beklenmeyen hata da ret).
+try {
+  if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)) && process.argv[2] === "eylem") {
+    const ret = eylemKorumasi(process.env, { koşuHead: process.argv[3] ?? null });
+    if (ret) { console.error(`DATA_PUBLISH: ${ret}`); process.exit(1); }
+  }
+} catch (e) { console.error(`DATA_PUBLISH: protection error ${e?.message ?? e}`); process.exit(1); }

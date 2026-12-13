@@ -241,14 +241,17 @@ export const ORNEKLEME_GUN = 7, ORNEKLEME_BOYUT = 5, KAPI_SURUMU = "1";
 export function adaylariSec(hedefler, durumlar, karantina = new Map(), bugun = null, ornekleme = null) {
   const km = karantina instanceof Map ? karantina : karantinaHaritasi(karantina);
   if (km.size && !GUN_RE.test(bugun ?? "")) throw Error("adaylariSec: karantina için bugun zorunlu");
-  const adaylar = hedefler.filter((h) => durumlar.get(h.vakitIlceId)?.durum !== "taze" && !karantinaAktif(km.get(h.vakitIlceId), bugun));
+  // Erken yeniden değerlendirme: yalnız girdisi sınıfın tetikleyicisine bağlı kayıtlar (ornekleme.erken; ör. Yol A şalteri açıldı) vadesini
+  // beklemeden aday olur. Başka sınıf, süre ya da kota kuralı değişmez; aday sayısı yine çalışma başına istek sınırlarıyla (D16/D24) kısıtlanır.
+  const erkenMi = (k, h) => !!ornekleme?.erken && karantinaAktif(k, bugun) && ornekleme.erken(k, h) === true;
+  const adaylar = hedefler.filter((h) => { const k = km.get(h.vakitIlceId); return durumlar.get(h.vakitIlceId)?.durum !== "taze" && (!karantinaAktif(k, bugun) || erkenMi(k, h)); });
   if (!ornekleme || !km.size) return adaylar;
   const donem = Math.floor(Date.UTC(...bugun.split("-").map((x, i) => (i === 1 ? Number(x) - 1 : Number(x)))) / 86_400_000 / ORNEKLEME_GUN);
   const bekleyen = new Map(); // sınıf politikası → aynı girdili vadesi gelmiş kayıtlar
   const atla = new Set();
   for (const h of adaylar) {
     const k = km.get(h.vakitIlceId);
-    if (!k || !k.girdi) continue;
+    if (!k || !k.girdi || erkenMi(k, h)) continue;
     const pol = ornekleme.politika(k);
     if (pol === "her-zaman" || ornekleme.girdi(k, h) !== k.girdi) continue;
     const grup = bekleyen.get(pol) ?? []; grup.push(h.vakitIlceId); bekleyen.set(pol, grup);
