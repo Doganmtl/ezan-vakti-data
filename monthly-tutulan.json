@@ -1,0 +1,161 @@
+{
+ "surum": 1,
+ "ilceler": {
+  "9318": {
+   "ilkTespit": "2026-12-13T17:59:32.534Z",
+   "sonTespit": "2026-12-13T17:59:32.534Z",
+   "sayi": 1,
+   "tarih": "2027-01-11",
+   "vakit": 2,
+   "eski": "13:09",
+   "yeni": "13:10",
+   "farkSayisi": 1,
+   "azamiDakika": 1
+  },
+  "9335": {
+   "ilkTespit": "2026-12-13T17:59:32.534Z",
+   "sonTespit": "2026-12-13T17:59:32.534Z",
+   "sayi": 1,
+   "tarih": "2027-01-12",
+   "vakit": 3,
+   "eski": "15:44",
+   "yeni": "15:43",
+   "farkSayisi": 1,
+   "azamiDakika": 1
+  },
+  "9343": {
+   "ilkTespit": "2026-12-13T17:59:32.534Z",
+   "sonTespit": "2026-12-13T17:59:32.534Z",
+   "sayi": 1,
+   "tarih": "2027-01-12",
+   "vakit": 2,
+   "eski": "13:17",
+   "yeni": "13:18",
+   "farkSayisi": 1,
+   "azamiDakika": 1
+  },
+  "9344": {
+   "ilkTespit": "2026-12-13T17:59:32.534Z",
+   "sonTespit": "2026-12-13T17:59:32.534Z",
+   "sayi": 1,
+   "tarih": "2027-01-12",
+   "vakit": 3,
+   "eski": "15:47",
+   "yeni": "15:46",
+   "farkSayisi": 1,
+   "azamiDakika": 1
+  },
+  "9345": {
+   "ilkTespit": "2026-12-13T17:59:32.534Z",
+   "sonTespit": "2026-12-13T17:59:32.534Z",
+   "sayi": 1,
+   "tarih": "2027-01-02",
+   "vakit": 2,
+   "eski": "13:11",
+   "yeni": "13:12",
+   "farkSayisi": 1,
+   "azamiDakika": 1
+  },
+  "9346": {
+   "ilkTespit": "2026-12-13T17:59:32.534Z",
+   "sonTespit": "2026-12-13T17:59:32.534Z",
+   "sayi": 1,
+   "tarih": "2027-01-05",
+   "vakit": 2,
+   "eski": "13:11",
+   "yeni": "13:12",
+   "farkSayisi": 1,
+   "azamiDakika": 1
+  },
+  "9347": {
+   "ilkTespit": "2026-12-13T17:59:32.534Z",
+   "sonTespit": "2026-12-13T17:59:32.534Z",
+   "sayi": 1,
+   "tarih": "2027-01-05",
+   "vakit": 2,
+   "eski": "13:24",
+   "yeni": "13:25",
+   "farkSayisi": 1,
+   "azamiDakika": 1
+  }
+ },
+ "olaylar": [
+  {
+   "zaman": "2026-12-13T17:59:32.534Z",
+   "calisma": "49143636766",
+   "ilce": 9318,
+   "tarih": "2027-01-11",
+   "vakit": 2,
+   "eski": "13:09",
+   "yeni": "13:10",
+   "farkSayisi": 1,
+   "azamiDakika": 1
+  },
+  {
+   "zaman": "2026-12-13T17:59:32.534Z",
+   "calisma": "49143636766",
+   "ilce": 9335,
+   "tarih": "2027-01-12",
+   "vakit": 3,
+   "eski": "15:44",
+   "yeni": "15:43",
+   "farkSayisi": 1,
+   "azamiDakika": 1
+  },
+  {
+   "zaman": "2026-12-13T17:59:32.534Z",
+   "calisma": "49143636766",
+   "ilce": 9343,
+   "tarih": "2027-01-12",
+   "vakit": 2,
+   "eski": "13:17",
+   "yeni": "13:18",
+   "farkSayisi": 1,
+   "azamiDakika": 1
+  },
+  {
+   "zaman": "2026-12-13T17:59:32.534Z",
+   "calisma": "49143636766",
+   "ilce": 9344,
+   "tarih": "2027-01-12",
+   "vakit": 3,
+   "eski": "15:47",
+   "yeni": "15:46",
+   "farkSayisi": 1,
+   "azamiDakika": 1
+  },
+  {
+   "zaman": "2026-12-13T17:59:32.534Z",
+   "calisma": "49143636766",
+   "ilce": 9345,
+   "tarih": "2027-01-02",
+   "vakit": 2,
+   "eski": "13:11",
+   "yeni": "13:12",
+   "farkSayisi": 1,
+   "azamiDakika": 1
+  },
+  {
+   "zaman": "2026-12-13T17:59:32.534Z",
+   "calisma": "49143636766",
+   "ilce": 9346,
+   "tarih": "2027-01-05",
+   "vakit": 2,
+   "eski": "13:11",
+   "yeni": "13:12",
+   "farkSayisi": 1,
+   "azamiDakika": 1
+  },
+  {
+   "zaman": "2026-12-13T17:59:32.534Z",
+   "calisma": "49143636766",
+   "ilce": 9347,
+   "tarih": "2027-01-05",
+   "vakit": 2,
+   "eski": "13:24",
+   "yeni": "13:25",
+   "farkSayisi": 1,
+   "azamiDakika": 1
+  }
+ ]
+}
