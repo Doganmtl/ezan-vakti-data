@@ -6,7 +6,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { createHash } from "node:crypto";
 
-export const TASIMA_SURUM = 1;
+export const TASIMA_SURUM = 2;
 
 const kat = async (dizin, ad) => JSON.parse(await fs.readFile(path.join(dizin, ad), "utf8"));
 
