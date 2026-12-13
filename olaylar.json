@@ -1267,6 +1267,92 @@
    "kanitlar": [],
    "kurtarmaDenemeleri": [],
    "cozum": null
+  },
+  "O-8df642fe06e4": {
+   "id": "O-8df642fe06e4",
+   "aile": "DAKIKA_SAPMASI",
+   "imza": "Öğle|+",
+   "kokNeden": "Monthly–DateRange vakit yuvarlama farkı (D28: yayındaki veri korundu)",
+   "durum": "KONTROL_ALTINDA",
+   "ilkGorulme": "2026-12-13T17:59:32.534Z",
+   "sonGorulme": "2026-12-13T17:59:32.534Z",
+   "tekrar": 5,
+   "konumlar": [
+    9318,
+    9343,
+    9345,
+    9346,
+    9347
+   ],
+   "konumDurum": {
+    "9318": {
+     "d": "acik",
+     "z": "2026-12-13T17:59:32.534Z"
+    },
+    "9343": {
+     "d": "acik",
+     "z": "2026-12-13T17:59:32.534Z"
+    },
+    "9345": {
+     "d": "acik",
+     "z": "2026-12-13T17:59:32.534Z"
+    },
+    "9346": {
+     "d": "acik",
+     "z": "2026-12-13T17:59:32.534Z"
+    },
+    "9347": {
+     "d": "acik",
+     "z": "2026-12-13T17:59:32.534Z"
+    }
+   },
+   "cozulenKonumlar": [],
+   "anahtarlar": [
+    "9318|2027-01-11|13:09>13:10|1",
+    "9343|2027-01-12|13:17>13:18|1",
+    "9345|2027-01-02|13:11>13:12|1",
+    "9346|2027-01-05|13:11>13:12|1",
+    "9347|2027-01-05|13:24>13:25|1"
+   ],
+   "kapanisAnahtarlari": [],
+   "cozumGecmisi": [],
+   "kanitlar": [],
+   "kurtarmaDenemeleri": [],
+   "cozum": null
+  },
+  "O-e3c35539955a": {
+   "id": "O-e3c35539955a",
+   "aile": "DAKIKA_SAPMASI",
+   "imza": "İkindi|-",
+   "kokNeden": "Monthly–DateRange vakit yuvarlama farkı (D28: yayındaki veri korundu)",
+   "durum": "KONTROL_ALTINDA",
+   "ilkGorulme": "2026-12-13T17:59:32.534Z",
+   "sonGorulme": "2026-12-13T17:59:32.534Z",
+   "tekrar": 2,
+   "konumlar": [
+    9335,
+    9344
+   ],
+   "konumDurum": {
+    "9335": {
+     "d": "acik",
+     "z": "2026-12-13T17:59:32.534Z"
+    },
+    "9344": {
+     "d": "acik",
+     "z": "2026-12-13T17:59:32.534Z"
+    }
+   },
+   "cozulenKonumlar": [],
+   "anahtarlar": [
+    "9335|2027-01-12|15:44>15:43|1",
+    "9344|2027-01-12|15:47>15:46|1"
+   ],
+   "kapanisAnahtarlari": [],
+   "cozumGecmisi": [],
+   "kanitlar": [],
+   "kurtarmaDenemeleri": [],
+   "cozum": null
   }
  }
 }
