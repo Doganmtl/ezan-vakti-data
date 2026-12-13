@@ -2,7 +2,7 @@ import {execFileSync} from "node:child_process";
 import {gunlerDogrula,listeDogrula,gunEkle} from "./v1-dogrulama.mjs";
 import {gecisDogrula,onayliEklemeler,kimlikGecisiDogrula} from "./kimlik.mjs";
 import {siniflandir,yayinKarari,oncelik,D06,SINIFLAR} from "./esik.mjs";
-import {sozlesme2Dogrula,gecisTuru} from "./resmi/sozlesme2.mjs";
+import {sozlesme2Dogrula,gecisTuru,dosyaYolAGunuVar} from "./resmi/sozlesme2.mjs";
 import {bilinenEksikDogrula,KAYNAKLAR} from "./bilinen-eksik.mjs";
 import {yolKapsamda,yoldanId} from "./resmi/yayin-kapsam.mjs";
 const git=(...args)=>execFileSync("git",args,{encoding:"utf8",maxBuffer:32*1024*1024});
@@ -64,6 +64,8 @@ if(kind==="daily"){
   if(mm[1]==="vakitler-anlam"&&rel!==ad.yaz)throw Error("yurtdisi meaning file does not match latest meaning address: "+p);
   if(mm[1]==="vakitler-ya"&&!YATSI_GECE_GECISI_ETKIN)throw Error("vakitler-ya publishing is closed (Yol A switch off): "+id);
   const cur=json(rel),head=git("ls-tree","HEAD","--",p).trim()?json(rel,true):null;
+  // Eski adres (vakitler/) yayındaki uygulamalarca okunur ve gün içinde kesin artan sırayı şart koşar: Yol A şalteri açık olsa bile gece yarısı geçişli gün YAZILAMAZ.
+  if(mm[1]==="vakitler"&&dosyaYolAGunuVar(cur.gunler))throw Error("Yol A day in old-address file (old readers reject whole file; use vakitler-ya): "+id);
   sozlesme2Dogrula(cur,{simdi:new Date(Date.now()).toISOString(),ofsetZorunlu:true});
   if(cur.kaynak.tur!=="resmi-yillik"||cur.kaynak.resmiId!==id)throw Error("yurtdisi prayer source/id mismatch: "+id);
   try{dosyaOfsetDogrula(cur,hedef.get(id));}catch(e){throw Error("yurtdisi prayer offset != IANA tz offset: "+id+" ("+e.message+")");}
@@ -134,6 +136,7 @@ if(kind==="daily"){
     // Sözleşme 2: içerik değiştiyse (yenilendi/ilk) guncelleme bu çalışmada alınmış olmalı; değişmediyse (dogrulandi)
     // guncelleme/kaynak/içerik AYNEN kalmalı ve yalnız doğrulama bu çalışmada ilerlemiş olmalı. Eski alım yeniyi ezemez.
     if(current.sozlesme!==2)throw Error("contract 2 downgrade: "+dd.id);
+    if(dosyaYolAGunuVar(current.gunler))throw Error("Yol A day in Turkey file (old readers reject whole file; Turkey has no vakitler-ya): "+dd.id);
     sozlesme2Dogrula(current,{simdi:new Date(Date.now()).toISOString()});
     const tur=gecisTuru(head,current),runStart=oldStamp(m.guncelleme);
     if(tur==="dogrulandi"){if(stamp(current.dogrulama.zaman)<runStart)throw Error("verification not from this run: "+dd.id);}

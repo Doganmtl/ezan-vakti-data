@@ -98,6 +98,9 @@ export function yatsiErtesiGun(v) {
   return m[5] < m[4] && m[5] < YATSI_UST_SINIR_DK;            // "00:MM".."02:59", akşamdan küçük
 }
 
+/** Dosyada gece yarısını aşan yatsılı (Yol A) en az bir gün var mı? Eski okuyucular böyle bir dosyayı komple reddeder → yalnız vakitler-ya adresine gidebilir. */
+export const dosyaYolAGunuVar = (gunler) => Array.isArray(gunler) && gunler.some((g) => yatsiErtesiGun(g.v));
+
 /** Günün 6 vakti sıralı mı? Kapalıyken: kesin artan. Açıkken: kesin artan ya da yatsıErtesiGun. */
 export function sirali(v, gece = geceGecisiEtkin()) {
   const m = v.map(saatDakika);

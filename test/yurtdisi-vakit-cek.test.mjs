@@ -537,6 +537,36 @@ test("yayin-dogrula.mjs yurtdisi-vakit: anlamı değişen kimlik eski adrese yaz
   assert.throws(dogrula, /vakitler-ya publishing is closed/);
 });
 
+test("O6 güvenliği: Yol A günü içeren dosya eski adrese yazılamaz (şalter durumundan bağımsız); motor onu vakitler-ya'ya yönlendirir ve okur; eski adres dosyası korunur", async (t) => {
+  const dir = await geciciDizin(t, "yd-vakit-ya-");
+  const g = (...a) => execFileSync("git", a, { cwd: dir, stdio: "pipe", encoding: "utf8" });
+  g("init", "-q", "--initial-branch=main"); g("config", "user.name", "Test"); g("config", "user.email", "test@example.invalid"); g("config", "core.autocrlf", "false");
+  await fs.cp("scripts", path.join(dir, "scripts"), { recursive: true });
+  const yd = path.join(dir, "docs/v1/yurtdisi");
+  await fs.cp(await katalogKur(dir), yd, { recursive: true });
+  await fs.rm(path.join(dir, "katalog"), { recursive: true });
+  g("add", "-A"); g("commit", "-q", "-m", "taban");
+  const bugun = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(new Date());
+  await vakitCekCalistir({ secenekler: secenek(yd, yd, { limit: 2 }), sozlesme: SOZ, bugun, kapiKur: sahteKapi(yeniKayit()), log: () => {} });
+  const dogrula = () => execFileSync(process.execPath, ["scripts/yayin-dogrula.mjs", "yurtdisi-vakit"], { cwd: dir, stdio: "pipe", encoding: "utf8" });
+  g("add", "docs/v1/yurtdisi/vakitler", "docs/v1/yurtdisi/vakit-meta.json");
+  assert.match(dogrula(), /staged snapshot validated/);
+  const f = path.join(yd, "vakitler", "8574.json"), asil = await fs.readFile(f, "utf8"), d = JSON.parse(asil);
+  d.gunler[0].v[5] = "00:20"; // akşam 15:00 sonrası, yatsı gece yarısını aşıyor
+  await fs.writeFile(f, JSON.stringify(d)); g("add", f);
+  assert.throws(dogrula, /Yol A day in old-address file/);
+  // Motor yönlendirmesi: Yol A günü olan dosya vakitler-ya'ya gider; okuma önce ya'yı dener.
+  const { dosyaYolAGunuVar } = await import("../scripts/resmi/sozlesme2.mjs");
+  assert.equal(dosyaYolAGunuVar(d.gunler), true); assert.equal(dosyaYolAGunuVar(JSON.parse(asil).gunler), false);
+  assert.equal(M.vakitDosyaYolu("D", null, 8574, { yaGecisli: true }), path.join("D", "vakitler-ya/8574.json"));
+  assert.equal(M.vakitDosyaYolu("D", null, 8574, { yaGecisli: false }), path.join("D", "vakitler/8574.json"));
+  const ya = path.join(yd, "vakitler-ya"); await fs.mkdir(ya, { recursive: true }); await fs.writeFile(path.join(ya, "8574.json"), asil);
+  await fs.writeFile(f, asil + " "); // eski adres dosyası ayrı kalır
+  const dur = await M.durumlariOku(yd, [{ vakitIlceId: 8574, tz: "America/Chicago" }], { bugun, simdi: new Date().toISOString() });
+  assert.ok(dur.get(8574).dosya, "ya dosyası okundu");
+  assert.equal(JSON.stringify(dur.get(8574).dosya), JSON.stringify(JSON.parse(asil)));
+});
+
 // ---- D24 kademeli çekim: karantina / geri çekilme, bakım modu, zamanlama ----
 
 /** Haftalık cron dakikaları (UTC); gün kısıtları ve hafta sınırı hesaba katılır. */

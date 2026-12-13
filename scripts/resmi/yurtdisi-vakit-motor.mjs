@@ -150,8 +150,8 @@ export async function tasimaOku(ciktiDizini) {
   try { return await okuJson(path.join(ciktiDizini, "resmi", "tasima.json")); } catch { return null; }
 }
 /** Bir kimliğin vakit dosyasının YAZILACAK/OKUNACAK yolu (yayın hattı adresi; anlamı değişen kimlik → vakitler-anlam). Tek kural: capa-gecis.vakitAdresleri. */
-export function vakitDosyaYolu(ciktiDizini, tasima, vakitIlceId) {
-  const adres = vakitAdresleri(tasima, vakitIlceId).yaz; // "yurtdisi/…" docs/v1 köküne göre
+export function vakitDosyaYolu(ciktiDizini, tasima, vakitIlceId, { yaGecisli = false } = {}) {
+  const adres = vakitAdresleri(tasima, vakitIlceId, { yaGecisli }).yaz; // "yurtdisi/…" docs/v1 köküne göre; Yol A günü içeren dosya yalnız vakitler-ya (veya anlam adresi)
   return path.join(ciktiDizini, adres.replace(/^yurtdisi\//, ""));
 }
 export async function durumlariOku(ciktiDizini, hedefler, { bugun, simdi, tasima }) {
@@ -159,8 +159,12 @@ export async function durumlariOku(ciktiDizini, hedefler, { bugun, simdi, tasima
   if (tasima === undefined) tasima = await tasimaOku(ciktiDizini);
   for (const h of hedefler) {
     let d = null, bozuk = false;
-    try { d = await okuJson(vakitDosyaYolu(ciktiDizini, tasima, h.vakitIlceId)); }
-    catch (e) { bozuk = e.code !== "ENOENT"; }
+    // Okuma sırası vakitAdresleri'ndedir: anlamsız kimlik için önce vakitler-ya (Yol A serisi), yoksa vakitler; anlamlı kimlik için yalnız anlam adresi.
+    const _a = vakitAdresleri(tasima, h.vakitIlceId); // sunucu anlamlı kimlikte en yeni anlam adresini okur (istemci konumuna göre değil)
+    for (const adres of _a.anlamli ? [_a.yaz] : _a.okuSirasi) {
+      try { d = await okuJson(path.join(ciktiDizini, adres.replace(/^yurtdisi\//, ""))); bozuk = false; break; }
+      catch (e) { bozuk = e.code !== "ENOENT"; if (bozuk) break; }
+    }
     m.set(h.vakitIlceId, bozuk ? { durum: "gecersiz", sebep: "okunamadı" } : dosyaDurumu(d, { bugun, simdi, tz: h.tz }));
   }
   return m;

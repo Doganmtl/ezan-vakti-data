@@ -26,7 +26,7 @@ import { pathToFileURL } from "node:url";
 import { yazToplu } from "./atomik-yaz.mjs";
 import * as M from "./resmi/yurtdisi-vakit-motor.mjs";
 import { karantinaSinifla, SINIFLAR } from "./resmi/olay-yonetimi.mjs";
-import { YATSI_GECE_GECISI_ETKIN } from "./resmi/sozlesme2.mjs";
+import { YATSI_GECE_GECISI_ETKIN, dosyaYolAGunuVar } from "./resmi/sozlesme2.mjs";
 import { tzVerisiDogrula } from "./resmi/yurtdisi-ofset.mjs";
 
 export const VARSAYILAN_LIMIT = 50;
@@ -230,7 +230,7 @@ export async function vakitCekCalistir({ secenekler, sozlesme, bugun = bugunIsta
         kotaAtlanan: kotaAtlanan.length, durdu: durdu ? durdu.kod : null } });
     M.vakitMetaDogrula(meta);
     const tasima = await M.tasimaOku(ciktiDizini);
-    const girdiler = [...yeni].sort((a, b) => a[0] - b[0]).map(([id, d]) => [M.vakitDosyaYolu(ciktiDizini, tasima, id), d]);
+    const girdiler = [...yeni].sort((a, b) => a[0] - b[0]).map(([id, d]) => [M.vakitDosyaYolu(ciktiDizini, tasima, id, { yaGecisli: dosyaYolAGunuVar(d.gunler) }), d]);
     girdiler.push([path.join(ciktiDizini, "vakit-meta.json"), meta, 1]);
     await yazToplu(girdiler);
     rapor.meta = meta;

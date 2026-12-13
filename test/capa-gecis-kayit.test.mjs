@@ -11,7 +11,7 @@ function depo() {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "capa-kayit-"));
   fs.cpSync(path.join(KOK, "docs/v1/yurtdisi/resmi"), path.join(d, "docs/v1/yurtdisi/resmi"), { recursive: true });
   fs.mkdirSync(path.join(d, "config"));
-  for (const f of ["capa-gecis.json", "capa-taban.json"]) fs.copyFileSync(path.join(KOK, "config", f), path.join(d, "config", f));
+  for (const f of ["capa-gecis.json", "capa-taban.json"]) if (fs.existsSync(path.join(KOK, "config", f))) fs.copyFileSync(path.join(KOK, "config", f), path.join(d, "config", f));
   const eski = fs.mkdtempSync(path.join(os.tmpdir(), "capa-eski-"));
   fs.cpSync(path.join(d, "docs/v1/yurtdisi/resmi"), eski, { recursive: true });
   return { d, eski, R: path.join(d, "docs/v1/yurtdisi/resmi") };
@@ -23,10 +23,10 @@ const yeniYerlesim = (R) => { const y = path.join(R, "sehirler/15.json"), l = ok
 test("çapa değiştirmeyen katalog güncellemesi: onay/manuel kayıt gerekmez, imza zinciri otomatik; tekrar çalışma bozmaz", async () => {
   const { d, eski, R } = depo();
   yeniYerlesim(R);
-  const defterOnce = fs.readFileSync(path.join(d, "config/capa-gecis.json"), "utf8");
+  const defterOnce = fs.existsSync(path.join(d, "config/capa-gecis.json")) ? fs.readFileSync(path.join(d, "config/capa-gecis.json"), "utf8") : null;
   const r = await gecisKaydet({ repo: d, eskiDizin: eski });
   assert.equal(r.tur, "katalog"); assert.equal(r.anlamAdresi, 0);
-  assert.equal(fs.readFileSync(path.join(d, "config/capa-gecis.json"), "utf8"), defterOnce, "çapa defteri değişmez (onay gerekmeyen geçiş)");
+  assert.equal(fs.existsSync(path.join(d, "config/capa-gecis.json")) ? fs.readFileSync(path.join(d, "config/capa-gecis.json"), "utf8") : null, defterOnce, "çapa defteri değişmez (onay gerekmeyen geçiş)");
   const t = oku(path.join(R, "tasima.json")), m = oku(path.join(R, "meta.json"));
   assert.equal(t.katalogImza, m.kimlikImzasi); assert.equal(t.gecisler.at(-1).tur, "katalog");
   assert.deepEqual(anlamTutarliligi(t, { kimlikImzasi: m.kimlikImzasi }), []);
@@ -36,15 +36,18 @@ test("çapa değiştirmeyen katalog güncellemesi: onay/manuel kayıt gerekmez, 
 
 test("katalog değişmediyse hiçbir şey yazılmaz", async () => {
   const { d, R } = depo();
+  const r = await gecisKaydet({ repo: d, eskiDizin: R, kuru: true }); // tasima.json yoksa ilk kayıt (kuru): zincir başlangıcı
+  assert.ok(r.tur === "katalog" || r.degisimYok === true);
+  await gecisKaydet({ repo: d, eskiDizin: R });
   const once = fs.readFileSync(path.join(R, "tasima.json"), "utf8");
-  const r = await gecisKaydet({ repo: d, eskiDizin: R });
-  assert.equal(r.degisimYok, true); assert.equal(fs.readFileSync(path.join(R, "tasima.json"), "utf8"), once);
+  const r2 = await gecisKaydet({ repo: d, eskiDizin: R });
+  assert.equal(r2.degisimYok, true); assert.equal(fs.readFileSync(path.join(R, "tasima.json"), "utf8"), once);
 });
 
 test("çapa değişimi onaysız işlenmez; aynı tz/<250 km olsa da yeni anlam adresi; ikinci değişim zincirlenir, sürümler tarihsel adresine gider", async () => {
   const { d, eski, R } = depo();
   const mY = path.join(R, "meta.json"), m = oku(mY);
-  const defter = oku(path.join(d, "config/capa-gecis.json"));
+  const defter = fs.existsSync(path.join(d, "config/capa-gecis.json")) ? oku(path.join(d, "config/capa-gecis.json")) : { gecisler: [] };
   const kullanilan = new Set(defter.gecisler.flatMap((g) => g.degisiklikler.map((x) => x.vakitIlceId)));
   const c = m.capalar.find((x) => !kullanilan.has(x.vakitIlceId));
   const eskiGeo = c.geonameId;
@@ -91,8 +94,8 @@ test("ortak kapsam tablosu: anlam/ya adresleri tanınır, biçim dışı yol ve 
 
 test("motor: anlamlı kimliğin dosyası anlam adresinden okunur/yazılır; eski adresteki dosya o kimlik için sayılmaz", async () => {
   const M = await import("../scripts/resmi/yurtdisi-vakit-motor.mjs");
-  const t = oku(path.join(KOK, "docs/v1/yurtdisi/resmi/tasima.json"));
-  const a = t.anlamlar[0];
+  const a = { vakitIlceId: 12473, adres: "yurtdisi/vakitler-anlam/12473-0123456789ab.json", gecis: "g1" };
+  const t = { katalogImza: "i1", gecisler: [{ id: "g1", onceki: "i0", sonraki: "i1" }], anlamlar: [a] };
   assert.equal(M.vakitDosyaYolu("docs/v1/yurtdisi", t, a.vakitIlceId), path.join("docs/v1/yurtdisi", a.adres.replace(/^yurtdisi\//, "")));
   assert.equal(M.vakitDosyaYolu("docs/v1/yurtdisi", t, 15787), path.join("docs/v1/yurtdisi", "vakitler/15787.json"));
   const d = await M.durumlariOku(path.join(KOK, "docs/v1/yurtdisi"), [{ vakitIlceId: a.vakitIlceId, tz: "Asia/Shanghai" }], { bugun: "2026-12-13", simdi: "2026-12-13T00:00:00Z" });
@@ -125,4 +128,34 @@ test("O5 (B): aynı girdili vadesi gelmiş karantina 7 günlük kontrollü örne
   // karantina kaydı: parmak izi biçimi doğrulanır
   assert.throws(() => M.karantinaDogrula([{ ...kar[0], girdi: "zz" }]));
   assert.equal(M.karantinayaAl(null, { id: 5, kod: "GECE_YARISI", bugun, girdi: "0123456789abcdef" }).girdi, "0123456789abcdef");
+});
+
+test("taşıma çözümleyici (sentetik geçiş): imzalı seçim taşınır, tekrar değiştirmez; katalog/dosya yoksa bekler; GeoNames kimlikli eşleşme adaşı ayırır", async () => {
+  const { tasimaCoz } = await import("../scripts/resmi/capa-gecis.mjs");
+  const { d, eski, R } = depo();
+  const y = path.join(R, "sehirler/15.json"), l = oku(y);
+  const [a, b] = l.filter((x) => x.eslesti).slice(0, 2);
+  const hedef = 987654; const eskiId = a.vakitIlceId;
+  a.vakitIlceId = hedef; yaz(y, l); // a yerleşimi başka vakit kimliğine taşınır
+  await gecisKaydet({ repo: d, eskiDizin: eski, gecisId: "kat-test" });
+  const t = oku(path.join(R, "tasima.json")), g = t.gecisler.at(-1);
+  const ctx = { yerelKatalogImza: t.katalogImza, dosyaVar: () => true };
+  const r = tasimaCoz(t, { vakitIlceId: eskiId, ad: a.ad, g: a.id, u: 15, katalogImza: g.onceki }, [], ctx);
+  assert.equal(r.vakitIlceId, hedef); assert.equal(r.durum, "uygulandi");
+  const r2 = tasimaCoz(t, { vakitIlceId: r.vakitIlceId, ad: a.ad, katalogImza: g.onceki }, r.uygulanan, ctx);
+  assert.equal(r2.vakitIlceId, hedef, "ikinci çalışma idempotent");
+  assert.equal(tasimaCoz(t, { vakitIlceId: eskiId, ad: a.ad, g: a.id, u: 15, katalogImza: g.onceki }, [], { ...ctx, dosyaVar: () => false }).durum, "dosya-bekliyor");
+  assert.equal(tasimaCoz(t, { vakitIlceId: eskiId, ad: a.ad, g: a.id, u: 15, katalogImza: g.onceki }, [], { ...ctx, yerelKatalogImza: "eski" }).durum, "katalog-bekliyor");
+  assert.equal(tasimaCoz(null, { vakitIlceId: eskiId, ad: a.ad }, [], ctx).durum, "bekliyor");
+  assert.equal(b.id !== a.id, true);
+});
+
+test("metadata uyumluluğu: vakit-meta üst düzey anahtarları değişmedi; karantina kaydındaki tek yeni alan isteğe bağlı `girdi`; eski adres desenleri aynen geçerli", async () => {
+  const M = await import("../scripts/resmi/yurtdisi-vakit-motor.mjs");
+  const { yolKapsamda } = await import("../scripts/resmi/yayin-kapsam.mjs");
+  const meta = M.vakitMetaUret({ hedefler: [{ vakitIlceId: 1, tz: "Europe/Paris" }], durumlar: new Map([[1, { durum: "eksik" }]]), simdi: "2026-12-13T00:00:00.000Z", gun: "2026-12-13", karantina: [] });
+  assert.deepEqual(Object.keys(meta).sort(), ["bekleyen", "enErkenBitis", "guncelleme", "gun", "hataSayisi", "hazir", "karantina", "karantinaSayisi", "sonCalisma", "sonVakitGuncelleme", "sozlesme", "surum", "taze", "toplamHedef"].sort());
+  const k = M.karantinayaAl(null, { id: 1, kod: "TABAN", bugun: "2026-12-13" });
+  assert.deepEqual(Object.keys(k).sort(), ["deneme", "id", "ilkRed", "kod", "sonRed", "sonrakiDeneme"].sort(), "girdi verilmezse kayıt biçimi eskisiyle aynı");
+  assert.ok(yolKapsamda("yurtdisi-vakit", "docs/v1/yurtdisi/vakitler/8574.json") && yolKapsamda("prayer", "docs/v1/vakitler/9183.json") && yolKapsamda("prayer", "docs/v1/ilceler/34.json"));
 });
