@@ -1,42 +1,8 @@
 {
  "surum": 1,
- "gun": "2026-12-14",
+ "gun": "2026-12-15",
  "sayac": {
-  "gun": {
-   "PrayerTime/Monthly": 30,
-   "PrayerTime/Monthly|9349": 1,
-   "PrayerTime/Monthly|9350": 1,
-   "PrayerTime/Monthly|9351": 1,
-   "PrayerTime/Monthly|9352": 1,
-   "PrayerTime/Monthly|9353": 1,
-   "PrayerTime/Monthly|9354": 1,
-   "PrayerTime/Monthly|9355": 1,
-   "PrayerTime/Monthly|9356": 1,
-   "PrayerTime/Monthly|9357": 1,
-   "PrayerTime/Monthly|9358": 1,
-   "PrayerTime/Monthly|9359": 1,
-   "PrayerTime/Monthly|9360": 1,
-   "PrayerTime/Monthly|9361": 1,
-   "PrayerTime/Monthly|9362": 1,
-   "PrayerTime/Monthly|9363": 1,
-   "PrayerTime/Monthly|9364": 1,
-   "PrayerTime/Monthly|9365": 1,
-   "PrayerTime/Monthly|9366": 1,
-   "PrayerTime/Monthly|9367": 1,
-   "PrayerTime/Monthly|9368": 1,
-   "PrayerTime/Monthly|9369": 1,
-   "PrayerTime/Monthly|9397": 1,
-   "PrayerTime/Monthly|9398": 1,
-   "PrayerTime/Monthly|9399": 1,
-   "PrayerTime/Monthly|9400": 1,
-   "PrayerTime/Monthly|9401": 1,
-   "PrayerTime/Monthly|9402": 1,
-   "PrayerTime/Monthly|9403": 1,
-   "PrayerTime/Monthly|9404": 1,
-   "PrayerTime/Monthly|9405": 1,
-   "DailyContent": 1,
-   "DailyContent|": 1
-  },
+  "gun": {},
   "ay": {
    "PrayerTime/DateRange": 3805,
    "PrayerTime/DateRange|9824": 1,
@@ -8886,5 +8852,16 @@
  },
  "uyusmazlikKurulum": {
   "zaman": "2026-12-12T18:31:08.636Z"
- }
+ },
+ "rezervasyonlar": [
+  {
+   "calisma": "49397646584",
+   "gun": "2026-12-15",
+   "zaman": "2026-12-14T21:32:43.028Z",
+   "kota": {
+    "DailyContent": 1,
+    "DailyContent|": 1
+   }
+  }
+ ]
 }
