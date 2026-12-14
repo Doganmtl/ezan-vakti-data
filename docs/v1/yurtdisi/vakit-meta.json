@@ -1,18 +1,18 @@
 {
  "surum": 1,
  "sozlesme": 2,
- "guncelleme": "2026-12-14T03:49:57.087Z",
+ "guncelleme": "2026-12-14T05:26:41.062Z",
  "gun": "2026-12-14",
  "toplamHedef": 7064,
  "hazir": 2893,
  "taze": 2893,
- "karantinaSayisi": 190,
- "bekleyen": 3981,
+ "karantinaSayisi": 272,
+ "bekleyen": 3899,
  "enErkenBitis": "2027-12-02",
  "sonVakitGuncelleme": "2026-12-13T15:08:35.567Z",
  "hataSayisi": 100,
  "sonCalisma": {
-  "runId": "49207358048",
+  "runId": "49218745622",
   "ulke": null,
   "secilen": 0,
   "yazilan": 0,
@@ -26,7 +26,47 @@
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-09",
    "sonRed": "2026-12-14",
-   "deneme": 3,
+   "deneme": 4,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 8614,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 8625,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 8631,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 8655,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 8659,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
    "sonrakiDeneme": "2026-12-15"
   },
   {
@@ -70,7 +110,23 @@
    "sonrakiDeneme": "2027-01-11"
   },
   {
+   "id": 9099,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 9110,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 9119,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-14",
    "sonRed": "2026-12-14",
@@ -180,6 +236,14 @@
    }
   },
   {
+   "id": 9973,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 10111,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-14",
@@ -284,6 +348,14 @@
    "sonrakiDeneme": "2026-12-15"
   },
   {
+   "id": 11006,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 11143,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-14",
@@ -324,6 +396,30 @@
    "sonrakiDeneme": "2026-12-15"
   },
   {
+   "id": 11419,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 11600,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 11665,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 11849,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-14",
@@ -356,6 +452,22 @@
    "sonrakiDeneme": "2026-12-15"
   },
   {
+   "id": 11944,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 11945,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 11991,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-14",
@@ -369,6 +481,14 @@
    "ilkRed": "2026-12-13",
    "sonRed": "2026-12-14",
    "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 12070,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
    "sonrakiDeneme": "2026-12-15"
   },
   {
@@ -440,6 +560,14 @@
     },
     "k": null
    }
+  },
+  {
+   "id": 12152,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 12171,
@@ -576,6 +704,22 @@
    }
   },
   {
+   "id": 12357,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 12384,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 12385,
    "kod": "TABAN",
    "ilkRed": "2026-12-09",
@@ -651,12 +795,52 @@
    "sonrakiDeneme": "2027-01-05"
   },
   {
+   "id": 12418,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 12428,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 12430,
    "kod": "TABAN",
    "ilkRed": "2026-12-08",
    "sonRed": "2026-12-08",
    "deneme": 1,
    "sonrakiDeneme": "2027-01-07"
+  },
+  {
+   "id": 12432,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 12433,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 12440,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 12442,
@@ -667,7 +851,31 @@
    "sonrakiDeneme": "2026-12-15"
   },
   {
+   "id": 12458,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 12482,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 12487,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 12488,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-14",
    "sonRed": "2026-12-14",
@@ -687,7 +895,39 @@
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-12",
    "sonRed": "2026-12-14",
-   "deneme": 3,
+   "deneme": 4,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 12509,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 12515,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 12521,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 12527,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
    "sonrakiDeneme": "2026-12-15"
   },
   {
@@ -723,12 +963,76 @@
    "sonrakiDeneme": "2027-01-11"
   },
   {
+   "id": 12668,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 12690,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 12696,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 12706,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 12730,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 12749,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 12770,
    "kod": "TABAN",
    "ilkRed": "2026-12-12",
    "sonRed": "2026-12-12",
    "deneme": 1,
    "sonrakiDeneme": "2027-01-11"
+  },
+  {
+   "id": 12774,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 12776,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 12782,
@@ -745,6 +1049,14 @@
    "sonRed": "2026-12-08",
    "deneme": 1,
    "sonrakiDeneme": "2027-01-07"
+  },
+  {
+   "id": 12813,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 12889,
@@ -826,7 +1138,7 @@
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-09",
    "sonRed": "2026-12-14",
-   "deneme": 3,
+   "deneme": 4,
    "sonrakiDeneme": "2026-12-15"
   },
   {
@@ -910,6 +1222,38 @@
    "sonrakiDeneme": "2027-01-07"
   },
   {
+   "id": 13491,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 13514,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 13519,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 13529,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 13595,
    "kod": "TABAN",
    "ilkRed": "2026-12-06",
@@ -958,6 +1302,30 @@
    "sonrakiDeneme": "2027-01-08"
   },
   {
+   "id": 14161,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 14168,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 14179,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 14183,
    "kod": "TABAN",
    "ilkRed": "2026-12-09",
@@ -970,7 +1338,7 @@
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-08",
    "sonRed": "2026-12-14",
-   "deneme": 3,
+   "deneme": 4,
    "sonrakiDeneme": "2026-12-15"
   },
   {
@@ -978,7 +1346,7 @@
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-06",
    "sonRed": "2026-12-14",
-   "deneme": 3,
+   "deneme": 4,
    "sonrakiDeneme": "2026-12-15"
   },
   {
@@ -986,7 +1354,7 @@
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-06",
    "sonRed": "2026-12-14",
-   "deneme": 3,
+   "deneme": 4,
    "sonrakiDeneme": "2026-12-15"
   },
   {
@@ -994,7 +1362,7 @@
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-10",
    "sonRed": "2026-12-14",
-   "deneme": 3,
+   "deneme": 4,
    "sonrakiDeneme": "2026-12-15"
   },
   {
@@ -1002,7 +1370,7 @@
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-07",
    "sonRed": "2026-12-14",
-   "deneme": 3,
+   "deneme": 4,
    "sonrakiDeneme": "2026-12-15"
   },
   {
@@ -1010,7 +1378,7 @@
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-06",
    "sonRed": "2026-12-14",
-   "deneme": 3,
+   "deneme": 4,
    "sonrakiDeneme": "2026-12-15"
   },
   {
@@ -1018,7 +1386,7 @@
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-06",
    "sonRed": "2026-12-14",
-   "deneme": 3,
+   "deneme": 4,
    "sonrakiDeneme": "2026-12-15"
   },
   {
@@ -1034,7 +1402,7 @@
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-09",
    "sonRed": "2026-12-14",
-   "deneme": 3,
+   "deneme": 4,
    "sonrakiDeneme": "2026-12-15"
   },
   {
@@ -1042,7 +1410,7 @@
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-09",
    "sonRed": "2026-12-14",
-   "deneme": 3,
+   "deneme": 4,
    "sonrakiDeneme": "2026-12-15"
   },
   {
@@ -1050,7 +1418,7 @@
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-08",
    "sonRed": "2026-12-14",
-   "deneme": 3,
+   "deneme": 4,
    "sonrakiDeneme": "2026-12-15"
   },
   {
@@ -1058,7 +1426,15 @@
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-07",
    "sonRed": "2026-12-14",
-   "deneme": 3,
+   "deneme": 4,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 14351,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
    "sonrakiDeneme": "2026-12-15"
   },
   {
@@ -1078,7 +1454,23 @@
    "sonrakiDeneme": "2026-12-15"
   },
   {
+   "id": 14558,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 14598,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 14702,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-14",
    "sonRed": "2026-12-14",
@@ -1094,12 +1486,44 @@
    "sonrakiDeneme": "2027-01-09"
   },
   {
+   "id": 14775,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 14798,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 14813,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 14882,
    "kod": "TABAN",
    "ilkRed": "2026-12-12",
    "sonRed": "2026-12-12",
    "deneme": 1,
    "sonrakiDeneme": "2027-01-11"
+  },
+  {
+   "id": 15003,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 15005,
@@ -1206,7 +1630,39 @@
    "sonrakiDeneme": "2027-01-12"
   },
   {
+   "id": 15162,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 15217,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 15245,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 15333,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 15341,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-14",
    "sonRed": "2026-12-14",
@@ -1230,6 +1686,14 @@
    "sonrakiDeneme": "2026-12-15"
   },
   {
+   "id": 15377,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 15384,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
@@ -1238,7 +1702,63 @@
    "sonrakiDeneme": "2026-12-15"
   },
   {
+   "id": 15390,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 15423,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 15450,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 15465,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 15555,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 15560,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 15565,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 15581,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-14",
    "sonRed": "2026-12-14",
@@ -1309,7 +1829,7 @@
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-11",
    "sonRed": "2026-12-14",
-   "deneme": 3,
+   "deneme": 4,
    "sonrakiDeneme": "2026-12-15"
   },
   {
@@ -1321,12 +1841,44 @@
    "sonrakiDeneme": "2026-12-15"
   },
   {
+   "id": 15739,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 15765,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 15796,
    "kod": "TABAN",
    "ilkRed": "2026-12-12",
    "sonRed": "2026-12-12",
    "deneme": 1,
    "sonrakiDeneme": "2027-01-11"
+  },
+  {
+   "id": 15839,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 15840,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 15845,
@@ -1635,6 +2187,14 @@
    }
   },
   {
+   "id": 15868,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 15869,
    "kod": "DOGRULAMA",
    "ilkRed": "2026-12-08",
@@ -1684,6 +2244,14 @@
     },
     "k": null
    }
+  },
+  {
+   "id": 15878,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 15883,
@@ -2000,11 +2568,27 @@
    }
   },
   {
+   "id": 16091,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 16094,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
    "sonRed": "2026-12-14",
    "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 16106,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
    "sonrakiDeneme": "2026-12-15"
   },
   {
@@ -2086,6 +2670,14 @@
    "sonRed": "2026-12-09",
    "deneme": 1,
    "sonrakiDeneme": "2027-01-08"
+  },
+  {
+   "id": 16200,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 16251,
@@ -2349,6 +2941,14 @@
    "sonRed": "2026-12-12",
    "deneme": 1,
    "sonrakiDeneme": "2027-01-11"
+  },
+  {
+   "id": 16301,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 16331,
@@ -2642,7 +3242,7 @@
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-06",
    "sonRed": "2026-12-14",
-   "deneme": 3,
+   "deneme": 4,
    "sonrakiDeneme": "2026-12-15"
   },
   {
@@ -2650,7 +3250,7 @@
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-10",
    "sonRed": "2026-12-14",
-   "deneme": 3,
+   "deneme": 4,
    "sonrakiDeneme": "2026-12-15"
   },
   {
@@ -2760,7 +3360,7 @@
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-09",
    "sonRed": "2026-12-14",
-   "deneme": 3,
+   "deneme": 4,
    "sonrakiDeneme": "2026-12-15"
   },
   {
@@ -2949,6 +3549,14 @@
    }
   },
   {
+   "id": 16570,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 16578,
    "kod": "TABAN",
    "ilkRed": "2026-12-12",
@@ -2974,6 +3582,22 @@
   },
   {
    "id": 16759,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 16767,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 16783,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-14",
    "sonRed": "2026-12-14",
@@ -3056,12 +3680,44 @@
    }
   },
   {
+   "id": 20046,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 20054,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 20112,
    "kod": "TABAN",
    "ilkRed": "2026-12-08",
    "sonRed": "2026-12-08",
    "deneme": 1,
    "sonrakiDeneme": "2027-01-07"
+  },
+  {
+   "id": 22181,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 22213,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 27074,
