@@ -1,72 +1,33 @@
 {
  "surum": 1,
  "sozlesme": 2,
- "guncelleme": "2026-12-13T15:08:35.575Z",
- "gun": "2026-12-13",
+ "guncelleme": "2026-12-14T03:49:57.087Z",
+ "gun": "2026-12-14",
  "toplamHedef": 7064,
  "hazir": 2893,
  "taze": 2893,
- "karantinaSayisi": 143,
- "bekleyen": 4028,
+ "karantinaSayisi": 190,
+ "bekleyen": 3981,
  "enErkenBitis": "2027-12-02",
  "sonVakitGuncelleme": "2026-12-13T15:08:35.567Z",
- "hataSayisi": 57,
+ "hataSayisi": 100,
  "sonCalisma": {
-  "runId": "49125341769",
+  "runId": "49207358048",
   "ulke": null,
-  "secilen": 100,
-  "yazilan": 43,
-  "reddedilen": 57,
+  "secilen": 0,
+  "yazilan": 0,
+  "reddedilen": 100,
   "kotaAtlanan": 0,
   "durdu": null
  },
  "karantina": [
   {
    "id": 8584,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-09",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "4632ec76aecdeb78",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": null,
-    "a": [
-     [
-      60,
-      169
-     ],
-     [
-      175,
-      570
-     ],
-     [
-      42,
-      284
-     ],
-     [
-      123,
-      289
-     ],
-     [
-      53,
-      152
-     ]
-    ],
-    "n": "kesin",
-    "e": 74,
-    "f": {
-     "h": -540,
-     "i": -540,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 8729,
@@ -96,9 +57,9 @@
    "id": 9078,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 9089,
@@ -107,6 +68,14 @@
    "sonRed": "2026-12-12",
    "deneme": 1,
    "sonrakiDeneme": "2027-01-11"
+  },
+  {
+   "id": 9110,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 9134,
@@ -211,6 +180,118 @@
    }
   },
   {
+   "id": 10111,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 10230,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 10270,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 10320,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 10370,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 10390,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 10471,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 10483,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 10487,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 10597,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 10857,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 10861,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 10986,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 11143,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 11149,
    "kod": "TABAN",
    "ilkRed": "2026-12-08",
@@ -236,86 +317,83 @@
   },
   {
    "id": 11201,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "e1f62b955e30be50",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": {
-     "i": 0,
-     "k": 5,
-     "y": "T"
-    },
-    "a": [
-     [
-      104,
-      342
-     ],
-     [
-      246,
-      512
-     ],
-     [
-      97,
-      262
-     ],
-     [
-      138,
-      240
-     ],
-     [
-      -1324,
-      158
-     ]
-    ],
-    "n": "olasi",
-    "e": 0,
-    "f": {
-     "h": -180,
-     "i": -180,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 11849,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 11860,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 11868,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 11879,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 11991,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 12059,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 12100,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 12103,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 12120,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 12128,
@@ -367,33 +445,33 @@
    "id": 12171,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 12172,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 12173,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 12192,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 12332,
@@ -509,9 +587,9 @@
    "id": 12401,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 12404,
@@ -581,55 +659,36 @@
    "sonrakiDeneme": "2027-01-07"
   },
   {
+   "id": 12442,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 12487,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 12494,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 12496,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-12",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "da75ee6b89de849e",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": {
-     "i": 176,
-     "k": 5,
-     "y": "T"
-    },
-    "a": [
-     [
-      91,
-      129
-     ],
-     [
-      272,
-      483
-     ],
-     [
-      122,
-      250
-     ],
-     [
-      140,
-      224
-     ],
-     [
-      -1338,
-      111
-     ]
-    ],
-    "n": "olasi",
-    "e": 0,
-    "f": {
-     "h": 480,
-     "i": 480,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 12536,
@@ -688,6 +747,22 @@
    "sonrakiDeneme": "2027-01-07"
   },
   {
+   "id": 12889,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 12907,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 12923,
    "kod": "DOGRULAMA",
    "ilkRed": "2026-12-13",
@@ -740,191 +815,91 @@
   },
   {
    "id": 12924,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "855f54b3f5351737",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": null,
-    "a": [
-     [
-      62,
-      163
-     ],
-     [
-      184,
-      570
-     ],
-     [
-      48,
-      282
-     ],
-     [
-      126,
-      289
-     ],
-     [
-      55,
-      145
-     ]
-    ],
-    "n": "kesin",
-    "e": 13,
-    "f": {
-     "h": 120,
-     "i": 120,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 12930,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-09",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "1fcdc7c4f2b1cf52",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": null,
-    "a": [
-     [
-      63,
-      185
-     ],
-     [
-      156,
-      570
-     ],
-     [
-      31,
-      288
-     ],
-     [
-      117,
-      292
-     ],
-     [
-      56,
-      164
-     ]
-    ],
-    "n": "kesin",
-    "e": 43,
-    "f": {
-     "h": 120,
-     "i": 120,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 12937,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-12",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "a56215d7f8de6eeb",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": null,
-    "a": [
-     [
-      57,
-      188
-     ],
-     [
-      151,
-      570
-     ],
-     [
-      28,
-      289
-     ],
-     [
-      117,
-      292
-     ],
-     [
-      51,
-      166
-     ]
-    ],
-    "n": "kesin",
-    "e": 44,
-    "f": {
-     "h": 120,
-     "i": 120,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 12938,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "448a2bbabcad9731",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": null,
-    "a": [
-     [
-      62,
-      172
-     ],
-     [
-      172,
-      570
-     ],
-     [
-      40,
-      285
-     ],
-     [
-      122,
-      289
-     ],
-     [
-      55,
-      154
-     ]
-    ],
-    "n": "kesin",
-    "e": 45,
-    "f": {
-     "h": 120,
-     "i": 120,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 12947,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 13002,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 13150,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 13212,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 13227,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 13260,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 13337,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 13488,
@@ -951,6 +926,30 @@
    "sonrakiDeneme": "2027-01-08"
   },
   {
+   "id": 13705,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 13792,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 14026,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 14087,
    "kod": "TABAN",
    "ilkRed": "2026-12-09",
@@ -968,567 +967,123 @@
   },
   {
    "id": 14214,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-08",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "82714f24ed89cc35",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": null,
-    "a": [
-     [
-      87,
-      135
-     ],
-     [
-      280,
-      475
-     ],
-     [
-      130,
-      246
-     ],
-     [
-      140,
-      220
-     ],
-     [
-      82,
-      124
-     ]
-    ],
-    "n": "kesin",
-    "e": 36,
-    "f": {
-     "h": 60,
-     "i": 60,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 14215,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-06",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "9e60e28c45856e1c",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": null,
-    "a": [
-     [
-      86,
-      127
-     ],
-     [
-      284,
-      471
-     ],
-     [
-      134,
-      243
-     ],
-     [
-      140,
-      218
-     ],
-     [
-      80,
-      117
-     ]
-    ],
-    "n": "kesin",
-    "e": 53,
-    "f": {
-     "h": 60,
-     "i": 60,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 14216,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-06",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "ec1709102ee94cee",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": null,
-    "a": [
-     [
-      87,
-      134
-     ],
-     [
-      281,
-      474
-     ],
-     [
-      130,
-      245
-     ],
-     [
-      140,
-      220
-     ],
-     [
-      82,
-      123
-     ]
-    ],
-    "n": "kesin",
-    "e": 26,
-    "f": {
-     "h": 60,
-     "i": 60,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 14219,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-10",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "68bd840916479a93",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": null,
-    "a": [
-     [
-      87,
-      131
-     ],
-     [
-      283,
-      473
-     ],
-     [
-      132,
-      244
-     ],
-     [
-      140,
-      219
-     ],
-     [
-      81,
-      120
-     ]
-    ],
-    "n": "kesin",
-    "e": 9,
-    "f": {
-     "h": 60,
-     "i": 60,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 14220,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-07",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "fdd74acc8820227b",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": null,
-    "a": [
-     [
-      87,
-      134
-     ],
-     [
-      281,
-      474
-     ],
-     [
-      130,
-      245
-     ],
-     [
-      140,
-      220
-     ],
-     [
-      82,
-      123
-     ]
-    ],
-    "n": "kesin",
-    "e": 16,
-    "f": {
-     "h": 60,
-     "i": 60,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 14227,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-06",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "973c4d0bf3f4c073",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": null,
-    "a": [
-     [
-      87,
-      131
-     ],
-     [
-      282,
-      473
-     ],
-     [
-      132,
-      244
-     ],
-     [
-      140,
-      219
-     ],
-     [
-      81,
-      121
-     ]
-    ],
-    "n": "kesin",
-    "e": 58,
-    "f": {
-     "h": 60,
-     "i": 60,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 14232,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-06",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "450582182bc3b695",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": null,
-    "a": [
-     [
-      87,
-      134
-     ],
-     [
-      281,
-      474
-     ],
-     [
-      130,
-      245
-     ],
-     [
-      140,
-      220
-     ],
-     [
-      82,
-      123
-     ]
-    ],
-    "n": "kesin",
-    "e": 62,
-    "f": {
-     "h": 60,
-     "i": 60,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 14240,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-12",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "499af28c3a46365a",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": null,
-    "a": [
-     [
-      86,
-      128
-     ],
-     [
-      284,
-      471
-     ],
-     [
-      133,
-      243
-     ],
-     [
-      140,
-      218
-     ],
-     [
-      80,
-      118
-     ]
-    ],
-    "n": "kesin",
-    "e": 7,
-    "f": {
-     "h": 60,
-     "i": 60,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 14243,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-09",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "a28478f788d68fee",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": null,
-    "a": [
-     [
-      88,
-      135
-     ],
-     [
-      280,
-      475
-     ],
-     [
-      129,
-      246
-     ],
-     [
-      140,
-      220
-     ],
-     [
-      82,
-      124
-     ]
-    ],
-    "n": "kesin",
-    "e": 49,
-    "f": {
-     "h": 60,
-     "i": 60,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 14249,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-09",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "e4b2165b62b5c803",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": null,
-    "a": [
-     [
-      86,
-      130
-     ],
-     [
-      283,
-      472
-     ],
-     [
-      133,
-      244
-     ],
-     [
-      140,
-      219
-     ],
-     [
-      81,
-      119
-     ]
-    ],
-    "n": "kesin",
-    "e": 37,
-    "f": {
-     "h": 60,
-     "i": 60,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 14254,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-08",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "ca8d93ccf7941652",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": null,
-    "a": [
-     [
-      87,
-      134
-     ],
-     [
-      281,
-      475
-     ],
-     [
-      130,
-      245
-     ],
-     [
-      140,
-      220
-     ],
-     [
-      82,
-      123
-     ]
-    ],
-    "n": "kesin",
-    "e": 59,
-    "f": {
-     "h": 60,
-     "i": 60,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 14255,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-07",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "0b70249b3f8a7784",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": null,
-    "a": [
-     [
-      87,
-      134
-     ],
-     [
-      281,
-      475
-     ],
-     [
-      130,
-      245
-     ],
-     [
-      140,
-      220
-     ],
-     [
-      82,
-      123
-     ]
-    ],
-    "n": "kesin",
-    "e": 48,
-    "f": {
-     "h": 60,
-     "i": 60,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 14423,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 14532,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 14598,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 14772,
@@ -1651,75 +1206,52 @@
    "sonrakiDeneme": "2027-01-12"
   },
   {
+   "id": 15245,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 15358,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 15372,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 15384,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 15560,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
    "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 15681,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-12",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "5139e7087ec5488a",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": null,
-    "a": [
-     [
-      66,
-      152
-     ],
-     [
-      197,
-      567
-     ],
-     [
-      57,
-      279
-     ],
-     [
-      130,
-      279
-     ],
-     [
-      59,
-      136
-     ]
-    ],
-    "n": "kesin",
-    "e": 13,
-    "f": {
-     "h": 60,
-     "i": 60,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 15689,
@@ -1774,97 +1306,19 @@
   },
   {
    "id": 15691,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-11",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "896e93431afff6a6",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": null,
-    "a": [
-     [
-      62,
-      163
-     ],
-     [
-      184,
-      570
-     ],
-     [
-      48,
-      282
-     ],
-     [
-      126,
-      289
-     ],
-     [
-      55,
-      145
-     ]
-    ],
-    "n": "kesin",
-    "e": 41,
-    "f": {
-     "h": 60,
-     "i": 60,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 15693,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-12",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "66849efe5872433a",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "oooooo",
-    "s": null,
-    "a": [
-     [
-      59,
-      180
-     ],
-     [
-      162,
-      570
-     ],
-     [
-      34,
-      287
-     ],
-     [
-      117,
-      291
-     ],
-     [
-      52,
-      162
-     ]
-    ],
-    "n": "kesin",
-    "e": 55,
-    "f": {
-     "h": 60,
-     "i": 60,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 15796,
@@ -2283,6 +1737,14 @@
    }
   },
   {
+   "id": 15893,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 16010,
    "kod": "TABAN",
    "ilkRed": "2026-12-13",
@@ -2333,17 +1795,17 @@
    "id": 16022,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 16043,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 16053,
@@ -2357,9 +1819,9 @@
    "id": 16056,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 16059,
@@ -2541,25 +2003,25 @@
    "id": 16094,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 16116,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 16124,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 16126,
@@ -2573,17 +2035,17 @@
    "id": 16143,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 16145,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 16156,
@@ -2597,9 +2059,9 @@
    "id": 16158,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 16163,
@@ -2613,9 +2075,9 @@
    "id": 16171,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 16182,
@@ -2892,25 +2354,25 @@
    "id": 16331,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 16332,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 16422,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 16423,
@@ -3013,6 +2475,14 @@
     },
     "k": null
    }
+  },
+  {
+   "id": 16427,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 16429,
@@ -3169,97 +2639,19 @@
   },
   {
    "id": 16450,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-06",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "d453ede1808d95a8",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "rooooo",
-    "s": null,
-    "a": [
-     [
-      97,
-      211
-     ],
-     [
-      261,
-      496
-     ],
-     [
-      111,
-      256
-     ],
-     [
-      139,
-      230
-     ],
-     [
-      84,
-      151
-     ]
-    ],
-    "n": "yok",
-    "e": 0,
-    "f": {
-     "h": 120,
-     "i": 120,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 16460,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-10",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "f872fe21f72320be",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "rooooo",
-    "s": null,
-    "a": [
-     [
-      96,
-      195
-     ],
-     [
-      262,
-      494
-     ],
-     [
-      112,
-      255
-     ],
-     [
-      139,
-      229
-     ],
-     [
-      84,
-      147
-     ]
-    ],
-    "n": "yok",
-    "e": 0,
-    "f": {
-     "h": 120,
-     "i": 120,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 16461,
@@ -3365,58 +2757,19 @@
   },
   {
    "id": 16482,
-   "kod": "DOGRULAMA",
+   "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-09",
-   "sonRed": "2026-12-13",
-   "deneme": 2,
-   "sonrakiDeneme": "2027-03-13",
-   "girdi": "7d50847fb77ad04a",
-   "tani": {
-    "v": 1,
-    "g": 365,
-    "t": 365,
-    "b": "rooooo",
-    "s": null,
-    "a": [
-     [
-      96,
-      200
-     ],
-     [
-      262,
-      495
-     ],
-     [
-      112,
-      255
-     ],
-     [
-      139,
-      230
-     ],
-     [
-      84,
-      148
-     ]
-    ],
-    "n": "yok",
-    "e": 0,
-    "f": {
-     "h": 120,
-     "i": 120,
-     "d": 0,
-     "u": 0
-    },
-    "k": null
-   }
+   "sonRed": "2026-12-14",
+   "deneme": 3,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 16483,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 16484,
@@ -3540,9 +2893,9 @@
    "id": 16492,
    "kod": "SITE_KAPSAM",
    "ilkRed": "2026-12-13",
-   "sonRed": "2026-12-13",
-   "deneme": 1,
-   "sonrakiDeneme": "2026-12-14"
+   "sonRed": "2026-12-14",
+   "deneme": 2,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 16497,
@@ -3604,12 +2957,52 @@
    "sonrakiDeneme": "2027-01-11"
   },
   {
+   "id": 16656,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 16735,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 16759,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
+   "id": 17802,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
+  },
+  {
    "id": 17812,
    "kod": "TABAN",
    "ilkRed": "2026-12-09",
    "sonRed": "2026-12-09",
    "deneme": 1,
    "sonrakiDeneme": "2027-01-08"
+  },
+  {
+   "id": 18979,
+   "kod": "SITE_KAPSAM",
+   "ilkRed": "2026-12-14",
+   "sonRed": "2026-12-14",
+   "deneme": 1,
+   "sonrakiDeneme": "2026-12-15"
   },
   {
    "id": 20035,
