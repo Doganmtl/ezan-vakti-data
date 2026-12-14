@@ -8884,5 +8884,16 @@
  },
  "uyusmazlikKurulum": {
   "zaman": "2026-12-12T18:31:08.636Z"
- }
+ },
+ "rezervasyonlar": [
+  {
+   "calisma": "49302154653",
+   "gun": "2026-12-14",
+   "zaman": "2026-12-14T13:55:56.825Z",
+   "kota": {
+    "DailyContent": 1,
+    "DailyContent|": 1
+   }
+  }
+ ]
 }
