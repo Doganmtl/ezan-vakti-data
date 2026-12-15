@@ -1,12 +1,12 @@
 # Diyanet kota durumu
 
-- Okuma: 2026-12-14T21:32:43.024Z (İstanbul günü 2026-12-15)
-- Kaynak: Günlük içerik #49397646584 (DailyContent)
+- Okuma: 2026-12-15T01:00:23.944Z (İstanbul günü 2026-12-15)
+- Kaynak: Vakitleri doğrula (resmi — Monthly) #49433682091 (Monthly)
 - API = Quota/My'nin okuma anındaki bildirimi · BELGE = resmî dokümantasyon · DEFTER = çalışma sonrası kendi sayımımız
 
 | Kaynak | Dönem | Hizmet | Parametre | Sınır | Kullanılan | Kalan | Aşım | Yenilenme | Not |
 |---|---|---|---|---|---|---|---|---|---|
-| API | daily | DailyContent/Get (DailyContent) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-15T00:00:00","son":"2026-12-15T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
+| API | daily | DailyContent/Get (DailyContent) | (grup toplamı) | 15 | 1 |  | 0 | {"bas":"2026-12-15T00:00:00","son":"2026-12-15T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
 | API | daily | Place/City (Place/Cities) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-15T00:00:00","son":"2026-12-15T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
 | API | daily | Place/CityDetail (Place/CityDetail) | (grup toplamı) | 10 | 0 |  | 0 | {"bas":"2026-12-15T00:00:00","son":"2026-12-15T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
 | API | daily | Place/Country (Place/Countries) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-15T00:00:00","son":"2026-12-15T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
@@ -1111,6 +1111,37 @@
 | BELGE | monthly | PrayerTime/DateRange | her yer | 10 |  |  |  |  | R1: yer bazında aylık (Quota/My'de görünmüyor; kota defteriyle uygulanır) |
 | DEFTER | daily | DailyContent | (hizmet toplamı) |  | 1 |  |  |  |  |
 | DEFTER | daily | DailyContent |  |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | (hizmet toplamı) |  | 30 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9406 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9407 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9408 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9409 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9410 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9411 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9412 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9413 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9414 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9415 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9416 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9417 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9418 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9419 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9420 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9421 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9422 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9423 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9424 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9425 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9426 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9427 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9428 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9429 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9430 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9431 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9432 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9433 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9434 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9435 |  | 1 |  |  |  |  |
 | DEFTER | monthly | DailyContent | (hizmet toplamı) |  | 19 |  |  |  |  |
 | DEFTER | monthly | DailyContent |  |  | 19 |  |  |  |  |
 | DEFTER | monthly | Place/Cities | (hizmet toplamı) |  | 285 |  |  |  |  |
@@ -1125,42 +1156,12 @@
 | DEFTER | monthly | Place/Cities | 588 |  | 1 |  |  |  |  |
 | DEFTER | monthly | Place/Cities | 589 |  | 1 |  |  |  |  |
 | DEFTER | monthly | Place/Cities | 590 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 591 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 592 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 593 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 594 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 595 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 596 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 597 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 598 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 599 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 600 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 601 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 602 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 603 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 604 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 605 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 606 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 607 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 608 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 609 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 610 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 611 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 612 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 613 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 614 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 615 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 616 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 617 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 618 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 619 |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | 620 |  | 1 |  |  |  |  |
 | DEFTER | monthly | Place/Countries | (hizmet toplamı) |  | 1 |  |  |  |  |
 | DEFTER | monthly | Place/Countries |  |  | 1 |  |  |  |  |
 | DEFTER | monthly | Place/States | (hizmet toplamı) |  | 209 |  |  |  |  |
 | DEFTER | monthly | Place/States |  |  | 2 |  |  |  |  |
 | DEFTER | monthly | PrayerTime/DateRange | (hizmet toplamı) |  | 3805 |  |  |  |  |
-| DEFTER | monthly | PrayerTime/Monthly | (hizmet toplamı) |  | 471 |  |  |  |  |
+| DEFTER | monthly | PrayerTime/Monthly | (hizmet toplamı) |  | 501 |  |  |  |  |
 | DEFTER | yearly | DailyContent | (hizmet toplamı) |  | 22 |  |  |  |  |
 | DEFTER | yearly | DailyContent |  |  | 22 |  |  |  |  |
 | DEFTER | yearly | Place/Cities | (hizmet toplamı) |  | 370 |  |  |  |  |
@@ -1170,5 +1171,5 @@
 | DEFTER | yearly | Place/States | (hizmet toplamı) |  | 211 |  |  |  |  |
 | DEFTER | yearly | Place/States |  |  | 2 |  |  |  |  |
 | DEFTER | yearly | PrayerTime/DateRange | (hizmet toplamı) |  | 4407 |  |  |  |  |
-| DEFTER | yearly | PrayerTime/Monthly | (hizmet toplamı) |  | 566 |  |  |  |  |
-| DEFTER | | | +8782 parametre satırı daha | | | | | | özet kısaltıldı |
+| DEFTER | yearly | PrayerTime/Monthly | (hizmet toplamı) |  | 596 |  |  |  |  |
+| DEFTER | | | +8872 parametre satırı daha | | | | | | özet kısaltıldı |
