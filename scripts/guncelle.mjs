@@ -307,7 +307,7 @@ async function resmiKaynagi() {
     /** D30: site sağlaması için kullanılan Diyanet sitesi kimliği (Awqat cityId ile aynı). */
     sagiamaId: (id) => resmiId(id),
     async dosyaUret(id, eski, { bugun, simdi, siteOku = null }) {
-      if (uc === "DateRange") return dateRangeYenile(id, eski, { bugun, simdi });
+      if (uc === "DateRange") return dateRangeYenile(id, eski, { bugun, simdi, siteOku });
       if (eski?.sozlesme !== 2 || eski.kaynak?.tur !== "resmi-yillik") return null;
       const r = resmiId(id);
       await ciftKontrol(String(r));
@@ -318,12 +318,35 @@ async function resmiKaynagi() {
       try { k = A.karsilastir(eski, ay, { alindi: new Date().toISOString(), calisma, simdi }); }
       catch (e) { throw Object.assign(new Error(`doğrulama: ${e.message}`), { kod: "DOGRULAMA" }); }
       if (k.sonuc === "ortak-yok") throw new Error("Monthly yanıtı yıllık dosyayla ortak gün içermiyor");
-      // D30: Monthly ↔ yayındaki fark site tarafından hücre bazında çözülür (sitede hangi API değeri görünüyorsa o); çözülemeyen D28'e kalır.
+      // D30 + Faz II: Monthly ↔ yayındaki fark site tarafından hücre bazında çözülür; çözülemeyen hücre yalnız bugüne aitse
+      // D24 kota kontrolü ve rezervasyonla gerçek Daily API ucu sorgulanıp üçlü hakemlik [DateRange, Monthly, Daily] yapılır.
       if (siteOku && k.sonuc === "degisti") {
         let site = null, erisim = null;
         try { site = await siteOku(); } catch (e) { erisim = e.kod ?? "SITE_ERISIM"; }
-        if (site) k = (await import("./resmi/site-sagiama.mjs")).monthlyHakemi(k, eski, site.tablo, { alindi: new Date().toISOString(), calisma });
-        else k = { ...k, hakem: { degisti: 0, korundu: 0, cozulemeyen: 0, erisim } }; // site okunamadı: çözülemedi → D28 yayındakini korur
+        if (site) {
+          const { monthlyHakemi } = await import("./resmi/site-sagiama.mjs");
+          k = monthlyHakemi(k, eski, site.tablo, { alindi: new Date().toISOString(), calisma });
+          const cozulmeyenTarihler = k.hakem?.cozulemeyenTarihler ?? [];
+          const gunAlt = gunEkle(bugun, -1), gunUst = gunEkle(bugun, 1);
+          if (k.sonuc === "degisti" && cozulmeyenTarihler.length > 0 && cozulmeyenTarihler.every((t) => t >= gunAlt && t <= gunUst) && sonKota.kota && istemci.toplamIstek + sozlesme.kota.calismaBasinaUcParametreAzami <= sinir) {
+            const dailyDurum = K.hizmetDurumu(sonKota.kota, { hizmet: "PrayerTime/Daily", kotaDefteri, kural: sozlesme.kota, bugun });
+            if (dailyDurum.izin) {
+              try {
+                await ciftKontrol(String(r), { hizmetAdi: "PrayerTime/Daily", durum: dailyDurum });
+                if (process.env.AWQAT_KOTA_DEFTERI) {
+                  const { rezervasyonEkle, kotaDefteriYaz } = await import("./resmi/kota-defteri.mjs");
+                  Object.assign(kotaDefteri, rezervasyonEkle(kotaDefteri, { calisma: `${calismaKimligi}:daily`, planlanan: [{ hizmet: "PrayerTime/Daily", parametre: String(r) }], azami: sozlesme.kota.calismaBasinaUcParametreAzami }));
+                  await kotaDefteriYaz(process.env.AWQAT_KOTA_DEFTERI, kotaDefteri);
+                }
+                await sleep(DELAY_MS);
+                const dailyGunler = await istemci.gunlukVakit(r);
+                k = monthlyHakemi(k, eski, site.tablo, { alindi: new Date().toISOString(), calisma, dailyGunler });
+              } catch { /* Daily erişilemez/kota doluysa D28 yayındakini korur */ }
+            }
+          }
+        } else {
+          k = { ...k, hakem: { degisti: 0, korundu: 0, cozulemeyen: 0, erisim } }; // site okunamadı: çözülemedi → D28 yayındakini korur
+        }
       }
       const dogrulandi = k.sonuc === "esit" || (k.sonuc === "hakemli" && k.hakem.degisti === 0);
       return { dosya: k.dosya, tur: dogrulandi ? "dogrulandi" : "duzeltildi", karsilastirma: k };
@@ -480,18 +503,28 @@ async function main() {
     if (o.defter) zorunlu = new Set([...U0.bekleyenIlceler(o.defter)].filter((id) => adaylar.some((a) => a.id === id)).sort((a, b) => a - b).slice(0, boyut ?? Infinity));
     if (zorunlu.size) console.log(`Bekleyen uyuşmazlık ilçeleri dilime öncelikli alındı: ${[...zorunlu].join(",")}`);
   }
-  // D28: son 7 günde "uyuşmazlık, yayındaki veri korundu" olan ilçeler dilimi tıkamasın diye bu süre yeniden seçilmez (hedefli dilim işareti).
-  let bekle = new Set(), tutulanKume = new Set();
-  if (mod === "Monthly" && !hedef && process.env.TUTMA_UYUSMAZLIK === "evet" && process.env.AWQAT_TUTULAN_DEFTERI) {
-    const T0 = await import("./resmi/dakika-tutma.mjs");
-    bekle = new Set([...T0.beklemedekiler(await T0.kayitOku(process.env.AWQAT_TUTULAN_DEFTERI), simdi)].filter((id) => adaylar.some((a) => a.id === id) && !zorunlu.has(id)));
-    if (bekle.size) console.log(`uyuşmazlık nedeniyle bekleme süresindeki ilçeler dilime alınmadı: ${[...bekle].join(",")}`);
-  }
   // D30: Diyanet sitesi sağlaması (yalnız SITE_SAGLAMA=1; veri ASLA siteden alınmaz, site yalnız hangi API değerinin yayınlanacağını doğrular).
   const SG = await import("./resmi/site-sagiama.mjs");
   const siteTaban = process.env.SITE_TABAN && /^http:\/\/127\.0\.0\.1:\d+$/.test(process.env.SITE_TABAN) ? process.env.SITE_TABAN : undefined; // yalnız yerel test sunucusu
   const siteKapi = process.env.SITE_SAGLAMA === "1" ? SG.siteKapisiKur({ taban: siteTaban }) : null;
   const siteOzeti = { saglanamadi: [], eslesmedi: [] };
+  // D28 + Faz II: son 7 günde tutulmuş ilçeler dilimi tıkamasın diye bekletilir; ancak SITE_SAGLAMA=1 iken henüz site hakemi
+  // denenmemiş eski D28 kayıtları (ör. 7 ilçe) bekletilmez ve yeniden değerlendirme için dilime öncelikli alınır.
+  let bekle = new Set(), tutulanKume = new Set();
+  if (mod === "Monthly" && !hedef && process.env.TUTMA_UYUSMAZLIK === "evet" && process.env.AWQAT_TUTULAN_DEFTERI) {
+    const T0 = await import("./resmi/dakika-tutma.mjs");
+    const tutKayit = await T0.kayitOku(process.env.AWQAT_TUTULAN_DEFTERI);
+    if (siteKapi) {
+      const hakemAday = [...T0.hakemBekleyenler(tutKayit)].filter((id) => adaylar.some((a) => a.id === id) && !zorunlu.has(id)).sort((a, b) => a - b);
+      for (const id of hakemAday) {
+        if (boyut !== undefined && zorunlu.size >= boyut) break;
+        zorunlu.add(id);
+      }
+      if (hakemAday.length) console.log(`D30 site hakemi bekleyen eski tutulan ilçeler öncelikli alındı: ${hakemAday.join(",")}`);
+    }
+    bekle = new Set([...T0.beklemedekiler(tutKayit, simdi, { siteSaglamaEtkin: !!siteKapi })].filter((id) => adaylar.some((a) => a.id === id) && !zorunlu.has(id)));
+    if (bekle.size) console.log(`uyuşmazlık nedeniyle bekleme süresindeki ilçeler dilime alınmadı: ${[...bekle].join(",")}`);
+  }
   const kalanBoyut = boyut === undefined ? undefined : boyut - zorunlu.size;
   const secilen = new Set([...(kalanBoyut !== undefined && kalanBoyut < 1 ? [] : dilimSec(adaylar.filter((a) => !zorunlu.has(a.id) && !bekle.has(a.id)), kalanBoyut)), ...zorunlu]);
   if (kaynak.oncedenYaz) await kaynak.oncedenYaz(secilen);
@@ -521,11 +554,12 @@ async function main() {
       const uretim = kaynak.dosyaUret ? await kaynak.dosyaUret(ilce.id, eski, { bugun, simdi, siteOku }) : null;
       if (uretim) {
         const { sozlesme2Dogrula, gecisTuru } = await import("./resmi/sozlesme2.mjs");
-        try { sozlesme2Dogrula(uretim.dosya, { simdi: new Date().toISOString() }); gecisTuru(eski, uretim.dosya); gunlerDogrula(uretim.dosya.gunler, bugun); }
+        try { sozlesme2Dogrula(uretim.dosya, { simdi: new Date().toISOString() }); gecisTuru(eski, uretim.dosya); gunlerDogrula(uretim.dosya.gunler, bugun, MIN_ILERI_GUN); }
         catch (e) { throw Object.assign(new Error(`bütünlük: ${e.message}`), { kod: "DOGRULAMA" }); }
         vakitDosyalari.set(ilce.id, uretim.dosya);
         sozlesme2Durum[uretim.tur].push(ilce.id);
         if (uretim.karsilastirma) karsilastirmalar.push({ id: ilce.id, ...uretim.karsilastirma });
+        pasif2027Kayitlar.push({ cityId: kaynak.sagiamaId ? kaynak.sagiamaId(ilce.id) : ilce.id, ulke: "TR", bolge: "turkiye", uc: mod ?? "DateRange", gunler: uretim.dosya.gunler, zaman: uretim.dosya.dogrulama?.zaman ?? uretim.dosya.guncelleme });
         durum.basarili++;
         continue;
       }
@@ -582,7 +616,16 @@ async function main() {
       }
       tutulanOzeti = { tutulan, calisma: process.env.GITHUB_RUN_ID ?? "yerel" };
       console.log(`TUTULAN_UYUSMAZLIK ${JSON.stringify(tutulanOzeti)}`);
-      if (process.env.AWQAT_TUTULAN_DEFTERI) await T.kayitYaz(process.env.AWQAT_TUTULAN_DEFTERI, T.kayitaEkle(await T.kayitOku(process.env.AWQAT_TUTULAN_DEFTERI), tutulan, { zaman: simdi, calisma: tutulanOzeti.calisma }));
+      if (process.env.AWQAT_TUTULAN_DEFTERI) await T.kayitYaz(process.env.AWQAT_TUTULAN_DEFTERI, T.kayitaEkle(await T.kayitOku(process.env.AWQAT_TUTULAN_DEFTERI), tutulan, { zaman: simdi, calisma: tutulanOzeti.calisma, hakemDenendi: !!siteKapi }));
+    }
+    // Hakemle veya eşitlikle çözülen ilçeleri aktif tutma beklemesinden çıkar (olay geçmişi korunur).
+    const cozulenler = karsilastirmalar.filter((k) => k.sonuc === "esit" || k.sonuc === "hakemli").map((k) => k.id);
+    if (cozulenler.length && process.env.AWQAT_TUTULAN_DEFTERI) {
+      const mevcutTutulan = await T.kayitOku(process.env.AWQAT_TUTULAN_DEFTERI);
+      const guncelTutulan = T.kayittanCikar(mevcutTutulan, cozulenler);
+      if (Object.keys(guncelTutulan.ilceler).length !== Object.keys(mevcutTutulan.ilceler).length) {
+        await T.kayitYaz(process.env.AWQAT_TUTULAN_DEFTERI, guncelTutulan);
+      }
     }
   }
 
@@ -695,6 +738,7 @@ let defterKaynagi = null;
 let uyusmazlikOzeti = null;
 let karsilastirmaKaynagi = null; // olay yönetimi: karşılaştırma kanıtı (yalnız rapor; veri akışını etkilemez)
 let tutulanOzeti = null; // D28: uyuşmazlık nedeniyle korunan ilçeler (Actions özeti için)
+const pasif2027Kayitlar = []; // Etap 1 / Paket 3: ek kotasız pasif 2027 tarih kapsamı gözlemleri
 // çalışma sonunda UYUSMAZLIK_OZET dosyasına (başarısız çalışmada da) yazılır
 main().catch((e) => {
   console.error(`HATA: ${e.message}`);
@@ -712,10 +756,23 @@ main().catch((e) => {
     await defterYaz(process.env.AWQAT_DEFTER, defterKaynagi.defter, { calisma: process.env.GITHUB_RUN_ID ?? "yerel", uc: defterKaynagi.uc, istek: defterKaynagi.istemci.toplamIstek });
     console.log(`Günlük defter: bu çalışma ${defterKaynagi.istemci.toplamIstek} istek; bugün toplam ${defterKaynagi.defter.toplam + defterKaynagi.istemci.toplamIstek}.`);
   }
+  if (pasif2027Kayitlar.length && (process.env.KAPSAM_2027_DEFTERI || process.env.AWQAT_KOTA_DEFTERI)) {
+    try {
+      const K27 = await import("./resmi/kapsam-2027-takip.mjs");
+      const hedef27 = process.env.KAPSAM_2027_DEFTERI || path.join(path.dirname(process.env.AWQAT_KOTA_DEFTERI), "kapsam-2027.json");
+      let kd27 = await K27.takipOku(hedef27);
+      const runId = process.env.GITHUB_RUN_ID ?? "yerel";
+      for (const p of pasif2027Kayitlar) {
+        const oz = K27.tarihlerden2027Hesapla(p.gunler);
+        if (oz) kd27 = K27.gozlemKaydet(kd27, { cityId: p.cityId, ulke: p.ulke, bolge: p.bolge, uc: p.uc, ...oz, zaman: p.zaman, runId });
+      }
+      await K27.takipYaz(hedef27, kd27);
+    } catch { /* pasif 2027 takibi ana akışı etkilemez */ }
+  }
   if (defterKaynagi?.kotaDefteri && process.env.AWQAT_KOTA_DEFTERI) {
     const { kotaDefterineEkle, kotaDefteriYaz } = await import("./resmi/kota-defteri.mjs");
     // Başarısız istekler de hakkı tüketir: istemci her gönderimi saydı.
-    const d = await kotaDefteriYaz(process.env.AWQAT_KOTA_DEFTERI, kotaDefterineEkle(defterKaynagi.kotaDefteri, defterKaynagi.istemci.istekSayilari, { calisma: [process.env.GITHUB_RUN_ID ?? "yerel", `${process.env.GITHUB_RUN_ID ?? "yerel"}:kurtarma`] }));
+    const d = await kotaDefteriYaz(process.env.AWQAT_KOTA_DEFTERI, kotaDefterineEkle(defterKaynagi.kotaDefteri, defterKaynagi.istemci.istekSayilari, { calisma: [process.env.GITHUB_RUN_ID ?? "yerel", `${process.env.GITHUB_RUN_ID ?? "yerel"}:kurtarma`, `${process.env.GITHUB_RUN_ID ?? "yerel"}:daily`] }));
     if (d) { const t = (x) => Object.entries(x).filter(([a]) => !a.includes("|")).map(([a, n]) => `${a} ${n}`).join(", ") || "yok";
       console.log(`Kota defteri: bugün ${t(d.sayac.gun)}; bu ay ${t(d.sayac.ay)}; bu yıl ${t(d.sayac.yil)}.`);
       const { kotaDurumuYaz } = await import("./resmi/kota-tablo.mjs");

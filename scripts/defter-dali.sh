@@ -33,7 +33,7 @@ case "${1:-}" in
     done
     cd .defter
     git add awqat.json awqat-kota.json
-    for f in kota-durum.json kota-durum.md uyusmazlik.json monthly-tutulan.json olaylar.json olay-kurulum.json; do [ -f "$f" ] && git add "$f"; done
+    for f in kota-durum.json kota-durum.md uyusmazlik.json monthly-tutulan.json olaylar.json olay-kurulum.json kapsam-2027.json; do [ -f "$f" ] && git add "$f"; done
     if git diff --cached --quiet; then echo "Defter değişmedi"; exit 0; fi
     git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
       commit -q -m "defter: ${GITHUB_WORKFLOW:-yerel} #${GITHUB_RUN_ID:-0}"
@@ -45,7 +45,7 @@ case "${1:-}" in
       OURS=$(git rev-parse HEAD); BASE=$(git rev-parse HEAD~1); KOK=$OLDPWD
       DEFTERLER="awqat.json awqat-kota.json kota-durum.json kota-durum.md uyusmazlik.json monthly-tutulan.json"
       TMP=$(mktemp -d)
-      for f in $DEFTERLER olaylar.json olay-kurulum.json; do git show "$OURS:$f" > "$TMP/ours.$f" 2>/dev/null || rm -f "$TMP/ours.$f"; git show "$BASE:$f" > "$TMP/base.$f" 2>/dev/null || rm -f "$TMP/base.$f"; done
+      for f in $DEFTERLER olaylar.json olay-kurulum.json kapsam-2027.json; do git show "$OURS:$f" > "$TMP/ours.$f" 2>/dev/null || rm -f "$TMP/ours.$f"; git show "$BASE:$f" > "$TMP/base.$f" 2>/dev/null || rm -f "$TMP/base.$f"; done
       for deneme in 1 2 3; do
         git fetch --no-tags --depth=1 origin "$DAL"
         git reset -q --hard FETCH_HEAD
@@ -59,6 +59,7 @@ case "${1:-}" in
           else BIRLESTIRILEMEDI=1; fi
         done
         if [ -f "$TMP/ours.olaylar.json" ]; then node "$KOK/scripts/resmi/olay-birlestir.mjs" "$TMP/ours.olaylar.json" olaylar.json && git add olaylar.json || echo "::error::olay defteri birleştirilemedi (bozuk/yeni şema); değiştirilmedi"; fi
+        if [ -f "$TMP/ours.kapsam-2027.json" ]; then node "$KOK/scripts/resmi/kapsam-2027-takip.mjs" birlestir "$TMP/ours.kapsam-2027.json" kapsam-2027.json && git add kapsam-2027.json || echo "::warning::kapsam-2027.json birleştirilemedi; kota defteri etkilenmedi"; fi
         [ -f "$TMP/ours.olay-kurulum.json" ] && [ ! -f olay-kurulum.json ] && { cp "$TMP/ours.olay-kurulum.json" olay-kurulum.json; git add olay-kurulum.json; }
         if [ "$BIRLESTIRILEMEDI" = 1 ]; then
           printf '{"surum":1,"zaman":"%s","calisma":"%s","sebep":"eszamanli yazimda kota/HTTP sayaci guvenle birlestirilemedi"}\n' "$(date -u +%FT%TZ)" "${GITHUB_RUN_ID:-0}" > kota-guvenilmez.json

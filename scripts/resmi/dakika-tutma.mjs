@@ -33,20 +33,34 @@ export async function kayitOku(dosya) {
 }
 
 /** Yeni tutmaları kayda ekler (ilçe başına son durum + sınırlı olay geçmişi). Saf: yeni nesne döner. */
-export function kayitaEkle(kayit, tutulanlar, { zaman, calisma }) {
+export function kayitaEkle(kayit, tutulanlar, { zaman, calisma, hakemDenendi = false }) {
   const ilceler = { ...kayit.ilceler };
   for (const t of tutulanlar) {
     const o = ilceler[t.id];
-    ilceler[t.id] = { ilkTespit: o?.ilkTespit ?? zaman, sonTespit: zaman, sayi: (o?.sayi ?? 0) + 1, tarih: t.tarih, vakit: t.vakit, eski: t.eski, yeni: t.yeni, farkSayisi: t.farkSayisi, azamiDakika: t.azamiDakika };
+    ilceler[t.id] = { ilkTespit: o?.ilkTespit ?? zaman, sonTespit: zaman, sayi: (o?.sayi ?? 0) + 1, tarih: t.tarih, vakit: t.vakit, eski: t.eski, yeni: t.yeni, farkSayisi: t.farkSayisi, azamiDakika: t.azamiDakika, hakemDenendi: Boolean(hakemDenendi || t.hakemDenendi) };
   }
-  const olaylar = [...kayit.olaylar, ...tutulanlar.map((t) => ({ zaman, calisma: String(calisma), ilce: t.id, tarih: t.tarih, vakit: t.vakit, eski: t.eski, yeni: t.yeni, farkSayisi: t.farkSayisi, azamiDakika: t.azamiDakika }))].slice(-TUTMA.azamiOlay);
+  const olaylar = [...kayit.olaylar, ...tutulanlar.map((t) => ({ zaman, calisma: String(calisma), ilce: t.id, tarih: t.tarih, vakit: t.vakit, eski: t.eski, yeni: t.yeni, farkSayisi: t.farkSayisi, azamiDakika: t.azamiDakika, hakemDenendi: Boolean(hakemDenendi || t.hakemDenendi) }))].slice(-TUTMA.azamiOlay);
   return { surum: 1, ilceler, olaylar };
 }
 
-/** Son `beklemeGun` günde tutulmuş ilçeler: sıradaki Monthly dilimlerinde bu süre boyunca yeniden seçilmez (aynı ilçe dilimi tıkamasın). */
-export function beklemedekiler(kayit, simdi) {
+/** D30 site hakemi henüz denenmeden tutulan ilçeler (ör. D30 öncesi 7 ilçe): SITE_SAGLAMA=1 olduğunda yeniden değerlendirmeye öncelikli adaydır. */
+export function hakemBekleyenler(kayit) {
+  return new Set(Object.entries(kayit?.ilceler ?? {}).filter(([, v]) => !v?.hakemDenendi).map(([id]) => Number(id)));
+}
+
+/** Hakemle veya eşitlikle çözülen ilçeleri aktif bekleme haritasından çıkarır (olay geçmişi korunur). Saf. */
+export function kayittanCikar(kayit, cozulenIdler) {
+  const sil = new Set([...cozulenIdler].map(String));
+  if (!sil.size) return kayit;
+  const ilceler = Object.fromEntries(Object.entries(kayit.ilceler ?? {}).filter(([id]) => !sil.has(id)));
+  return { ...kayit, ilceler };
+}
+
+/** Son `beklemeGun` günde tutulmuş ilçeler: sıradaki Monthly dilimlerinde bu süre boyunca yeniden seçilmez.
+ *  siteSaglamaEtkin=true iken henüz site hakemi denenmemiş eski D28 kayıtları (hakemDenendi !== true) bekletilmez. */
+export function beklemedekiler(kayit, simdi, { siteSaglamaEtkin = false } = {}) {
   const sinir = Date.parse(simdi) - TUTMA.beklemeGun * 86_400_000;
-  return new Set(Object.entries(kayit.ilceler).filter(([, v]) => Date.parse(v.sonTespit) > sinir).map(([id]) => Number(id)));
+  return new Set(Object.entries(kayit.ilceler).filter(([, v]) => Date.parse(v.sonTespit) > sinir && (!siteSaglamaEtkin || v.hakemDenendi === true)).map(([id]) => Number(id)));
 }
 
 export async function kayitYaz(dosya, kayit) {

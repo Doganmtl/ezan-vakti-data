@@ -236,3 +236,7 @@ Mevcut gelişmiş ezan/bildirim, namaz takibi ve kapalı Ramazan modu kullanıc�
 - [x] Cuma cron 05:00 TSİ (`0 2 * * 5`); workflow ve ilgili zamanlama testi güncellendi. Diğer slotlar korunuyor.
 - [ ] 04:47 yurt dışı işiyle ortak concurrency etkisini doğrula; tam çevrimdışı testleri çalıştır.
 - [ ] Aktif mobil yasal metinleri ve kaynak kayıtlarını geçişle eşitle; geçmiş yayımlanmış metinleri tarihsel kanıt olarak koru.
+
+## 15 Aralık 2026 — Yurt dışı operasyonunun kalıcı olarak sonlandırılması (Yalnızca Türkiye)
+- [x] Proje sahibi kararı (Doğan, 15 Aralık 2026): Yurt dışı namaz vakti operasyonu kalıcı olarak sonlandırıldı ve aktif sistemden kaldırıldı; hizmet kapsamı yalnızca Türkiye (81 il, 973 ilçe, 869 fiziksel vakit dosyası) olarak kesinleştirildi.
+- [x] Canlı `yurtdisi-vakitler.yml` ve `yurtdisi-katalog.yml` GitHub Actions otomasyonları durduruldu (`disabled_manually`); yurt dışına özel veri dosyaları, betikler, araştırma altyapısı, workflow'lar ve testler aktif depodan kaldırıldı. Türkiye operasyonu ve geçmiş denetim kayıtları korundu.

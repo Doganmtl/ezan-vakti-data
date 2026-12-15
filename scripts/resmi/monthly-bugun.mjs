@@ -20,4 +20,4 @@ function ana() {
   console.log(`MONTHLY_BUGUN atla=${k.atla} (${k.neden})`);
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `atla=${k.atla}\n`);
 }
-if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(new URL(import.meta.url).pathname)) ana();
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(new URL(import.meta.url))) ana();

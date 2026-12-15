@@ -1,5 +1,7 @@
 # ezan-vakti-data
 
+> **Kapsam Kaydı (15 Aralık 2026, Proje Sahibi Kararı — Doğan):** Yurt dışı namaz vakti operasyonu kalıcı olarak sonlandırılmış ve aktif sistemden kaldırılmıştır. Ezan Vakti yalnızca Türkiye'nin 81 ili ve 973 ilçesi (869 fiziksel namaz vakti dosyası) için hizmet sunar.
+
 Ezan Vakti uygulamasının kullandığı namaz vakti verisi. Türkiye'deki 81 il ve tüm ilçelerin vakitleri
 T.C. Diyanet İşleri Başkanlığı verisinden **haftada iki kez otomatik** üretilir ve GitHub Pages
 üzerinden ücretsiz yayınlanır. Uygulama vakitleri yalnızca buradan okur: kullanıcı başına giriş, jeton

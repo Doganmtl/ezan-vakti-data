@@ -2,7 +2,9 @@
 // gelir; kodda varsayım yoktur. Kimlik bilgileri yalnız çağıran tarafından (ortam/secret) verilir, loglanmaz.
 // Bu modül tek başına ağ isteği başlatmaz; istemci oluşturulup çağrılmadıkça hiçbir şey yapmaz.
 import { isoTarih } from "../v1-dogrulama.mjs";
-import { isoOfsetDk, saatGecerli, sirali, yatsiSaatiNormallestir } from "./sozlesme2.mjs";
+import { sirali } from "./sozlesme2.mjs";
+
+const SAAT = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 export class AwqatHatasi extends Error {
   constructor(kod, mesaj, { durum } = {}) { super(mesaj); this.kod = kod; this.durum = durum; }
@@ -57,25 +59,15 @@ export function tokenOzeti({ veri, erisim, yenileme, uc, simdi = Date.now(), yen
   };
 }
 
-/** Resmi API'nin bir gününü v1/v2 {t, v, h?, o?} biçimine çevirir; geçersizse hata. */
-export function vakitDonustur(g, s, { ofsetEkle = false } = {}) {
+/** Resmi API'nin bir gününü v1/v2 {t, v, h?} biçimine çevirir; geçersizse hata. */
+export function vakitDonustur(g, s) {
   const t = String(g?.[s.vakit.tarih] ?? "").trim();
   isoTarih(t);
-  const v = s.vakit.alanlar.map((k, i) => yatsiSaatiNormallestir(String(g?.[k] ?? "").trim().slice(0, 5), i));
-  if (v.some((x, i) => !saatGecerli(x, i))) throw new AwqatHatasi("VERI", `${t}: geçersiz saat`);
-  // Yol A kapısı kapalıyken (varsayılan) kesin artan sıra şarttır; açıkken yalnız kapalı kanıt kümesiyle yatsı ertesi güne geçebilir.
+  const v = s.vakit.alanlar.map((k) => String(g?.[k] ?? "").trim().slice(0, 5));
+  if (v.some((x) => !SAAT.test(x))) throw new AwqatHatasi("VERI", `${t}: geçersiz saat`);
   if (!sirali(v)) throw new AwqatHatasi("VERI", `${t}: vakitler sıralı değil`);
   const h = s.vakit.hicri && g[s.vakit.hicri] ? String(g[s.vakit.hicri]).trim() : undefined;
-  const sonuc = h ? { t, v, h } : { t, v };
-  if (ofsetEkle) {
-    const isoAlani = s.vakit.ofsetIso ?? "gregorianDateLongIso8601";
-    try {
-      sonuc.o = isoOfsetDk(g?.[isoAlani]);
-    } catch (e) {
-      throw new AwqatHatasi("VERI", `${t}: ${e.message}`);
-    }
-  }
-  return sonuc;
+  return h ? { t, v, h } : { t, v };
 }
 
 export class AwqatIstemci {
@@ -200,11 +192,26 @@ export class AwqatIstemci {
     }
   }
   /** Bir ilçenin aylık vakitleri, v1 satırları olarak. */
-  async aylik(cityId) {
+  async aylik(cityId, kaydet = null) {
     const veri = await this.getir("aylik", { cityId });
     if (!Array.isArray(veri) || veri.length === 0) throw new AwqatHatasi("VERI", "boş vakit listesi");
+    if (veri.some(g => [g?.cityId, g?.placeId].some(v => v != null && Number(v) !== Number(cityId))))
+      throw new AwqatHatasi("VERI", "Monthly yanıtında farklı yer kimliği");
     const gunler = veri.map((g) => vakitDonustur(g, this.#s));
     if (new Set(gunler.map((x) => x.t)).size !== gunler.length) throw new AwqatHatasi("VERI", "tekrarlanan tarih");
+    if (kaydet) await kaydet(veri);
+    return gunler;
+  }
+  /** Bir ilçenin günlük vakti (GET /api/PrayerTime/Daily/{cityId}), doğrulanmış v1 satır(lar)ı olarak. */
+  async gunlukVakit(cityId, kaydet = null) {
+    const ham = await this.getir("gunlukVakit", { cityId });
+    const veri = Array.isArray(ham) ? ham : (ham && typeof ham === "object" ? [ham] : []);
+    if (veri.length === 0) throw new AwqatHatasi("VERI", "Daily yanıtı boş");
+    if (veri.some((g) => [g?.cityId, g?.placeId].some((v) => v != null && Number(v) !== Number(cityId))))
+      throw new AwqatHatasi("VERI", "Daily yanıtında farklı yer kimliği");
+    const gunler = veri.map((g) => vakitDonustur(g, this.#s));
+    if (new Set(gunler.map((x) => x.t)).size !== gunler.length) throw new AwqatHatasi("VERI", "Daily yanıtında tekrarlanan tarih");
+    if (kaydet) await kaydet(veri);
     return gunler;
   }
 }
