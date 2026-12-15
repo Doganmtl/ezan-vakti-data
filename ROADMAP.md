@@ -16,3 +16,6 @@ Her fazın çıkış kriteri: ilgili kabul testleri, regresyon kontrolü, doküm
 4. Mobil v2 geçerlilik politikası (herkese açık yayından önce) · branch protection (ayrı veri dalı planı) · ~~dönem sonrası kota kararı~~ (D24: kalıcı 10 hak planı, KOTA-ANALIZI §6)
 
 - Gizlilik v2.0.0 yayını: develop → (kullanıcı onayı) main; yayın günü yürürlük tarihi işlenir. Ardından UI/UX ve beta.
+
+## Kapsam kararı — Yalnızca Türkiye (15.12.2026, Doğan)
+- Yurt dışı namaz vakti operasyonu kalıcı olarak sonlandırılmış ve aktif sistemden tamamen kaldırılmıştır. Ezan Vakti bundan sonra yalnızca Türkiye'nin 81 ili ve 973 ilçesi (869 fiziksel namaz vakti dosyası) için hizmet sunar.

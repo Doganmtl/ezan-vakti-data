@@ -18,6 +18,10 @@
    "yontem": "GET",
    "yol": "/Auth/RefreshToken/{refreshToken}"
   },
+  "gunlukVakit": {
+   "yontem": "GET",
+   "yol": "/api/PrayerTime/Daily/{cityId}"
+  },
   "aylik": {
    "yontem": "GET",
    "yol": "/api/PrayerTime/Monthly/{cityId}"

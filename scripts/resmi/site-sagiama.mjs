@@ -1,9 +1,11 @@
-// D30 — Diyanet sitesi SAĞLAMA kapısı (Dogan, 13 Ara 2026). Saf mantık + küçük, hız sınırlı, önbellekli site okuyucusu.
+// D30 (yeniden düzenleme, Doğan 14 Aralık 2026) — Diyanet sitesi YALNIZCA API UYUŞMAZLIK HAKEMİDİR.
 //
-// KURAL: Namaz vakti verisi YALNIZ Diyanet API'sinden (Awqat) gelir. Diyanet sitesinden ASLA veri alınmaz; site yalnız SAĞLAMA aracıdır.
-// Site, hangi API değerinin yayınlanacağına karar verir (ör. Monthly mi DateRange mi, ofsetli mi ham mı). Sitedeki değer dosyaya,
-// kayda, günlüğe ya da rapora YAZILMAZ (D11: yalnız türetilmiş sayılar: gün sayısı, eşleşen aday, en büyük sapma dk).
-// Hiçbir aday eşleşmezse dosya yayına girmez (karantina/bekleme). Site okunamazsa sağlanamayan dosya karantinada bekler; yayın durmaz.
+// KURAL: Diyanet Awqat Salah API tek namaz vakti veri kaynağıdır. API'den alınan eksiksiz ve teknik
+// doğrulamalardan geçen veriler doğrudan (0 site isteğiyle) yayımlanır. Diyanet internet sitesinden ASLA
+// veri üretilmez; site yalnız API servisleri (DateRange / Monthly / Daily) arasında aynı şehir, tarih ve
+// namaz vakti için fark tespit edildiğinde hangi gerçek API değerinin seçileceğine hakemlik eder.
+// Sitedeki değer doğrudan dosyaya, kayda, günlüğe ya da rapora YAZILMAZ (D11). Hiçbir API değeri eşleşmezse
+// yeni vakit üretilmez; geçerli mevcut veri korunur ve uyuşmazlık kaydedilir.
 // Bu modül ağ erişimini yalnız `siteKapisiKur` içindeki enjekte edilebilir fetchFn ile yapar; test ve kuru çalıştırma ağsızdır.
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -104,8 +106,8 @@ const isoGun = (t) => { const [d, m, y] = t.split("."); return `${y}-${m}-${d}`;
 const gunDk = (g) => g.v.map(dkSaat);
 
 /**
- * D29/D30 tam doğrulama: dosyanın HER günü sitede AYNI tarihle ve altı vakit için BİREBİR aynı olmalı. Tolerans yok, başka yıl kıyası yok.
- * Sitede olmayan gün "doğrulanamadı" sayılır (doğrulanmış sayılmaz). Dönüş: { toplam, karsilastirilan, farkli, kapsamDisi } — saat değeri içermez.
+ * Salt okunur sayısal karşılaştırma yardımcısı (denetim/test için; normal yayın kapısı değildir).
+ * Dönüş: { toplam, karsilastirilan, farkli, kapsamDisi } — saat değeri içermez (D11).
  */
 export function tamDogrula(gunler, tablo) {
   let karsilastirilan = 0, farkli = 0, kapsamDisi = 0;
@@ -118,19 +120,9 @@ export function tamDogrula(gunler, tablo) {
   return { toplam: gunler.length, karsilastirilan, farkli, kapsamDisi };
 }
 
-/** Ham adayın kararı: yalnız TÜM günler sitede var ve birebir eşitse "eslesti". */
-export function hamKarar(gunler, tablo) {
-  const tam = tamDogrula(gunler, tablo);
-  if (tam.farkli > 0) return { sonuc: "eslesmedi", sebep: `${tam.farkli}/${tam.karsilastirilan} gün sitedeki değerle uyuşmuyor`, tam };
-  if (tam.kapsamDisi > 0) return { sonuc: "saglanamadi", sebep: `${tam.kapsamDisi}/${tam.toplam} gün sitede yok (doğrulanamaz)`, tam };
-  return { sonuc: "eslesti", aday: "ham", tam };
-}
-
-/** İstek ÖNCESİ kapsam denetimi: verilen tarihlerin (ISO) hepsi sitede var mı? Eksik gün sayısını döndürür (API isteği gerekmeden karar için). */
-export function eksikSiteGunu(isoGunler, tablo) { let n = 0; for (const d of isoGunler) if (!tablo.has(d)) n++; return n; }
-
 /**
  * Monthly ↔ yayındaki (DateRange) uyuşmazlığında HÜCRE bazında hakem: sitede hangi API değeri görünüyorsa o seçilir.
+ * Uyuşmayan hücre yoksa site tablosuna bakılmaz.
  * eski/yeni: aynı tarihleri içeren gün listeleri (eski = yayındaki, yeni = Monthly). Dönüş: { gunler (yeni liste), degisti (Monthly'den alınan hücre),
  * korundu (yayındakini koruyan hücre), cozulemeyen: [{tarih, vakit}] (sitede iki değerden hiçbiri yok ya da site günü yok) }.
  */
@@ -154,37 +146,76 @@ export function gunHakemi(eskiGunler, yeniGunler, tablo) {
   return { gunler, degisti, korundu, cozulemeyen };
 }
 
-/** Kayda/günlüğe yazılabilir sağlama özeti (D11: saat değeri yok). */
-export function sagiamaOzeti(karar, zaman) {
-  const t = karar.tam ?? {};
-  return { kaynak: "diyanet-site", zaman, sonuc: karar.sonuc, ...(karar.aday ? { aday: karar.aday } : {}), toplam: t.toplam ?? 0, tamGun: t.karsilastirilan ?? 0, tamFark: t.farkli ?? 0, kapsamDisi: t.kapsamDisi ?? 0 };
+/** Sitedeki değerle uyuşmayan günlerin ISO tarih listesini döndürür (saat değeri içermez). */
+export function farkliTarihler(gunler, tablo) {
+  const liste = [];
+  for (const g of gunler) {
+    const iso = isoGun(g.t);
+    const s = tablo.get(iso);
+    if (!s) continue;
+    if (gunDk(g).some((x, i) => x !== s[i])) liste.push(iso);
+  }
+  return liste;
 }
 
 /**
- * Dosya kapısı: dosyanın TÜM günleri sitede aynı tarihle birebir eşit olmalı. Uyuşmazlık → SagiamaHatasi("SAGLAMA");
- * sitede olmayan gün → SagiamaHatasi("SITE_KAPSAM") (doğrulanamayan veri yayınlanmaz).
+ * Çoklu API adayı hakemi (DateRange / Monthly / Daily): YALNIZCA API adaylarının farklı değer döndürdüğü
+ * hücrelerde Diyanet sitesine bakar ve gerçek Awqat API adayları içinden siteyle birebir eşleşen değeri seçer.
+ * API uçları birbiriyle uyuşuyorsa siteye bakılmaz; site değeri asla doğrudan vakit kaynağı olarak yazılmaz.
+ * adaylar: [{ uc: "Monthly"|"Daily"|..., gunler: Map("YYYY-MM-DD" → {t,v,...}) }].
  */
-export function dosyaKapisi(gunler, tablo) {
-  const t = tamDogrula(gunler, tablo);
-  if (t.farkli > 0) throw new SagiamaHatasi("SAGLAMA", `site sağlaması: ${t.farkli}/${t.karsilastirilan} gün sitedeki değerle uyuşmuyor; dosya yayınlanmadı`);
-  if (t.kapsamDisi > 0) throw new SagiamaHatasi("SITE_KAPSAM", `${t.kapsamDisi}/${t.toplam} gün sitede yok (doğrulanamaz); dosya yayınlanmadı`);
-  return t;
+export function cokluGunHakemi(eskiGunler, adaylar, tablo) {
+  let degisti = 0, korundu = 0;
+  const cozulemeyen = [], secilenUclar = {};
+  const gunler = eskiGunler.map((g) => {
+    const iso = isoGun(g.t);
+    const diger = adaylar.map((a) => ({ uc: a.uc, gun: a.gunler.get(iso) })).filter((x) => x.gun);
+    if (!diger.length) return g;
+    const s = tablo?.get(iso);
+    const v = g.v.map((x, i) => {
+      const tumu = [{ uc: "taban", saat: x }, ...diger.map((d) => ({ uc: d.uc, saat: d.gun.v[i] }))];
+      const tekil = new Set(tumu.map((a) => a.saat));
+      if (tekil.size === 1) return x; // API uçları uyuşuyor: site kontrolü yapılmaz (D30 14 Ara 2026)
+      const sv = s?.[i];
+      if (sv === undefined) {
+        cozulemeyen.push({ tarih: iso, vakit: i });
+        return x;
+      }
+      if (sv === dkSaat(x)) { korundu++; return x; }
+      const uyan = diger.find((d) => dkSaat(d.gun.v[i]) === sv);
+      if (uyan) {
+        degisti++;
+        secilenUclar[uyan.uc] = (secilenUclar[uyan.uc] ?? 0) + 1;
+        return uyan.gun.v[i];
+      }
+      cozulemeyen.push({ tarih: iso, vakit: i });
+      return x;
+    });
+    return { ...g, v };
+  });
+  return { gunler, degisti, korundu, cozulemeyen, secilenUclar };
 }
 
 /**
  * Türkiye Monthly yolu: aylik-dogrulama.karsilastir() sonucu "degisti" ise (Monthly ↔ yayındaki farkı) her hücreyi sitede görünen API değerine göre çözer.
- * Çözülemeyen hücre varsa sonuç DEĞİŞMEZ (D28 yayındakini korur). Hepsi çözülürse sonuc "hakemli": yayındaki değerler sitedekiyle uyumluysa dosya aynen
- * (dogrulama esit), değilse yalnız site tarafından doğrulanan Monthly hücreleri alınmış yeni sürüm (duzeltildi). Dönüş sonucuna hakem özeti (sayılar) eklenir.
+ * Opsiyonel dailyGunler verilirse (yalnız gerçek Daily API yanıtından) üçlü hakemlik [yayındaki, Monthly, Daily] yapılır.
+ * Çözülemeyen hücre varsa sonuç DEĞİŞMEZ (D28 yayındakini korur). Hepsi çözülürse sonuc "hakemli".
  */
-export function monthlyHakemi(k, eski, tablo, { alindi, calisma }) {
+export function monthlyHakemi(k, eski, tablo, { alindi, calisma, dailyGunler = null }) {
   if (k.sonuc !== "degisti") return k;
-  const r = gunHakemi(eski.gunler, k.dosya.gunler, tablo);
-  const hakem = { degisti: r.degisti, korundu: r.korundu, cozulemeyen: r.cozulemeyen.length };
+  const r = dailyGunler && dailyGunler.length
+    ? cokluGunHakemi(eski.gunler, [
+        { uc: "Monthly", gunler: new Map(k.dosya.gunler.map((g) => [isoGun(g.t), g])) },
+        { uc: "Daily", gunler: new Map(dailyGunler.map((g) => [isoGun(g.t), g])) },
+      ], tablo)
+    : gunHakemi(eski.gunler, k.dosya.gunler, tablo);
+  const hakem = { degisti: r.degisti, korundu: r.korundu, cozulemeyen: r.cozulemeyen.length, ...(r.cozulemeyen.length ? { cozulemeyenTarihler: [...new Set(r.cozulemeyen.map((c) => c.tarih))] } : {}), ...(r.secilenUclar ? { secilenUclar: r.secilenUclar } : {}) };
   if (r.cozulemeyen.length) return { ...k, hakem };
   const dogrulama = (sonuc) => ({ zaman: alindi, uc: "Monthly", ilk: k.ortak.ilk, son: k.ortak.son, gun: k.ortak.gun, sonuc, calisma });
   if (r.degisti === 0) return { sonuc: "hakemli", ortak: k.ortak, farklar: [], azamiDakika: 0, hakem, dosya: { ...eski, dogrulama: dogrulama("esit") } };
   const etkilenen = new Set(r.gunler.filter((g, i) => g.v.join() !== eski.gunler[i].v.join()).map((g) => g.t)).size;
-  const duzeltmeler = [...(eski.duzeltmeler ?? []), { zaman: alindi, uc: "Monthly", ilk: k.ortak.ilk, son: k.ortak.son, gun: etkilenen, calisma }].slice(-AZAMI_DUZELTME);
+  const duzeltmeUc = r.secilenUclar?.Daily && !r.secilenUclar?.Monthly ? "Daily" : "Monthly";
+  const duzeltmeler = [...(eski.duzeltmeler ?? []), { zaman: alindi, uc: duzeltmeUc, ilk: k.ortak.ilk, son: k.ortak.son, gun: etkilenen, calisma }].slice(-AZAMI_DUZELTME);
   const yeni = { ...eski, guncelleme: alindi, gunler: r.gunler, duzeltmeler, surum: surumHesapla(r.gunler), dogrulama: dogrulama("duzeltildi") };
   return { sonuc: "hakemli", ortak: k.ortak, farklar: [], azamiDakika: 0, hakem, dosya: yeni, eskiSurum: eski.surum, yeniSurum: yeni.surum };
 }

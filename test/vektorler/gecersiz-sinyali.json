@@ -1,110 +1,30 @@
 {
  "surum": 1,
- "aciklama": "Ortak geçersiz kılma vektörleri (data/Android/iOS). liste + durum → beklenen; geçiş: önceki→yeni kabul/red. Saat değeri yok.",
+ "aciklama": "Ortak geçersiz kılma vektörleri — yalnız Türkiye kapsamı (data/Android/iOS). liste + durum → beklenen; geçiş: önceki→yeni kabul/red. Saat değeri yok.",
  "liste": {
   "surum": 1,
   "seri": 3,
-  "guncelleme": "2026-12-14T00:00:00.000Z",
+  "guncelleme": "2026-12-15T00:00:00.000Z",
   "kayitlar": [
-   {
-    "kapsam": "yurtdisi",
-    "vakitIlceId": 12059,
-    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    "guncelleme": null,
-    "neden": "D29_DONUSUM"
-   },
-   {
-    "kapsam": "yurtdisi",
-    "vakitIlceId": 12100,
-    "sha256": null,
-    "guncelleme": "2026-12-13T12:00:00.000Z",
-    "anlam": "0123456789ab",
-    "neden": "SITE_UYUSMAZ"
-   },
    {
     "kapsam": "turkiye",
     "vakitIlceId": 9541,
     "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-    "guncelleme": null
+    "guncelleme": null,
+    "neden": "SITE_UYUSMAZ"
+   },
+   {
+    "kapsam": "turkiye",
+    "vakitIlceId": 9206,
+    "sha256": null,
+    "guncelleme": "2026-12-13T12:00:00.000Z",
+    "neden": "SITE_UYUSMAZ"
    }
   ]
  },
  "durumlar": [
   {
    "ad": "sha256 eşleşir → geçersiz",
-   "kapsam": "yurtdisi",
-   "vakitIlceId": 12059,
-   "dosya": {
-    "surum": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-    "guncelleme": "2026-12-12T00:00:00.000Z"
-   },
-   "beklenen": true
-  },
-  {
-   "ad": "aynı kimlik, yeni sürüm → geçerli",
-   "kapsam": "yurtdisi",
-   "vakitIlceId": 12059,
-   "dosya": {
-    "surum": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-    "guncelleme": "2026-12-14T00:00:00.000Z"
-   },
-   "beklenen": false
-  },
-  {
-   "ad": "sha256 null + guncelleme: önceki sürüm geçersiz (anlam eşleşir)",
-   "kapsam": "yurtdisi",
-   "vakitIlceId": 12100,
-   "dosya": {
-    "surum": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-    "guncelleme": "2026-12-13T00:00:00.000Z"
-   },
-   "anlam": "0123456789ab",
-   "beklenen": true
-  },
-  {
-   "ad": "sha256 null + guncelleme: sonraki sürüm geçerli",
-   "kapsam": "yurtdisi",
-   "vakitIlceId": 12100,
-   "dosya": {
-    "surum": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-    "guncelleme": "2026-12-13T13:00:00.000Z"
-   },
-   "anlam": "0123456789ab",
-   "beklenen": false
-  },
-  {
-   "ad": "anlam uyuşmuyor → geçerli",
-   "kapsam": "yurtdisi",
-   "vakitIlceId": 12100,
-   "dosya": {
-    "surum": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-    "guncelleme": "2026-12-13T00:00:00.000Z"
-   },
-   "anlam": "ffffffffffff",
-   "beklenen": false
-  },
-  {
-   "ad": "anlamsız dosya, anlamlı kayıt → geçerli",
-   "kapsam": "yurtdisi",
-   "vakitIlceId": 12100,
-   "dosya": {
-    "surum": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-    "guncelleme": "2026-12-13T00:00:00.000Z"
-   },
-   "beklenen": false
-  },
-  {
-   "ad": "kimlik çakışması: Türkiye 9541 kaydı yurt dışı 9541 dosyasına UYGULANMAZ",
-   "kapsam": "yurtdisi",
-   "vakitIlceId": 9541,
-   "dosya": {
-    "surum": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-    "guncelleme": "2026-12-12T00:00:00.000Z"
-   },
-   "beklenen": false
-  },
-  {
-   "ad": "Türkiye kaydı Türkiye dosyasına uygulanır",
    "kapsam": "turkiye",
    "vakitIlceId": 9541,
    "dosya": {
@@ -114,11 +34,41 @@
    "beklenen": true
   },
   {
-   "ad": "listede olmayan kimlik → geçerli",
-   "kapsam": "yurtdisi",
-   "vakitIlceId": 1,
+   "ad": "aynı kimlik, yeni sürüm → geçerli",
+   "kapsam": "turkiye",
+   "vakitIlceId": 9541,
    "dosya": {
-    "surum": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "surum": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "guncelleme": "2026-12-14T00:00:00.000Z"
+   },
+   "beklenen": false
+  },
+  {
+   "ad": "sha256 null + guncelleme: önceki sürüm geçersiz",
+   "kapsam": "turkiye",
+   "vakitIlceId": 9206,
+   "dosya": {
+    "surum": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "guncelleme": "2026-12-13T00:00:00.000Z"
+   },
+   "beklenen": true
+  },
+  {
+   "ad": "sha256 null + guncelleme: sonraki sürüm geçerli",
+   "kapsam": "turkiye",
+   "vakitIlceId": 9206,
+   "dosya": {
+    "surum": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "guncelleme": "2026-12-13T13:00:00.000Z"
+   },
+   "beklenen": false
+  },
+  {
+   "ad": "listede olmayan ilçe kimliği → geçerli",
+   "kapsam": "turkiye",
+   "vakitIlceId": 9146,
+   "dosya": {
+    "surum": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
     "guncelleme": "2026-12-12T00:00:00.000Z"
    },
    "beklenen": false
@@ -130,56 +80,28 @@
    "onceki": {
     "surum": 1,
     "seri": 3,
-    "guncelleme": "2026-12-14T00:00:00.000Z",
+    "guncelleme": "2026-12-15T00:00:00.000Z",
     "kayitlar": [
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12059,
-      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "guncelleme": null,
-      "neden": "D29_DONUSUM"
-     },
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12100,
-      "sha256": null,
-      "guncelleme": "2026-12-13T12:00:00.000Z",
-      "anlam": "0123456789ab",
-      "neden": "SITE_UYUSMAZ"
-     },
      {
       "kapsam": "turkiye",
       "vakitIlceId": 9541,
       "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "guncelleme": null
+      "guncelleme": null,
+      "neden": "SITE_UYUSMAZ"
      }
     ]
    },
    "yeni": {
     "surum": 1,
     "seri": 3,
-    "guncelleme": "2026-12-14T00:00:00.000Z",
+    "guncelleme": "2026-12-15T00:00:00.000Z",
     "kayitlar": [
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12059,
-      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "guncelleme": null,
-      "neden": "D29_DONUSUM"
-     },
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12100,
-      "sha256": null,
-      "guncelleme": "2026-12-13T12:00:00.000Z",
-      "anlam": "0123456789ab",
-      "neden": "SITE_UYUSMAZ"
-     },
      {
       "kapsam": "turkiye",
       "vakitIlceId": 9541,
       "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "guncelleme": null
+      "guncelleme": null,
+      "neden": "SITE_UYUSMAZ"
      }
     ]
    },
@@ -190,62 +112,35 @@
    "onceki": {
     "surum": 1,
     "seri": 3,
-    "guncelleme": "2026-12-14T00:00:00.000Z",
+    "guncelleme": "2026-12-15T00:00:00.000Z",
     "kayitlar": [
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12059,
-      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "guncelleme": null,
-      "neden": "D29_DONUSUM"
-     },
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12100,
-      "sha256": null,
-      "guncelleme": "2026-12-13T12:00:00.000Z",
-      "anlam": "0123456789ab",
-      "neden": "SITE_UYUSMAZ"
-     },
      {
       "kapsam": "turkiye",
       "vakitIlceId": 9541,
       "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "guncelleme": null
+      "guncelleme": null,
+      "neden": "SITE_UYUSMAZ"
      }
     ]
    },
    "yeni": {
     "surum": 1,
     "seri": 4,
-    "guncelleme": "2026-12-14T00:00:00.000Z",
+    "guncelleme": "2026-12-15T00:00:00.000Z",
     "kayitlar": [
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12059,
-      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "guncelleme": null,
-      "neden": "D29_DONUSUM"
-     },
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12100,
-      "sha256": null,
-      "guncelleme": "2026-12-13T12:00:00.000Z",
-      "anlam": "0123456789ab",
-      "neden": "SITE_UYUSMAZ"
-     },
      {
       "kapsam": "turkiye",
       "vakitIlceId": 9541,
       "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "guncelleme": null
+      "guncelleme": null,
+      "neden": "SITE_UYUSMAZ"
      },
      {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12103,
+      "kapsam": "turkiye",
+      "vakitIlceId": 9206,
       "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-      "guncelleme": null
+      "guncelleme": null,
+      "neden": "SITE_UYUSMAZ"
      }
     ]
    },
@@ -256,56 +151,28 @@
    "onceki": {
     "surum": 1,
     "seri": 3,
-    "guncelleme": "2026-12-14T00:00:00.000Z",
+    "guncelleme": "2026-12-15T00:00:00.000Z",
     "kayitlar": [
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12059,
-      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "guncelleme": null,
-      "neden": "D29_DONUSUM"
-     },
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12100,
-      "sha256": null,
-      "guncelleme": "2026-12-13T12:00:00.000Z",
-      "anlam": "0123456789ab",
-      "neden": "SITE_UYUSMAZ"
-     },
      {
       "kapsam": "turkiye",
       "vakitIlceId": 9541,
       "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "guncelleme": null
+      "guncelleme": null,
+      "neden": "SITE_UYUSMAZ"
      }
     ]
    },
    "yeni": {
     "surum": 1,
     "seri": 2,
-    "guncelleme": "2026-12-14T00:00:00.000Z",
+    "guncelleme": "2026-12-15T00:00:00.000Z",
     "kayitlar": [
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12059,
-      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "guncelleme": null,
-      "neden": "D29_DONUSUM"
-     },
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12100,
-      "sha256": null,
-      "guncelleme": "2026-12-13T12:00:00.000Z",
-      "anlam": "0123456789ab",
-      "neden": "SITE_UYUSMAZ"
-     },
      {
       "kapsam": "turkiye",
       "vakitIlceId": 9541,
       "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "guncelleme": null
+      "guncelleme": null,
+      "neden": "SITE_UYUSMAZ"
      }
     ]
    },
@@ -316,44 +183,22 @@
    "onceki": {
     "surum": 1,
     "seri": 3,
-    "guncelleme": "2026-12-14T00:00:00.000Z",
+    "guncelleme": "2026-12-15T00:00:00.000Z",
     "kayitlar": [
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12059,
-      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "guncelleme": null,
-      "neden": "D29_DONUSUM"
-     },
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12100,
-      "sha256": null,
-      "guncelleme": "2026-12-13T12:00:00.000Z",
-      "anlam": "0123456789ab",
-      "neden": "SITE_UYUSMAZ"
-     },
      {
       "kapsam": "turkiye",
       "vakitIlceId": 9541,
       "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "guncelleme": null
+      "guncelleme": null,
+      "neden": "SITE_UYUSMAZ"
      }
     ]
    },
    "yeni": {
     "surum": 1,
     "seri": 4,
-    "guncelleme": "2026-12-14T00:00:00.000Z",
-    "kayitlar": [
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12059,
-      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "guncelleme": null,
-      "neden": "D29_DONUSUM"
-     }
-    ]
+    "guncelleme": "2026-12-15T00:00:00.000Z",
+    "kayitlar": []
    },
    "beklenen": "red"
   },
@@ -362,62 +207,35 @@
    "onceki": {
     "surum": 1,
     "seri": 3,
-    "guncelleme": "2026-12-14T00:00:00.000Z",
+    "guncelleme": "2026-12-15T00:00:00.000Z",
     "kayitlar": [
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12059,
-      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "guncelleme": null,
-      "neden": "D29_DONUSUM"
-     },
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12100,
-      "sha256": null,
-      "guncelleme": "2026-12-13T12:00:00.000Z",
-      "anlam": "0123456789ab",
-      "neden": "SITE_UYUSMAZ"
-     },
      {
       "kapsam": "turkiye",
       "vakitIlceId": 9541,
       "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "guncelleme": null
+      "guncelleme": null,
+      "neden": "SITE_UYUSMAZ"
      }
     ]
    },
    "yeni": {
     "surum": 1,
     "seri": 3,
-    "guncelleme": "2026-12-14T00:00:00.000Z",
+    "guncelleme": "2026-12-15T00:00:00.000Z",
     "kayitlar": [
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12059,
-      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "guncelleme": null,
-      "neden": "D29_DONUSUM"
-     },
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12100,
-      "sha256": null,
-      "guncelleme": "2026-12-13T12:00:00.000Z",
-      "anlam": "0123456789ab",
-      "neden": "SITE_UYUSMAZ"
-     },
      {
       "kapsam": "turkiye",
       "vakitIlceId": 9541,
       "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "guncelleme": null
+      "guncelleme": null,
+      "neden": "SITE_UYUSMAZ"
      },
      {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12103,
+      "kapsam": "turkiye",
+      "vakitIlceId": 9206,
       "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-      "guncelleme": null
+      "guncelleme": null,
+      "neden": "SITE_UYUSMAZ"
      }
     ]
    },
@@ -428,56 +246,28 @@
    "onceki": {
     "surum": 1,
     "seri": 3,
-    "guncelleme": "2026-12-14T00:00:00.000Z",
+    "guncelleme": "2026-12-15T00:00:00.000Z",
     "kayitlar": [
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12059,
-      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "guncelleme": null,
-      "neden": "D29_DONUSUM"
-     },
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12100,
-      "sha256": null,
-      "guncelleme": "2026-12-13T12:00:00.000Z",
-      "anlam": "0123456789ab",
-      "neden": "SITE_UYUSMAZ"
-     },
      {
       "kapsam": "turkiye",
       "vakitIlceId": 9541,
       "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "guncelleme": null
+      "guncelleme": null,
+      "neden": "SITE_UYUSMAZ"
      }
     ]
    },
    "yeni": {
     "surum": 1,
     "seri": 4,
-    "guncelleme": "2026-12-14T00:00:00.000Z",
+    "guncelleme": "2026-12-15T00:00:00.000Z",
     "kayitlar": [
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12059,
-      "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
-      "guncelleme": null,
-      "neden": "D29_DONUSUM"
-     },
-     {
-      "kapsam": "yurtdisi",
-      "vakitIlceId": 12100,
-      "sha256": null,
-      "guncelleme": "2026-12-13T12:00:00.000Z",
-      "anlam": "0123456789ab",
-      "neden": "SITE_UYUSMAZ"
-     },
      {
       "kapsam": "turkiye",
       "vakitIlceId": 9541,
-      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "guncelleme": null
+      "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "guncelleme": null,
+      "neden": "SITE_UYUSMAZ"
      }
     ]
    },
