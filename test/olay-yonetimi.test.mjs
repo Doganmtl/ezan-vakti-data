@@ -262,7 +262,8 @@ test("AUT-003: GitHub koruması tek yerde ve publish-data.sh ile aynı kurallar�
     ["dispatch", { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/main", GITHUB_EVENT_NAME: "workflow_dispatch", GITHUB_RUN_ATTEMPT: "1" }, true],
     ["ref", { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/x", GITHUB_EVENT_NAME: "schedule", GITHUB_RUN_ATTEMPT: "1" }, false],
     ["olay", { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/main", GITHUB_EVENT_NAME: "push", GITHUB_RUN_ATTEMPT: "1" }, false],
-    ["rerun", { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/main", GITHUB_EVENT_NAME: "schedule", GITHUB_RUN_ATTEMPT: "2" }, false],
+    ["rerun", { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/main", GITHUB_EVENT_NAME: "schedule", GITHUB_RUN_ATTEMPT: "2" }, true],
+    ["invalid attempt", { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/main", GITHUB_EVENT_NAME: "schedule", GITHUB_RUN_ATTEMPT: "0" }, false],
   ];
   const { a } = await depo();
   betikKur(a);

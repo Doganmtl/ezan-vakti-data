@@ -8,7 +8,7 @@ case "$kind" in
 esac
 yayinla() {
 base=$(git rev-parse HEAD)
-# GitHub Actions must be an original main schedule/manual run, not a rerun (kurallar TEK yerde: scripts/resmi/yayin-koruma.mjs; yerel/test ortamında izin).
+# GitHub Actions must be a valid main schedule/manual run (kurallar TEK yerde: scripts/resmi/yayin-koruma.mjs; yerel/test ortamında izin).
 node scripts/resmi/yayin-koruma.mjs eylem "$base" || exit 1
 # Yayın çakışması (D28): main koşu sırasında ilerlediyse (ör. yalnız kod/belge/başka veri kapsamı), koşunun ürettiği
 # veri yok sayılmaz. Güncel main alınır; main, BU yayının kapsamındaki dosyalara dokunmadıysa checkout yalnız
@@ -22,6 +22,10 @@ else
 fi
 remote=$(git rev-parse FETCH_HEAD)
 if [ "$base" != "$remote" ]; then
+  # Yeniden denemede eski kodla yayın yapma; özgün koşuların D28 davranışı korunur.
+  if [ "${GITHUB_ACTIONS:-}" = true ] && [ "${GITHUB_RUN_ATTEMPT:-1}" != 1 ]; then
+    echo "DATA_PUBLISH: stale checkout; refusing to publish" >&2; exit 1
+  fi
   git merge-base --is-ancestor "$base" "$remote" || { echo "DATA_PUBLISH: stale checkout; refusing to publish" >&2; exit 1; }
   if [ -n "$(git diff --name-only "$base" "$remote" -- "${scope[@]}")" ]; then
     echo "DATA_PUBLISH: stale checkout; refusing to publish" >&2
