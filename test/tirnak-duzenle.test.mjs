@@ -53,6 +53,14 @@ test("metinBicimle: kaynak tırnaklarını soyar, kesik metni işaretler, denges
   const uzun = "\"" + "Allah’ım bize merhamet eyle ve ".repeat(9) + "bizi";
   const k = metinBicimle(uzun, "dua");
   assert.ok(k.endsWith("bizi…") && !/^["“]/.test(k) && tirnakHatasi(k) === null, k);
+  // 18 Aralık canlı logunda görülen çift açılış; devamı sentetik, kelimeler aynen kalmalı.
+  const dua = "Allah'ım! Örnek test metni.";
+  for (const ham of ['""' + dua, '""' + dua + '"', '""' + dua + '”']) {
+    assert.equal(metinBicimle(ham, "dua"), dua);
+    assert.equal(tirnakHatasi(ham), "dış veya yetim tırnak");
+    assert.equal(tirnakHatasi(metinBicimle(ham, "dua")), null);
+  }
+  assert.throws(() => metinBicimle('""Ona “Gel dedi ve gitti.', "dua"), /dengesiz tırnak/);
   assert.throws(() => metinBicimle("Ona “Gel dedi ve gitti, dönmedi.", "ayet"), /dengesiz tırnak/);
   assert.throws(() => metinBicimle("\"\"", "ayet"), /boş ya da eksik/);
 });

@@ -1,5 +1,10 @@
 # Görev listesi — data
 
+## 18 Aralık 2026 — günün içeriği çift tırnak regresyonu (ChatGPT, taslak)
+- Dal: `codex/gunluk-cift-tirnak-regresyonu`. 18 Aralık koşularında DailyContent başarılı, dua biçim validasyonu reddetti; log yalnız önizleme içeriyor, tam ham veri yok.
+- Kabul: çoklu dış tırnaklar güvenle soyulur, iç alıntılar ve kesmeler korunur, kesin olmayan iç hatalar yayın doğrulamasından geçmez. Mevcut 30 test + 6 yeni vektör (36/36) ve bağımsız günlük yayın testi (1/1) yerelde geçti; main arşivi de 36/36 geçti. Tam paket ve canlı doğrulama yapılmadı.
+- Android/iOS ortak vektörleri ve uygulama kodu sonraki mobil güncellemede eşitlenmeli; JSON şeması değişmez. Risk: logda görünmeyen farklı iç tırnak hatası olursa kayıt yine reddedilir. Geri dönüş: PR kapatma veya ayrı revert; canlı veri değişmez. Develop üretimden geride; main'e yalnız bu düzeltme ayrı onayla taşınır.
+
 ## 14 Aralık 2026 — Run 49175114470 (ChatGPT, ayrı taslak)
 - Kapsam: UTC/TRT test fixture ve alınmamış kota worktree'sinin kaydetme koruması; veri, doğrulama ve kota politikası değişmez.
 - Kabul: TRT gece yarısı ve UTC ayrışması testleri, sahte dizin/gerçek eksik defter testleri, tüm offline suite. Tam suite ve merge kullanıcı onayı bekler; canlı istek ve tetikleme yok.
