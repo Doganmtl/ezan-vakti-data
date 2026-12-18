@@ -1,8 +1,8 @@
 {
  "surum": 1,
- "okumaZamani": "2026-12-18T10:47:52.053Z",
+ "okumaZamani": "2026-12-18T11:11:14.594Z",
  "gun": "2026-12-18",
- "kaynak": "Günlük içerik #50279052030 (DailyContent)",
+ "kaynak": "Günlük içerik #50282820780 (DailyContent)",
  "not": "API = Quota/My'nin okuma anındaki bildirimi · BELGE = resmî dokümantasyon · DEFTER = çalışma sonrası kendi sayımımız",
  "tablo": [
   {
@@ -11,7 +11,7 @@
    "hizmet": "DailyContent/Get (DailyContent)",
    "parametre": "(grup toplamı)",
    "sinir": 15,
-   "kullanilan": 2,
+   "kullanilan": 3,
    "kalan": null,
    "asim": 0,
    "yenilenme": {
@@ -15864,14 +15864,14 @@
    "donem": "daily",
    "hizmet": "DailyContent",
    "parametre": "(hizmet toplamı)",
-   "kullanilan": 3
+   "kullanilan": 4
   },
   {
    "kaynak": "DEFTER",
    "donem": "daily",
    "hizmet": "DailyContent",
    "parametre": "",
-   "kullanilan": 3
+   "kullanilan": 4
   },
   {
    "kaynak": "DEFTER",
@@ -16095,14 +16095,14 @@
    "donem": "monthly",
    "hizmet": "DailyContent",
    "parametre": "(hizmet toplamı)",
-   "kullanilan": 25
+   "kullanilan": 26
   },
   {
    "kaynak": "DEFTER",
    "donem": "monthly",
    "hizmet": "DailyContent",
    "parametre": "",
-   "kullanilan": 25
+   "kullanilan": 26
   },
   {
    "kaynak": "DEFTER",
@@ -45327,14 +45327,14 @@
    "donem": "yearly",
    "hizmet": "DailyContent",
    "parametre": "(hizmet toplamı)",
-   "kullanilan": 28
+   "kullanilan": 29
   },
   {
    "kaynak": "DEFTER",
    "donem": "yearly",
    "hizmet": "DailyContent",
    "parametre": "",
-   "kullanilan": 28
+   "kullanilan": 29
   },
   {
    "kaynak": "DEFTER",
