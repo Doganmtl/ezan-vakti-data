@@ -23,6 +23,12 @@
   {"ad": "köşeli tırnak sarma", "girdi": "«Allah’ım, bizi bağışla.»", "dis": "Allah’ım, bizi bağışla.", "kart": "“Allah’ım, bizi bağışla.”"},
   {"ad": "tek ' ile biten metne dokunulmaz", "girdi": "Seni şüphelendireni bırak. Yalan ise şüpheden ibarettir.’", "dis": "Seni şüphelendireni bırak. Yalan ise şüpheden ibarettir.’", "kart": "“Seni şüphelendireni bırak. Yalan ise şüpheden ibarettir.’”"},
   {"ad": "#15 kıvrık açılış, tek ’ kapanış", "girdi": "“Seni şüphelendireni bırak. Yalan ise şüpheden ibarettir.’", "dis": "Seni şüphelendireni bırak. Yalan ise şüpheden ibarettir.’", "kart": "“Seni şüphelendireni bırak. Yalan ise şüpheden ibarettir.’”"},
+  {"ad": "çift düz açılış, tek kapanış (18 Aralık hata biçimi)", "girdi": "\"\"Allah'ım! Örnek test metni.\"", "dis": "Allah'ım! Örnek test metni.", "kart": "“Allah'ım! Örnek test metni.”"},
+  {"ad": "çift düz açılış, kapanış yok", "girdi": "\"\"Örnek test metni.", "dis": "Örnek test metni.", "kart": "“Örnek test metni.”"},
+  {"ad": "çoklu dış tırnak, karışık kapanış", "girdi": "\"\"“Örnek test metni.”\"", "dis": "Örnek test metni.", "kart": "“Örnek test metni.”"},
+  {"ad": "çift düz açılış, gerçek iç alıntı korunur", "girdi": "\"\"Gel\" dedi ve gitti.", "dis": "\"Gel\" dedi ve gitti.", "kart": "\"Gel\" dedi ve gitti."},
+  {"ad": "çoklu düz kapanış", "girdi": "Örnek test metni.\"\"", "dis": "Örnek test metni.", "kart": "“Örnek test metni.”"},
+  {"ad": "çoklu dış tırnak iç hatayı gizlemez", "girdi": "\"\"Ona “Gel dedi ve gitti.", "dis": "\"\"Ona “Gel dedi ve gitti.", "kart": "\"\"Ona “Gel dedi ve gitti."},
   {"ad": "yalnız tırnak", "girdi": "\"\"", "dis": "", "kart": ""},
   {"ad": "boş", "girdi": "", "dis": "", "kart": ""},
   {"ad": "dengesiz iç tırnak sarılmaz", "girdi": "Ona “Gel dedi ve gitti.", "dis": "Ona “Gel dedi ve gitti.", "kart": "Ona “Gel dedi ve gitti."}
