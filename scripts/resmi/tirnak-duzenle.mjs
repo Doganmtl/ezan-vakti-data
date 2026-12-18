@@ -41,13 +41,29 @@ function birAdim(t) {
   }
   // 2) Yalnız bütün metni saran ‘…’ (içinde başka ‘ yok; kesme ’ serbest).
   if (ilk === "‘" && son === "’" && !t.slice(1, -1).includes("‘")) return t.slice(1, -1);
-  if (dengeliMi(t)) return null; // dengeli metinde yetim tırnak yoktur (diyalog korunur)
-  // 3) Baştaki yetim tırnak.
+  // 3) Ardışık dış tırnaklar: tek tek kaldırma ara adımda dengeli olmayabilir.
+  // İçeride çift tırnak yoksa tüm uç grubu yalnız biçimdir; kelime/kesme değişmez.
+  const bas = t.match(/^["“«]+/)?.[0] ?? "";
+  const sonBlok = t.slice(bas.length).match(/["”»]+$/)?.[0] ?? "";
+  if (bas.length >= 2 || sonBlok.length >= 2) {
+    const ic = t.slice(bas.length, t.length - sonBlok.length);
+    if (![...ic].some(c => AILE.has(c))) return ic;
+    // İç alıntı varsa yalnız tek, açıkça yinelenmiş uç işaretinin çıkarılması
+    // dengeyi sağlıyorsa kabul edilir. İki farklı aday varsa yorum yapılmaz.
+    if (!dengeliMi(t)) {
+      const adaylar = [];
+      if (bas.length >= 2 && bas[0] === bas[1] && dengeliMi(t.slice(1))) adaylar.push(t.slice(1));
+      if (sonBlok.length >= 2 && sonBlok.at(-1) === sonBlok.at(-2) && dengeliMi(t.slice(0, -1))) adaylar.push(t.slice(0, -1));
+      if (adaylar.length === 1) return adaylar[0];
+    }
+  }
+  if (dengeliMi(t)) return null; // dengeli iç diyalog korunur
+  // 4) Baştaki yetim tırnak.
   if (ACILIS.has(ilk)) {
     const kalan = t.slice(1);
     if (ilk === '"' ? !duzVar(kalan) : dengeliMi(kalan)) return kalan;
   }
-  // 4) Sondaki yetim tırnak.
+  // 5) Sondaki yetim tırnak.
   if (KAPANIS.has(son)) {
     const kalan = t.slice(0, -1);
     if (son === '"' ? !duzVar(kalan) : dengeliMi(kalan)) return kalan;
