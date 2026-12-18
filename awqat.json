@@ -44,6 +44,12 @@
    "uc": "DailyContent",
    "istek": 3,
    "zaman": "2026-12-18T11:11:16.223Z"
+  },
+  {
+   "calisma": "50309401813",
+   "uc": "DateRange",
+   "istek": 0,
+   "zaman": "2026-12-18T13:56:03.065Z"
   }
  ]
 }
