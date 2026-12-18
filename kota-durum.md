@@ -1,12 +1,12 @@
 # Diyanet kota durumu
 
-- Okuma: 2026-12-18T07:59:40.291Z (İstanbul günü 2026-12-18)
-- Kaynak: Günlük içerik #50252407593 (DailyContent)
+- Okuma: 2026-12-18T10:47:52.053Z (İstanbul günü 2026-12-18)
+- Kaynak: Günlük içerik #50279052030 (DailyContent)
 - API = Quota/My'nin okuma anındaki bildirimi · BELGE = resmî dokümantasyon · DEFTER = çalışma sonrası kendi sayımımız
 
 | Kaynak | Dönem | Hizmet | Parametre | Sınır | Kullanılan | Kalan | Aşım | Yenilenme | Not |
 |---|---|---|---|---|---|---|---|---|---|
-| API | daily | DailyContent/Get (DailyContent) | (grup toplamı) | 15 | 1 |  | 0 | {"bas":"2026-12-18T00:00:00","son":"2026-12-18T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
+| API | daily | DailyContent/Get (DailyContent) | (grup toplamı) | 15 | 2 |  | 0 | {"bas":"2026-12-18T00:00:00","son":"2026-12-18T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
 | API | daily | Place/City (Place/Cities) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-18T00:00:00","son":"2026-12-18T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
 | API | daily | Place/CityDetail (Place/CityDetail) | (grup toplamı) | 10 | 0 |  | 0 | {"bas":"2026-12-18T00:00:00","son":"2026-12-18T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
 | API | daily | Place/Country (Place/Countries) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-18T00:00:00","son":"2026-12-18T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
@@ -1139,8 +1139,8 @@
 | API | yearly | PrayerTime/PrayerTimeRamadan (PrayerTime/Ramadan) | (grup toplamı) | 300 | 0 |  | 0 | {"bas":"2026-01-01T00:00:00","son":"2026-12-31T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
 | BELGE | daily | her hizmet | her parametre | 10 |  |  |  |  | R2: hizmet ve parametre başına günlük 10 (kalıcı politika) |
 | BELGE | monthly | PrayerTime/DateRange | her yer | 10 |  |  |  |  | R1: yer bazında aylık (Quota/My'de görünmüyor; kota defteriyle uygulanır) |
-| DEFTER | daily | DailyContent | (hizmet toplamı) |  | 2 |  |  |  |  |
-| DEFTER | daily | DailyContent |  |  | 2 |  |  |  |  |
+| DEFTER | daily | DailyContent | (hizmet toplamı) |  | 3 |  |  |  |  |
+| DEFTER | daily | DailyContent |  |  | 3 |  |  |  |  |
 | DEFTER | daily | PrayerTime/Monthly | (hizmet toplamı) |  | 30 |  |  |  |  |
 | DEFTER | daily | PrayerTime/Monthly | 9489 |  | 1 |  |  |  |  |
 | DEFTER | daily | PrayerTime/Monthly | 9490 |  | 1 |  |  |  |  |
@@ -1172,8 +1172,8 @@
 | DEFTER | daily | PrayerTime/Monthly | 9516 |  | 1 |  |  |  |  |
 | DEFTER | daily | PrayerTime/Monthly | 9517 |  | 1 |  |  |  |  |
 | DEFTER | daily | PrayerTime/Monthly | 9518 |  | 1 |  |  |  |  |
-| DEFTER | monthly | DailyContent | (hizmet toplamı) |  | 24 |  |  |  |  |
-| DEFTER | monthly | DailyContent |  |  | 24 |  |  |  |  |
+| DEFTER | monthly | DailyContent | (hizmet toplamı) |  | 25 |  |  |  |  |
+| DEFTER | monthly | DailyContent |  |  | 25 |  |  |  |  |
 | DEFTER | monthly | Place/Cities | (hizmet toplamı) |  | 285 |  |  |  |  |
 | DEFTER | monthly | Place/Cities |  |  | 2 |  |  |  |  |
 | DEFTER | monthly | Place/Cities | 1875 |  | 1 |  |  |  |  |
@@ -1192,8 +1192,8 @@
 | DEFTER | monthly | Place/States |  |  | 2 |  |  |  |  |
 | DEFTER | monthly | PrayerTime/DateRange | (hizmet toplamı) |  | 3805 |  |  |  |  |
 | DEFTER | monthly | PrayerTime/Monthly | (hizmet toplamı) |  | 591 |  |  |  |  |
-| DEFTER | yearly | DailyContent | (hizmet toplamı) |  | 27 |  |  |  |  |
-| DEFTER | yearly | DailyContent |  |  | 27 |  |  |  |  |
+| DEFTER | yearly | DailyContent | (hizmet toplamı) |  | 28 |  |  |  |  |
+| DEFTER | yearly | DailyContent |  |  | 28 |  |  |  |  |
 | DEFTER | yearly | Place/Cities | (hizmet toplamı) |  | 370 |  |  |  |  |
 | DEFTER | yearly | Place/Cities |  |  | 2 |  |  |  |  |
 | DEFTER | yearly | Place/Countries | (hizmet toplamı) |  | 2 |  |  |  |  |
