@@ -1,42 +1,8 @@
 {
  "surum": 1,
- "gun": "2026-12-19",
+ "gun": "2026-12-20",
  "sayac": {
-  "gun": {
-   "PrayerTime/Monthly": 30,
-   "PrayerTime/Monthly|9519": 1,
-   "PrayerTime/Monthly|9520": 1,
-   "PrayerTime/Monthly|9521": 1,
-   "PrayerTime/Monthly|9522": 1,
-   "PrayerTime/Monthly|9523": 1,
-   "PrayerTime/Monthly|9524": 1,
-   "PrayerTime/Monthly|9525": 1,
-   "PrayerTime/Monthly|9526": 1,
-   "PrayerTime/Monthly|9527": 1,
-   "PrayerTime/Monthly|9528": 1,
-   "PrayerTime/Monthly|9529": 1,
-   "PrayerTime/Monthly|9530": 1,
-   "PrayerTime/Monthly|9531": 1,
-   "PrayerTime/Monthly|9532": 1,
-   "PrayerTime/Monthly|9533": 1,
-   "PrayerTime/Monthly|9534": 1,
-   "PrayerTime/Monthly|9535": 1,
-   "PrayerTime/Monthly|9536": 1,
-   "PrayerTime/Monthly|9537": 1,
-   "PrayerTime/Monthly|9538": 1,
-   "PrayerTime/Monthly|9539": 1,
-   "PrayerTime/Monthly|9540": 1,
-   "PrayerTime/Monthly|9542": 1,
-   "PrayerTime/Monthly|9543": 1,
-   "PrayerTime/Monthly|9544": 1,
-   "PrayerTime/Monthly|9545": 1,
-   "PrayerTime/Monthly|9546": 1,
-   "PrayerTime/Monthly|9547": 1,
-   "PrayerTime/Monthly|9548": 1,
-   "PrayerTime/Monthly|9549": 1,
-   "DailyContent": 1,
-   "DailyContent|": 1
-  },
+  "gun": {},
   "ay": {
    "PrayerTime/DateRange": 3805,
    "PrayerTime/DateRange|9824": 1,
@@ -9172,5 +9138,45 @@
  },
  "uyusmazlikKurulum": {
   "zaman": "2026-12-12T18:31:08.636Z"
- }
+ },
+ "rezervasyonlar": [
+  {
+   "calisma": "50540236683",
+   "gun": "2026-12-20",
+   "zaman": "2026-12-19T21:14:17.552Z",
+   "kota": {
+    "PrayerTime/Monthly": 60,
+    "PrayerTime/Monthly|9550": 2,
+    "PrayerTime/Monthly|9551": 2,
+    "PrayerTime/Monthly|9552": 2,
+    "PrayerTime/Monthly|9553": 2,
+    "PrayerTime/Monthly|9554": 2,
+    "PrayerTime/Monthly|9555": 2,
+    "PrayerTime/Monthly|9556": 2,
+    "PrayerTime/Monthly|9557": 2,
+    "PrayerTime/Monthly|9558": 2,
+    "PrayerTime/Monthly|9559": 2,
+    "PrayerTime/Monthly|9560": 2,
+    "PrayerTime/Monthly|9561": 2,
+    "PrayerTime/Monthly|9562": 2,
+    "PrayerTime/Monthly|9563": 2,
+    "PrayerTime/Monthly|9564": 2,
+    "PrayerTime/Monthly|9565": 2,
+    "PrayerTime/Monthly|9566": 2,
+    "PrayerTime/Monthly|9567": 2,
+    "PrayerTime/Monthly|9568": 2,
+    "PrayerTime/Monthly|9569": 2,
+    "PrayerTime/Monthly|9570": 2,
+    "PrayerTime/Monthly|9571": 2,
+    "PrayerTime/Monthly|9572": 2,
+    "PrayerTime/Monthly|9573": 2,
+    "PrayerTime/Monthly|9574": 2,
+    "PrayerTime/Monthly|9575": 2,
+    "PrayerTime/Monthly|9576": 2,
+    "PrayerTime/Monthly|9577": 2,
+    "PrayerTime/Monthly|9578": 2,
+    "PrayerTime/Monthly|9579": 2
+   }
+  }
+ ]
 }
