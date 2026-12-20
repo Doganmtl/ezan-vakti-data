@@ -1,7 +1,7 @@
 {
  "surum": 1,
  "hedefYil": "2027",
- "sonGuncelleme": "2026-12-20T21:33:50.554Z",
+ "sonGuncelleme": "2026-12-20T21:34:05.277Z",
  "sonGozlemTarihi": "2026-12-20",
  "sonGozlemZamani": "2026-12-20T21:33:50.554Z",
  "kayitlar": {
@@ -2567,9 +2567,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:32:01.558Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:32:01.558Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9581": {
    "cityId": 9581,
@@ -2583,9 +2584,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:32:04.238Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:32:04.238Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9582": {
    "cityId": 9582,
@@ -2599,9 +2601,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:32:10.685Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:32:10.685Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9583": {
    "cityId": 9583,
@@ -2615,9 +2618,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:32:16.120Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:32:16.120Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9584": {
    "cityId": 9584,
@@ -2631,9 +2635,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:32:18.799Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:32:18.799Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9585": {
    "cityId": 9585,
@@ -2647,9 +2652,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:32:21.120Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:32:21.120Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9586": {
    "cityId": 9586,
@@ -2663,9 +2669,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:32:26.901Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:32:26.901Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9587": {
    "cityId": 9587,
@@ -2679,9 +2686,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:32:31.449Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:32:31.449Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9588": {
    "cityId": 9588,
@@ -2695,9 +2703,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:32:34.037Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:32:34.037Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9589": {
    "cityId": 9589,
@@ -2711,9 +2720,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:32:36.361Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:32:36.361Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9590": {
    "cityId": 9590,
@@ -2727,9 +2737,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:32:38.684Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:32:38.684Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9591": {
    "cityId": 9591,
@@ -2743,9 +2754,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:32:43.740Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:32:43.740Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9592": {
    "cityId": 9592,
@@ -2759,9 +2771,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:32:47.899Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:32:47.899Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9593": {
    "cityId": 9593,
@@ -2775,9 +2788,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:32:50.176Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:32:50.176Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9594": {
    "cityId": 9594,
@@ -2791,9 +2805,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:32:55.797Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:32:55.797Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9595": {
    "cityId": 9595,
@@ -2807,9 +2822,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:33:00.463Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:33:00.463Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9596": {
    "cityId": 9596,
@@ -2823,9 +2839,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:33:04.968Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:33:04.968Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9597": {
    "cityId": 9597,
@@ -2839,9 +2856,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:33:08.847Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:33:08.847Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9598": {
    "cityId": 9598,
@@ -2855,9 +2873,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:33:11.169Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:33:11.169Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9599": {
    "cityId": 9599,
@@ -2871,9 +2890,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:33:16.861Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:33:16.861Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9600": {
    "cityId": 9600,
@@ -2887,9 +2907,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:33:21.428Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:33:21.428Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9601": {
    "cityId": 9601,
@@ -2903,9 +2924,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:33:25.285Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:33:25.285Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9602": {
    "cityId": 9602,
@@ -2919,9 +2941,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:33:28.001Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:33:28.001Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9603": {
    "cityId": 9603,
@@ -2935,9 +2958,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:33:32.229Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:33:32.229Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9604": {
    "cityId": 9604,
@@ -2951,9 +2975,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:33:34.548Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:33:34.548Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9605": {
    "cityId": 9605,
@@ -2967,9 +2992,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:33:36.875Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:33:36.875Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9606": {
    "cityId": 9606,
@@ -2983,9 +3009,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:33:39.209Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:33:39.209Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9607": {
    "cityId": 9607,
@@ -2999,9 +3026,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:33:43.892Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:33:43.892Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9608": {
    "cityId": 9608,
@@ -3015,9 +3043,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:33:48.264Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:33:48.264Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   },
   "9609": {
    "cityId": 9609,
@@ -3031,9 +3060,10 @@
    "son2027": "2027-11-29",
    "kapsamDurumu": "kismi-2027",
    "sonCekimZamani": "2026-12-20T21:33:50.554Z",
-   "sonYayinZamani": null,
+   "sonYayinZamani": "2026-12-20T21:34:05.277Z",
    "sonGozlemZamani": "2026-12-20T21:33:50.554Z",
-   "runId": "50682382791"
+   "runId": "50682382791",
+   "yayinRunId": "50682382791"
   }
  }
 }
