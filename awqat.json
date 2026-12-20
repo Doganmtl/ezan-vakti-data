@@ -1,37 +1,14 @@
 {
  "surum": 1,
- "gun": "2026-12-20",
- "toplam": 35,
+ "gun": "2026-12-21",
+ "toplam": 40,
  "calismalar": [
   {
-   "calisma": "50540236683",
+   "calisma": "50682382791",
    "uc": "Monthly",
-   "istek": 32,
-   "zaman": "2026-12-19T21:16:17.225Z"
-  },
-  {
-   "calisma": "50567166258",
-   "uc": "DateRange",
-   "istek": 0,
-   "zaman": "2026-12-20T01:54:08.192Z"
-  },
-  {
-   "calisma": "50582496660",
-   "uc": "DailyContent",
-   "istek": 3,
-   "zaman": "2026-12-20T04:49:16.351Z"
-  },
-  {
-   "calisma": "50630471259",
-   "uc": "DateRange",
-   "istek": 0,
-   "zaman": "2026-12-20T13:22:44.619Z"
-  },
-  {
-   "calisma": "50677544561",
-   "uc": "DateRange",
-   "istek": 0,
-   "zaman": "2026-12-20T20:45:36.513Z"
+   "istek": 40,
+   "zaman": "2026-12-20T21:31:52.548Z",
+   "rezerv": true
   }
  ]
 }
