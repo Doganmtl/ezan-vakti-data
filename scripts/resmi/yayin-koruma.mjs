@@ -4,12 +4,12 @@
 import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-/** Yalnız main'deki ÖZGÜN schedule/workflow_dispatch koşusu, yeniden çalıştırma değil. Dönüş: null (izin) ya da ret nedeni. Yerel/test ortamında null. */
+/** Yalnız main schedule/workflow_dispatch koşusu; geçerli yeniden deneme numarası gerekir. Dönüş: null (izin) ya da ret nedeni. Yerel/test ortamında null. */
 export function eylemKorumasi(env, { koşuHead = null, tabanCommit = null } = {}) {
   if (env.GITHUB_ACTIONS !== "true") return null;
   if (env.GITHUB_REF !== "refs/heads/main") return "invalid ref";
   if (!["schedule", "workflow_dispatch"].includes(env.GITHUB_EVENT_NAME ?? "")) return "invalid event";
-  if (env.GITHUB_RUN_ATTEMPT !== "1") return "rerun forbidden";
+  if (!/^[1-9]\d*$/.test(env.GITHUB_RUN_ATTEMPT ?? "")) return "invalid run attempt";
   // publish-data.sh: GITHUB_SHA === koşunun başlangıç HEAD'i. Kurtarmada manifestin kaydettiği başlangıç commit'i aynı olmalı.
   if (tabanCommit !== null && env.GITHUB_SHA !== tabanCommit) return "event SHA mismatch";
   if (koşuHead !== null && env.GITHUB_SHA !== koşuHead) return "event SHA mismatch";
@@ -24,7 +24,7 @@ export function yayinSonucuSinifla(outcome, log = "") {
   if (outcome === "success") return "basarili";
   if (outcome !== "failure") return "belirsiz";
   const L = String(log);
-  if (/DATA_PUBLISH: (stale checkout|invalid ref|event SHA mismatch|rerun forbidden)|unexpected (staged path|staged changes)|deletion forbidden|\bError: |Error:\s|timestamp must be|identity set changed|lost or exceeds/.test(L)) return "guvenlik";
+  if (/DATA_PUBLISH: (stale checkout|invalid ref|event SHA mismatch|rerun forbidden|invalid run attempt)|unexpected (staged path|staged changes)|deletion forbidden|\bError: |Error:\s|timestamp must be|identity set changed|lost or exceeds/.test(L)) return "guvenlik";
   if (/DATA_PUBLISH: snapshot committed/.test(L)) return "basarili"; // commit atıldı: yalnız sonraki adım patladı
   if (/! \[(remote )?rejected\]|failed to push|unable to access|Could not resolve host|Connection (reset|timed out|refused)|RPC failed|the remote end hung up|HTTP 5\d\d|error: failed to push/i.test(L)) return "teknik";
   return "belirsiz";

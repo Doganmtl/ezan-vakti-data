@@ -1,17 +1,24 @@
 {
- "guncelleme": "2026-12-13T13:17:12.565Z",
+ "guncelleme": "2026-12-20T04:49:27.657Z",
  "kaynak": {
   "gunluk": "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
   "hutbe": "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü"
  },
  "hutbe": {
-  "baslik": "Rağbetin Sabahında",
-  "tarih": "2026-12-11",
-  "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Ra%C4%9Fbetin%20Sabah%C4%B1nda.pdf",
-  "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Ra%C4%9Fbetin%20Sabah%C4%B1nda.doc",
-  "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Ra%C4%9Fbetin%20Sabah%C4%B1nda).mp3"
+  "baslik": "Söz Sorumluluğu",
+  "tarih": "2026-12-18",
+  "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/S%C3%B6z%20Sorumlulu%C4%9Fu.pdf",
+  "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/S%C3%B6z%20Sorumlulu%C4%9Fu.doc",
+  "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(S%C3%B6z%20Sorumlulu%C4%9Fu).mp3"
  },
  "hutbeler": [
+  {
+   "baslik": "Söz Sorumluluğu",
+   "tarih": "2026-12-18",
+   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/S%C3%B6z%20Sorumlulu%C4%9Fu.pdf",
+   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/S%C3%B6z%20Sorumlulu%C4%9Fu.doc",
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(S%C3%B6z%20Sorumlulu%C4%9Fu).mp3"
+  },
   {
    "baslik": "Rağbetin Sabahında",
    "tarih": "2026-12-11",
@@ -368,13 +375,6 @@
    "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Her%20%C5%9Eey%20Allah%27%C4%B1%20Anlat%C4%B1r.pdf",
    "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Her%20%C5%9Eey%20Allah%27%C4%B1%20Anlat%C4%B1r.doc",
    "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20%28Her%20%C5%9Eey%20Allah%27%C4%B1%20Anlat%C4%B1r%29.mp3"
-  },
-  {
-   "baslik": "Kimliğimiz Geleceğimizdir",
-   "tarih": "2025-12-26",
-   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Kimli%C4%9Fimiz%20Gelece%C4%9Fimizdir.pdf",
-   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Kimli%C4%9Fimiz%20Gelece%C4%9Fimizdir.doc",
-   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20%28Kimli%C4%9Fimiz%20Gelece%C4%9Fimizdir%20%29.mp3"
   }
  ],
  "gunler": [
@@ -744,6 +744,118 @@
    "dua": {
     "m": "Zalimlerin baskı ve zulmünden, hâinlerin hile ve hıyanetinden, kıskançların hasedinden bizleri muhafaza eyle Allah’ım.",
     "k": ""
+   }
+  },
+  {
+   "t": "2026-12-14",
+   "g": 348,
+   "ayet": {
+    "m": "O, elbette çok değerli bir Kur’an’dır. Korunmuş bir kitaptadır. Ona, ancak tertemiz olanlar dokunabilir. Âlemlerin Rabbi’nden indirilmiştir.",
+    "k": "(Vâkıa, 56/77-80)"
+   },
+   "hadis": {
+    "m": "Ölülerinizin iyiliklerini anın, kötülüklerini dillendirmekten kaçının.",
+    "k": "(Ebû Dâvûd, \"Edeb\", 42; Tirmizî, \"Cenaiz\", 33)"
+   },
+   "dua": {
+    "m": "Bize güzel ahlakla bezenmiş bir iman, kurtuluşa erdirecek ameller, katından afiyet ve mağfiret ihsan eyle Allah’ım.",
+    "k": ""
+   }
+  },
+  {
+   "t": "2026-12-15",
+   "g": 349,
+   "ayet": {
+    "m": "Şüphesiz biz, ölüleri mutlaka diriltiriz. Onların yaptıklarını ve bıraktıkları eserlerini yazarız. Biz her şeyi apaçık bir kitapta (Levh-i Mahfuz'da) bir bir kaydetmişizdir.",
+    "k": "(Yâsîn, 36/12)"
+   },
+   "hadis": {
+    "m": "Rahim (akrabalık), Allah’ın rahmetinin eserlerindendir. Kim bu bağı koparmazsa, Allah ona merhamet eder. Kim onu koparırsa, Allah’da ondan ihsan ve rahmetini keser.",
+    "k": "(Buhârî, \"Edeb\",13)"
+   },
+   "dua": {
+    "m": "Dünya ve ahretimizi ma’mur eyle. Bizleri sağlık ve âfiyette dâim eyle Allah'ım.",
+    "k": ""
+   }
+  },
+  {
+   "t": "2026-12-16",
+   "g": 350,
+   "ayet": {
+    "m": "O gün kimseye, hiç mi hiç zulmedilmez. Size ancak işlemekte olduğunuz şeylerin karşılığı verilir.",
+    "k": "(Yâsîn, 36/54)"
+   },
+   "hadis": {
+    "m": "Sabahın aydınlığını var eden, geceyi dinlenme vakti yapan, güneşi ve ayı hesap vasıtası yapan Allahım! Bana borçlarımı ödemeyi ihsan eyle, benden fakirliği gider, kulağımı, gözümü ve kuvvetimi Senin yolunda kullanmayı nasip eyle.",
+    "k": "(Malik, \"Dua\", No: 495)"
+   },
+   "dua": {
+    "m": "Ecel şerbetini içeceğimiz son nefesimizde, Kelime-i şahadet getirerek, ruhumuzu teslim edebilmeyi, iman ve selim bir kalp ile huzuruna gelebilmeyi cümlemize nasip ve müyesser eyle Allah’ım.",
+    "k": ""
+   }
+  },
+  {
+   "t": "2026-12-17",
+   "g": 351,
+   "ayet": {
+    "m": "Her şeyin hükümranlığı elinde olan Allah'ın şanı yücedir! Siz yalnız O'na döndürüleceksiniz.",
+    "k": "(Yâsîn, 36/83)"
+   },
+   "hadis": {
+    "m": "Sabır, musibetle karşılaştığın ilk anda tahammül edebilmektir.",
+    "k": "(Buhârî, “Cenâiz”, 32)"
+   },
+   "dua": {
+    "m": "Bizleri ağlatanlardan değil, gözyaşlarını silenlerden eyle eyle Allah’ım, bizleri yaralayanlardan değil, yaralara merhem olanlardan eyle Allah’ım.",
+    "k": ""
+   }
+  },
+  {
+   "t": "2026-12-18",
+   "g": 352,
+   "ayet": {
+    "m": "...İnsana bir sıkıntı dokundu mu, gerek yan üstü yatarken, gerek otururken, gerekse ayakta iken (her hâlinde bu sıkıntıdan kurtulmak için) bize dua eder. Ama biz onun bu sıkıntısını ondan kaldırdık mı, sanki kendisine dokunan bir sıkıntı için bize hiç yalvarmamış gibi geçer gider...",
+    "k": "(Yûnus, 10/12)"
+   },
+   "hadis": {
+    "m": "Sana şüphe veren şeyi terk et, emin olduğun şeye ulaşıncaya kadar git. Zira doğruluk kalbin mutmain olmasıdır, yalan ise insanın kalbinde kuşku uyanmasıdır.",
+    "k": "(Tirmizî, “Kıyâme”, 61; Nesaî, “Eşribe”, 50)"
+   },
+   "dua": {
+    "m": "Allah'ım! Alaca hastalığından, delilikten, cüzzam hastalığından ve her türlü kötü hastalıklardan Sana sığınırım.",
+    "k": "(Ebû Dâvûd, \"Salât\", 367)"
+   }
+  },
+  {
+   "t": "2026-12-19",
+   "g": 353,
+   "ayet": {
+    "m": "Bu Kur’an, Allah’tan başkası tarafından ortaya konacak bir (söz) değildir. Ancak kendinden önceki (vahyin) doğrulanması ve Kitab’ın açıklanmasıdır. Onda hiçbir şüphe yoktur ve âlemlerin Rabb’inden gelmiştir.",
+    "k": "(Yûnus, 10/37)"
+   },
+   "hadis": {
+    "m": "Seninle ilgisini kesenden sen ilgini kesme! Sana vermeyene sen ver! Sana kötülük edeni sen bağışla!",
+    "k": "(Ahmed b. Hanbel, Müsned, IV/148, 158)"
+   },
+   "dua": {
+    "m": "Allah’ım! Bizi Kur’ân süsü ile süsle. Kur’ân ile bize lütfet! Kur’ân ile bizi şereflendir. Kur’ân elbisesini bize giydir. Kur’ân hürmetine bizi cennetine koy. Kur’ân hürmetine dünyadaki belalardan ve âhiret azabından bizi koru.",
+    "k": ""
+   }
+  },
+  {
+   "t": "2026-12-20",
+   "g": 354,
+   "ayet": {
+    "m": "Şüphesiz gece ve gündüzün ardarda değişmesinde, Allah'ın göklerde ve yeryüzünde yarattığı şeylerde, Allah'a karşı gelmekten sakınan bir toplum için pek çok deliller vardır.",
+    "k": "(Yûnus, 10/6)"
+   },
+   "hadis": {
+    "m": "Sevabı en çabuk olan taat, yakın akrabaları gözetmektir.",
+    "k": "(İbn Mâce, “Zühd” , 23)"
+   },
+   "dua": {
+    "m": "Allah'ım selâm sensin. Selâmet ve esenlik sendendir. Ey azamet ve kerem sahibi Allahım, sen hayır ve bereketi çok olansın.",
+    "k": "(Müslim, \"Mesâcid\", 135, 136)"
    }
   }
  ]

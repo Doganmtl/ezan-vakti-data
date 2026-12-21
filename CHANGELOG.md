@@ -4,6 +4,7 @@
 - Tek adımda dengelenemeyen ardışık dış tırnaklar, iç metne dokunmadan temizlenir. İç alıntı için yalnız tek ve benzersiz dengeli aday; belirsiz iç hata reddedilir. Yeni yayın mekanizması yok, doğrulama ve kaynak kuralları korunur.
 - 6 regresyon vektörü; gerçek üretici biçimleme ve yayın kontrolü kapsamında mevcut testler güçlendirildi. Yerelde 36/36 tırnak + 1/1 yayın testi; tam paket, canlı istek ve mobil değişiklik yok.
 
+
 ## 14 Aralık 2026 — DateRange offline hata düzeltmesi (taslak)
 - Run 49175114470: mobil uyum testi sabit TRT/UTC gece yarısı senaryolarıyla deterministik; üretim doğrulayıcısı değişmez.
 - Defter kaydı yalnız gerçek worktree ve mevcut zorunlu dosyalarla yapılır; yalnız olay adımının açtığı dizin atlanır, gerçek eksik defter fail-closed. Yerel git fixture regresyon testi eklendi.

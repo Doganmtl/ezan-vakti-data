@@ -12,3 +12,6 @@ Veri eskimesi, eksik ilçe/gün, saat dilimi, cihaz bildirim kısıtları, dış
 guncelle.yml: Pazartesi/Perşembe 04:17 TR, manuel; gunluk.yml: günlük 03:07 ve 07:37 TR, manuel. Ortak concurrency; main üzerine otomatik commit. AWQAT_EMAIL/PASSWORD opsiyonel doğrulama secret referansları, mevcut değerler bilinmiyor.
 
 Bu belge ön incelemeye dayanır; ayrıntılı kaynak ve gerçek cihaz doğrulaması görev bazında yapılır.
+
+## Kapsam kaydı (15 Aralık 2026, Doğan)
+Yurt dışı namaz vakti operasyonu kalıcı olarak sonlandırılmış ve aktif sistemden tamamen kaldırılmıştır. Sistem yalnızca Türkiye (81 il, 973 ilçe, 869 fiziksel vakit dosyası) kapsamında çalışır.

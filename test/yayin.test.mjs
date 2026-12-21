@@ -16,7 +16,7 @@ async function setup(t,prayer=false){
  git(dir,"init","--bare","--initial-branch=main",remote);
  git(dir,"clone",remote,a);git(a,"config","user.name","Test");git(a,"config","user.email","test@example.invalid");
  await fs.mkdir(path.join(a,"docs/v1"),{recursive:true});await fs.mkdir(path.join(a,"scripts"));
- for(const f of ["publish-data.sh","yayin-dogrula.mjs","v1-dogrulama.mjs","kimlik.mjs","esik.mjs","bilinen-eksik.mjs","resmi/sozlesme2.mjs","resmi/tirnak-duzenle.mjs","resmi/yayin-kapsam.mjs","resmi/yayin-koruma.mjs"]){await fs.mkdir(path.dirname(path.join(a,"scripts",f)),{recursive:true});await fs.copyFile(path.join(root,"scripts",f),path.join(a,"scripts",f));}
+ for(const f of ["publish-data.sh","yayin-dogrula.mjs","v1-dogrulama.mjs","kimlik.mjs","esik.mjs","bilinen-eksik.mjs","resmi/sozlesme2.mjs","resmi/tirnak-duzenle.mjs","resmi/gecersiz-sinyali.mjs", "resmi/yayin-kapsam.mjs","resmi/yayin-koruma.mjs"]){await fs.mkdir(path.dirname(path.join(a,"scripts",f)),{recursive:true});await fs.copyFile(path.join(root,"scripts",f),path.join(a,"scripts",f));}
  await fs.mkdir(path.join(a,"config"));await fs.writeFile(path.join(a,"config/bilinen-eksik.json"),JSON.stringify({surum:1,kaynaklar:{ayna:[],resmi:[]}}));
  const data={guncelleme:"2026-11-26T00:00:00Z",gunler:[{t:"2026-11-26"}]};
  const write=async(cwd,file,value)=>{const dest=path.join(cwd,"docs/v1",file);await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,JSON.stringify(value));};
@@ -48,7 +48,7 @@ test("prayer snapshot publishes all staged changes as one commit",async t=>{cons
 test("prayer rejects swapped district ID, older stamp, short coverage and orphan file",async t=>{const s=await setup(t,true);const before=git(s.remote,"rev-parse","main");const cases=[["ilceler/1.json",[{id:2001,ad:"new"}]],["vakitler/1001.json",{guncelleme:T(72),gunler:s.dayRows}],["vakitler/1001.json",{guncelleme:s.RUN,gunler:s.dayRows.slice(0,8)}],["vakitler/9999.json",{guncelleme:s.RUN,gunler:s.dayRows}],["iller.json",Array.from({length:81},(_,i)=>({id:i===0?99:i+1,ad:"İl "+i}))]];for(const [file,data] of cases){await s.write(s.a,"meta.json",s.meta([1001]));if(!file.startsWith("vakitler/1001"))await s.write(s.a,"vakitler/1001.json",{guncelleme:s.RUN,gunler:s.dayRows});await s.write(s.a,file,data);assert.throws(()=>s.publish(s.a));assert.equal(git(s.remote,"rev-parse","main"),before);git(s.a,"reset","--hard","HEAD");git(s.a,"clean","-fd");}});
 test("daily retention allows only oldest overflow, rejects mass pruning",async t=>{const s=await setup(t);const days=Array.from({length:400},(_,i)=>({t:gunEkle("2026-11-26",i-399)}));await s.write(s.a,"gunluk.json",{guncelleme:"2026-11-26T01:00:00Z",gunler:days});s.publish(s.a);const before=git(s.remote,"rev-parse","main");const next={t:gunEkle(days.at(-1).t,1)};await s.write(s.a,"gunluk.json",{guncelleme:"2026-11-26T02:00:00Z",gunler:[next]});assert.throws(()=>s.publish(s.a));assert.equal(git(s.remote,"rev-parse","main"),before);git(s.a,"reset");await s.write(s.a,"gunluk.json",{guncelleme:"2026-11-26T02:00:00Z",gunler:[...days.slice(1),next]});s.publish(s.a);assert.equal(git(s.remote,"rev-parse","main^"),before);});
 test("daily quote rule rejects wrapped or unbalanced text, accepts clean text",async t=>{const s=await setup(t);const before=git(s.remote,"rev-parse","main");for(const m of ["“Sarılı hadis.”","\"Yalnız açılış.",'""Çift açılış.','""Çift açılış."',"Ona “Gel dedi."]){await s.write(s.a,"gunluk.json",{guncelleme:"2026-11-26T01:00:00Z",gunler:[{t:"2026-11-26",ayet:{m,k:""}}]});assert.throws(()=>s.publish(s.a),/daily quote rule/);assert.equal(git(s.remote,"rev-parse","main"),before);git(s.a,"reset");}await s.write(s.a,"gunluk.json",{guncelleme:"2026-11-26T01:00:00Z",gunler:[{t:"2026-11-26",ayet:{m:"Yûsuf şöyle dedi: “Bugün…”",k:""}}]});s.publish(s.a);assert.equal(git(s.remote,"rev-parse","main^"),before);});
-test("workflow ref, event, rerun and SHA guards",async t=>{const s=await setup(t);const before=git(s.remote,"rev-parse","main");await s.change(s.a,"2026-11-26T02:00:00Z");const good={GITHUB_ACTIONS:"true",GITHUB_REF:"refs/heads/main",GITHUB_EVENT_NAME:"schedule",GITHUB_RUN_ATTEMPT:"1",GITHUB_SHA:before};for(const bad of [{GITHUB_REF:"refs/heads/develop"},{GITHUB_EVENT_NAME:"pull_request"},{GITHUB_RUN_ATTEMPT:"2"},{GITHUB_SHA:"bad"}]){assert.throws(()=>s.publish(s.a,{...good,...bad}));assert.equal(git(s.remote,"rev-parse","main"),before);}s.publish(s.a,good);assert.equal(git(s.remote,"rev-parse","main^"),before);});
+test("workflow ref, event, rerun and SHA guards",async t=>{const s=await setup(t);const before=git(s.remote,"rev-parse","main");await s.change(s.a,"2026-11-26T02:00:00Z");const good={GITHUB_ACTIONS:"true",GITHUB_REF:"refs/heads/main",GITHUB_EVENT_NAME:"schedule",GITHUB_RUN_ATTEMPT:"1",GITHUB_SHA:before};for(const bad of [{GITHUB_REF:"refs/heads/develop"},{GITHUB_EVENT_NAME:"pull_request"},{GITHUB_RUN_ATTEMPT:"0"},{GITHUB_RUN_ATTEMPT:""},{GITHUB_SHA:"bad"}]){assert.throws(()=>s.publish(s.a,{...good,...bad}));assert.equal(git(s.remote,"rev-parse","main"),before);}s.publish(s.a,{...good,GITHUB_RUN_ATTEMPT:"2"});assert.equal(git(s.remote,"rev-parse","main^"),before);});
 
 test("partial publish: unrefreshed districts untouched, classes recomputed, D06 enforced independently",async t=>{const s=await setup(t,true);const before=git(s.remote,"rev-parse","main");
  const fresh={guncelleme:s.RUN,gunler:s.dayRows};const reset=()=>{git(s.a,"reset","--hard","HEAD");git(s.a,"clean","-fd");};
@@ -134,12 +134,17 @@ test("D28: ilerleyen main'de GITHUB_SHA korumasıyla birlikte de çalışır; ç
  assert.equal(git(s.remote,"show","main:KOD.mjs"),"1");
 });
 
-test("kapsamdaki dizin hiç yoksa (vakitler-anlam, vakitler-ya) yayın pathspec hatasıyla ölmez; yalnız var olan yollar eklenir",async t=>{
+test("removed overseas publish kinds are rejected",async t=>{
  const s=await setup(t);
- await s.write(s.a,"yurtdisi/vakit-meta.json",{x:1});await s.write(s.a,"yurtdisi/vakitler/1.json",{x:1});
- git(s.a,"add",".");git(s.a,"commit","-m","yd");git(s.a,"push","origin","main");
- const out=execFileSync("bash",["scripts/publish-data.sh","yurtdisi-vakit"],{cwd:s.a,stdio:"pipe",env:{...process.env,GITHUB_ACTIONS:"false"}}).toString();
- assert.match(out,/no changes/);
- await fs.writeFile(path.join(s.a,"docs/v1/yurtdisi/vakitler/2.json"),"{}");
- assert.throws(()=>execFileSync("bash",["scripts/publish-data.sh","yurtdisi-vakit"],{cwd:s.a,stdio:"pipe",env:{...process.env,GITHUB_ACTIONS:"false"}}),e=>!/pathspec/.test(String(e.stderr)),"doğrulayıcı reddeder ama pathspec hatası yok");
+ for(const removed of ["yurtdisi-vakit","yurtdisi-katalog"]){
+  assert.throws(()=>execFileSync("bash",["scripts/publish-data.sh",removed],{cwd:s.a,stdio:"pipe",env:{...process.env,GITHUB_ACTIONS:"false"}}));
+ }
+});
+
+test("rerun rejects stale checkout even when main changed outside daily scope",async t=>{
+ const s=await setup(t);const old=git(s.b,"rev-parse","HEAD");
+ await fs.writeFile(path.join(s.a,"KOD.mjs"),"1");git(s.a,"add",".");git(s.a,"commit","-m","kod");git(s.a,"push","origin","main");
+ const current=git(s.remote,"rev-parse","main");await s.change(s.b,"2026-11-26T05:00:00Z");
+ assert.throws(()=>s.publish(s.b,{GITHUB_ACTIONS:"true",GITHUB_REF:"refs/heads/main",GITHUB_EVENT_NAME:"schedule",GITHUB_RUN_ATTEMPT:"2",GITHUB_SHA:old}));
+ assert.equal(git(s.remote,"rev-parse","main"),current);
 });

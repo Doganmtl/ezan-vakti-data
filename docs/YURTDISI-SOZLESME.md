@@ -1,5 +1,7 @@
 # Yurt Dışı Veri Sözleşmesi (`docs/v1/yurtdisi/`) — Faz 0
 
+> **KALICI SONLANDIRMA KAYDI (15 Aralık 2026, Proje Sahibi Kararı — Doğan):** Ezan Vakti'nin yurt dışı namaz vakti operasyonu kalıcı olarak sonlandırılmış ve `docs/v1/yurtdisi/` alt ağacı aktif sistemden tamamen kaldırılmıştır. Ezan Vakti bundan sonra yalnızca Türkiye'nin 81 ili ve 973 ilçesi (869 fiziksel namaz vakti dosyası) için hizmet sunar. Bu belge yalnızca tarihsel denetim izi olarak değiştirilmeden korunmaktadır.
+
 Bu belge, Diyanet Awqat Salah resmî API'si üzerinden yurt dışı ülke/eyalet/şehir kataloğu ile 365 günlük (`sozlesme: 2`) vakit dosyalarının üretim, doğrulama ve mobil tüketim kurallarını tanımlar.
 
 > **Geriye Uyumluluk Kuralı:** Mevcut 869 Türkiye ilçesi (`docs/v1/iller.json`, `docs/v1/ilceler/`, `docs/v1/vakitler/`, `docs/v1/meta.json`, `docs/v1/gunluk.json`) ve `v1` okuyucuları bu genişlemeden **hiç etkilenmez**. Yurt dışı verileri tamamen ayrı `docs/v1/yurtdisi/` alt ağacında tutulur.

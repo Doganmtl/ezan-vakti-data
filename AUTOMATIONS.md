@@ -29,3 +29,6 @@ Türkiye saati: 08:35 Apple Developer/App Store Connect, 08:43 Play Console, 08:
 
 ## İzleme planı
 Data son başarılı güncelleme, yarın kapsaması, ilçe eksikleri, HTTP hataları; Android/iOS CI sonucu, PR ve gerçek cihaz test durumu. Alarmda tarih, kaynak, etki ve öneri; secret veya kişisel veri yok. Başarısız veri güncellemesinde son iyi yayını koru. Manuel yayın veya yeniden çalıştırma için kullanıcı onayı. Otomasyon oluşturulmadan önce erişim, zamanlama ve teslim kanalı doğrulanır.
+
+## Yurt dışı otomasyonlarının kalıcı olarak sonlandırılması (15 Aralık 2026, Doğan)
+Proje sahibi kararıyla yurt dışı namaz vakti operasyonu kalıcı olarak sonlandırılmıştır. `yurtdisi-vakitler.yml` ve `yurtdisi-katalog.yml` iş akışları GitHub Actions üzerinde durdurulmuş (`disabled_manually`) ve aktif depodan kaldırılmıştır; yukarıdaki yurt dışı bölümleri yalnızca tarihsel kayıt olarak korunmaktadır. Türkiye otomasyonları (`guncelle.yml`, `guncelle-aylik.yml`, `gunluk.yml`, `kota-oku.yml`, `offline-tests.yml`) kesintisiz devam eder.
