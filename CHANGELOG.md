@@ -1,5 +1,8 @@
 # Değişiklik günlüğü
 
+## 22 Aralık 2026 — DateRange #84, kota defterinin geriye uyumluluğu
+- 4 Aralık toplu katalog kullanımını etkin aylık ve yıllık sayaçlardan ayır. Kayıtları diskte koru ve eşzamanlı yazımda tek say. Yeni sorguların parametre denetimi, rezervasyonlar, D24 ve D14 değişmedi.
+
 > **Tarihsel Kapsam Notu (D32 — 15 Aralık 2026, Doğan):** Ezan Vakti namaz vakti veri operasyonu yalnızca Türkiye kapsamındadır (81 il, 973 idari ilçe, 868 bağlı benzersiz vakit kimliği, 869 fiziksel vakit dosyası). Aşağıdaki 4–13 Aralık 2026 tarihli yurt dışı kayıtları tarihsel izlenebilirlik için korunmaktadır; aktif sistem bakımından yürürlükten kalkmıştır.
 
 ## 22 Aralık 2026 — Roadmap Madde 01: Yurt dışı teknik kalıntılarının temizlenmesi (yerel yayın adayı)

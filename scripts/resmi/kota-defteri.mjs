@@ -35,6 +35,46 @@ export function defterAnahtariKanonik(k) {
   return ciftAnahtari(h, p);
 }
 
+// 4 Aralık 2026'da parametresiz toplu katalog çağrıları aynı hizmet toplamına yazıldı.
+// Yalnız bu dönemin kalıcı sayaçlarını ayır. İstek, rezervasyon ve kapanışlar bu yoldan geçmez.
+export function katalogArsiviniAyir(sayac, gun) {
+  const etkin = { ...sayac }, arsiv = {};
+  if (gun >= "2026-12-04" && gun <= "2026-12-31") {
+    for (const donem of ["ay", "yil"]) {
+      for (const hizmet of ["Place/States", "Place/Cities"]) {
+        const k = hizmet + "|", s = sayac[donem];
+        if (!Object.hasOwn(s, k)) continue;
+        const n = s[k];
+        if (!Number.isSafeInteger(s[hizmet]) || s[hizmet] < n) throw Error("tutarsız katalog toplamı");
+        if (!arsiv[donem]) {
+          etkin[donem] = { ...s };
+          arsiv[donem] = {};
+        }
+        arsiv[donem][k] = n;
+        delete etkin[donem][k];
+        etkin[donem][hizmet] -= n;
+      }
+    }
+  }
+  return { etkin, arsiv };
+}
+
+// Diskte sürüm 1'i koru. Geçmişi etkin kota hesabına geri katmadan bir kez sakla.
+export function katalogArsiviniKat(sayac, arsiv) {
+  const sonuc = { ...sayac };
+  for (const [donem, kayitlar] of Object.entries(arsiv ?? {})) {
+    const s = { ...sayac[donem] };
+    for (const [k, n] of Object.entries(kayitlar)) {
+      const hizmet = k.slice(0, -1);
+      if (Object.hasOwn(s, k) || !Number.isSafeInteger(s[hizmet] + n)) throw Error("katalog arşivi yazılamadı");
+      s[k] = n;
+      s[hizmet] += n;
+    }
+    sonuc[donem] = s;
+  }
+  return sonuc;
+}
+
 function sayacNormalizeEt(obj) {
   const out = {};
   for (const [k, n] of Object.entries(obj ?? {})) {
@@ -82,8 +122,12 @@ export async function kotaDefteriOku(dosya, bugun, { zorunlu = false, calisma = 
     }
     const y = bos(bugun);
     if (d.gun === bugun) y.sayac.gun = sayacNormalizeEt(d.sayac.gun);
-    if (d.gun.slice(0, 7) === y.ay) y.sayac.ay = sayacNormalizeEt(d.sayac.ay);
-    if (d.gun.slice(0, 4) === y.yil) y.sayac.yil = sayacNormalizeEt(d.sayac.yil);
+    if (d.gun.startsWith(y.yil)) {
+      const { etkin, arsiv } = katalogArsiviniAyir(d.sayac, d.gun);
+      if (d.gun.startsWith(y.ay)) y.sayac.ay = sayacNormalizeEt(etkin.ay);
+      y.sayac.yil = sayacNormalizeEt(etkin.yil);
+      if (Object.keys(arsiv).length) y.katalogArsivi = arsiv;
+    }
     // Açık rezervasyonlar: başka çalışmanınki tüketilmiş sayılır (ani kesinti); bu çalışmanınki (yeniden deneme) de aynı.
     const devralinan = [];
     for (const r of rez) {
@@ -190,7 +234,7 @@ export async function kotaDefteriYaz(dosya, defter) {
     if (Object.keys(taze).length) kap = taze;
   }
   const d = {
-    surum: 1, gun: defter.gun, sayac: defter.sayac,
+    surum: 1, gun: defter.gun, sayac: katalogArsiviniKat(defter.sayac, defter.katalogArsivi),
     ...(defter.uyusmazlikKurulum ? { uyusmazlikKurulum: defter.uyusmazlikKurulum } : {}),
     ...(defter.rezervasyonlar?.length ? { rezervasyonlar: defter.rezervasyonlar } : {}),
     ...(kap ? { kapananCalismalar: kap } : {}),
@@ -199,5 +243,6 @@ export async function kotaDefteriYaz(dosya, defter) {
   const tmp = `${dosya}.${process.pid}.${++tmpSayac}.tmp`;
   await fs.writeFile(tmp, JSON.stringify(d, null, 1) + "\n");
   await fs.rename(tmp, dosya);
-  return d;
+  // Çağıranın kota tablosu da yalnız etkin sayaçları görür.
+  return defter.katalogArsivi ? { ...d, sayac: defter.sayac, katalogArsivi: defter.katalogArsivi } : d;
 }
