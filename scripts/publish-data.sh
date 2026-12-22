@@ -37,7 +37,7 @@ if [ "$base" != "$remote" ]; then
 fi
 # No pre-staged files; stage only intended outputs.
 git diff --cached --quiet || { echo "DATA_PUBLISH: unexpected staged changes" >&2; exit 1; }
-# Henüz hiç var olmamış kapsam dizinleri (ör. vakitler-anlam, vakitler-ya) `git add` pathspec hatası verir: yalnız diskte ya da izlenen yolları ekle (izlenen ama silinmiş yol eklenir → silme doğrulayıcıda reddedilir).
+# Henüz diskte bulunmayan kapsam yolları `git add` pathspec hatası verir: yalnız diskte ya da izlenen yolları ekle (izlenen ama silinmiş yol eklenir → silme doğrulayıcıda reddedilir).
 addscope=()
 for p in "${scope[@]}"; do
   if [ -e "$p" ] || git ls-files --error-unmatch -- "$p" >/dev/null 2>&1; then addscope+=("$p"); fi

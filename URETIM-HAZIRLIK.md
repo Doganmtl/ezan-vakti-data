@@ -1,5 +1,7 @@
 # Üretime geçiş öncesi açık kararlar ve planlar (27.11.2026, 5. tur)
 
+> **Tarihsel Kayıt (27.11.2026):** Bu belge Kasım 2026 ilk üretim geçişi hazırlık notudur; aktif karar, görev veya yayın izni belgesi değildir. Güncel kurallar için `AGENTS.md`, `DECISIONS.md` (D24/D32) ve `AUTOMATIONS.md` esas alınır.
+
 ## 1. D06 ile mobil 14 gün kuralının etkileşimi (KARAR GEREKİR — D06 değiştirilmedi)
 Sınıflandırma artık mobil davranışla aynı: dosya, bugün+yarını kapsıyor **ve** damgası 14 günden yeni ise kullanılabilir.
 Yayındaki 868 dosyanın tamamı 19.11.2026 08:49 damgalı. Ölçüm (`siniflandir`, yayındaki dosyalar):

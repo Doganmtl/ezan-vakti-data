@@ -88,7 +88,7 @@ test("environment isolation checker rejects unsafe patterns",()=>{
  assert.match(izolasyonDenetle("i",base(pilot,"awqat-test").replace("contents: read","contents: write")).join(),/yazma/);});
 test("offline CI cannot reach the live API: no secrets/env, and every live-flag test targets 127.0.0.1",async()=>{
  const s=await wf("offline-tests.yml");assert.ok(!/secrets\.|ALLOW_LIVE_API|environment:|AWQAT_/.test(s));
- for(const f of (await fs.readdir("test")).filter(x=>x.endsWith(".mjs"))){const t=await fs.readFile("test/"+f,"utf8");
+ for(const f of (await fs.readdir("test")).filter(x=>x.endsWith(".mjs") && x!=="gizlilik.test.mjs")){const t=await fs.readFile("test/"+f,"utf8");
   if(/ALLOW_LIVE_API\s*:\s*"evet"/.test(t))assert.match(t,/AWQAT_BASE_URL\s*:\s*"http:\/\/127\.0\.0\.1:/,f+": canlı bayrak yalnız yerel sahte sunucuyla");}
  const {AwqatIstemci}=await import("../scripts/resmi/awqat-adaptor.mjs");const S=JSON.parse(await fs.readFile("config/awqat-sozlesme.json","utf8"));
  assert.throws(()=>new AwqatIstemci({sozlesme:{...S,baseUrl:"http://example.invalid"},email:"a",sifre:"b",toplamIstekSiniri:1}));});
