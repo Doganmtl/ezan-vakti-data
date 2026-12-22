@@ -30,14 +30,6 @@
    "yontem": "GET",
    "yol": "/api/Place/Countries"
   },
-  "tumEyaletler": {
-   "yontem": "GET",
-   "yol": "/api/Place/States"
-  },
-  "tumSehirler": {
-   "yontem": "GET",
-   "yol": "/api/Place/Cities"
-  },
   "iller": {
    "yontem": "GET",
    "yol": "/api/Place/States/{countryId}"

@@ -1,4 +1,6 @@
-# Yol haritası
+# Yol haritası (Data deposu — tarihsel faz kaydı)
+
+> **Güncel Yol Haritası Notu:** Aşağıdaki 1–6 maddelik liste Kasım 2026 dönemi ilk kurulum kaydıdır. Projenin geçerli onaylı **20 maddelik ana yol haritası** ortak çalışma kökü `ROADMAP.md` dosyasındadır (sıra ve kapsam Doğan tarafından belirlenir).
 
 1. Altyapı: yedek, develop, GitHub erişimi, main koruması tamamlandı; alt ayarlar ve restore testi açık.
 2. Dokümantasyon: ortak kurallar, mimari, görev listesi.
@@ -17,5 +19,5 @@ Her fazın çıkış kriteri: ilgili kabul testleri, regresyon kontrolü, doküm
 
 - Gizlilik v2.0.0 yayını: develop → (kullanıcı onayı) main; yayın günü yürürlük tarihi işlenir. Ardından UI/UX ve beta.
 
-## Kapsam kararı — Yalnızca Türkiye (15.12.2026, Doğan)
-- Yurt dışı namaz vakti operasyonu kalıcı olarak sonlandırılmış ve aktif sistemden tamamen kaldırılmıştır. Ezan Vakti bundan sonra yalnızca Türkiye'nin 81 ili ve 973 ilçesi (869 fiziksel namaz vakti dosyası) için hizmet sunar.
+## Kapsam kararı — Yalnızca Türkiye (D32 — 15.12.2026, Doğan)
+- Ezan Vakti namaz vakti veri operasyonu yalnızca Türkiye kapsamındadır. Yurt dışı operasyonu Doğan'ın kararıyla kalıcı olarak sonlandırılmıştır ve Doğan'ın yeni ve açık kararı olmadan yeniden başlatılamaz. Ezan Vakti yalnızca Türkiye'nin 81 ili ve 973 idari ilçesi (mobilde 868 bağlı benzersiz vakit kimliği, Data deposunda `9676.json` dahil 869 fiziksel namaz vakti dosyası) için hizmet sunar.

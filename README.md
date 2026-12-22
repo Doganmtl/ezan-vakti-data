@@ -54,8 +54,10 @@ o bölümü gizler. Açmak için anahtarı listeden silin.
 - Kaynak: Diyanet Awqat Salah resmî API (`VERI_KAYNAGI=resmi`); üçüncü taraf ayna kaldırıldı. Kaynak değişirse yalnızca
   `scripts/guncelle.mjs` değişir; uygulama ve dosya biçimi aynı kalır.
 
-## Yerel test
+## Yerel test (yalnız çevrimdışı teknik testler)
+Hukuki test (`test/gizlilik.test.mjs`) kapsam dışındadır; aşağıdaki komut yalnızca teknik testleri `test/yardimci/ag-koruma.mjs` ağ koruması ve yerel `GIT_ALLOW_PROTOCOL=file` kısıtıyla çalıştırır (boş seçimde hata verir, Linux/macOS ve Windows uyumludur):
 ```bash
-node test/sahte-kaynak.mjs 8787 &           # sahte kaynak (modlar: normal, bozuk-saat, eksik-il, cok-hata)
-VERI_KAYNAGI=ayna SOURCE_URL=http://127.0.0.1:8787 DELAY_MS=0 OUT_DIR=/tmp/test/v1 node scripts/guncelle.mjs
+node --input-type=module -e "import { execFileSync } from 'node:child_process'; import { readdirSync } from 'node:fs'; import assert from 'node:assert/strict'; const selected = readdirSync('test').filter((f) => f === 'gizlilik.test.mjs' ? false : f.endsWith('.test.mjs')).map((f) => 'test/' + f).sort(); assert(selected.length > 0, 'Teknik test bulunamadi'); assert.equal(selected.includes('test/gizlilik.test.mjs'), false); execFileSync(process.execPath, ['--import', './test/yardimci/ag-koruma.mjs', '--test', ...selected], { stdio: 'inherit', env: { ...process.env, GIT_ALLOW_PROTOCOL: 'file' } });"
+node scripts/eslesme-dogrula.mjs
 ```
+*(Üçüncü taraf ayna üretimde kaldırılmıştır; `test/sahte-kaynak.mjs` yalnızca yerel `127.0.0.1` loopback testlerinde kullanılır.)*

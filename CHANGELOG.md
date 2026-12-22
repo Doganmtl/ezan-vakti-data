@@ -1,5 +1,16 @@
 # Değişiklik günlüğü
 
+> **Tarihsel Kapsam Notu (D32 — 15 Aralık 2026, Doğan):** Ezan Vakti namaz vakti veri operasyonu yalnızca Türkiye kapsamındadır (81 il, 973 idari ilçe, 868 bağlı benzersiz vakit kimliği, 869 fiziksel vakit dosyası). Aşağıdaki 4–13 Aralık 2026 tarihli yurt dışı kayıtları tarihsel izlenebilirlik için korunmaktadır; aktif sistem bakımından yürürlükten kalkmıştır.
+
+## 22 Aralık 2026 — Roadmap Madde 01: Yurt dışı teknik kalıntılarının temizlenmesi (yerel yayın adayı)
+- Kaldırılan tarihsel teknik belgeler: `docs/yurtdisi-faz1b-RAPOR.md` ve `docs/YURTDISI-SOZLESME.md`.
+- `config/awqat-sozlesme.json`: kullanılmayan yurt dışı toplu uçları (`uclar.tumEyaletler`, `uclar.tumSehirler`) kaldırıldı; Türkiye eşleme uçları ve 13 hizmetli `Quota/My` kota eşlemeleri korundu.
+- `scripts/publish-data.sh`, `test/monthly-bugun.test.mjs` ve kök teknik belgelerdeki (`AUTOMATIONS.md`, `DECISIONS.md`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `ROADMAP.md`, `URETIM-HAZIRLIK.md`) yürürlükten kalkmış yurt dışı operasyon tarifleri temizlendi; kalıcı regresyon koruması (`test/yurtdisi-temizlik.test.mjs`) eklendi.
+
+## 15–22 Aralık 2026 — D32 yalnız Türkiye, D24 kesin kota, yerel günlük içerik ve Cuma/Bayram hutbesi (PR #134 / PR #135)
+- Yurt dışı namaz vakti operasyonu, iş akışları ve `docs/v1/yurtdisi/` alt ağacı kalıcı olarak kaldırıldı (D32).
+- D24 kesin kota motoru ve ROACH-01–09 düzeltmeleri, yerel günlük içerik kararı (DailyContent üretim yolu kapalı) ve Cuma 05:00/09:00 + 2027 Bayram hutbesi takvimi üretime alındı (`main @ 653648d4`).
+
 ## 18 Aralık 2026 — günlük içerik tırnak regresyonu (taslak)
 - Tek adımda dengelenemeyen ardışık dış tırnaklar, iç metne dokunmadan temizlenir. İç alıntı için yalnız tek ve benzersiz dengeli aday; belirsiz iç hata reddedilir. Yeni yayın mekanizması yok, doğrulama ve kaynak kuralları korunur.
 - 6 regresyon vektörü; gerçek üretici biçimleme ve yayın kontrolü kapsamında mevcut testler güçlendirildi. Yerelde 36/36 tırnak + 1/1 yayın testi; tam paket, canlı istek ve mobil değişiklik yok.
