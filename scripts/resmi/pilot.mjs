@@ -109,6 +109,7 @@ export async function cli(env = process.env, { simdi = new Date() } = {}) {
   if (!env.AWQAT_EMAIL || !env.AWQAT_PASSWORD) { console.error("AWQAT_EMAIL ve AWQAT_PASSWORD gerekli; istek gönderilmedi."); return 2; }
   const sozlesme = JSON.parse(await fs.readFile("config/awqat-sozlesme.json", "utf8"));
   if (env.AWQAT_BASE_URL) sozlesme.baseUrl = env.AWQAT_BASE_URL; // yalnız yerel test sunucusu (adaptör yalnız https veya 127.0.0.1 kabul eder)
+  if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(sozlesme.baseUrl)) { console.error("Eski tek seferlik pilot CLI aracı canlı Diyanet API için D24 gereği kilitlidir (yalnız yerel 127.0.0.1 testi izinli)."); return 2; }
   const istemci = new AwqatIstemci({ sozlesme, email: env.AWQAT_EMAIL, sifre: env.AWQAT_PASSWORD, toplamIstekSiniri: PILOT_ISTEK, tekrarYok: true });
   const rapor = await pilot({ istemci, sozlesme, bugun });
   await fs.mkdir(klasor, { recursive: true });

@@ -1,4 +1,6 @@
-# Resmi API kontrollü pilotu — 3 ilçe (onay bekliyor)
+# Resmi API kontrollü pilotu — 3 ilçe *(Tarihsel Kayıt — Tamamlandı: run 45976882480, D08)*
+
+> **Güncel Durum (21 Aralık 2026):** Pilot çalışması tamamlanmış ve ilgili tek seferlik workflow'lar kapatılmıştır (`disabled_manually`). D24 gereği yeni pilot çalıştırma yasaktır.
 
 Durum: hazır, ÇALIŞTIRILMADI. Çalıştırmak için kullanıcının açık onayı gerekir. Yayına (`docs/v1`), eşleme tablosuna ve
 `main`'e hiçbir şey yazmaz; yalnız `golge/pilot-YYYY-AA-GG.json` raporu üretir (gitignore'da, commit edilmez).
@@ -52,8 +54,9 @@ Giriş başarısız; herhangi bir 401/403/429/5xx/zaman aşımı; Türkiye/il/il
 2. Kota belirlenince üretim kademesi: toplam günlük sınır yoksa ilçe başına 1 Monthly (≈868 istek/çalışma, haftada 2); toplam 100/gün ise ilçeleri gün gün dönüşümlü güncelleme (≈87/gün, her ilçe ~10 günde bir, Monthly 30 gün kapsar).
 3. Üretim etkinleştirme (guncelle.yml'ye `VERI_KAYNAGI=resmi`, onay anahtarı, istek sınırı ve secret'lar) ayrı commit + merge onayı.
 
-## Tek seferlik pilot prosedürü (Windows PowerShell)
-1. PowerShell'i açın ve Data deposuna gidin: `cd C:\EzanVakti\Development\ezan-vakti-data`
+## Tek seferlik pilot prosedürü (TARİHSEL — TAMAMLANDI, D24 GEREĞİ ÇALIŞTIRILMAZ)
+> *Aşağıdaki komutlar 27.11.2026 tarihli eski yerel yol/dal kaydıdır; canlı pilot tamamlanmıştır ve yeniden çalıştırılmamalıdır.*
+1. *(Tarihsel)* PowerShell'i açın ve Data deposuna gidin: `cd <eski-yerel-kök>\ezan-vakti-data`
 2. Dalı ve güncel commit'i alın: `git fetch origin; git switch feature/diyanet-api-preparation; git pull --ff-only`
 3. Önce istek göndermeyen kontrol: `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\resmi\pilot-calistir.ps1 -YalnizKontrol`
    — dal/commit, temiz çalışma ağacı, Node ≥ 22, offline testler, eşleme tablosu ve aynı gün raporu kontrol edilir. "Tüm kontroller tamam" görülmeli.

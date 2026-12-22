@@ -1,3 +1,4 @@
+import "./yardimci/ag-koruma.mjs";
 // D23: token özeti, kota tablosu, zorunlu defter, kalıcı defter dalı.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -45,42 +46,43 @@ test("real Quota/My schema: 13 services with controllerName/resultName; per-para
   assert.ok(m.parametreler.every((p) => p.kalan === m.limit - p.kullanilan));
   assert.deepEqual([V.adim2_includeUnused.weekly, V.adim2_includeUnused.monthly, V.adim2_includeUnused.yearly], [[], [], []]);
 });
+const SIMDI_28 = "2026-11-28T12:00:00+03:00";
 test("real schema → decision: Monthly mapped and per-parameter usage read; DateRange limit visible before use; foreign usage per service", async () => {
   const { hizmetDurumu, parametreIzni, kotaAdi } = await import("../scripts/resmi/kota.mjs");
   assert.equal(kotaAdi(SOZ.kota, ML), "PrayerTime/PrayerTimeMonthly"); assert.equal(kotaAdi(SOZ.kota, "Place/Cities", { parametreli: false }), "Place/GetAllCities");
   const kd = { sayac: { gun: { [ML]: 2, [`${ML}|9541`]: 1, [`${ML}|9206`]: 1 }, ay: {}, yil: {} } };
-  const d = hizmetDurumu(V.adim6_includeUnused_Monthly9206_sonrasi, { hizmet: ML, kotaDefteri: kd, kural: SOZ.kota, bugun: "2026-11-28" });
+  const d = hizmetDurumu(V.adim6_includeUnused_Monthly9206_sonrasi, { hizmet: ML, kotaDefteri: kd, kural: SOZ.kota, bugun: "2026-11-28", simdi: SIMDI_28 });
   assert.equal(d.izin, true); assert.equal(d.donemler.daily.kullanim, 2); assert.equal(d.donemler.daily.bas, "2026-11-28T00:00:00"); assert.equal(d.parametreler["9541"].kalan, 99);
-  assert.equal(parametreIzni({ durum: d, hizmet: ML, parametre: "9541", kotaDefteri: kd, kural: SOZ.kota }).izin, true);
-  const dr = hizmetDurumu(V.adim2_includeUnused, { hizmet: DR, kotaDefteri: kd, kural: SOZ.kota, bugun: "2026-11-28" });
+  assert.equal(parametreIzni({ durum: d, hizmet: ML, parametre: "9541", kotaDefteri: kd, kural: SOZ.kota, simdi: SIMDI_28 }).izin, true);
+  const dr = hizmetDurumu(V.adim2_includeUnused, { hizmet: DR, kotaDefteri: kd, kural: SOZ.kota, bugun: "2026-11-28", simdi: SIMDI_28 });
   assert.equal(dr.izin, true); assert.equal(dr.donemler.daily.sinir, 10, "D24: API 100 gösterse de planlama 10"); assert.equal(dr.donemler.daily.kullanim, 0); // Monthly kullanımı DateRange'i etkilemez
   assert.equal(dr.sebep, "PrayerTime/DateRange: parametre başına sınır daily 10, monthly 10 (defter)"); // R1 aylık yer sınırı özette görünür (uygulama parametreIzni'nde)
-  const y = hizmetDurumu(V.adim6_includeUnused_Monthly9206_sonrasi, { hizmet: ML, kotaDefteri: { sayac: { gun: {}, ay: {}, yil: {} } }, kural: SOZ.kota, bugun: "2026-11-28" });
+  const y = hizmetDurumu(V.adim6_includeUnused_Monthly9206_sonrasi, { hizmet: ML, kotaDefteri: { sayac: { gun: {}, ay: {}, yil: {} } }, kural: SOZ.kota, bugun: "2026-11-28", simdi: SIMDI_28 });
   assert.equal(y.yabanci, true); assert.match(y.sebep, /PrayerTime\/Monthly: Quota\/My bugün 2/);
-  assert.equal(hizmetDurumu(V.adim6_includeUnused_Monthly9206_sonrasi, { hizmet: DR, kotaDefteri: { sayac: { gun: {}, ay: {}, yil: {} } }, kural: SOZ.kota, bugun: "2026-11-28" }).izin, true, "başka hizmetin yabancı kullanımı bu hizmeti durdurmaz");
+  assert.equal(hizmetDurumu(V.adim6_includeUnused_Monthly9206_sonrasi, { hizmet: DR, kotaDefteri: { sayac: { gun: {}, ay: {}, yil: {} } }, kural: SOZ.kota, bugun: "2026-11-28", simdi: SIMDI_28 }).izin, true, "başka hizmetin yabancı kullanımı bu hizmeti durdurmaz");
   // Parametre satırı aşım bildirirse yalnız o parametre reddedilir.
   const asim = structuredClone(V.adim6_includeUnused_Monthly9206_sonrasi); asim.daily.find((g) => g.resultName === "PrayerTimeMonthly").lines[0].exceededCount = 1;
-  const da = hizmetDurumu(asim, { hizmet: ML, kotaDefteri: kd, kural: SOZ.kota, bugun: "2026-11-28" });
+  const da = hizmetDurumu(asim, { hizmet: ML, kotaDefteri: kd, kural: SOZ.kota, bugun: "2026-11-28", simdi: SIMDI_28 });
   const red = asim.daily.find((g) => g.resultName === "PrayerTimeMonthly").lines[0].parameter.split(":")[1];
-  assert.equal(parametreIzni({ durum: da, hizmet: ML, parametre: red, kotaDefteri: kd, kural: SOZ.kota }).izin, false);
-  assert.equal(parametreIzni({ durum: da, hizmet: ML, parametre: "1", kotaDefteri: kd, kural: SOZ.kota }).izin, true);
+  assert.equal(parametreIzni({ durum: da, hizmet: ML, parametre: red, kotaDefteri: kd, kural: SOZ.kota, simdi: SIMDI_28 }).izin, false);
+  assert.equal(parametreIzni({ durum: da, hizmet: ML, parametre: "1", kotaDefteri: kd, kural: SOZ.kota, simdi: SIMDI_28 }).izin, true);
   // Hizmet toplamı tedbiri kapatılırsa (parametre başına yorum) kalan hizmet toplamıyla sınırlanmaz.
-  const ac = hizmetDurumu(V.adim6_includeUnused_Monthly9206_sonrasi, { hizmet: ML, kotaDefteri: kd, kural: { ...SOZ.kota, hizmetToplamSiniri: false }, bugun: "2026-12-20" });
+  const ac = hizmetDurumu(V.adim6_includeUnused_Monthly9206_sonrasi, { hizmet: ML, kotaDefteri: kd, kural: { ...SOZ.kota, hizmetToplamSiniri: false }, bugun: "2026-11-28", simdi: SIMDI_28 });
   assert.equal(ac.hizmetToplami, false); assert.equal(ac.kalan, Infinity); assert.equal(ac.sebep, "PrayerTime/Monthly: parametre başına sınır daily 10");
   const kd9 = { sayac: { gun: { [ML]: 50, [`${ML}|1`]: 7 }, ay: {}, yil: {} } };
-  assert.equal(parametreIzni({ durum: { ...ac, donemler: { daily: { sinir: 10, pay: 1, kullanim: 50, kalan: -41 } } }, hizmet: ML, parametre: "2", kotaDefteri: kd9, kural: SOZ.kota }).izin, true);
-  assert.equal(parametreIzni({ durum: { ...ac, donemler: { daily: { sinir: 10, pay: 1, kullanim: 50, kalan: -41 } } }, hizmet: ML, parametre: "1", kotaDefteri: kd9, kural: SOZ.kota }).izin, true);
-  assert.equal(parametreIzni({ durum: { ...ac, donemler: { daily: { sinir: 10, pay: 1, kullanim: 50, kalan: -41 } } }, hizmet: ML, parametre: "1", kotaDefteri: { sayac: { gun: { [`${ML}|1`]: 8 }, ay: {}, yil: {} } }, kural: SOZ.kota }).izin, false);
+  assert.equal(parametreIzni({ durum: { ...ac, donemler: { daily: { sinir: 10, pay: 1, kullanim: 50, kalan: -41 } } }, hizmet: ML, parametre: "2", kotaDefteri: kd9, kural: SOZ.kota, simdi: SIMDI_28 }).izin, true);
+  assert.equal(parametreIzni({ durum: { ...ac, donemler: { daily: { sinir: 10, pay: 1, kullanim: 50, kalan: -41 } } }, hizmet: ML, parametre: "1", kotaDefteri: kd9, kural: SOZ.kota, simdi: SIMDI_28 }).izin, true);
+  assert.equal(parametreIzni({ durum: { ...ac, donemler: { daily: { sinir: 10, pay: 1, kullanim: 50, kalan: -41 } } }, hizmet: ML, parametre: "1", kotaDefteri: { sayac: { gun: { [`${ML}|1`]: 8 }, ay: {}, yil: {} } }, kural: SOZ.kota, simdi: SIMDI_28 }).izin, false);
 });
 test("quota table from the real response keeps API, documentation and ledger apart; API period bounds shown; nothing guessed", () => {
   const kd = { sayac: { gun: { [ML]: 2, [`${ML}|9541`]: 1, [`${ML}|9206`]: 1 }, ay: {}, yil: { "Place/City": 0 } } };
-  const t = kotaTablosu(V.adim6_includeUnused_Monthly9206_sonrasi, { kotaDefteri: kd, kural: SOZ.kota, bugun: "2026-11-28" });
+  const t = kotaTablosu(V.adim6_includeUnused_Monthly9206_sonrasi, { kotaDefteri: kd, kural: SOZ.kota, bugun: "2026-11-28", simdi: SIMDI_28 });
   const m = t.filter((x) => x.kaynak === "API" && x.hizmet === "PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly)");
   assert.equal(m.length, 3); assert.equal(m[0].kullanilan, 2); assert.deepEqual(m[0].yenilenme, { bas: "2026-11-28T00:00:00", son: "2026-11-28T23:59:59.999" });
   assert.deepEqual(m.slice(1).map((x) => [x.parametre, x.kullanilan, x.kalan, x.asim]).sort(), [["cityId:9206", 1, 99, 0], ["cityId:9541", 1, 99, 0]]);
   assert.ok(t.some((x) => x.kaynak === "API" && x.hizmet === "Place/GetAllCities (Place/Cities (parametresiz))"));
   assert.ok(t.some((x) => x.kaynak === "API" && x.donem === "monthly" && /liste boş/.test(x.not)));
-  assert.deepEqual(t.filter((x) => x.kaynak === "BELGE").map((x) => [x.donem, x.hizmet, x.sinir]), [["daily", "her hizmet", 10], ["monthly", "PrayerTime/DateRange", 10]]);
+  assert.deepEqual(t.filter((x) => x.kaynak === "BELGE").map((x) => [x.donem, x.hizmet, x.sinir]), [["her dönem", "her hizmet", 10], ["monthly", "PrayerTime/DateRange", 10]]);
   assert.ok(t.some((x) => x.kaynak === "DEFTER" && x.donem === "daily" && x.hizmet === ML && x.kullanilan === 2));
   const md = kotaTablosuMd(t); assert.match(md, /\| API \| daily \| PrayerTime\/PrayerTimeMonthly \(PrayerTime\/Monthly\) \| cityId:9541 \| 100 \| 1 \| 99 \| 0 \|/);
   assert.deepEqual(kotaTablosu(null, {})[0], { kaynak: "API", not: "Quota/My yanıtı okunamadı (biçim beklenmedik)" });
@@ -99,7 +101,7 @@ test("ledger branch script: 'al' fails without the branch; 'kaydet' commits and 
   const uzak = path.join(d, "uzak.git"), is = path.join(d, "is"), betik = path.resolve("scripts/defter-dali.sh");
   await git(d, "init", "-q", "--bare", uzak); await git(d, "init", "-q", is); await git(is, "remote", "add", "origin", uzak);
   await fs.writeFile(path.join(is, "x"), "1"); await git(is, "add", "x"); await git(is, "commit", "-qm", "m"); await git(is, "push", "-q", "origin", "HEAD:refs/heads/main");
-  await assert.rejects(exec("bash", [betik, "al"], { cwd: is }));
+  await assert.rejects(exec("bash", [betik, "al"], { cwd: is }), (e) => e.code !== "ENOENT" && Number.isInteger(e.code) && /couldn't find remote ref kota-defteri|fatal:/i.test(e.stderr ?? ""));
   // Dalı tohumla
   const tohum = path.join(d, "tohum"); await git(d, "init", "-q", tohum);
   await fs.writeFile(path.join(tohum, "awqat.json"), "{}\n"); await fs.writeFile(path.join(tohum, "awqat-kota.json"), "{}\n");
@@ -134,11 +136,11 @@ test("D24: 869 independent district parameters in one service — all allowed at
   const { hizmetDurumu, parametreIzni } = await import("../scripts/resmi/kota.mjs");
   const kd = { sayac: { gun: {}, ay: {}, yil: {} } };
   for (const [kural, beklenen] of [[D24, 869], [{ ...D24, hizmetToplamSiniri: true }, 8]]) {
-    const d = hizmetDurumu(V.adim2_includeUnused, { hizmet: DR, kotaDefteri: kd, kural, bugun: "2026-11-28" });
+    const d = hizmetDurumu(V.adim2_includeUnused, { hizmet: DR, kotaDefteri: kd, kural, bugun: "2026-11-28", simdi: SIMDI_28 });
     const calisma = {}; let izin = 0;
     for (let i = 0; i < 869; i++) {
       const p = String(9000 + i);
-      if (!parametreIzni({ durum: d, hizmet: DR, parametre: p, kotaDefteri: kd, calisma, kural }).izin) break;
+      if (!parametreIzni({ durum: d, hizmet: DR, parametre: p, kotaDefteri: kd, calisma, kural, simdi: SIMDI_28 }).izin) break;
       izin++; calisma[DR] = (calisma[DR] ?? 0) + 1; calisma[`${DR}|${p}`] = 1;
     }
     assert.equal(izin, beklenen, `hizmetToplamSiniri=${kural.hizmetToplamSiniri}`);
@@ -147,45 +149,52 @@ test("D24: 869 independent district parameters in one service — all allowed at
 test("D24: a parameter's exhausted quota (lines exceededCount) stops only that parameter; unexplained or service-wide excess stops the service", async () => {
   const { hizmetDurumu, parametreIzni } = await import("../scripts/resmi/kota.mjs");
   const kd = { sayac: { gun: { [ML]: 12, [`${ML}|9541`]: 10, [`${ML}|9206`]: 2 }, ay: {}, yil: {} } };
-  const k = (g) => ({ date: "d", daily: [grup(g)], weekly: [], monthly: [], yearly: [] });
-  const satirli = k({ benefit: 10, totalUsed: 12, totalExceeded: 1, lines: [{ parameter: "cityId:9541", used: 10, remainingUse: 0, exceededCount: 1 }, { parameter: "cityId:9206", used: 2, remainingUse: 8, exceededCount: 0 }] });
-  const d = hizmetDurumu(satirli, { hizmet: ML, kotaDefteri: kd, kural: D24, bugun: "2026-11-28" });
+  const k = (g, ek = []) => ({ date: "2026-11-28T09:00:00+03:00", daily: [grup(g), ...ek], weekly: [], monthly: [], yearly: [] });
+  const satirli = k({ benefit: 10, totalUsed: 12, totalExceeded: 1, lines: [{ parameter: "cityId:9541", used: 10, remainingUse: 0, exceededCount: 1 }, { parameter: "cityId:9206", used: 2, remainingUse: 8, exceededCount: 0 }] }, [grup({ resultName: "PrayerTimeDateRange", benefit: 10, totalUsed: 0 })]);
+  const d = hizmetDurumu(satirli, { hizmet: ML, kotaDefteri: kd, kural: D24, bugun: "2026-11-28", simdi: SIMDI_28 });
   assert.equal(d.izin, true); assert.deepEqual(d.engelli, ["9541"]); assert.match(d.sebep, /aşımdaki parametreler: 9541/);
-  assert.equal(parametreIzni({ durum: d, hizmet: ML, parametre: "9541", kotaDefteri: kd, kural: D24 }).izin, false);
-  assert.equal(parametreIzni({ durum: d, hizmet: ML, parametre: "9206", kotaDefteri: kd, kural: D24 }).izin, true);
-  assert.equal(parametreIzni({ durum: d, hizmet: ML, parametre: "1", kotaDefteri: kd, kural: D24 }).izin, true);
+  assert.equal(parametreIzni({ durum: d, hizmet: ML, parametre: "9541", kotaDefteri: kd, kural: D24, simdi: SIMDI_28 }).izin, false);
+  assert.equal(parametreIzni({ durum: d, hizmet: ML, parametre: "9206", kotaDefteri: kd, kural: D24, simdi: SIMDI_28 }).izin, true);
+  assert.equal(parametreIzni({ durum: d, hizmet: ML, parametre: "1", kotaDefteri: kd, kural: D24, simdi: SIMDI_28 }).izin, true);
   // totalExceeded satırlarla açıklanamıyor (3 > 1) → hizmet durur; satır yok → kaynağı belirsiz → durur; eşlenemeyen grup → durur.
   const aciklanmayan = k({ benefit: 10, totalUsed: 12, totalExceeded: 3, lines: [{ parameter: "cityId:9541", used: 10, remainingUse: 0, exceededCount: 1 }] });
-  assert.match(hizmetDurumu(aciklanmayan, { hizmet: ML, kotaDefteri: kd, kural: D24, bugun: "2026-11-28" }).sebep, /hizmet geneli, satırlarla açıklanmıyor/);
-  assert.match(hizmetDurumu(k({ totalUsed: 12, totalExceeded: 1 }), { hizmet: ML, kotaDefteri: kd, kural: D24, bugun: "2026-11-28" }).sebep, /kaynağı belirsiz/);
-  const adsiz = { date: "d", daily: [{ benefit: 10, totalUsed: 1, totalExceeded: 1 }] };
-  assert.match(hizmetDurumu(adsiz, { hizmet: ML, kotaDefteri: kd, kural: D24, bugun: "2026-11-28" }).sebep, /hizmet eşlenemedi/);
+  assert.match(hizmetDurumu(aciklanmayan, { hizmet: ML, kotaDefteri: kd, kural: D24, bugun: "2026-11-28", simdi: SIMDI_28 }).sebep, /hizmet geneli, satırlarla açıklanmıyor/);
+  assert.match(hizmetDurumu(k({ totalUsed: 12, totalExceeded: 1 }), { hizmet: ML, kotaDefteri: kd, kural: D24, bugun: "2026-11-28", simdi: SIMDI_28 }).sebep, /kaynağı belirsiz/);
+  const adsiz = { date: "2026-11-28T09:00:00+03:00", daily: [{ benefit: 10, totalUsed: 1, totalExceeded: 1 }] };
+  assert.match(hizmetDurumu(adsiz, { hizmet: ML, kotaDefteri: kd, kural: D24, bugun: "2026-11-28", simdi: SIMDI_28 }).sebep, /hizmet eşlenemedi/);
   // Başka hizmetin aşımı bu hizmeti durdurmaz.
-  assert.equal(hizmetDurumu(satirli, { hizmet: DR, kotaDefteri: kd, kural: D24, bugun: "2026-11-28" }).izin, true);
+  assert.equal(hizmetDurumu(satirli, { hizmet: DR, kotaDefteri: kd, kural: D24, bugun: "2026-11-28", simdi: SIMDI_28 }).izin, true);
 });
-test("D24: weekly, monthly and yearly per-parameter server quotas are enforced even with the service-total measure off", async () => {
+test("D24: monthly and yearly per-parameter server quotas are enforced (capped at 10; lower server limit kept); unproven weekly fails closed only for the affected service", async () => {
   const { hizmetDurumu, parametreIzni } = await import("../scripts/resmi/kota.mjs");
-  const ay = (used) => ({ date: "d", daily: [grup({ benefit: 100, totalUsed: 0 })], weekly: [grup({ period: "Weekly", benefit: 20, totalUsed: 3, lines: [{ parameter: "cityId:7", used: 18, remainingUse: 2, exceededCount: 0 }] })],
+  const ay = (used) => ({ date: "2026-11-28T09:00:00+03:00", daily: [grup({ benefit: 100, totalUsed: 0 })], weekly: [],
     monthly: [grup({ period: "Monthly", benefit: 30, totalUsed: used, lines: [{ parameter: "cityId:9541", used, remainingUse: 30 - used, exceededCount: 0 }] })], yearly: [grup({ period: "Yearly", benefit: 50, totalUsed: 0 })] });
-  const kd = { sayac: { gun: {}, ay: {}, yil: { [`${ML}|5`]: 48 } } };
-  const d = hizmetDurumu(ay(26), { hizmet: ML, kotaDefteri: kd, kural: D24, bugun: "2026-11-28" });
-  assert.deepEqual(Object.keys(d.donemler), ["daily", "weekly", "monthly", "yearly"]); assert.equal(d.hizmetToplami, false);
-  const iz = (p) => parametreIzni({ durum: d, hizmet: ML, parametre: p, kotaDefteri: kd, kural: D24 });
-  assert.equal(iz("9541").izin, true);               // aylık: 26 + 2 ≤ 30 − 2
-  assert.match(parametreIzni({ durum: hizmetDurumu(ay(27), { hizmet: ML, kotaDefteri: kd, kural: D24, bugun: "2026-11-28" }), hizmet: ML, parametre: "9541", kotaDefteri: kd, kural: D24 }).sebep, /monthly: 27\/30/);
-  assert.match(iz("7").sebep, /weekly: 18\/20/);   // haftalık: yalnız sunucu değeri (defterde haftalık sayaç yok)
-  assert.match(iz("5").sebep, /yearly: 48\/50/);   // yıllık: kendi defterimiz (sunucu satırı yok)
+  const kd = { sayac: { gun: {}, ay: { [ML]: 8 }, yil: { [ML]: 8, [`${ML}|5`]: 8 } } };
+  const d = hizmetDurumu(ay(7), { hizmet: ML, kotaDefteri: kd, kural: D24, bugun: "2026-11-28", simdi: SIMDI_28 });
+  assert.deepEqual(Object.keys(d.donemler), ["daily", "monthly", "yearly"]); assert.equal(d.hizmetToplami, false);
+  assert.equal(d.donemler.monthly.sinir, 10); assert.equal(d.donemler.yearly.sinir, 10); // Bölüm 06: tüm dönemlerde proje tavanı 10
+  const iz = (p) => parametreIzni({ durum: d, hizmet: ML, parametre: p, kotaDefteri: kd, kural: D24, simdi: SIMDI_28 });
+  assert.equal(iz("9541").izin, true);               // aylık: 7 + 2 ≤ 10 − 1
+  assert.match(parametreIzni({ durum: hizmetDurumu(ay(8), { hizmet: ML, kotaDefteri: kd, kural: D24, bugun: "2026-11-28", simdi: SIMDI_28 }), hizmet: ML, parametre: "9541", kotaDefteri: kd, kural: D24, simdi: SIMDI_28 }).sebep, /monthly: 8\/10/);
+  assert.match(iz("5").sebep, /yearly: 8\/10/);      // yıllık: kendi defterimiz (sunucu 50, proje tavanı 10)
   assert.equal(iz("1").izin, true);
+  // Bölüm 15: kanıtsız weekly dönemi yalnız ilgili hizmeti (ML) fail-closed durdurur; bağımsız hizmet (DR) etkilenmez.
+  const haftali = { date: "2026-11-28T09:00:00+03:00", daily: [grup({ benefit: 10, totalUsed: 0 }), grup({ resultName: "PrayerTimeDateRange", benefit: 10, totalUsed: 0 })],
+    weekly: [grup({ period: "Weekly", benefit: 20, totalUsed: 0 })], monthly: [], yearly: [] };
+  const dHafta = hizmetDurumu(haftali, { hizmet: ML, kotaDefteri: kd, kural: D24, bugun: "2026-11-28", simdi: SIMDI_28 });
+  assert.equal(dHafta.izin, false);
+  assert.match(dHafta.sebep, /weekly/);
+  assert.equal(hizmetDurumu(haftali, { hizmet: DR, kotaDefteri: kd, kural: D24, bugun: "2026-11-28", simdi: SIMDI_28 }).izin, true);
 });
 test("D24: lower server limit wins (5 < 10) for every parameter; DateRange monthly place limit still applies", async () => {
   const { hizmetDurumu, parametreIzni } = await import("../scripts/resmi/kota.mjs");
-  const k = { date: "d", daily: [grup({ resultName: "PrayerTimeDateRange", benefit: 5, totalUsed: 0 })], weekly: [], monthly: [], yearly: [] };
+  const k = { date: "2026-11-28T09:00:00+03:00", daily: [grup({ resultName: "PrayerTimeDateRange", benefit: 5, totalUsed: 0 })], weekly: [], monthly: [], yearly: [] };
   const kd = { sayac: { gun: { [`${DR}|1`]: 3 }, ay: { [`${DR}|2`]: 8 }, yil: {} } };
-  const d = hizmetDurumu(k, { hizmet: DR, kotaDefteri: kd, kural: D24, bugun: "2026-11-28" });
+  const d = hizmetDurumu(k, { hizmet: DR, kotaDefteri: kd, kural: D24, bugun: "2026-11-28", simdi: SIMDI_28 });
   assert.equal(d.donemler.daily.sinir, 5); assert.equal(d.sebep, "PrayerTime/DateRange: parametre başına sınır daily 5, monthly 10 (defter)");
-  assert.equal(parametreIzni({ durum: d, hizmet: DR, parametre: "1", kotaDefteri: kd, kural: D24 }).izin, false); // 3 + 2 > 5 − 1
-  assert.match(parametreIzni({ durum: d, hizmet: DR, parametre: "2", kotaDefteri: kd, kural: D24 }).sebep, /bu ay: 8\/10/);
-  assert.equal(parametreIzni({ durum: d, hizmet: DR, parametre: "3", kotaDefteri: kd, kural: D24 }).izin, true);
+  assert.equal(parametreIzni({ durum: d, hizmet: DR, parametre: "1", kotaDefteri: kd, kural: D24, simdi: SIMDI_28 }).izin, false); // 3 + 2 > 5 − 1
+  assert.match(parametreIzni({ durum: d, hizmet: DR, parametre: "2", kotaDefteri: kd, kural: D24, simdi: SIMDI_28 }).sebep, /bu ay: 8\/10/);
+  assert.equal(parametreIzni({ durum: d, hizmet: DR, parametre: "3", kotaDefteri: kd, kural: D24, simdi: SIMDI_28 }).izin, true);
 });
 test("D24 operational cap: 'yok' removes the shared daily cap but keeps the per-run group cap and HTTP logging; undefined keeps 100; garbage → 0", async () => {
   const { tavanOku, calismaSiniri } = await import("../scripts/resmi/defter.mjs");

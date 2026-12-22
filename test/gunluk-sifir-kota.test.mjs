@@ -1,3 +1,4 @@
+import "./yardimci/ag-koruma.mjs";
 // 0 Diyanet API kotası koruması: bugünün geçerli ayet/hadis/dua kaydı zaten varsa DailyContent / web proxy çağrılmaz,
 // ama Cuma hutbesi yine güncellenir. Tamamen çevrimdışı (yalnız 127.0.0.1 sahte sunucu).
 import test from "node:test";
@@ -224,4 +225,231 @@ test("doğrudan doğrulanmamış arşiv kaynak boş olsa da tekrar yayımlanmaz;
   const yeni = await o.calistir(out);
   assert.deepEqual(yeni.gunluk.hutbeler.map(h => h.tarih), [BUGUN]);
   assert.deepEqual(yeni.hits.resmi, []);
+});
+
+
+test("Yalnız hutbe: boş gün, zorla ve eski arşivde günlük istek yok", async t => {
+  const o = await ortam(t);
+  o.yeniHutbe([{ language: "tr", date: BUGUN, title: "Yeni Hutbe", pdf_url: "https://dinhizmetleri.diyanet.gov.tr/x.pdf" }]);
+  for (const [ad, gunler, args, ekEnv] of [
+    ["arsiv", [dun], ["--yalniz-hutbe", "--gunluk-zorla"], { GUNLUK_ZORLA: "1" }],
+    ["bos", [], ["--yalniz-hutbe"], {}],
+    ["varsayilan", [dun], ["--gunluk-zorla"], { GUNLUK_URL: "", GUNLUK_ZORLA: "1" }],
+  ]) {
+    const dir = await o.hazirla(ad, gunler);
+    const r = await o.calistir(dir, { args, ekEnv });
+    assert.equal(r.kod, 0, r.stderr);
+    assert.deepEqual(r.hits, { proxy: 0, resmi: [], hutbe: 1 });
+    assert.deepEqual(r.gunluk.gunler, gunler);
+    assert.equal(r.gunluk.hutbe.baslik, "Yeni Hutbe");
+    assert.deepEqual(r.gunluk.hutbeler.map(x => x.tarih), [BUGUN, "2026-11-27"]);
+    assert.deepEqual(Object.keys(r.gunluk), ["guncelleme", "kaynak", "hutbe", "hutbeler", "gunler"]);
+    const ikinci = await o.calistir(dir, { args, ekEnv });
+    assert.equal(ikinci.kod, 0, ikinci.stderr);
+    assert.equal(ikinci.ham, r.ham);
+  }
+});
+
+test("Üretim simülasyonu (ag-koruma sembolü olmadan): --yalniz-hutbe olmadan ve zorla/env tanımlı olsa da 0 günlük/Awqat isteği, yalnız hutbe çalışır", async (t) => {
+  const o = await ortam(t);
+  o.yeniHutbe([
+    { language: "tr", date: "2026-11-27", title: "Eski Hutbe" },
+    { language: "tr", date: BUGUN, title: "Üretim Simülasyonu Hutbesi", pdf_url: "https://dinhizmetleri.diyanet.gov.tr/u.pdf" },
+  ]);
+  const outDir = await o.hazirla("uretim-sim", [dun]);
+  // Tüm URL'ler yalnız yerel 127.0.0.1 sunucusuna işaret eder; NODE_OPTIONS içindeki ag-koruma kaldırılarak gerçek üretim sembolsüz ortamı sınanır.
+  const r = await o.calistir(outDir, {
+    args: ["--gunluk-zorla"],
+    ekEnv: { NODE_OPTIONS: "", GUNLUK_ZORLA: "1" },
+  });
+  assert.equal(r.kod, 0, r.stderr);
+  assert.deepEqual(r.hits, { proxy: 0, resmi: [], hutbe: 1 });
+  assert.deepEqual(r.gunluk.gunler, [dun]);
+  assert.equal(r.gunluk.hutbe.baslik, "Üretim Simülasyonu Hutbesi");
+  assert.deepEqual(Object.keys(r.gunluk), ["guncelleme", "kaynak", "hutbe", "hutbeler", "gunler"]);
+});
+
+test("Yalnız hutbe hata ve arşiv güvenliği (H03–H20): kaynak hatası, ENOENT, bozuk JSON/arşiv, eksik gunler ve 52 kayıt sınırı", async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "hutbe-guvenlik-"));
+  let mod = "500";
+  const server = http.createServer((req, res) => {
+    res.setHeader("Content-Type", "application/json");
+    if (req.url === "/hutbe") {
+      if (mod === "500") { res.writeHead(500); return res.end("{}"); }
+      if (mod === "guncel") {
+        return res.end(JSON.stringify([
+          { language: "tr", date: BUGUN, title: "Güncel Hutbe Rev2", pdf_url: "https://dinhizmetleri.diyanet.gov.tr/rev2.pdf", doc_url: "http://evil.invalid/x.doc" },
+        ]));
+      }
+      if (mod === "yeni53") {
+        return res.end(JSON.stringify([
+          { language: "tr", date: BUGUN, title: "Elli Üçüncü Hutbe", pdf_url: "https://dinhizmetleri.diyanet.gov.tr/h53.pdf" },
+        ]));
+      }
+    }
+    res.writeHead(404); res.end("{}");
+  });
+  await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
+  t.after(async () => {
+    server.closeAllConnections();
+    await new Promise((ok) => server.close(ok));
+    await fs.rm(dir, { recursive: true, force: true });
+  });
+  const base = "http://127.0.0.1:" + server.address().port;
+  const run = async (outDir) => exec(process.execPath, ["scripts/gunluk.mjs", "--yalniz-hutbe"], {
+    env: {
+      ...process.env,
+      OUT_DIR: outDir,
+      TODAY: BUGUN,
+      HUTBE_TEST_MODE: "1",
+      HUTBE_URL: base + "/hutbe",
+      RETRY_BASE_MS: "1",
+      REQUEST_TIMEOUT_MS: "2000",
+    },
+  }).then((r) => ({ kod: 0, ...r }), (e) => ({ kod: e.code, stdout: e.stdout ?? "", stderr: e.stderr ?? "" }));
+
+  const baz = {
+    guncelleme: "2026-12-03T00:07:00.000Z",
+    kaynak: { gunluk: "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)", hutbe: "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü" },
+    hutbe: eskiHutbe,
+    hutbeler: [eskiHutbe],
+    gunler: [dun],
+  };
+
+  // H04: Hutbe kaynağı 500 → hata ile durur, mevcut dosya bayt bayt korunur.
+  const d500 = path.join(dir, "h500");
+  await fs.mkdir(d500, { recursive: true });
+  const hamBaz = JSON.stringify(baz, null, 1) + "\n";
+  await fs.writeFile(path.join(d500, "gunluk.json"), hamBaz);
+  const r500 = await run(d500);
+  assert.notEqual(r500.kod, 0);
+  assert.equal(await fs.readFile(path.join(d500, "gunluk.json"), "utf8"), hamBaz);
+
+  // H10: gunluk.json yok (ENOENT) → reddedilir, yeni boş dosya yazılmaz.
+  const dYok = path.join(dir, "yok");
+  await fs.mkdir(dYok, { recursive: true });
+  const rYok = await run(dYok);
+  assert.notEqual(rYok.kod, 0);
+  await assert.rejects(fs.access(path.join(dYok, "gunluk.json")));
+
+  // H11/H13/H14: Geçersiz JSON, eksik gunler, bozuk hutbeler, doğrulanmamış kaynak.hutbe → reddedilir.
+  for (const [ad, icerik] of [
+    ["bozuk-json", "{bozuk"],
+    ["eksik-gunler", JSON.stringify({ ...baz, gunler: undefined })],
+    ["bozuk-hutbeler", JSON.stringify({ ...baz, hutbeler: [{ tarih: "gecersiz", baslik: "" }] })],
+    ["dogrulanmamis-kaynak", JSON.stringify({ ...baz, kaynak: { ...baz.kaynak, hutbe: "Harici Kaynak" } })],
+  ]) {
+    const dBoz = path.join(dir, ad);
+    await fs.mkdir(dBoz, { recursive: true });
+    await fs.writeFile(path.join(dBoz, "gunluk.json"), icerik);
+    const rb = await run(dBoz);
+    assert.notEqual(rb.kod, 0, `${ad} reddedilmeliydi`);
+    assert.equal(await fs.readFile(path.join(dBoz, "gunluk.json"), "utf8"), icerik);
+  }
+
+  // H05/H08: Geçersiz harici doc_url null olarak süzülür, resmî pdf_url korunur; aynı tarih revizyonu uygulanır.
+  mod = "guncel";
+  const dGuncel = path.join(dir, "guncel");
+  await fs.mkdir(dGuncel, { recursive: true });
+  await fs.writeFile(path.join(dGuncel, "gunluk.json"), JSON.stringify({ ...baz, hutbe: { ...eskiHutbe, tarih: BUGUN, baslik: "Eski Başlık" }, hutbeler: [{ ...eskiHutbe, tarih: BUGUN, baslik: "Eski Başlık" }] }));
+  const rGun = await run(dGuncel);
+  assert.equal(rGun.kod, 0, rGun.stderr);
+  const jGun = JSON.parse(await fs.readFile(path.join(dGuncel, "gunluk.json"), "utf8"));
+  assert.equal(jGun.hutbe.baslik, "Güncel Hutbe Rev2");
+  assert.equal(jGun.hutbe.pdf, "https://dinhizmetleri.diyanet.gov.tr/rev2.pdf");
+  assert.equal(jGun.hutbe.word, null, "dış origin doc_url reddedilmeli");
+
+  // H15/H16/H18: 52 kayıt varken 53. yeni hutbe geldiğinde en yeni 52 tutulur ve 31 günlük arşiv dokunulmaz.
+  mod = "yeni53";
+  const d52 = path.join(dir, "h52");
+  await fs.mkdir(d52, { recursive: true });
+  const elliIki = Array.from({ length: 52 }, (_, i) => {
+    const dt = new Date(Date.UTC(2026, 10, 27) - i * 7 * 86_400_000).toISOString().slice(0, 10);
+    return { baslik: `Hutbe ${i + 1}`, tarih: dt, pdf: null, word: null, ses: null };
+  });
+  await fs.writeFile(path.join(d52, "gunluk.json"), JSON.stringify({ ...baz, hutbe: elliIki[0], hutbeler: elliIki, gunler: [dun] }));
+  const r53 = await run(d52);
+  assert.equal(r53.kod, 0, r53.stderr);
+  const j53 = JSON.parse(await fs.readFile(path.join(d52, "gunluk.json"), "utf8"));
+  assert.equal(j53.hutbeler.length, 52);
+  assert.equal(j53.hutbe.tarih, BUGUN);
+  assert.equal(j53.hutbeler[0].baslik, "Elli Üçüncü Hutbe");
+  assert.equal(j53.hutbeler.at(-1).tarih, elliIki[50].tarih, "en eski 52. kayıt düşmeli");
+  assert.deepEqual(j53.gunler, [dun]);
+});
+
+test("Bölüm 18 (proxyAyniMetin algoritmik koruma): aynı Türkçe metin farklı veya eksik kaynak referansında proxy Arapçası/kaynağı birleştirmez", async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "proxy-kaynak-"));
+  const AR_PROXY = "اَللّٰهُمَّ إِنِّي أَعُوذُ بِكَ";
+  let resmiKaynak = "(Ebû Dâvûd, Vitr, 32)";
+  const server = http.createServer((req, res) => {
+    const u = new URL(req.url, "http://127.0.0.1");
+    res.setHeader("Content-Type", "application/json");
+    if (u.pathname === "/hutbe") return res.end(JSON.stringify([{ language: "tr", date: "2026-11-27", title: "Eski Hutbe" }]));
+    if (u.pathname === "/daily") {
+      return res.end(JSON.stringify({
+        dayOfYear: 338,
+        items: [
+          { contentTypeCode: "ayet", title: "Ortak Türkçe ayet metni örnek satırı.", source: "(Bakara, 2/153)" },
+          { contentTypeCode: "hadis", title: "Ortak Türkçe hadis metni örnek satırı.", source: "(Buhârî, İlim, 11)", arabicText: AR_PROXY },
+          { contentTypeCode: "dua", title: "Ortak Türkçe dua metni örnek satırı.", source: "(Tirmizî, Deavât, 1)", arabicText: AR_PROXY },
+        ],
+      }));
+    }
+    const ok = (data) => res.end(JSON.stringify({ success: true, data }));
+    if (req.url === "/Auth/Login") return ok({ accessToken: "AT-test" });
+    if (req.url === "/api/Quota/My?includeUnused=true") {
+      return ok({
+        date: "2026-12-04T03:07:00+03:00",
+        daily: [{ controllerName: "DailyContent", resultName: "Get", period: "Daily", benefit: 10, totalUsed: 0, totalExceeded: 0, lines: [] }],
+        weekly: [], monthly: [], yearly: [],
+      });
+    }
+    if (req.url === "/api/DailyContent") {
+      return ok({
+        dayOfYear: 338,
+        verse: "Ortak Türkçe ayet metni örnek satırı.",
+        verseSource: "(Bakara, 2/153)",
+        hadith: "Ortak Türkçe hadis metni örnek satırı.",
+        hadithSource: resmiKaynak,
+        pray: "Ortak Türkçe dua metni örnek satırı.",
+        praySource: "",
+      });
+    }
+    res.writeHead(404); res.end("{}");
+  });
+  await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
+  t.after(async () => {
+    server.closeAllConnections();
+    await new Promise((ok) => server.close(ok));
+    await fs.rm(dir, { recursive: true, force: true });
+  });
+  const base = "http://127.0.0.1:" + server.address().port;
+  const runCase = async (ad) => {
+    const outDir = path.join(dir, ad);
+    await fs.mkdir(outDir, { recursive: true });
+    await exec(process.execPath, ["scripts/gunluk.mjs"], {
+      env: {
+        ...process.env,
+        OUT_DIR: outDir, TODAY: BUGUN,
+        GUNLUK_URL: base + "/daily", HUTBE_TEST_MODE: "1", HUTBE_URL: base + "/hutbe",
+        AWQAT_BASE_URL: base, AWQAT_EMAIL: "a@b.invalid", AWQAT_PASSWORD: "p",
+        RESMI_TOPLAM_ISTEK_SINIRI: "3", GUNLUK_ISTEK_TAVANI: "yok",
+        RETRY_BASE_MS: "1", REQUEST_TIMEOUT_MS: "2000",
+      },
+    });
+    return JSON.parse(await fs.readFile(path.join(outDir, "gunluk.json"), "utf8")).gunler[0];
+  };
+
+  // 1) Farklı kaynak (hadis: Ebû Dâvûd vs Buhârî) ve eksik kaynak (dua: "" vs Tirmizî) → proxy Arapçası/kaynağı taşınmamalı!
+  const g1 = await runCase("farkli-eksik");
+  assert.equal(g1.hadis.k, "(Ebû Dâvûd, Vitr, 32)");
+  assert.equal("ar" in g1.hadis, false, "farklı kaynak referansında proxy Arapçası taşınmamalı");
+  assert.equal(g1.dua.k, "", "eksik resmî kaynakta proxy kaynağı taşınmamalı");
+  assert.equal("ar" in g1.dua, false, "eksik kaynak referansında proxy Arapçası taşınmamalı");
+
+  // 2) Eşleşen kaynak (hadis: Buhârî == Buhârî) → pozitif sınırda aynı kaynaklı Arapça eşleşir.
+  resmiKaynak = "(Buhârî, İlim, 11)";
+  const g2 = await runCase("ayni-kaynak");
+  assert.equal(g2.hadis.ar, AR_PROXY);
 });

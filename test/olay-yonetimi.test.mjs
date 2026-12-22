@@ -1,10 +1,11 @@
+import "./yardimci/ag-koruma.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import fsp from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import * as O from "../scripts/resmi/olay-yonetimi.mjs";
 import * as D from "../scripts/resmi/olay-defteri.mjs";
 import * as I from "../scripts/resmi/olay-isle.mjs";
@@ -258,22 +259,27 @@ test("non-fast-forward yarışı ve bağlantı kesintisi: push reddedilirse hata
 // AUT-003
 test("AUT-003: GitHub koruması tek yerde ve publish-data.sh ile aynı kuralları uygular (ayrışma testi)", async () => {
   const tabloOrtam = [
-    ["geçerli", { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/main", GITHUB_EVENT_NAME: "schedule", GITHUB_RUN_ATTEMPT: "1" }, true],
-    ["dispatch", { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/main", GITHUB_EVENT_NAME: "workflow_dispatch", GITHUB_RUN_ATTEMPT: "1" }, true],
-    ["ref", { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/x", GITHUB_EVENT_NAME: "schedule", GITHUB_RUN_ATTEMPT: "1" }, false],
-    ["olay", { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/main", GITHUB_EVENT_NAME: "push", GITHUB_RUN_ATTEMPT: "1" }, false],
-    ["rerun", { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/main", GITHUB_EVENT_NAME: "schedule", GITHUB_RUN_ATTEMPT: "2" }, true],
-    ["invalid attempt", { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/main", GITHUB_EVENT_NAME: "schedule", GITHUB_RUN_ATTEMPT: "0" }, false],
+    ["geçerli", { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/main", GITHUB_EVENT_NAME: "schedule", GITHUB_RUN_ATTEMPT: "1" }, true, null],
+    ["dispatch", { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/main", GITHUB_EVENT_NAME: "workflow_dispatch", GITHUB_RUN_ATTEMPT: "1" }, true, null],
+    ["ref", { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/x", GITHUB_EVENT_NAME: "schedule", GITHUB_RUN_ATTEMPT: "1" }, false, /DATA_PUBLISH: invalid ref/],
+    ["olay", { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/main", GITHUB_EVENT_NAME: "push", GITHUB_RUN_ATTEMPT: "1" }, false, /DATA_PUBLISH: invalid event/],
+    ["rerun", { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/main", GITHUB_EVENT_NAME: "schedule", GITHUB_RUN_ATTEMPT: "2" }, true, null],
+    ["invalid attempt", { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/main", GITHUB_EVENT_NAME: "schedule", GITHUB_RUN_ATTEMPT: "0" }, false, /DATA_PUBLISH: invalid run attempt/],
   ];
   const { a } = await depo();
   betikKur(a);
   const head = sh(a, "rev-parse", "HEAD").trim();
-  for (const [ad, env, izin] of tabloOrtam) {
+  for (const [ad, env, izin, beklenenHata] of tabloOrtam) {
     assert.equal(M.eylemKorumasi({ ...env, GITHUB_SHA: head }, { tabanCommit: head }) === null, izin, `node koruması: ${ad}`);
-    let betikIzin = true;
-    try { execFileSync("bash", [path.join(KOK, "scripts/publish-data.sh"), "prayer"], { cwd: a, env: { ...process.env, ...env, GITHUB_SHA: head }, stdio: ["ignore", "pipe", "pipe"] }); }
-    catch (e) { betikIzin = !/DATA_PUBLISH: (invalid ref|rerun forbidden)/.test(e.stderr?.toString() ?? "") && e.status === 0; if (izin) betikIzin = !/invalid ref|rerun forbidden/.test(e.stderr?.toString() ?? ""); }
-    assert.equal(betikIzin, izin, `publish-data.sh koruması: ${ad}`);
+    const r = spawnSync("bash", [path.join(KOK, "scripts/publish-data.sh"), "prayer"], { cwd: a, env: { ...process.env, ...env, GITHUB_SHA: head }, encoding: "utf8" });
+    assert.equal(r.error, undefined, `publish-data.sh çalıştırılamadı (${ad}): ${r.error?.code ?? r.error}`);
+    if (izin) {
+      assert.equal(r.status, 0, `publish-data.sh izin vermeliydi (${ad}): ${r.stderr}`);
+      assert.match(r.stdout ?? "", /DATA_PUBLISH: no changes/);
+    } else {
+      assert.equal(r.status, 1, `publish-data.sh reddetmeliydi (${ad})`);
+      assert.match(r.stderr ?? "", beklenenHata, `beklenen ret mesajı (${ad}): ${r.stderr}`);
+    }
   }
   assert.equal(M.eylemKorumasi({ ...tabloOrtam[0][1], GITHUB_SHA: "b".repeat(40) }, { tabanCommit: head }), "event SHA mismatch");
 });
@@ -384,7 +390,7 @@ test("defter-dali.sh: push yarışında olaylar.json birleşir, sayaç kaybolmaz
   fs.writeFileSync(path.join(repo, ".defter/awqat.json"), '{"n":3}\n');
   await D.defterYaz(path.join(repo, ".defter/olaylar.json"), O.gozlemIsle(son.defter, [{ aile: "C", imza: "yerel2", anahtar: "1", zaman: T0, konumlar: [3] }]));
   fs.writeFileSync(path.join(baska, "awqat.json"), '{"n":99}\n'); sh(baska, "add", "-A"); sh(baska, "commit", "-q", "-m", "sayac"); sh(baska, "push", "-q", "origin", "HEAD:refs/heads/kota-defteri");
-  assert.throws(() => bash(repo, "kaydet"));
+  assert.throws(() => bash(repo, "kaydet"), (e) => e.code === undefined && e.status === 1 && /kota-guvenilmez|birle|reddedildi/i.test(`${e.stdout ?? ""}\n${e.stderr ?? ""}`));
   sh(baska, "pull", "-q", "origin", "kota-defteri");
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(baska, "awqat.json"), "utf8")), { n: 99 });
   assert.equal(Object.keys((await D.defterOku(path.join(baska, "olaylar.json"))).defter.olaylar).length, 3);
@@ -436,7 +442,7 @@ test("AUT-004: güvenle birleştirilemezse kota-guvenilmez.json yazılır, adım
   fs.writeFileSync(path.join(baska, "awqat-kota.json"), JSON.stringify(kotaD("2026-12-13", { S: 2 })));
   sh(baska, "add", "-A"); sh(baska, "commit", "-q", "-m", "uzak"); sh(baska, "push", "-q", "origin", "HEAD:refs/heads/kota-defteri");
   fs.writeFileSync(path.join(repo, ".defter/awqat.json"), JSON.stringify({ ...gecerliAwqat, toplam: 3, calismalar: [{ calisma: "1", uc: "DateRange", istek: 3, zaman: T0 }] }));
-  assert.throws(() => bash(repo, "kaydet"), /kota-guvenilmez|birle/i);
+  assert.throws(() => bash(repo, "kaydet"), (e) => e.code === undefined && e.status === 1 && /kota-guvenilmez|birle|reddedildi/i.test(`${e.stdout ?? ""}\n${e.stderr ?? ""}`));
   sh(baska, "pull", "-q", "origin", "kota-defteri");
   assert.ok(fs.existsSync(path.join(baska, "kota-guvenilmez.json")));
   assert.equal(fs.readFileSync(path.join(baska, "awqat.json"), "utf8"), "{bozuk");

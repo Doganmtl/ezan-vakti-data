@@ -70,6 +70,7 @@ export async function cli(env = process.env, { simdi = new Date() } = {}) {
   try { v1Liste = JSON.parse(await fs.readFile(path.join("docs/v1/ilceler", `${ilId}.json`), "utf8")); } catch { console.error("v1 ilçe listesi okunamadı; istek gönderilmedi."); return 2; }
   const sozlesme = JSON.parse(await fs.readFile("config/awqat-sozlesme.json", "utf8"));
   if (env.AWQAT_BASE_URL) sozlesme.baseUrl = env.AWQAT_BASE_URL; // yalnız yerel test sunucusu
+  if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(sozlesme.baseUrl)) { console.error("Eski tek seferlik eslesme-il CLI aracı canlı Diyanet API için D24 gereği kilitlidir (yalnız yerel 127.0.0.1 testi izinli)."); return 2; }
   // Toplam 4 istek kodla sabit; tekrarYok: 5xx/401 sonrası ek istek yok (sınır aşılırsa istemci istek göndermeden durur).
   const istemci = new AwqatIstemci({ sozlesme, email: env.AWQAT_EMAIL, sifre: env.AWQAT_PASSWORD, toplamIstekSiniri: IL_ISTEK, tekrarYok: true });
   let r, kotaOnce, kotaSonra;

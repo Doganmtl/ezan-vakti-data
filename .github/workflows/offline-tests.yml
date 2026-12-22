@@ -13,10 +13,35 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          # Yalnız teknik dosyaları çalışma dizinine al. Bazı testler test/ altını kendileri okur.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/
+            /scripts/
+            /config/
+            /eslesme/
+            /docs/v1/
+            /AGENTS.md
+            /CLAUDE.md
+            /DECISIONS.md
+            /test/
+            !/test/gizlilik.test.mjs
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - run: |
           for f in scripts/*.mjs scripts/resmi/*.mjs; do [ -f "$f" ] && node --check "$f"; done
-          node --test test/*.test.mjs
+          GIT_ALLOW_PROTOCOL=file node --input-type=module <<'NODE'
+          import { execFileSync } from 'node:child_process';
+          import { readdirSync } from 'node:fs';
+          import assert from 'node:assert/strict';
+
+          const selected = readdirSync('test').filter(f => f.endsWith('.test.mjs')).map(f => 'test/' + f).sort();
+          assert(!selected.includes('test/gizlilik.test.mjs'), 'Technical checkout contains an excluded test');
+          const expected = execFileSync('git', ['ls-files', '-z', '--', 'test/*.test.mjs', ':!test/gizlilik.test.mjs'], {encoding: 'utf8'}).split('\0').filter(Boolean).sort();
+          assert(expected.length > 0);
+          assert.deepEqual(selected, expected, 'Technical test selection is incomplete');
+          console.log('Technical test files:', selected.length);
+          execFileSync(process.execPath, ['--import', './test/yardimci/ag-koruma.mjs', '--test', ...selected], {stdio: 'inherit'});
+          NODE
           node scripts/eslesme-dogrula.mjs

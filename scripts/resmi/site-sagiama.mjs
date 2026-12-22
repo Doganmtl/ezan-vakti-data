@@ -57,7 +57,13 @@ export const siteAdresi = (id, taban = SITE.taban) => `${taban}/${Number(id)}/x-
  * Hız sınırlı, önbellekli site okuyucusu. oku(id) → { tablo, zaman, adres } ya da SagiamaHatasi (SITE_ERISIM | SITE_BICIM | SITE_SINIR).
  * Aynı çalışmada aynı kimlik bir kez istenir. Site saatleri YALNIZ bellekte tutulur (çalışma bitince silinir); diske/depoya/önbelleğe yazılmaz.
  */
-export function siteKapisiKur({ fetchFn = globalThis.fetch, taban = SITE.taban, simdi = () => Date.now(), bekle = (ms) => new Promise((r) => setTimeout(r, ms)), ayar = {} } = {}) {
+export function siteKapisiKur({ fetchFn = globalThis.fetch, taban = SITE.taban, simdi = () => Date.now(), bekle = (ms) => new Promise((r) => setTimeout(r, ms)), ayar = {}, ...fazla } = {}) {
+  const bilinmeyen = Object.keys(fazla);
+  if (bilinmeyen.length) throw new SagiamaHatasi("SECENEK", "siteKapisiKur bilinmeyen seçenek: " + bilinmeyen.join(", "));
+  if (typeof fetchFn !== "function") throw new SagiamaHatasi("SECENEK", "fetchFn fonksiyon olmalı");
+  if (process.env.NODE_TEST_CONTEXT && fetchFn === globalThis.fetch && !/^http:\/\/(127\.0\.0\.1|\[::1\]|localhost)(:\d+)?(\/|$)/.test(String(taban ?? ""))) {
+    throw new SagiamaHatasi("TEST_AG_KORUMA", `test ortamında gerçek fetch yalnız loopback site tabanı ile kullanılabilir (${taban})`);
+  }
   const a = { ...SITE, ...ayar };
   const bellek = new Map();
   let sonIstek = 0, istek = 0, isabet = 0, hata = 0, ardisikGenel = 0;

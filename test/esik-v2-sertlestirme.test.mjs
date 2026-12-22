@@ -1,3 +1,4 @@
+import "./yardimci/ag-koruma.mjs";
 // D13 sertleştirme: siniflandirV2, mobil kabul kurallarıyla (Android/iOS ResmiYillik.dogrula) uyumlu olmalı. Ağ/dosya yok.
 import test from "node:test";
 import assert from "node:assert/strict";

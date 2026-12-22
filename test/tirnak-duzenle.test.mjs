@@ -1,3 +1,4 @@
+import "./yardimci/ag-koruma.mjs";
 // Ortak tırnak kuralı: test/tirnak_vektorleri.json (Android/iOS ile aynı vektörler) + yayımlanan docs/v1/gunluk.json denetimi.
 import test from "node:test";
 import assert from "node:assert/strict";

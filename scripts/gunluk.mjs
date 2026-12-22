@@ -1,44 +1,49 @@
-// Günlük içerik: Diyanet'in ana sayfasında yayımladığı "Günün Ayeti / Hadisi / Duası" ile
-// haftanın Cuma hutbesi. Her gün çalışır, docs/v1/gunluk.json dosyasına yazar.
-//
-//  • Günün ayet/hadis/duası: diyanet.gov.tr ana sayfasının kendi kullandığı herkese açık adres
-//    (giriş/jeton gerekmez). Diyanet yalnızca o günün içeriğini verir; geçmiş günler bu dosyada
-//    birikir (en fazla 400 gün).
-//  • Cuma hutbesi: yalnız Diyanet Din Hizmetleri Genel Müdürlüğünün resmî sitesi ve dosyaları.
-//
-// Günlük içerik alınamazsa (site kapalı, biçim değişti) eski kayıtlar korunur, hutbe yine güncellenir
-// ve iş akışı hata koduyla biter → GitHub e-posta atar.
-//
-// 0 kota koruması: docs/v1/gunluk.json içinde bugünün (t) ve doğru yılın gününün (g) geçerli ayet/hadis/dua kaydı
-// zaten varsa web proxy ve resmî DailyContent hiç çağrılmaz (0 Diyanet API kotası); yalnız hutbe kaynağı kontrol edilir.
-// Elle zorlamak için: `node scripts/gunluk.mjs --gunluk-zorla` veya GUNLUK_ZORLA=1.
-// İçerik (günler + hutbe arşivi) değişmediyse dosya yazılmaz → yayın adımı boş commit üretmez.
+// Üretimde yalnız resmî Cuma hutbesi güncellenir. Mevcut günler eski istemciler için korunur.
+// Eski günlük ayrıştırıcılar sadece ağ korumalı, yerel regresyon testlerinde çalışır.
 
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { yazToplu } from "./atomik-yaz.mjs";
-import { gunlukBirlestir } from "./v1-dogrulama.mjs";
-import { ayetArapcaGetir, dogrulanmisArapcaCikar } from "./gunluk-arapca.mjs";
+import { gunlukBirlestir, gunlukKayitDogrula } from "./v1-dogrulama.mjs";
+import { ayetArapcaGetir, dogrulanmisArapcaCikar, gunNumarasiDogrula } from "./gunluk-arapca.mjs";
 import { AwqatIstemci } from "./resmi/awqat-adaptor.mjs";
-import { defterOku, calismaSiniri, defterYaz, rezervYaz, tavanOku } from "./resmi/defter.mjs";
+import { defterOku, calismaSiniri, defterYaz, rezervYaz, tavanOku, denemeOku } from "./resmi/defter.mjs";
 import { kotaDefteriOku, kotaDefterineEkle, kotaDefteriYaz, rezervasyonEkle } from "./resmi/kota-defteri.mjs";
-import { hizmetDurumu, parametreIzni, kotaLogOzeti } from "./resmi/kota.mjs";
+import { yerelLoopbackUrlMi, hizmetDurumu, parametreIzni, kotaLogOzeti, calismaSaati, calismaGunu, kotaZamanKontrol } from "./resmi/kota.mjs";
 import { kotaDurumuYaz } from "./resmi/kota-tablo.mjs";
 import { yapi as dailyContentYapi, arapcaAlanlari as dailyContentArapcaAlanlari } from "./resmi/gunluk-icerik-deneme.mjs";
 import { disTirnakSoy, tirnakHatasi } from "./resmi/tirnak-duzenle.mjs";
 
 const OUT = process.env.OUT_DIR ?? "docs/v1";
 const DOSYA = path.join(OUT, "gunluk.json");
-const GUNLUK_URL = process.env.GUNLUK_URL ?? "https://diyanet.gov.tr/proxy/home/daily-content?lang=tr-TR";
+const GUNLUK_URL = process.env.GUNLUK_URL ?? "";
 const GUNLUK_AR_URL = process.env.GUNLUK_AR_URL ?? "";
 const UA = "ezan-vakti-data (github.com/Doganmtl/ezan-vakti-data)";
 const RESMI_DAILYCONTENT_ISTEK = 3; // giriş 1 + Quota/My?includeUnused=true 1 + GET /api/DailyContent 1 (tekrar yok)
 
-const bugun = () =>
-  process.env.TODAY ?? new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(new Date());
+const bugun = () => calismaGunu(process.env, null, { ekUrlAlanlari: ["GUNLUK_URL", "HUTBE_URL", "KURAN_BASE_URL"] });
 
-const temiz = (s) => String(s ?? "").replace(/\s+/g, " ").trim();
+function yerelGunlukTesti(env = process.env) {
+  const gUrl = env.GUNLUK_URL ?? GUNLUK_URL;
+  const gArUrl = env.GUNLUK_AR_URL ?? GUNLUK_AR_URL;
+  return globalThis[Symbol.for("ezanVakti.testAgKoruma.v1")] === true
+    && !process.argv.includes("--yalniz-hutbe")
+    && [gUrl, gArUrl, env.AWQAT_BASE_URL, env.KURAN_BASE_URL].every(u => !u || u === "kapali" || yerelLoopbackUrlMi(u));
+}
+
+const pozitifTamSayi = (v) => {
+  if (typeof v === "number") return Number.isSafeInteger(v) && v > 0 ? v : null;
+  if (typeof v === "string" && /^\d+$/.test(v.trim())) {
+    const n = Number(v.trim());
+    return Number.isSafeInteger(n) && n > 0 ? n : null;
+  }
+  return null;
+};
+
+// ROACH-09: Yalnız string değerler temizlenir; nesne/dizi/boolean/sayı otomatik String() dönüşümüne uğramaz.
+const BOZUK_NESNE_METNI = /\[object [A-Za-z0-9_]+\]/;
+const temiz = (s) => (typeof s === "string" ? s.replace(/\s+/g, " ").trim() : "");
 
 async function getJson(url) {
   let son;
@@ -81,10 +86,12 @@ async function istegeBagliJson(url) {
  * Kota dolu/belirsizse ya da zorunlu defter bozuk/eksikse istek atmaz; hata hâlinde Türkçe
  * günlük içeriği bozmadan `null` döner. Loglara yalnızca maskelenmiş yapı özeti yazılır.
  */
-export async function resmiGunlukIcerikGetir(tarih, env = process.env) {
+export async function resmiGunlukIcerikGetir(tarih, env = process.env, { simdi, bekle } = {}) {
+  if (!yerelGunlukTesti(env) || !yerelLoopbackUrlMi(env.AWQAT_BASE_URL)) return null;
   if (!env.AWQAT_EMAIL || !env.AWQAT_PASSWORD) return null;
   let istemci = null;
   try {
+    const saat = calismaSaati(env, { simdi });
     const sozlesme = JSON.parse(await fs.readFile(env.AWQAT_SOZLESME ?? "config/awqat-sozlesme.json", "utf8"));
     if (env.AWQAT_BASE_URL) sozlesme.baseUrl = env.AWQAT_BASE_URL; // yalnız testler (yerel sahte sunucu)
     const hamSinir = env.RESMI_TOPLAM_ISTEK_SINIRI === undefined || env.RESMI_TOPLAM_ISTEK_SINIRI === ""
@@ -107,12 +114,21 @@ export async function resmiGunlukIcerikGetir(tarih, env = process.env) {
     }
 
     const calismaId = env.GITHUB_RUN_ID ?? "yerel";
+    const deneme = denemeOku(env);
+    let aktifDurum = null;
     istemci = new AwqatIstemci({
       sozlesme,
       email: env.AWQAT_EMAIL,
       sifre: env.AWQAT_PASSWORD,
       toplamIstekSiniri: sinir,
       tekrarYok: true,
+      simdi: saat,
+      ...(bekle ? { bekle } : {}),
+      istekOncesi: ({ uc, simdi: an }) => {
+        if (uc !== "gunlukIcerik") return;
+        const zk = kotaZamanKontrol(aktifDurum, an);
+        if (!zk.gecerli) throw Object.assign(new Error(`DailyContent kota zaman engeli: ${zk.sebep}`), { kod: "KOTA" });
+      },
       timeoutMs: Number(env.REQUEST_TIMEOUT_MS ?? 20_000),
     });
 
@@ -121,12 +137,13 @@ export async function resmiGunlukIcerikGetir(tarih, env = process.env) {
     try {
       const kota = await istemci.getir("kotaTum", {});
       sonKota = kota;
-      sonZaman = new Date().toISOString();
+      sonZaman = new Date(saat()).toISOString();
       const ozetMetin = istemci.maskele(JSON.stringify(kotaLogOzeti(kota)));
       if (!istemci.gizliIcerir(ozetMetin)) console.log(`KOTA_OZET ${ozetMetin}`);
 
-      const durum = hizmetDurumu(kota, { hizmet: "DailyContent", kotaDefteri, kural: sozlesme.kota, bugun: tarih });
-      const pIzin = parametreIzni({ durum, hizmet: "DailyContent", parametre: "", kotaDefteri, calisma: {}, kural: sozlesme.kota, azami: 1 });
+      const an = saat();
+      const durum = hizmetDurumu(kota, { hizmet: "DailyContent", kotaDefteri, kural: sozlesme.kota, bugun: tarih, parametreli: false, simdi: an });
+      const pIzin = parametreIzni({ durum, hizmet: "DailyContent", parametre: "", kotaDefteri, calisma: {}, kural: sozlesme.kota, azami: 1, simdi: an });
       const donemSigar = Object.values(durum.donemler ?? {}).every((d) => d.kullanim + 1 <= d.sinir - d.pay);
       if (!durum.izin || !pIzin.izin || !donemSigar) {
         const sebep = !durum.izin ? durum.sebep : !pIzin.izin ? pIzin.sebep : "DailyContent dönem sınırı dolu";
@@ -137,11 +154,11 @@ export async function resmiGunlukIcerikGetir(tarih, env = process.env) {
       // Önceden yazma (ani kesinti koruması): DailyContent çağrısından önce 1 hak ve HTTP tavanı rezerve edilir.
       if (env.AWQAT_KOTA_DEFTERI || env.AWQAT_DEFTER) {
         if (env.AWQAT_KOTA_DEFTERI) {
-          Object.assign(kotaDefteri, rezervasyonEkle(kotaDefteri, { calisma: calismaId, planlanan: [{ hizmet: "DailyContent", parametre: "" }], azami: 1, gun: tarih }));
+          Object.assign(kotaDefteri, rezervasyonEkle(kotaDefteri, { calisma: calismaId, deneme, planlanan: [{ hizmet: "DailyContent", parametre: "" }], azami: 1, gun: tarih }));
           await kotaDefteriYaz(env.AWQAT_KOTA_DEFTERI, kotaDefteri);
         }
         if (env.AWQAT_DEFTER) {
-          await rezervYaz(env.AWQAT_DEFTER, defter, { calisma: calismaId, uc: "DailyContent", istek: sinir });
+          await rezervYaz(env.AWQAT_DEFTER, defter, { calisma: calismaId, deneme, uc: "DailyContent", istek: sinir });
         }
         if (zorunlu) {
           const { execFileSync } = await import("node:child_process");
@@ -153,7 +170,14 @@ export async function resmiGunlukIcerikGetir(tarih, env = process.env) {
         }
       }
 
-      const veri = await istemci.getir("gunlukIcerik", {});
+      const tazeKontrol = kotaZamanKontrol(durum, saat());
+      if (!tazeKontrol.gecerli) {
+        console.warn(`Uyarı — resmî DailyContent atlandı (kota zamanı): ${istemci.maskele(tazeKontrol.sebep)}`);
+        return null;
+      }
+      aktifDurum = durum;
+      let veri;
+      try { veri = await istemci.getir("gunlukIcerik", {}); } finally { aktifDurum = null; }
       const y = dailyContentYapi(veri);
       const rapor = { istek: istemci.toplamIstek, arapcaAlanlari: dailyContentArapcaAlanlari(y), yapi: y };
       const metin = istemci.maskele(JSON.stringify(rapor));
@@ -165,18 +189,19 @@ export async function resmiGunlukIcerikGetir(tarih, env = process.env) {
       return null;
     } finally {
       if (env.AWQAT_DEFTER) {
-        await defterYaz(env.AWQAT_DEFTER, defter, { calisma: calismaId, uc: "DailyContent", istek: istemci.toplamIstek });
+        await defterYaz(env.AWQAT_DEFTER, defter, { calisma: calismaId, deneme, uc: "DailyContent", istek: istemci.toplamIstek });
       }
       if (env.AWQAT_KOTA_DEFTERI) {
-        const yeniKota = kotaDefterineEkle(kotaDefteri, istemci.istekSayilari, { calisma: calismaId });
+        const yeniKota = kotaDefterineEkle(kotaDefteri, istemci.istekSayilari, { calisma: calismaId, deneme, gun: tarih });
         const yazilan = await kotaDefteriYaz(env.AWQAT_KOTA_DEFTERI, yeniKota);
         if (yazilan && sonKota) {
           await kotaDurumuYaz(path.dirname(env.AWQAT_KOTA_DEFTERI), {
             kota: sonKota,
             okumaZamani: sonZaman,
-            kotaDefteri: { sayac: yazilan.sayac },
+            kotaDefteri: yazilan,
             kural: sozlesme.kota,
             bugun: tarih,
+            simdi: sonZaman,
             kaynak: `${env.GITHUB_WORKFLOW ?? "yerel"} #${calismaId} (DailyContent)`,
           });
         }
@@ -196,9 +221,13 @@ const RESMI_TURKCE_ALANLARI = {
 };
 
 export function metinBicimle(ham, kod) {
+  if (typeof ham !== "string") {
+    throw new Error(`"${kod}" metni string değil (${ham === null ? "null" : Array.isArray(ham) ? "dizi" : typeof ham})`);
+  }
   // Kaynak (resmî DailyContent / web proxy) metni kimi gün "…" ya da “…” ile sarılı, kimi gün tek tarafı açık gönderiyor;
   // uygulamalar kartta kendi tırnağını eklediği için dış/yetim tırnaklar burada soyulur (bkz. scripts/resmi/tirnak-duzenle.mjs).
   let m = disTirnakSoy(temiz(ham));
+  if (BOZUK_NESNE_METNI.test(m)) throw new Error(`"${kod}" metni bozuk nesne dönüşümü içeriyor`);
   // Diyanet uzun metinleri 255 karakterde kesiyor (kendi sitesinde de öyle görünüyor): yarım kaldığını belli et.
   if (m.length >= 250 && !/[.!?…"”'’)]$/.test(m)) {
     m = disTirnakSoy(m.replace(/["“]$/, "") + "…");
@@ -207,6 +236,16 @@ export function metinBicimle(ham, kod) {
   const tirnak = tirnakHatasi(m);
   if (tirnak) throw new Error(`"${kod}" metninde ${tirnak}: ${m.slice(0, 80)}`);
   return m;
+}
+
+function kaynakBicimle(ham, kod) {
+  if (ham === undefined || ham === null || ham === "") return "";
+  if (typeof ham !== "string") {
+    throw new Error(`"${kod}" kaynak alanı string değil (${Array.isArray(ham) ? "dizi" : typeof ham})`);
+  }
+  const k = temiz(ham);
+  if (BOZUK_NESNE_METNI.test(k)) throw new Error(`"${kod}" kaynak alanı bozuk nesne dönüşümü içeriyor`);
+  return k;
 }
 
 /** Arşivdeki günlerin ayet/hadis/dua metinlerini aynı kuralla soyar (kelimelere ve kaynak alanına dokunmaz). */
@@ -221,10 +260,20 @@ export function gunlukTirnaklariniSoy(gunler) {
   });
 }
 
-function ilkDoluMetin(nesne, alanlar) {
-  if (!nesne || typeof nesne !== "object") return "";
+function ilkDoluMetin(nesne, alanlar, { kati = false } = {}) {
+  if (!nesne || typeof nesne !== "object" || Array.isArray(nesne)) return "";
   for (const a of alanlar) {
-    const t = temiz(nesne[a]);
+    const ham = nesne[a];
+    if (ham === undefined || ham === null) continue;
+    if (typeof ham !== "string") {
+      if (kati) throw new Error(`"${a}" alanı string değil (${Array.isArray(ham) ? "dizi" : typeof ham})`);
+      continue;
+    }
+    const t = temiz(ham);
+    if (BOZUK_NESNE_METNI.test(t)) {
+      if (kati) throw new Error(`"${a}" alanı bozuk nesne dönüşümü içeriyor`);
+      continue;
+    }
     if (t) return t;
   }
   return "";
@@ -235,25 +284,51 @@ function ilkDoluMetin(nesne, alanlar) {
  * Yılın günü bizim tarihle birebir tutmalı (±1 toleransı yok) ve başka bir tarihte kayıtlı `g` yeniden kabul edilmez;
  * proxy bayat/hatalıysa Türkçe metin ve `g` güncel resmî yanıttan üretilir. İkisi de geçersizse hata verilir.
  */
-/** Takvim yılının kaçıncı günü (1-tabanlı; ISO tarih "YYYY-MM-DD"). */
+/** Katı ISO takvim günü doğrulaması (YYYY-MM-DD; 31 Şubat ve JS rollover reddedilir). */
+export function gecerliIsoTarih(tarih) {
+  if (typeof tarih !== "string") return false;
+  const m = tarih.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return false;
+  const y = Number(m[1]), a = Number(m[2]), d = Number(m[3]);
+  const dt = new Date(Date.UTC(y, a - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === a - 1 && dt.getUTCDate() === d;
+}
+
+/** Takvim yılının kaçıncı günü (1-tabanlı; katı ISO tarih "YYYY-MM-DD"). Geçersiz/taşmalı tarihte hata fırlatır. */
 export function yilinGunu(tarih) {
+  if (!gecerliIsoTarih(tarih)) throw new Error(`Geçersiz takvim tarihi: ${tarih}`);
   const [y, a, d] = tarih.split("-").map(Number);
   return Math.round((Date.UTC(y, a - 1, d) - Date.UTC(y, 0, 1)) / 86_400_000) + 1;
 }
 
-const gecerliParca = (p) => Boolean(p && typeof p === "object" && typeof p.m === "string" && temiz(p.m).length >= 10 && typeof p.k === "string");
+const gecerliParca = (p) => Boolean(
+  p && typeof p === "object" && !Array.isArray(p)
+  && typeof p.m === "string" && temiz(p.m).length >= 10 && !BOZUK_NESNE_METNI.test(p.m) && tirnakHatasi(p.m) === null
+  && typeof p.k === "string" && !BOZUK_NESNE_METNI.test(p.k)
+  && (p.ar === undefined || (typeof p.ar === "string" && temiz(p.ar).length > 0 && !BOZUK_NESNE_METNI.test(p.ar)))
+);
+
+/** Aynı takvim yılında önceki geçerli tarihlerde kayıtlı gün numaraları kümesi (farklı yıl, bozuk veya gelecek tarihler hariç). */
+function ayniYilOncekiGunNolari(gunler, tarih) {
+  const yil = tarih.slice(0, 4);
+  return new Set(
+    (Array.isArray(gunler) ? gunler : [])
+      .filter((x) => gecerliIsoTarih(x?.t) && x.t.slice(0, 4) === yil && x.t < tarih && Number.isInteger(x?.g))
+      .map((x) => x.g)
+  );
+}
 
 /**
- * Mevcut arşivde bugünün geçerli kaydı (saf): `t === tarih`, `g === yılın günü`, ayet/hadis/dua metinleri dolu
- * ve aynı `g` başka bir tarihte kayıtlı değil. Yoksa null.
+ * Mevcut arşivde bugünün geçerli kaydı (saf): `t === tarih`, `g === yılın günü`, ayet/hadis/dua metinleri dolu,
+ * tırnak hatasız ve aynı yılın önceki geçerli tarihinde aynı `g` kayıtlı değil. Yoksa null.
  */
 export function gecerliGunKaydi(gunler, tarih) {
-  if (!Array.isArray(gunler)) return null;
+  if (!Array.isArray(gunler) || !gecerliIsoTarih(tarih)) return null;
   const beklenen = yilinGunu(tarih);
   const kayit = gunler.find((x) => x?.t === tarih);
   if (!kayit || kayit.g !== beklenen) return null;
   if (!["ayet", "hadis", "dua"].every((k) => gecerliParca(kayit[k]))) return null;
-  if (gunler.some((x) => x?.t !== tarih && x?.g === beklenen && String(x?.t ?? "").slice(0, 4) === tarih.slice(0, 4))) return null;
+  if (ayniYilOncekiGunNolari(gunler, tarih).has(beklenen)) return null;
   return kayit;
 }
 
@@ -263,12 +338,9 @@ export function gunlukZorlaMi(argv = process.argv, env = process.env) {
 }
 
 export async function gununIcerigi(tarih, eskiGunler = []) {
+  if (!yerelGunlukTesti()) throw new Error("Günlük metin çekimi kapalı");
   const beklenen = yilinGunu(tarih);
-  const eskiGunNolar = new Set(
-    (Array.isArray(eskiGunler) ? eskiGunler : [])
-      .filter((x) => x?.t && x.t !== tarih && Number.isInteger(x?.g))
-      .map((x) => x.g)
-  );
+  const eskiGunNolar = ayniYilOncekiGunNolari(eskiGunler, tarih);
 
   let j = null;
   let proxyHata = null;
@@ -277,34 +349,70 @@ export async function gununIcerigi(tarih, eskiGunler = []) {
   } catch (e) {
     proxyHata = e;
   }
-  const proxyGunNo = Number(j?.dayOfYear) || null;
+  const proxyGunBilgi = j && typeof j === "object" && !Array.isArray(j) ? gunNumarasiDogrula(j) : { gecerli: false, varMi: false, gun: null };
+  const proxyGunNo = proxyGunBilgi.gecerli ? proxyGunBilgi.gun : null;
   let proxyGecerli = false;
+  const proxyOgeler = {};
   if (j && !proxyHata) {
-    if (proxyGunNo !== null && proxyGunNo !== beklenen) {
+    if (!j || typeof j !== "object" || Array.isArray(j)) {
+      proxyHata = new Error("Diyanet proxy yanıtı nesne değil; atlandı");
+    } else if (proxyGunNo === null) {
+      proxyHata = new Error(`Diyanet yılın gün numarasını vermedi veya geçersiz/çelişkili verdi (beklenen ${beklenen}); atlandı`);
+    } else if (proxyGunNo !== beklenen) {
       proxyHata = new Error(`Diyanet yılın ${proxyGunNo}. gününü verdi, bugün ${beklenen}. gün; atlandı`);
-    } else if (proxyGunNo !== null && eskiGunNolar.has(proxyGunNo)) {
+    } else if (eskiGunNolar.has(proxyGunNo)) {
       proxyHata = new Error(`Diyanet yılın ${proxyGunNo}. günü zaten önceki tarihte kayıtlı; atlandı`);
+    } else if (!Array.isArray(j.items)) {
+      proxyHata = new Error("Diyanet proxy items alanı dizi değil; atlandı");
     } else {
-      proxyGecerli = true;
+      try {
+        for (const kod of ["ayet", "hadis", "dua"]) {
+          const oge = j.items.find((x) => x && typeof x === "object" && x.contentTypeCode === kod);
+          if (!oge) throw new Error(`proxy "${kod}" öğesi eksik`);
+          metinBicimle(oge.title, kod);
+          kaynakBicimle(oge.source, kod);
+          proxyOgeler[kod] = oge;
+        }
+        proxyGecerli = true;
+      } catch (e) {
+        proxyHata = new Error(`Diyanet proxy içeriği geçersiz (${e.message}); atlandı`);
+      }
     }
   }
 
   const resmiYanit = await resmiGunlukIcerikGetir(tarih);
-  const rVeri = resmiYanit?.data && typeof resmiYanit.data === "object" ? resmiYanit.data : resmiYanit;
-  const resmiGunNo = Number(rVeri?.dayOfYear) || null;
-  const resmiTrTam = Boolean(
-    ilkDoluMetin(rVeri, RESMI_TURKCE_ALANLARI.ayet.metin) &&
-    ilkDoluMetin(rVeri, RESMI_TURKCE_ALANLARI.hadis.metin) &&
-    ilkDoluMetin(rVeri, RESMI_TURKCE_ALANLARI.dua.metin)
-  );
+  const resmiGunBilgi = resmiYanit && typeof resmiYanit === "object" && !Array.isArray(resmiYanit)
+    ? gunNumarasiDogrula(resmiYanit)
+    : { gecerli: false, varMi: false, gun: null };
+  const rVeri = resmiYanit?.data && typeof resmiYanit.data === "object" && !Array.isArray(resmiYanit.data)
+    ? resmiYanit.data
+    : (resmiYanit && typeof resmiYanit === "object" && !Array.isArray(resmiYanit) ? resmiYanit : null);
+  const resmiGunHamVar = resmiGunBilgi.varMi;
+  const resmiGunNo = resmiGunBilgi.gecerli ? resmiGunBilgi.gun : null;
   let resmiHata = null;
+  let resmiTrTam = false;
+  if (rVeri) {
+    try {
+      for (const kod of ["ayet", "hadis", "dua"]) {
+        metinBicimle(ilkDoluMetin(rVeri, RESMI_TURKCE_ALANLARI[kod].metin, { kati: true }), kod);
+        kaynakBicimle(ilkDoluMetin(rVeri, RESMI_TURKCE_ALANLARI[kod].kaynak, { kati: true }), kod);
+      }
+      resmiTrTam = true;
+    } catch (e) {
+      resmiHata = e;
+    }
+  }
   let resmiTrGecerli = false;
   if (rVeri) {
-    if (resmiGunNo !== null && resmiGunNo !== beklenen) {
+    if (resmiGunHamVar && resmiGunNo === null) {
+      resmiHata = new Error(`Resmî DailyContent geçersiz veya çelişkili dayOfYear verdi (beklenen ${beklenen}); atlandı`);
+    } else if (resmiGunNo !== null && resmiGunNo !== beklenen) {
       resmiHata = new Error(`Resmî DailyContent yılın ${resmiGunNo}. gününü verdi, bugün ${beklenen}. gün; atlandı`);
-    } else if (resmiGunNo !== null && eskiGunNolar.has(resmiGunNo)) {
-      resmiHata = new Error(`Resmî DailyContent yılın ${resmiGunNo}. günü zaten önceki tarihte kayıtlı; atlandı`);
-    } else if (resmiTrTam && (resmiGunNo === beklenen || (!proxyGecerli && resmiGunNo === null))) {
+    } else if (eskiGunNolar.has(resmiGunNo ?? beklenen)) {
+      resmiHata = new Error(`Resmî DailyContent yılın ${resmiGunNo ?? beklenen}. günü zaten önceki tarihte kayıtlı; atlandı`);
+    } else if (!resmiGunHamVar) {
+      resmiHata = new Error(`Resmî DailyContent dayOfYear alanı vermedi (beklenen ${beklenen}); atlandı`);
+    } else if (resmiTrTam && resmiGunNo === beklenen) {
       resmiTrGecerli = true;
     }
   }
@@ -314,19 +422,42 @@ export async function gununIcerigi(tarih, eskiGunler = []) {
   }
 
   const arYanit = await istegeBagliJson(GUNLUK_AR_URL);
-  const resmiArUygun = resmiYanit && (resmiGunNo === null || resmiGunNo === beklenen) ? resmiYanit : null;
-  const bul = (kod) => (proxyGecerli ? j?.items?.find((x) => x?.contentTypeCode === kod) : null);
+  // ROACH-08-C: Resmî yanıtın Arapçası yalnız katman-tutarlı dayOfYear === beklenen doğrulandığında aday olur.
+  const resmiArUygun = resmiYanit && resmiGunBilgi.gecerli && resmiGunNo === beklenen ? resmiYanit : null;
+  const bul = (kod) => (proxyGecerli ? (proxyOgeler[kod] ?? null) : null);
 
   const parca = async (kod) => {
     const x = bul(kod);
     const alan = RESMI_TURKCE_ALANLARI[kod];
-    const hamMetin = resmiTrGecerli ? ilkDoluMetin(rVeri, alan.metin) : x?.title;
+    const resmiHam = resmiTrGecerli ? ilkDoluMetin(rVeri, alan.metin, { kati: true }) : null;
+    const hamMetin = resmiTrGecerli ? resmiHam : x?.title;
     const m = metinBicimle(hamMetin, kod);
-    const k = resmiTrGecerli
-      ? (ilkDoluMetin(rVeri, alan.kaynak) || temiz(x?.source))
-      : temiz(x?.source);
-    let ar = dogrulanmisArapcaCikar(x, kod, proxyGecerli ? j : null, resmiArUygun)
-      ?? (arYanit ? dogrulanmisArapcaCikar(x, kod, proxyGecerli ? j : null, arYanit) : null);
+    const resmiKaynak = resmiTrGecerli ? kaynakBicimle(ilkDoluMetin(rVeri, alan.kaynak, { kati: true }), kod) : "";
+    const proxyKaynak = proxyGecerli ? kaynakBicimle(x?.source, kod) : "";
+    const kaynakNorm = (s) => s.replace(/^[(\s]+|[)\s]+$/g, "").replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, " ").toLocaleLowerCase("tr-TR");
+    const kaynaklarAyni = Boolean(resmiKaynak && proxyKaynak && kaynakNorm(resmiKaynak) === kaynakNorm(proxyKaynak));
+    // Bölüm 18: Farklı veya eksik kaynak referansında yalnız Türkçe metin eşitliğiyle başka kaynaktan Arapça/kaynak taşınmaz.
+    const proxyAyniMetin = Boolean(
+      proxyGecerli && x?.title && resmiHam
+      && disTirnakSoy(temiz(x.title)) === disTirnakSoy(temiz(resmiHam))
+      && kaynaklarAyni
+    );
+    if (resmiTrGecerli && proxyGecerli && x?.title && !proxyAyniMetin) {
+      console.warn(`ℹ ${kod}: DailyContent ile web proxy metni veya kaynağı eşleşmedi; resmî DailyContent esas alındı, proxy alanları karıştırılmadı.`);
+    }
+    const k = resmiTrGecerli ? resmiKaynak : proxyKaynak;
+    // ROACH-08-A/B/C: Ortak eşleşme motoru gün tutarlılığı + çelişkisizlik + pozitif içerik/kaynak/kimlik kanıtı arar;
+    // Türkçe karşılığın eksikliği asla eşleşme kanıtı sayılmaz.
+    let ar = null;
+    if (resmiTrGecerli) {
+      ar = dogrulanmisArapcaCikar(null, kod, resmiYanit, null);
+      if (!ar && proxyGecerli && proxyAyniMetin) {
+        ar = dogrulanmisArapcaCikar(x, kod, j, arYanit);
+      }
+    } else {
+      ar = dogrulanmisArapcaCikar(x, kod, j, resmiArUygun)
+        ?? (arYanit ? dogrulanmisArapcaCikar(x, kod, j, arYanit) : null);
+    }
     if (!ar && kod === "ayet") {
       ar = await ayetArapcaGetir(k, { ua: UA });
     }
@@ -346,19 +477,51 @@ const diyanetMi = (u) => typeof u === "string" && /^https:\/\//i.test(u) && resm
 const hutbeKaydi = (h) => ({ baslik: temiz(h.title), tarih: h.date, pdf: diyanetMi(h.pdf_url), word: diyanetMi(h.doc_url), ses: diyanetMi(h.audio_url) });
 export const HUTBE_ARSIV = 52;
 
+/** Aynı güne denk gelen Cuma ve Bayram hutbelerinin birbirini ezmemesi için kararlı tür anahtarı (v1 JSON şeması değişmez). */
+const BAYRAM_BASLIK_RE = /(?<![\p{L}\p{N}])(?:(?:ramazan|kurban)\s+)?bayram(?:ı|i)?(?![\p{L}\p{N}])/iu;
+export function hutbeTuru(baslik, tur = null) {
+  if (tur === "bayram" || tur === "cuma") return tur;
+  return BAYRAM_BASLIK_RE.test(String(baslik ?? "")) ? "bayram" : "cuma";
+}
+export function hutbeAnahtari(tarih, baslik, tur = null) {
+  return `${tarih}|${hutbeTuru(baslik, tur)}`;
+}
+const hutbeBaslikNorm = (s) => temiz(String(s ?? "")).toLocaleLowerCase("tr-TR");
+const ayniHutbeKaydiMi = (a, b) => a.tarih === b.tarih && (
+  hutbeBaslikNorm(a.baslik) === hutbeBaslikNorm(b.baslik)
+  || (Boolean(a.pdf) && a.pdf === b.pdf)
+  || (Boolean(a.word) && a.word === b.word)
+);
+
 /**
- * Hutbe arşivi (saf): kaynaktaki geçerli Türkçe hutbeler ile mevcut arşiv birleşir (tarih anahtarlı; aynı tarihte
- * kaynağın güncel kaydı kazanır), en yeni önce en çok n kayıt. Diyanet hutbeyi Cuma'dan birkaç gün önce yayımlar;
- * en fazla 7 gün ilerisi kabul edilir. Kaynakta olmayan eski kayıtlar korunur (kaynak geçmişi kısaltsa da arşiv kaybolmaz).
+ * Hutbe arşivi (saf): kaynaktaki geçerli Türkçe hutbeler ile mevcut arşiv birleşir (tarih+tür anahtarlı; aynı tarih ve
+ * aynı türde kaynağın güncel kaydı kazanır, aynı güne denk gelen Cuma ve Bayram hutbeleri birbirini ezmez, aynı
+ * başlık/PDF taşıyan kayıt tür sezgisi farklı olsa da duplike olmaz), en yeni önce en çok n kayıt. Diyanet hutbeyi
+ * Cuma'dan birkaç gün önce yayımlar; en fazla 7 gün ilerisi kabul edilir. Kaynakta olmayan eski kayıtlar korunur.
  */
 export function hutbeArsivi(eski, kaynakListesi, tarih, n = HUTBE_ARSIV) {
-  const sinir = new Date(Date.parse(tarih) + 7 * 86_400_000).toISOString().slice(0, 10);
-  const m = new Map((Array.isArray(eski) ? eski : []).filter((h) => /^\d{4}-\d{2}-\d{2}$/.test(h?.tarih ?? "") && h?.baslik).map((h) => [h.tarih, { ...h, pdf: diyanetMi(h.pdf), word: diyanetMi(h.word), ses: diyanetMi(h.ses) }]));
-  for (const h of kaynakListesi ?? []) {
-    if (h?.language !== "tr" || !/^\d{4}-\d{2}-\d{2}$/.test(h?.date ?? "") || !temiz(h?.title) || h.date > sinir) continue;
-    m.set(h.date, hutbeKaydi(h));
+  if (!gecerliIsoTarih(tarih)) throw new Error(`Geçersiz hutbe arşivi tarihi: ${tarih}`);
+  if (!Array.isArray(eski)) throw new Error("Geçersiz mevcut hutbe arşivi (dizi değil)");
+  const m = new Map();
+  for (const h of eski) {
+    if (!h || typeof h !== "object" || Array.isArray(h) || !gecerliIsoTarih(h.tarih) || typeof h.baslik !== "string" || !h.baslik.trim()) {
+      throw new Error(`Mevcut hutbe arşivinde geçersiz kayıt: ${String(h?.tarih)}`);
+    }
+    const kayit = { baslik: h.baslik, tarih: h.tarih, pdf: diyanetMi(h.pdf), word: diyanetMi(h.word), ses: diyanetMi(h.ses) };
+    for (const [k, v] of m.entries()) { if (ayniHutbeKaydiMi(v, kayit)) m.delete(k); }
+    m.set(hutbeAnahtari(kayit.tarih, kayit.baslik), kayit);
   }
-  return [...m.values()].sort((a, b) => b.tarih.localeCompare(a.tarih)).slice(0, n);
+  const sinir = new Date(Date.parse(tarih + "T00:00:00Z") + 7 * 86_400_000).toISOString().slice(0, 10);
+  for (const h of kaynakListesi ?? []) {
+    if (h?.language !== "tr" || !gecerliIsoTarih(h?.date) || !temiz(h?.title) || h.date > sinir) continue;
+    const kayit = hutbeKaydi(h);
+    for (const [k, v] of m.entries()) { if (ayniHutbeKaydiMi(v, kayit)) m.delete(k); }
+    m.set(hutbeAnahtari(kayit.tarih, kayit.baslik, h.tur), kayit);
+  }
+  return [...m.entries()]
+    .sort(([ka, a], [kb, b]) => b.tarih.localeCompare(a.tarih) || ka.localeCompare(kb) || a.baslik.localeCompare(b.baslik, "tr"))
+    .map(([, v]) => v)
+    .slice(0, n);
 }
 
 // Yalnız Diyanet'in resmî duyuruları ve Türkçe hutbe dosyaları; dış kaynağa yönlendirme yok.
@@ -387,21 +550,24 @@ function hutbeBaslik(s,url) {
   if(!m) return null;
   let date=m[3]+"-"+m[2]+"-"+m[1];
   const title=m[5].replace(/\s*\(\s*Sesli Hutbe[^)]*\)\s*$/i,"").trim();
+  const tur=/bayram/i.test(m[4])?"bayram":"cuma";
   // Diyanet duyuru 1280 başlığında yıl yanlış; resmî PDF sayfa 1 tarihi 15.05.2026 olarak doğrulandı.
   const u=resmiHutbeUrl(url);
   if(date==="2025-05-15" && title==="Toplumsal Sorumluluklarımız" && u && (/^\/Detay\/1280(?:\/|$)/i.test(u.pathname)||u.searchParams.get("UrlSuffix")?.startsWith("1280/"))) date="2026-05-15";
   const d=new Date(date+"T00:00:00Z");
-  if(!Number.isFinite(d.getTime()) || d.toISOString().slice(0,10)!==date || (m[4].toLocaleLowerCase("tr-TR")==="cuma"&&d.getUTCDay()!==5)) return null;
-  return title ? {date,title} : null;
+  if(!Number.isFinite(d.getTime()) || d.toISOString().slice(0,10)!==date || (tur==="cuma"&&d.getUTCDay()!==5)) return null;
+  return title ? {date,title,tur} : null;
 }
 export function resmiHutbeListesi(html,tarih) {
-  const limit=new Date(Date.parse(tarih)+7*86400000).toISOString().slice(0,10), map=new Map();
+  if (!gecerliIsoTarih(tarih)) throw new Error(`Geçersiz hutbe liste tarihi: ${tarih}`);
+  const limit=new Date(Date.parse(tarih + "T00:00:00Z")+7*86400000).toISOString().slice(0,10), map=new Map();
   for(const a of baglantilar(html,HUTBE_ORIGIN)) {
     if(!(/^\/Detay\/\d+(?:\/|$)/i.test(a.url.pathname) || (a.url.pathname.toLowerCase()==="/sayfa" && a.url.searchParams.has("UrlSuffix")))) continue;
     const h=hutbeBaslik(a.text,a.url.href);
-    if(h && h.date<=limit && !map.has(h.date)) map.set(h.date,{...h,url:a.url.href});
+    const key=h?hutbeAnahtari(h.date,h.title,h.tur):null;
+    if(h && h.date<=limit && !map.has(key)) map.set(key,{...h,url:a.url.href});
   }
-  return [...map.values()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,HUTBE_ARSIV);
+  return [...map.values()].sort((a,b)=>b.date.localeCompare(a.date)||a.tur.localeCompare(b.tur)||a.title.localeCompare(b.title,"tr")).slice(0,HUTBE_ARSIV);
 }
 export function resmiHutbeDetayi(html,entry) {
   const basliklar=[...String(html).matchAll(/<h[1-3]\b[^>]*>([\s\S]*?)<\/h[1-3]\s*>/gi)].map(m=>hutbeBaslik(m[1],entry.url)).filter(Boolean);
@@ -412,7 +578,7 @@ export function resmiHutbeDetayi(html,entry) {
   const ayni=t=>t===norm(entry.title);
   const pdf_url=sec(/\.pdf$/i,ayni),doc_url=sec(/\.docx?$/i,ayni),audio_url=sec(/\.mp3$/i,t=>t===norm("Sesli Hutbe ("+entry.title+")"));
   if(!pdf_url && !doc_url) throw Error("Resmî Türkçe hutbe dosyası doğrulanamadı: "+entry.date);
-  return {language:"tr",date:entry.date,title:entry.title,pdf_url,doc_url,audio_url};
+  return {language:"tr",date:entry.date,title:entry.title,tur:hutbeTuru(entry.title,entry.tur),pdf_url,doc_url,audio_url};
 }
 async function resmiHutbeHtml(url) {
   let u=resmiHutbeUrl(url);
@@ -435,11 +601,11 @@ async function hutbeleriGetir(tarih,eskiArsiv) {
   }
   const liste=resmiHutbeListesi(await resmiHutbeHtml(HUTBE_ORIGIN+"/"),tarih);
   if(!liste.length) throw Error("Resmî hutbe listesi boş");
-  const mevcut=new Set(eskiArsiv.map(h=>h.tarih));
+  const mevcut=new Set(eskiArsiv.map(h=>hutbeAnahtari(h.tarih,h.baslik)));
   const yeni=[];
-  // En yeni iki kayıt her çalışmada, eksik tarihler ise arşive eklenirken resmî sayfadan doğrulanır.
+  // En yeni iki kayıt her çalışmada, eksik tarih+tür kayıtları ise arşive eklenirken resmî sayfadan doğrulanır.
   for(const [i,h] of liste.entries()) {
-    if(i>=2&&mevcut.has(h.date)) continue;
+    if(i>=2&&mevcut.has(hutbeAnahtari(h.date,h.title,h.tur))) continue;
     try { yeni.push(resmiHutbeDetayi(await resmiHutbeHtml(h.url),h)); }
     catch(e) { if(i===0) throw e; console.warn("Resmî hutbe arşivi: "+h.date+" — "+e.message); }
   }
@@ -449,11 +615,41 @@ async function hutbeleriGetir(tarih,eskiArsiv) {
 
 export async function main() {
   const tarih = bugun();
+  if (!gecerliIsoTarih(tarih)) throw new Error(`Geçersiz çalışma tarihi (TODAY): ${tarih}`);
   let eski = { gunler: [] };
   try {
-    eski = JSON.parse(await fs.readFile(DOSYA, "utf8"));
-  } catch {}
+    const okunan = JSON.parse(await fs.readFile(DOSYA, "utf8"));
+    if (!okunan || typeof okunan !== "object" || Array.isArray(okunan)) {
+      throw new Error("kök JSON nesne değil");
+    }
+    if (okunan.gunler !== undefined) {
+      if (!Array.isArray(okunan.gunler)) throw new Error("gunler alanı dizi değil");
+      // ROACH-09: Eski arşivdeki her kaydın tarih, gün ve içerik parçaları herhangi bir ağ isteği/yazım öncesi tam doğrulanır.
+      for (const x of okunan.gunler) {
+        gunlukKayitDogrula(x, "eski günlük kayıt");
+      }
+    }
+    if (okunan.kaynak?.hutbe === HUTBE_KAYNAK) {
+      if (okunan.hutbeler !== undefined) {
+        if (!Array.isArray(okunan.hutbeler)) throw new Error("hutbeler alanı dizi değil");
+        for (const h of okunan.hutbeler) {
+          if (!h || typeof h !== "object" || Array.isArray(h) || !gecerliIsoTarih(h.tarih) || typeof h.baslik !== "string" || !h.baslik.trim()) {
+            throw new Error(`hutbeler içinde geçersiz kayıt: ${String(h?.tarih)}`);
+          }
+        }
+      }
+      if (okunan.hutbe !== undefined && okunan.hutbe !== null) {
+        if (typeof okunan.hutbe !== "object" || Array.isArray(okunan.hutbe) || !gecerliIsoTarih(okunan.hutbe.tarih) || typeof okunan.hutbe.baslik !== "string" || !okunan.hutbe.baslik.trim()) {
+          throw new Error(`hutbe alanında geçersiz kayıt: ${String(okunan.hutbe?.tarih)}`);
+        }
+      }
+    }
+    eski = okunan;
+  } catch (e) {
+    if (e?.code !== "ENOENT") throw new Error(`Mevcut ${DOSYA} okunamadı veya bozuk: ${e?.message ?? e}`);
+  }
 
+  const yalnizHutbe = !yerelGunlukTesti() || !process.env.GUNLUK_URL;
   const hatalar = [];
   let gun = null;
   // Kaynağı doğrudan doğrulanmamış önceki arşiv hiçbir koşulda yeniden yayımlanmaz.
@@ -461,7 +657,10 @@ export async function main() {
   let hutbe = hutbeKaynakDogrulanmis ? (eski.hutbe ?? null) : null;
   let hutbeler = hutbeKaynakDogrulanmis && Array.isArray(eski.hutbeler) ? eski.hutbeler : (hutbe ? [hutbe] : []);
   const mevcut = gecerliGunKaydi(eski.gunler, tarih);
-  if (mevcut && !gunlukZorlaMi()) {
+  if (yalnizHutbe) {
+    if (!hutbeKaynakDogrulanmis || !Array.isArray(eski.gunler)) throw new Error("Doğrulanmış hutbe arşivi gerekli");
+    console.log("Yalnız hutbe kontrolü. Günlük arşiv korunuyor.");
+  } else if (mevcut && !gunlukZorlaMi()) {
     console.log(`ℹ ${tarih} günün ayeti/hadisi/duası zaten geçerli (yılın ${mevcut.g}. günü); DailyContent ve web proxy çağrılmadı (0 Diyanet API kotası). Zorlamak için --gunluk-zorla veya GUNLUK_ZORLA=1.`);
   } else {
     if (mevcut) console.log(`ℹ ${tarih} günün kaydı geçerli ama zorla yeniden çekiliyor (--gunluk-zorla / GUNLUK_ZORLA=1).`);
@@ -478,12 +677,13 @@ export async function main() {
     hutbe = hutbeler[0] ?? null;
     if (hutbe) console.log(`✓ Hutbe: ${hutbe.tarih} "${hutbe.baslik}" (arşiv ${hutbeler.length})`);
   } catch (e) {
+    if (yalnizHutbe) throw e;
     console.warn(`Uyarı — hutbe alınamadı, eskisi korunuyor: ${e.message}`);
   }
 
-  const gunler = gunlukBirlestir(gunlukTirnaklariniSoy(eski.gunler ?? []), gun);
+  const gunler = yalnizHutbe ? eski.gunler : gunlukBirlestir(gunlukTirnaklariniSoy(eski.gunler ?? []), gun);
 
-  const icerik = {
+  const icerik = yalnizHutbe ? { ...eski, hutbe, hutbeler } : {
     kaynak: {
       gunluk: "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
       hutbe: HUTBE_KAYNAK,
@@ -495,7 +695,9 @@ export async function main() {
   const ayni = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
   const degisti = !eski.guncelleme || !["kaynak", "hutbe", "hutbeler", "gunler"].every((k) => ayni(eski[k], icerik[k]));
   if (degisti) {
-    await yazToplu([[DOSYA, { guncelleme: new Date().toISOString(), ...icerik }, 1]]);
+    const cikti = { guncelleme: "", ...icerik };
+    cikti.guncelleme = new Date().toISOString();
+    await yazToplu([[DOSYA, cikti, 1]]);
   } else {
     console.log("ℹ Günün kaydı ve hutbe değişmedi; gunluk.json yazılmadı (boş commit yok).");
   }

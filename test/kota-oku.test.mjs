@@ -1,3 +1,4 @@
+import "./yardimci/ag-koruma.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import http from "node:http";
@@ -24,7 +25,7 @@ async function kur(t, { asim = false, monthlyHata = false, bozukKota = false } =
       if (bozukKota) return ok({ beklenmedik: true });
       const m = Object.keys(kullanim);
       return ok({ date: `${TODAY}T10:00:00+03:00`, role: "Developer", userEmail: "k@x.invalid",
-        daily: [...(m.length ? [{ period: "Daily", benefit: 100, totalUsed: m.length, totalExceeded: asim ? 1 : 0, lines: m.map((p) => ({ endpoint: `/api/PrayerTime/Monthly/${p}`, used: 1, not: "k@x.invalid" })) }] : []),
+        daily: [...(m.length ? [{ period: "Daily", benefit: 100, totalUsed: m.length, totalExceeded: asim ? 1 : 0, lines: m.map((p) => ({ endpoint: `/api/PrayerTime/Monthly/${p}`, used: 1, not: "k@x.invalid" })) }] : [{ period: "Daily", benefit: 100, totalUsed: 0, totalExceeded: 0, lines: [{ endpoint: "/api/PrayerTime/Monthly" }] }]),
           ...(tum ? [{ period: "Daily", benefit: 100, totalUsed: 0, totalExceeded: 0, lines: [{ endpoint: "/api/PrayerTime/DateRange" }] }] : [])],
         weekly: [], monthly: [], yearly: [] });
     }
@@ -49,7 +50,7 @@ test("kota mode (persistent tool): login + Quota/My?includeUnused=true only; tok
   assert.match(r.stdout, /KOTA_HAM 2 includeUnused=true \{/);
   assert.ok(Array.isArray(satir(r, "KOTA_TABLO ")));
   const md = await fs.readFile(s.env.GITHUB_STEP_SUMMARY, "utf8");
-  assert.match(md, /\| API \| daily \| PrayerTime\/DateRange \| \(grup toplamı\) \| 100 \| 0 \|  \| 0 \|/); assert.match(md, /\| BELGE \| daily \| her hizmet \|/); assert.match(md, /HTTP istek: 2/);
+  assert.match(md, /\| API \| daily \| PrayerTime\/DateRange \| \(grup toplamı\) \| 100 \| 0 \|  \| 0 \|/); assert.match(md, /\| BELGE \| her dönem \| her hizmet \|/); assert.match(md, /HTTP istek: 2/);
   gizliYok(r);
   const durum = JSON.parse(await fs.readFile(path.join(path.dirname(s.env.AWQAT_KOTA_DEFTERI), "kota-durum.json"), "utf8"));
   assert.match(durum.kaynak, /kota-oku\/kota/); assert.ok(durum.tablo.some((x) => x.kaynak === "API" && /PrayerTime\/DateRange/.test(x.hizmet)));
@@ -67,9 +68,9 @@ test("teshis mode: exactly the approved 6 requests in order; Monthly counted per
   for (const d of ["gun", "ay", "yil"]) assert.deepEqual(k.sayac[d], { "PrayerTime/Monthly": 2, "PrayerTime/Monthly|9541": 1, "PrayerTime/Monthly|9206": 1 });
   assert.equal(satir(r, "KOTA_OKU_OZET ").http, 6);
 });
-test("teshis: unparseable quota does NOT stop; exceeded quota and HTTP errors do (no retry, no extra request); failed request still counted", async (t) => {
+test("teshis (D24): unparseable quota, exceeded quota and HTTP errors all stop fail-closed (no retry, no extra request)", async (t) => {
   const b = await kur(t, { bozukKota: true }); const rb = await b.run({ KOTA_MODU: "teshis" });
-  assert.equal(rb.code, 0, rb.stderr); assert.equal(b.hits.length, 6); assert.match(rb.stdout, /ayrıştırılamadı \(teşhis sürer\)/);
+  assert.equal(rb.code, 1); assert.deepEqual(b.hits, ["/Auth/Login", Q]); assert.match(rb.stderr, /Quota\/My okunamadı/);
   const a = await kur(t, { asim: true }); const ra = await a.run({ KOTA_MODU: "teshis" });
   assert.equal(ra.code, 1); assert.match(ra.stderr, /aşım bildiriyor/); assert.deepEqual(a.hits, ["/Auth/Login", Q, "/api/PrayerTime/Monthly/9541", "/api/Quota/My"]);
   const m = await kur(t, { monthlyHata: true }); const rm = await m.run({ KOTA_MODU: "teshis" });

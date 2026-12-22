@@ -1,17 +1,20 @@
 # ezan-vakti-data
 
-> **Kapsam Kaydı (15 Aralık 2026, Proje Sahibi Kararı — Doğan):** Yurt dışı namaz vakti operasyonu kalıcı olarak sonlandırılmış ve aktif sistemden kaldırılmıştır. Ezan Vakti yalnızca Türkiye'nin 81 ili ve 973 ilçesi (869 fiziksel namaz vakti dosyası) için hizmet sunar.
+> **Kapsam Kaydı (15 Aralık 2026, Proje Sahibi Kararı — Doğan):** Yurt dışı namaz vakti operasyonu kalıcı olarak sonlandırılmış ve aktif sistemden kaldırılmıştır. Ezan Vakti yalnızca Türkiye'nin **81 ili ve 973 idari ilçesi** (mobilde **868** benzersiz `vakitIlceId`, Data deposunda **869** fiziksel namaz vakti dosyası — `9676` KONYA geriye uyumluluk dosyası dahil) için hizmet sunar.
 
 Ezan Vakti uygulamasının kullandığı namaz vakti verisi. Türkiye'deki 81 il ve tüm ilçelerin vakitleri
-T.C. Diyanet İşleri Başkanlığı verisinden **haftada iki kez otomatik** üretilir ve GitHub Pages
+T.C. Diyanet İşleri Başkanlığı Awqat Salah resmî API verisinden **zamanlanmış otomasyonlarla** üretilir ve GitHub Pages
 üzerinden ücretsiz yayınlanır. Uygulama vakitleri yalnızca buradan okur: kullanıcı başına giriş, jeton
 veya sunucu masrafı yoktur.
 
 ## Nasıl çalışır
-1. `.github/workflows/guncelle.yml` pazartesi ve perşembe 04:17'de (Türkiye saati) çalışır.
-2. `scripts/guncelle.mjs` il → ilçe → vakit listelerini çeker, her günü doğrular
-   (6 vakit, geçerli saat, sıralı), eski verilerle birleştirir ve `docs/v1/` altına yazar.
-3. Her şey yolundaysa değişiklikler depoya kaydedilir; GitHub Pages yeni dosyaları yayınlar.
+1. Depoda **5 YAML iş akışı** ve **1 yerleşik GitHub Pages akışı** (toplam 6 aktif akış) çalışır:
+   - `guncelle.yml` (DateRange yıllık yenileme): 02:13, 10:13, 20:43 TSİ + manuel (en çok 110 HTTP).
+   - `guncelle-aylik.yml` (Monthly doğrulama): 06:23 TSİ + 09:03 / 21:08 TSİ yakalama + manuel (en çok 40 HTTP; zamanlanmış koşuda bugünün kaydı varsa atlanır).
+   - `gunluk.yml` (Yalnız resmî Cuma ve Bayram hutbesi): normal haftada Cuma 05:00 TSİ ana kontrol + Cuma 09:00 TSİ koşullu yeniden deneme (erken çıkışlı) + 2027 resmî Bayram 1. Günleri (`09.03.2027`, `16.05.2027`) + manuel (`dinhizmetleri.diyanet.gov.tr`, `--yalniz-hutbe`, 0 Diyanet Awqat kotası/secret/defter; günün ayeti, hadisi ve duası mobil yerel kütüphanelerden sağlanır).
+   - `kota-oku.yml` (yalnız manuel, yalnız `kota-defteri` dalına yazar) ve `offline-tests.yml` (PR çevrimdışı testleri; `veri-guncelleme` concurrency grubu dışında).
+2. `scripts/guncelle.mjs` mevcut onaylı il/ilçe haritası (`eslesme/ilce-kimlikleri.json`) üzerinden Diyanet Awqat Salah resmî vakitlerini doğrular (6 vakit, geçerli saat, sıralı, D28/D30/D25 korumaları) ve `docs/v1/` altına yazar.
+3. Bağımsız doğrulayıcı (`scripts/yayin-dogrula.mjs`) ve `scripts/publish-data.sh` korumaları geçerse değişiklikler `main` dalına fast-forward kaydedilir; yerleşik GitHub Pages yeni dosyaları yayınlar.
 
 **Güvenlik ağı:** 81 il gelmezse ya da ilçelerin %2'sinden fazlası alınamazsa hiçbir dosya değiştirilmez, iş akışı kırmızıya düşer ve GitHub size e-posta atar.
 Yayındaki veri her ilçe için en az 2 hafta ileriyi kapsadığından, sorunu çözmek için zamanınız olur.
@@ -43,9 +46,8 @@ o bölümü gizler. Açmak için anahtarı listeden silin.
 Örnek: `"kapali": ["ezanSesi", "gunluk"]`. Dosya okunamazsa uygulama son bildiği ayarla devam eder.
 
 ## Bakım
-- **Elle güncelleme:** Actions → "Vakitleri güncelle" → Run workflow.
-- **Resmi API:** zamanlanmış iş akışı resmi API'ye istek göndermez. Resmi kaynak entegrasyonu ayrı,
-  onaylı bir değişiklikle gelir (PR #2).
+- **Elle güncelleme:** Actions → "Vakitleri güncelle (resmi yıllık — DateRange)" veya "Vakitleri doğrula (resmi — Monthly)" → Run workflow (Doğan onayıyla).
+- **Resmi API:** Zamanlanmış iş akışları Diyanet Awqat Salah resmî API'sini D24 kota ve `awqat-uretim` ortam korumalarıyla kullanır; üçüncü taraf ayna kaldırılmıştır.
 - GitHub, 60 gün boyunca etkinlik olmayan public repolarda zamanlanmış iş akışlarını durdurabilir.
   Bu iş akışı her çalıştığında commit attığı için normalde sorun olmaz; Actions sekmesinde uyarı
   görürseniz "Enable workflow" demeniz yeterli.
@@ -55,5 +57,5 @@ o bölümü gizler. Açmak için anahtarı listeden silin.
 ## Yerel test
 ```bash
 node test/sahte-kaynak.mjs 8787 &           # sahte kaynak (modlar: normal, bozuk-saat, eksik-il, cok-hata)
-SOURCE_URL=http://127.0.0.1:8787 DELAY_MS=0 OUT_DIR=/tmp/test/v1 node scripts/guncelle.mjs
+VERI_KAYNAGI=ayna SOURCE_URL=http://127.0.0.1:8787 DELAY_MS=0 OUT_DIR=/tmp/test/v1 node scripts/guncelle.mjs
 ```

@@ -1,3 +1,4 @@
+import "./yardimci/ag-koruma.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -9,7 +10,7 @@ for(const [file,fetchStep,kind] of [["guncelle.yml","node scripts/guncelle.mjs",
   assert.ok(pos(s,"node --test test/*.test.mjs")<pos(s,fetchStep),"offline tests must precede network step");
   assert.ok(pos(s,fetchStep)<pos(s,"bash scripts/publish-data.sh "+kind));
   for(const bad of ["git push","git pull","-X theirs","--force","git commit","scripts/dogrula.mjs","ALLOW_LIVE_API"])assert.ok(!s.includes(bad),file+" must not contain "+bad);
-  if(!URETIM.includes(file)&&file!=="gunluk.yml")assert.ok(!s.includes("AWQAT_"),file+" must not use official API secrets");
+  if(!URETIM.includes(file))assert.ok(!s.includes("AWQAT_"),file+" must not use official API secrets");
   assert.match(s,/group: veri-guncelleme\n\s+cancel-in-progress: false/);});
 }
 // Üretim: secret'lar yalnız veri çekme adımında; Environment awqat-uretim; günlük defter her durumda kaydedilir; uç sabit.
@@ -21,23 +22,37 @@ for(const [file,uc] of [["guncelle.yml","DateRange"],["guncelle-aylik.yml","Mont
  const kaydet=adimlar.find(a=>a.includes("defter-dali.sh kaydet"));assert.ok(kaydet&&/if: always\(\)/.test(kaydet),"ledger saved even on failure");
  assert.ok(pos(s,"defter-dali.sh al")<pos(s,"node scripts/guncelle.mjs")&&pos(s,"node scripts/guncelle.mjs")<pos(s,"defter-dali.sh kaydet"));
  assert.ok(!/awqat-test|pull_request|pilot\//.test(s));});
-// gunluk.yml: kalıcı DailyContent (en çok 3 HTTP: giriş + Quota/My + DailyContent); awqat-uretim; secret'lar yalnız gunluk.mjs adımında; kalıcı defter zorunlu.
-test("gunluk.yml: official DailyContent is isolated, capped at 3 HTTP, and uses durable mandatory ledger",async()=>{const s=await wf("gunluk.yml");
- assert.match(s,/\n    environment: awqat-uretim\n/);assert.doesNotMatch(s,/actions\/cache/);
- assert.match(s,/RESMI_TOPLAM_ISTEK_SINIRI: "3"/);assert.match(s,/GUNLUK_ISTEK_TAVANI: "yok"/);
- assert.match(s,/KOTA_DEFTERI_ZORUNLU: evet/);assert.match(s,/AWQAT_DEFTER: \.defter\/awqat\.json/);assert.match(s,/AWQAT_KOTA_DEFTERI: \.defter\/awqat-kota\.json/);
- const adimlar=s.split(/\n      - /);const gizli=adimlar.filter(a=>/secrets\./.test(a));
- assert.equal(gizli.length,1);assert.ok(gizli[0].includes("run: node scripts/gunluk.mjs"),"secrets only in the daily fetch step");
- const al=s.indexOf("run: bash scripts/defter-dali.sh al"),cek=s.indexOf("run: node scripts/gunluk.mjs"),kaydet=s.indexOf("run: bash scripts/defter-dali.sh kaydet"),yayin=s.indexOf("publish-data.sh daily");
- assert.ok(al>0&&al<cek&&cek<kaydet&&kaydet<yayin,`${al} ${cek} ${kaydet} ${yayin}`);
- assert.match(s,/name: Defteri kaydet\n        if: always\(\)/);
- assert.ok(!/awqat-test|pull_request|pilot\//.test(s));});
-// gunluk.yml: günlük 00:07 ve 04:37 UTC korunur; yalnız Cuma 02:00 UTC (05:00 TSİ) hutbe güncellemesi eklenir.
-test("gunluk.yml: daily crons kept, Friday 05:00 TSİ hutbe cron added",async()=>{const s=await wf("gunluk.yml");
+test("gunluk.yml: yalnız hutbe, erken çıkış kontrolü, günlük kimlik bilgileri ve kota defteri yok",async()=>{
+ const s=await wf("gunluk.yml");
+ assert.match(s,/\n    environment: awqat-uretim\n/);
+ assert.match(s,/run: node scripts\/hutbe-kontrol\.mjs\n/);
+ assert.match(s,/run: node scripts\/gunluk\.mjs --yalniz-hutbe\n/);
+ assert.ok(pos(s,"node scripts/hutbe-kontrol.mjs")<pos(s,"actions/setup-node@v5"),"early exit check must precede setup-node");
+ assert.ok(pos(s,"node scripts/hutbe-kontrol.mjs")<pos(s,"node --test test/*.test.mjs"),"early exit check must precede offline tests");
+ assert.match(s,/if: \$\{\{ steps\.kontrol\.outputs\.calistir == 'true' \}\}/);
+ assert.doesNotMatch(s,/AWQAT_|secrets\.|GUNLUK_URL|GUNLUK_AR_URL|KURAN_BASE_URL|defter-dali|continue-on-error|actions\/cache|pull_request|pilot\//i);
+ assert.equal(s.match(/node scripts\/gunluk\.mjs/g)?.length,1);
+});
+// gunluk.yml: normal haftada 2 Cuma koşusu (05:00 TSİ ana + 09:00 TSİ koşullu) + resmî dini-gunler.json 2027 Bayram 1. Günleri.
+test("gunluk.yml: Cuma 05:00/09:00 + resmî 2027 bayram cronları ve dini-gunler.json eşleşmesi",async()=>{
+ const s=await wf("gunluk.yml");
  const cronlar=[...s.matchAll(/- cron: "([^"]+)"/g)].map(m=>m[1]);
- assert.deepEqual(cronlar,["7 0 * * *","37 4 * * *","0 2 * * 5"]);
- assert.ok(s.includes("workflow_dispatch: {}"));});
-test("no other workflow sends official API requests or uses its secrets",async()=>{for(const f of await fs.readdir(".github/workflows")){if(URETIM.includes(f)||f==="kota-oku.yml"||f==="gunluk.yml")continue;assert.ok(!/AWQAT_|awqatsalah|ALLOW_LIVE_API/i.test(await wf(f)),f);}});
+ assert.deepEqual(cronlar,["0 2 * * 5","0 6 * * 5","0 2 9 3 *","0 6 9 3 *","0 2 16 5 *","0 6 16 5 *"]);
+ assert.ok(s.includes("workflow_dispatch: {}"));
+ // Her Cuma-dışı cron tarihi docs/v1/dini-gunler.json içinde resmî Bayram 1. Gün kaydına ve hutbe-kontrol.mjs setlerine karşılık gelmelidir.
+ const { BAYRAM_ANA_CRONLAR, BAYRAM_TEKRAR_CRONLAR } = await import("../scripts/hutbe-kontrol.mjs");
+ const dini=JSON.parse(await fs.readFile("docs/v1/dini-gunler.json","utf8"));
+ const bayramIlkGunleri=new Set(dini.gunler.filter(g=>g.tur==="bayram"&&/Bayram[ıi]\s+1\.\s*Gün/i.test(g.ad)).map(g=>g.tarih.slice(5)));
+ const bayramCronlar=cronlar.filter(x=>!x.endsWith(" * * 5"));
+ assert.deepEqual(new Set(bayramCronlar),new Set([...BAYRAM_ANA_CRONLAR,...BAYRAM_TEKRAR_CRONLAR]));
+ for(const c of bayramCronlar){
+  const [dk,saat,gun,ay]=c.split(" ");
+  assert.ok(dk==="0"&&(saat==="2"||saat==="6"),`beklenmeyen bayram saati: ${c}`);
+  const ayGun=`${String(Number(ay)).padStart(2,"0")}-${String(Number(gun)).padStart(2,"0")}`;
+  assert.ok(bayramIlkGunleri.has(ayGun),`cron ${c} (${ayGun}) resmî dini-gunler.json Bayram 1. Gün listesinde yok`);
+ }
+});
+test("no other workflow sends official API requests or uses its secrets",async()=>{for(const f of await fs.readdir(".github/workflows")){if(URETIM.includes(f)||f==="kota-oku.yml")continue;assert.ok(!/AWQAT_|awqatsalah|ALLOW_LIVE_API/i.test(await wf(f)),f);}});
 
 // ---- 8. tur G0: Environment ve secret izolasyonu (genel kural; dosya adına bağlı değil) ----
 // Basit, bağımlılıksız YAML okuması: üst düzey "on:" bloğu ve job blokları metin olarak ayrıştırılır.

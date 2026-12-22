@@ -1,3 +1,4 @@
+import "./yardimci/ag-koruma.mjs";
 // D30 — Diyanet sitesi Türkiye sağlama ve hakem kapısı + D31 Türkiye geçersizlik sinyali + Pasif 2027 takibi.
 // Ağ yok: site sahte (bellek içi HTML/tablo). Site değerleri hiçbir dosyaya yazılmaz.
 import test from "node:test";
