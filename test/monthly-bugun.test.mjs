@@ -14,7 +14,7 @@ test("Monthly yakalama: bugün Monthly çalıştıysa zamanlanmış ek çalışm
   assert.equal(atlaKarari({ olay: "workflow_dispatch", defter: d("2026-12-13T03:30:00Z"), simdi: SIMDI }).atla, false, "elle tetikleme hiç atlanmaz");
   for (const bozuk of [null, {}, { calismalar: [{ uc: "Monthly", zaman: "x" }] }, { calismalar: [null] }]) assert.equal(atlaKarari({ olay: "schedule", defter: bozuk, simdi: SIMDI }).atla, false, "fail-open");
 });
-test("guncelle-aylik.yml: kontrol işi fail-open ve ek cron'lar yurt dışı slotlarından ≥75 dk uzak", () => {
+test("guncelle-aylik.yml: kontrol işi fail-open ve 3 planlı cron tanımlı", () => {
   const y = fs.readFileSync(new URL("../.github/workflows/guncelle-aylik.yml", import.meta.url), "utf8");
   assert.match(y, /needs: kontrol\n(?:\s+#[^\n]*\n)?\s+if: \$\{\{ !cancelled\(\) && needs\.kontrol\.outputs\.atla != 'true' \}\}/);
   assert.equal([...y.matchAll(/- cron: "/g)].length, 3);
