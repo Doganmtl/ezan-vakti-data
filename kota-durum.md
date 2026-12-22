@@ -1,1181 +1,1148 @@
 # Diyanet kota durumu
 
-- Okuma: 2026-12-22T06:36:39.654Z (İstanbul günü 2026-12-22)
-- Kaynak: Günlük içerik #50991531993 (DailyContent)
+- Okuma: 2026-12-22T23:01:14.596Z (İstanbul günü 2026-12-23)
+- Kaynak: Vakitleri doğrula (resmi — Monthly) #51192158366 (Monthly)
 - API = Quota/My'nin okuma anındaki bildirimi · BELGE = resmî dokümantasyon · DEFTER = çalışma sonrası kendi sayımımız
 
 | Kaynak | Dönem | Hizmet | Parametre | Sınır | Kullanılan | Kalan | Aşım | Yenilenme | Not |
 |---|---|---|---|---|---|---|---|---|---|
-| API | daily | DailyContent/Get (DailyContent) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
-| API | daily | Place/City (Place/Cities) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
-| API | daily | Place/CityDetail (Place/CityDetail) | (grup toplamı) | 10 | 0 |  | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
-| API | daily | Place/Country (Place/Countries) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
-| API | daily | Place/GetAllCities (Place/Cities (parametresiz)) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
-| API | daily | Place/GetAllStates (Place/States (parametresiz)) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
-| API | daily | Place/State (Place/States) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
-| API | daily | PrayerTime/PrayerTimeDaily (PrayerTime/Daily) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | (grup toplamı) | 10 | 30 |  | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} | sınır parametre başına (remainingUse); 30 parametre satırı |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9610 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9611 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9612 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9613 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9614 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9615 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9616 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9617 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9618 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9619 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9620 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9621 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9622 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9623 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9624 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9625 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9626 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9627 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9628 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9629 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9630 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9631 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9632 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9633 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9634 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9635 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9636 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9637 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9638 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | cityId:9639 | 10 | 1 | 9 | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} |  |
-| API | daily | PrayerTime/PrayerTimeWeekly (PrayerTime/Weekly) | (grup toplamı) | 10 | 0 |  | 0 | {"bas":"2026-12-22T00:00:00","son":"2026-12-22T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
+| API | daily | DailyContent/Get (DailyContent) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-23T00:00:00","son":"2026-12-23T23:59:59.999"} | sunucu 15, proje tavanı 10, etkin 10, D14 pay 1, açık rez 0, güvenli kalan 9 |
+| API | daily | Place/City (Place/Cities) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-23T00:00:00","son":"2026-12-23T23:59:59.999"} | sunucu 15, proje tavanı 10, etkin 10, D14 pay 1; 0 parametre satırı |
+| API | daily | Place/CityDetail (Place/CityDetail) | (grup toplamı) | 10 | 0 |  | 0 | {"bas":"2026-12-23T00:00:00","son":"2026-12-23T23:59:59.999"} | sunucu 10, proje tavanı 10, etkin 10, D14 pay 1; 0 parametre satırı |
+| API | daily | Place/Country (Place/Countries) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-23T00:00:00","son":"2026-12-23T23:59:59.999"} | sunucu 15, proje tavanı 10, etkin 10, D14 pay 1, açık rez 0, güvenli kalan 9 |
+| API | daily | Place/GetAllCities (Place/Cities (parametresiz)) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-23T00:00:00","son":"2026-12-23T23:59:59.999"} | belirsiz/izin yok (güvenli kalan 0: Place/Cities: geçersiz parametre ()); sunucu 15, proje tavanı 10 |
+| API | daily | Place/GetAllStates (Place/States (parametresiz)) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-23T00:00:00","son":"2026-12-23T23:59:59.999"} | belirsiz/izin yok (güvenli kalan 0: Place/States: geçersiz parametre ()); sunucu 15, proje tavanı 10 |
+| API | daily | Place/State (Place/States) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-23T00:00:00","son":"2026-12-23T23:59:59.999"} | sunucu 15, proje tavanı 10, etkin 10, D14 pay 1; 0 parametre satırı |
+| API | daily | PrayerTime/PrayerTimeDaily (PrayerTime/Daily) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-23T00:00:00","son":"2026-12-23T23:59:59.999"} | sunucu 15, proje tavanı 10, etkin 10, D14 pay 1; 0 parametre satırı |
+| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | (grup toplamı) | 10 | 0 |  | 0 | {"bas":"2026-12-23T00:00:00","son":"2026-12-23T23:59:59.999"} | sunucu 10, proje tavanı 10, etkin 10, D14 pay 1; 0 parametre satırı |
+| API | daily | PrayerTime/PrayerTimeWeekly (PrayerTime/Weekly) | (grup toplamı) | 10 | 0 |  | 0 | {"bas":"2026-12-23T00:00:00","son":"2026-12-23T23:59:59.999"} | sunucu 10, proje tavanı 10, etkin 10, D14 pay 1; 0 parametre satırı |
 | API | weekly |  |  |  |  |  |  |  | liste boş (bu dönemde listelenen hizmet yok) |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | (grup toplamı) | 10 | 1506 |  | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | sınır parametre başına (remainingUse); 1087 parametre satırı |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10007 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10008 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10017 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10048 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10059 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10074 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10077 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10083 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10094 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10101 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10107 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10108 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10122 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10146 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10173 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10243 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10246 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10248 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10255 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10277 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10283 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10292 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10297 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10302 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10303 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10308 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10351 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10356 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10397 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10403 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10416 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10435 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10440 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10464 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10472 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10473 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10486 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10529 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10541 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10544 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10547 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10552 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10566 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10567 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10577 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10584 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10598 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10600 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10604 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10615 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10617 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10620 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10627 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10628 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10630 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10661 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10664 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10667 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10679 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10683 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10724 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10822 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10823 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10864 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10874 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10879 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10919 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10943 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10964 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10965 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10967 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10976 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10991 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11016 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11028 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11029 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11034 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11041 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11051 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11052 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11054 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11089 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11097 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11100 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11101 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11104 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11125 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11130 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11136 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11137 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11139 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11144 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11145 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11147 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11153 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11157 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11159 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11160 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11165 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11168 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11169 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11170 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11171 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11175 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11182 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11191 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11193 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11196 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11201 | 10 | 5 | 5 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11203 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11206 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11209 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11215 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11216 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11249 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11296 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11310 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11388 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11408 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11627 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11637 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11638 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11641 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11645 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11647 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11654 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11673 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11675 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11678 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11681 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11684 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11686 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11687 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11688 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11689 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11690 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11691 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11699 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11700 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11713 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11717 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11723 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11725 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11746 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11750 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11765 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11768 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11769 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11776 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11777 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11829 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11858 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11862 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11865 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11867 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11889 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11891 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11893 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11896 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11900 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11916 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11925 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11927 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11928 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11929 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11933 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11936 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11939 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11979 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12026 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12027 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12028 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12029 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12091 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12106 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12112 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12125 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12127 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12128 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12145 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12146 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12149 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12151 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12153 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12156 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12164 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12168 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12173 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12184 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12187 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12188 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12192 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12204 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12207 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12211 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12215 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12236 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12237 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12243 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12246 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12247 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12255 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12258 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12260 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12268 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12272 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12275 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12278 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12281 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12284 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12285 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12286 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12291 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12295 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12305 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12310 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12311 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12314 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12317 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12318 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12319 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12321 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12322 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12324 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12325 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12327 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12328 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12332 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12334 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12335 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12336 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12337 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12340 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12342 | 10 | 3 | 7 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12348 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12355 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12366 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12370 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12371 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12379 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12389 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12390 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12394 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12395 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12397 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12399 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12401 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12403 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12404 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12406 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12409 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12415 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12419 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12424 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12426 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12430 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12435 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12437 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12444 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12455 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12473 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12476 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12478 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12480 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12489 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12492 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12496 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12510 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12512 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12516 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12517 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12524 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12525 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12550 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12551 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12554 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12557 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12558 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12559 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12573 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12577 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12579 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12580 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12583 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12618 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12626 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12647 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12649 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12663 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12665 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12672 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12675 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12678 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12681 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12695 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12702 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12715 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12716 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12719 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12723 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12724 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12727 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12728 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12733 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12735 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12738 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12739 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12744 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12745 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12747 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12750 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12752 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12763 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12767 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12770 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12773 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12775 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12782 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12789 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12799 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12800 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12803 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12814 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12819 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12910 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12912 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12920 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12923 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12924 | 10 | 5 | 5 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12929 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12930 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12934 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12937 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12938 | 10 | 5 | 5 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12940 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12945 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12949 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12950 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13018 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13059 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13068 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13070 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13071 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13075 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13077 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13079 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13120 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13131 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13197 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13250 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13253 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13265 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13294 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13298 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13303 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13316 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13322 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13326 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13327 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13331 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13341 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13342 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13344 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13345 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13346 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13350 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13359 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13366 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13379 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13394 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13396 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13397 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13398 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13402 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13405 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13406 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13419 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13423 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13424 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13425 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13426 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13428 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13429 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13437 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13443 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13444 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13447 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13450 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13451 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13453 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13474 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13483 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13501 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13503 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13506 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13508 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13524 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13525 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13527 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13531 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13534 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13535 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13536 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13542 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13546 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13554 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13559 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13561 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13566 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13576 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13651 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13665 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13686 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13699 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13714 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13876 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13879 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13882 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13894 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13941 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13971 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13979 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13983 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13987 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13993 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13996 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14004 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14010 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14012 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14017 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14020 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14021 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14024 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14027 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14035 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14039 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14048 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14053 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14054 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14056 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14058 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14063 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14065 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14066 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14067 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14074 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14079 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14084 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14091 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14095 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14101 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14105 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14108 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14115 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14118 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14120 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14126 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14128 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14139 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14141 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14143 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14146 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14147 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14149 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14153 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14154 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14155 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14159 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14160 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14162 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14163 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14169 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14170 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14171 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14174 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14198 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14207 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14214 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14215 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14216 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14219 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14220 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14227 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14232 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14240 | 10 | 3 | 7 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14243 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14249 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14254 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14255 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14310 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14346 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14353 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14385 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14406 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14416 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14432 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14435 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14478 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14480 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14504 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14517 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14537 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14542 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14559 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14563 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14564 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14569 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14570 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14576 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14577 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14579 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14581 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14583 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14585 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14592 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14594 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14595 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14597 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14604 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14607 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14612 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14613 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14614 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14615 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14616 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14618 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14620 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14621 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14624 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14628 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14629 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14632 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14633 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14635 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14638 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14642 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14646 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14649 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14651 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14652 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14659 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14661 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14666 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14669 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14670 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14672 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14675 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14687 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14699 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14709 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14711 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14718 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14720 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14731 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14732 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14743 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14745 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14747 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14755 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14759 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14767 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14788 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14792 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14795 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14796 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14799 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14804 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14806 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14827 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14830 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14835 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14877 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14879 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14881 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14882 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14884 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14895 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14911 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14918 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14925 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14956 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14980 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14986 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14987 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14989 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14994 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15000 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15008 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15054 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15072 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15087 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15089 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15090 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15101 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15102 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15125 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15131 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15134 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15138 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15140 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15146 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15149 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15164 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15166 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15176 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15178 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15184 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15186 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15187 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15192 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15197 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15205 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15208 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15212 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15214 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15236 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15238 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15243 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15251 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15252 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15254 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15260 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15263 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15266 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15281 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15290 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15298 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15301 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15302 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15304 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15312 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15326 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15347 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15349 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15358 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15361 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15372 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15376 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15378 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15386 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15387 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15394 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15396 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15400 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15412 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15420 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15422 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15429 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15439 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15454 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15457 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15459 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15464 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15469 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15472 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15537 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15539 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15540 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15546 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15550 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15552 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15566 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15570 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15571 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15575 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15579 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15580 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15602 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15605 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15606 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15607 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15608 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15609 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15610 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15613 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15615 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15616 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15660 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15681 | 10 | 3 | 7 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15684 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15685 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15689 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15691 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15693 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15701 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15733 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15749 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15753 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15756 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15759 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15762 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15763 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15764 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15770 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15773 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15774 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15793 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15796 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15805 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15810 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15819 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15821 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15836 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15845 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15847 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15848 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15852 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15853 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15854 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15859 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15866 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15867 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15869 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15872 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15873 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15877 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15883 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15890 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15900 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15902 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15916 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15950 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15954 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15963 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15967 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15979 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15982 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15983 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15984 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15987 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15988 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15989 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15990 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15992 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15993 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15994 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15999 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16000 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16001 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16002 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16003 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16005 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16007 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16010 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16011 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16014 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16020 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16022 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16024 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16034 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16035 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16040 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16044 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16045 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16048 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16052 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16053 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16059 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16061 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16072 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16080 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16081 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16084 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16088 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16090 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16099 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16102 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16108 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16109 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16119 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16122 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16124 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16130 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16133 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16135 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16138 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16142 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16144 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16166 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16167 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16175 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16197 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16198 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16201 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16210 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16211 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16212 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16219 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16222 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16234 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16236 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16238 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16241 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16246 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16251 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16252 | 10 | 5 | 5 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16253 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16254 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16255 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16256 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16257 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16259 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16267 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16268 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16274 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16275 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16277 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16279 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16282 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16284 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16287 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16289 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16294 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16298 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16304 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16308 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16310 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16313 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16316 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16325 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16328 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16329 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16332 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16339 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16356 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16376 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16388 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16400 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16408 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16409 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16412 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16413 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16414 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16417 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16422 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16423 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16424 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16429 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16431 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16433 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16442 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16447 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16449 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16450 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16460 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16461 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16465 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16468 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16471 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16472 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16473 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16474 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16479 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16480 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16482 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16483 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16484 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16485 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16486 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16487 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16496 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16497 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16498 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16514 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16524 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16529 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16541 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16547 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16549 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16558 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16559 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16564 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16566 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16573 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16577 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16578 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16592 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16593 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16595 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16601 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16604 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16606 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16607 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16608 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16609 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16612 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16614 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16622 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16624 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16628 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16632 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16638 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16641 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16652 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16658 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16661 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16662 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16667 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16670 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16673 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16677 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16681 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16690 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16691 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16692 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16693 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16695 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16699 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16709 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16710 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16720 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16721 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16782 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16791 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:17811 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:17820 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:17825 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:17848 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:17856 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:17936 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:18941 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:18959 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:18971 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:18977 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:18990 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:18994 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:18998 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:19000 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:20035 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:20041 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:20043 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:20044 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:20045 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:20049 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:20064 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:20090 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:20095 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:21132 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:21161 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:21169 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:22178 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:22188 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:22191 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:22197 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:22198 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:22202 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:27074 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33278 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33284 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33311 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33313 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33328 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33348 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33371 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33373 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33394 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33410 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33437 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8573 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8575 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8580 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8584 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8594 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8596 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8600 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8601 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8607 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8610 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8612 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8615 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8621 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8629 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8634 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8647 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8648 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8650 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8654 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8660 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8663 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8677 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8683 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8684 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8688 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8690 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8694 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8695 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8699 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8700 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8701 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8702 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8703 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8704 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8706 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8714 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8718 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8723 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8726 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8727 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8732 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8735 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8744 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8749 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8752 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8756 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8757 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8764 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8766 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8785 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8787 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8798 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8799 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8805 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8809 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8812 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8813 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8820 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8827 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8828 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8832 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8838 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8850 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8853 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8860 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8874 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8875 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8880 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8882 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8884 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8886 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8899 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8900 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8916 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8921 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8924 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8929 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8933 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8936 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8938 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8945 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8951 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8959 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8962 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8968 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8977 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8986 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8992 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9001 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9002 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9007 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9009 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9018 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9021 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9059 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9063 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9065 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9071 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9084 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9088 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9089 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9091 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9093 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9095 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9097 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9098 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9120 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9122 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9125 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9126 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9134 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9135 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9136 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9137 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9326 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9338 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9339 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9340 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9342 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9956 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9958 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9959 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9960 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9961 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9962 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9964 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9968 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9970 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9999 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} |  |
-| API | yearly | PrayerTime/PrayerTimeEid (PrayerTime/Eid) | (grup toplamı) | 365 | 0 |  | 0 | {"bas":"2026-01-01T00:00:00","son":"2026-12-31T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
-| API | yearly | PrayerTime/PrayerTimeRamadan (PrayerTime/Ramadan) | (grup toplamı) | 300 | 0 |  | 0 | {"bas":"2026-01-01T00:00:00","son":"2026-12-31T23:59:59.999"} | sınır parametre başına (remainingUse); 0 parametre satırı |
-| BELGE | daily | her hizmet | her parametre | 10 |  |  |  |  | R2: hizmet ve parametre başına günlük 10 (kalıcı politika) |
-| BELGE | monthly | PrayerTime/DateRange | her yer | 10 |  |  |  |  | R1: yer bazında aylık (Quota/My'de görünmüyor; kota defteriyle uygulanır) |
-| DEFTER | daily | DailyContent | (hizmet toplamı) |  | 1 |  |  |  |  |
-| DEFTER | daily | DailyContent |  |  | 1 |  |  |  |  |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | (grup toplamı) | 10 | 1506 |  | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | sunucu 10, proje tavanı 10, etkin 10, D14 pay 1; 1087 parametre satırı |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10007 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10008 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10017 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10048 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10059 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10074 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10077 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10083 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10094 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10101 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10107 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10108 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10122 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10146 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10173 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10243 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10246 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10248 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10255 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10277 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10283 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10292 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10297 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10302 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10303 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10308 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10351 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10356 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10397 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10403 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10416 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10435 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10440 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10464 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10472 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10473 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10486 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10529 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10541 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10544 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10547 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10552 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10566 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10567 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10577 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10584 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10598 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10600 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10604 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10615 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10617 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10620 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10627 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10628 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10630 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10661 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10664 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10667 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10679 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10683 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10724 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10822 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10823 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10864 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10874 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10879 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10919 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10943 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10964 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10965 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10967 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10976 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10991 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11016 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11028 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11029 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11034 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11041 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11051 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11052 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11054 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11089 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11097 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11100 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11101 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11104 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11125 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11130 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11136 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11137 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11139 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11144 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11145 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11147 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11153 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11157 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11159 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11160 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11165 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11168 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11169 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11170 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11171 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11175 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11182 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11191 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11193 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11196 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11201 | 10 | 5 | 5 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 4 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11203 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11206 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11209 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11215 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11216 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11249 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11296 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11310 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11388 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11408 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11627 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11637 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11638 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11641 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11645 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11647 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11654 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11673 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11675 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11678 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11681 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11684 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11686 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11687 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11688 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11689 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11690 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11691 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11699 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11700 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11713 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11717 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11723 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11725 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11746 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11750 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11765 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11768 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11769 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11776 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11777 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11829 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11858 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11862 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11865 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11867 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11889 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11891 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11893 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11896 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11900 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11916 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11925 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11927 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11928 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11929 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11933 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11936 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11939 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:11979 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12026 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12027 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12028 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12029 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12091 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12106 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12112 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12125 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12127 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12128 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 6 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12145 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12146 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12149 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12151 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12153 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12156 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12164 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12168 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12173 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12184 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12187 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12188 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12192 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12204 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12207 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12211 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12215 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12236 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12237 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12243 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12246 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12247 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12255 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12258 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12260 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12268 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12272 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12275 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12278 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12281 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12284 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12285 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12286 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12291 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12295 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12305 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12310 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12311 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12314 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12317 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12318 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12319 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12321 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12322 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12324 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12325 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12327 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12328 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12332 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12334 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12335 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12336 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12337 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12340 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12342 | 10 | 3 | 7 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 6 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12348 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12355 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12366 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12370 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12371 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12379 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12389 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12390 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12394 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12395 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12397 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12399 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12401 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12403 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12404 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12406 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12409 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12415 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12419 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12424 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12426 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12430 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12435 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12437 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12444 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12455 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12473 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12476 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12478 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12480 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12489 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12492 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12496 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12510 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12512 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12516 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12517 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12524 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12525 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12550 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12551 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12554 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12557 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12558 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12559 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12573 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12577 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12579 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12580 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12583 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12618 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12626 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12647 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12649 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12663 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12665 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12672 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12675 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12678 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12681 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12695 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12702 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12715 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12716 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12719 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12723 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12724 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12727 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12728 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12733 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12735 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12738 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12739 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12744 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12745 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12747 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12750 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12752 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12763 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12767 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12770 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12773 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12775 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12782 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12789 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12799 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12800 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12803 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12814 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12819 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12910 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12912 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12920 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12923 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12924 | 10 | 5 | 5 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 4 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12929 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12930 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12934 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12937 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12938 | 10 | 5 | 5 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 4 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12940 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12945 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12949 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:12950 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13018 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13059 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13068 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13070 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13071 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13075 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13077 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13079 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13120 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13131 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13197 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13250 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13253 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13265 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13294 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13298 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13303 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13316 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13322 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13326 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13327 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13331 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13341 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13342 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13344 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13345 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13346 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13350 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13359 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13366 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13379 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13394 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13396 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13397 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13398 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13402 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13405 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13406 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13419 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13423 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13424 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13425 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13426 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13428 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13429 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13437 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13443 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13444 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13447 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13450 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13451 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13453 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13474 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13483 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13501 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13503 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13506 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13508 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13524 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13525 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13527 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13531 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13534 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13535 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13536 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13542 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13546 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13554 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13559 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13561 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13566 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13576 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13651 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13665 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13686 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13699 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13714 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13876 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13879 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13882 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13894 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13941 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13971 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13979 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13983 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13987 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13993 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:13996 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14004 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14010 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14012 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14017 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14020 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14021 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14024 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14027 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14035 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14039 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14048 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14053 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14054 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14056 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14058 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14063 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14065 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14066 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14067 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14074 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14079 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14084 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14091 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14095 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14101 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14105 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14108 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14115 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14118 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14120 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14126 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14128 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14139 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14141 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14143 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14146 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14147 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14149 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14153 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14154 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14155 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14159 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14160 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14162 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14163 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14169 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14170 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14171 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14174 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14198 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14207 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14214 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14215 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14216 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14219 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14220 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14227 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14232 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14240 | 10 | 3 | 7 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 6 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14243 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14249 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14254 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14255 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14310 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14346 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14353 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14385 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14406 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14416 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14432 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14435 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14478 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14480 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14504 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14517 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14537 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14542 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14559 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14563 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14564 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14569 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14570 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14576 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14577 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14579 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14581 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14583 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14585 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14592 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14594 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14595 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14597 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14604 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14607 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14612 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14613 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14614 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14615 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14616 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14618 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14620 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14621 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14624 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14628 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14629 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14632 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14633 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14635 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14638 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14642 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14646 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14649 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14651 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14652 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14659 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14661 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14666 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14669 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14670 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14672 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14675 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14687 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14699 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14709 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14711 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14718 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14720 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14731 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14732 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14743 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14745 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14747 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14755 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14759 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14767 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14788 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14792 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14795 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14796 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14799 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14804 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14806 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14827 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14830 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14835 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14877 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14879 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14881 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14882 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14884 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14895 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14911 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14918 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14925 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14956 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14980 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14986 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14987 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14989 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:14994 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15000 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15008 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15054 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15072 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15087 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15089 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15090 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15101 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15102 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15125 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15131 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15134 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15138 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15140 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15146 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15149 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15164 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15166 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15176 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15178 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15184 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15186 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15187 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15192 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15197 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15205 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15208 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15212 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15214 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15236 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15238 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15243 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15251 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15252 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15254 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15260 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15263 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15266 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15281 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15290 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15298 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15301 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15302 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15304 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15312 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15326 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15347 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15349 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15358 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15361 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15372 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15376 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15378 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15386 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15387 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15394 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15396 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15400 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15412 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15420 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15422 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15429 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15439 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15454 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15457 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15459 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15464 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15469 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15472 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15537 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15539 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15540 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15546 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15550 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15552 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15566 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15570 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15571 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15575 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15579 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15580 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15602 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15605 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15606 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15607 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15608 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15609 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15610 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15613 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15615 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15616 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15660 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15681 | 10 | 3 | 7 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 6 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15684 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15685 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15689 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15691 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15693 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15701 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15733 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15749 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15753 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15756 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15759 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15762 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15763 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15764 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15770 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15773 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15774 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15793 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15796 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15805 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15810 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15819 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15821 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15836 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15845 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15847 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15848 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15852 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15853 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15854 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15859 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15866 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15867 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15869 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15872 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15873 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15877 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15883 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15890 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15900 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15902 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15916 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15950 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15954 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15963 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15967 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15979 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15982 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15983 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15984 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15987 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15988 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15989 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15990 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15992 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15993 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15994 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:15999 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16000 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16001 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16002 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16003 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16005 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16007 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16010 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16011 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16014 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16020 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16022 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16024 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16034 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16035 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16040 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16044 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16045 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16048 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16052 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16053 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16059 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16061 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16072 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16080 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16081 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16084 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16088 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16090 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16099 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16102 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16108 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16109 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16119 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16122 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16124 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16130 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16133 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16135 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16138 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16142 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16144 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16166 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16167 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16175 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16197 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16198 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16201 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16210 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16211 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16212 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16219 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16222 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16234 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16236 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16238 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16241 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16246 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16251 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16252 | 10 | 5 | 5 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 4 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16253 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16254 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16255 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16256 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16257 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16259 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16267 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16268 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16274 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16275 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16277 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16279 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16282 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16284 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16287 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16289 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16294 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16298 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16304 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16308 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16310 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16313 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16316 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16325 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16328 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16329 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16332 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16339 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16356 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16376 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16388 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16400 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16408 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16409 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16412 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16413 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16414 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16417 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16422 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16423 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16424 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16429 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16431 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16433 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16442 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16447 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16449 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16450 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16460 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16461 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16465 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16468 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16471 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16472 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16473 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16474 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16479 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16480 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16482 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16483 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16484 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16485 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16486 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16487 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16496 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16497 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16498 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16514 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16524 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16529 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16541 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16547 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16549 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16558 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16559 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16564 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16566 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16573 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16577 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16578 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16592 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16593 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16595 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16601 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16604 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16606 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16607 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16608 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16609 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16612 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16614 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16622 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16624 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16628 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16632 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16638 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16641 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16652 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16658 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16661 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16662 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16667 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16670 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16673 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16677 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16681 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16690 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16691 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16692 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16693 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16695 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16699 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16709 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16710 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16720 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16721 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16782 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:16791 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:17811 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:17820 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:17825 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:17848 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:17856 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:17936 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:18941 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:18959 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:18971 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:18977 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:18990 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:18994 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:18998 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:19000 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:20035 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:20041 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:20043 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:20044 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:20045 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:20049 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:20064 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:20090 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:20095 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:21132 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:21161 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:21169 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:22178 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:22188 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:22191 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:22197 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:22198 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:22202 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:27074 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33278 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33284 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33311 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33313 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33328 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33348 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33371 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33373 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33394 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33410 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:33437 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8573 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8575 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8580 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8584 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8594 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8596 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8600 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8601 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8607 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8610 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8612 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8615 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8621 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8629 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8634 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8647 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8648 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8650 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8654 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8660 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8663 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8677 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8683 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8684 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8688 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8690 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8694 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8695 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8699 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8700 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8701 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8702 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8703 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8704 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8706 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8714 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8718 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8723 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8726 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8727 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8732 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8735 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8744 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8749 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8752 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8756 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8757 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8764 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8766 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8785 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8787 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8798 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8799 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8805 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8809 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8812 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8813 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8820 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8827 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8828 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8832 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8838 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8850 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8853 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8860 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8874 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8875 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8880 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8882 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8884 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8886 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8899 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8900 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8916 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8921 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8924 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8929 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8933 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8936 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8938 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8945 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8951 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8959 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8962 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8968 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8977 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8986 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:8992 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9001 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9002 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9007 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9009 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9018 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9021 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9059 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9063 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9065 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9071 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9084 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9088 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9089 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9091 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9093 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9095 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9097 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9098 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9120 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9122 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9125 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9126 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9134 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9135 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9136 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9137 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9326 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9338 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9339 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9340 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9342 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9956 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9958 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9959 | 10 | 2 | 8 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 7 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9960 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9961 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9962 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9964 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9968 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9970 | 10 | 4 | 6 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 5 |
+| API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:9999 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
+| API | yearly | PrayerTime/PrayerTimeEid (PrayerTime/Eid) | (grup toplamı) | 365 | 0 |  | 0 | {"bas":"2026-01-01T00:00:00","son":"2026-12-31T23:59:59.999"} | sunucu 365, proje tavanı 10, etkin 10, D14 pay 1; 0 parametre satırı |
+| API | yearly | PrayerTime/PrayerTimeRamadan (PrayerTime/Ramadan) | (grup toplamı) | 300 | 0 |  | 0 | {"bas":"2026-01-01T00:00:00","son":"2026-12-31T23:59:59.999"} | sunucu 300, proje tavanı 10, etkin 10, D14 pay 1; 0 parametre satırı |
+| BELGE | her dönem | her hizmet | her parametre | 10 |  |  |  |  | D24: doğrulanmış günlük/aylık/yıllık dönemlerde proje tavanı 10 (sunucu daha düşükse düşük olan; tüm hizmetler günlük varsayılmaz) |
+| BELGE | monthly | PrayerTime/DateRange | her yer | 10 |  |  |  |  | D24 R1: yer bazında aylık 10 (Quota/My + kota defteriyle birlikte uygulanır) |
 | DEFTER | daily | PrayerTime/Monthly | (hizmet toplamı) |  | 30 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9610 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9611 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9612 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9613 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9614 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9615 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9616 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9617 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9618 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9619 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9620 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9621 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9622 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9623 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9624 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9625 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9626 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9627 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9628 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9629 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9630 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9631 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9632 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9633 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9634 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9635 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9636 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9637 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9638 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9639 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9640 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9641 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9642 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9643 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9644 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9645 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9646 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9647 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9648 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9649 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9650 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9651 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9652 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9653 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9654 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9655 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9656 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9657 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9658 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9659 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9660 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9661 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9662 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9663 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9664 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9665 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9666 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9667 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9668 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9669 |  | 1 |  |  |  |  |
 | DEFTER | monthly | DailyContent | (hizmet toplamı) |  | 30 |  |  |  |  |
 | DEFTER | monthly | DailyContent |  |  | 30 |  |  |  |  |
-| DEFTER | monthly | Place/Cities | (hizmet toplamı) |  | 285 |  |  |  |  |
-| DEFTER | monthly | Place/Cities |  |  | 2 |  |  |  |  |
+| DEFTER | monthly | Place/Cities | (hizmet toplamı) |  | 283 |  |  |  |  |
 | DEFTER | monthly | Place/Cities | 1875 |  | 1 |  |  |  |  |
 | DEFTER | monthly | Place/Cities | 581 |  | 1 |  |  |  |  |
 | DEFTER | monthly | Place/Cities | 582 |  | 1 |  |  |  |  |
@@ -1188,18 +1155,15 @@
 | DEFTER | monthly | Place/Cities | 590 |  | 1 |  |  |  |  |
 | DEFTER | monthly | Place/Countries | (hizmet toplamı) |  | 1 |  |  |  |  |
 | DEFTER | monthly | Place/Countries |  |  | 1 |  |  |  |  |
-| DEFTER | monthly | Place/States | (hizmet toplamı) |  | 209 |  |  |  |  |
-| DEFTER | monthly | Place/States |  |  | 2 |  |  |  |  |
+| DEFTER | monthly | Place/States | (hizmet toplamı) |  | 207 |  |  |  |  |
 | DEFTER | monthly | PrayerTime/DateRange | (hizmet toplamı) |  | 3805 |  |  |  |  |
-| DEFTER | monthly | PrayerTime/Monthly | (hizmet toplamı) |  | 711 |  |  |  |  |
+| DEFTER | monthly | PrayerTime/Monthly | (hizmet toplamı) |  | 741 |  |  |  |  |
 | DEFTER | yearly | DailyContent | (hizmet toplamı) |  | 33 |  |  |  |  |
 | DEFTER | yearly | DailyContent |  |  | 33 |  |  |  |  |
-| DEFTER | yearly | Place/Cities | (hizmet toplamı) |  | 370 |  |  |  |  |
-| DEFTER | yearly | Place/Cities |  |  | 2 |  |  |  |  |
+| DEFTER | yearly | Place/Cities | (hizmet toplamı) |  | 368 |  |  |  |  |
 | DEFTER | yearly | Place/Countries | (hizmet toplamı) |  | 2 |  |  |  |  |
 | DEFTER | yearly | Place/Countries |  |  | 2 |  |  |  |  |
-| DEFTER | yearly | Place/States | (hizmet toplamı) |  | 211 |  |  |  |  |
-| DEFTER | yearly | Place/States |  |  | 2 |  |  |  |  |
+| DEFTER | yearly | Place/States | (hizmet toplamı) |  | 209 |  |  |  |  |
 | DEFTER | yearly | PrayerTime/DateRange | (hizmet toplamı) |  | 4407 |  |  |  |  |
-| DEFTER | yearly | PrayerTime/Monthly | (hizmet toplamı) |  | 806 |  |  |  |  |
-| DEFTER | | | +9278 parametre satırı daha | | | | | | özet kısaltıldı |
+| DEFTER | yearly | PrayerTime/Monthly | (hizmet toplamı) |  | 836 |  |  |  |  |
+| DEFTER | | | +9338 parametre satırı daha | | | | | | özet kısaltıldı |
