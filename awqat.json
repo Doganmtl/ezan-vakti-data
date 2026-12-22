@@ -1,7 +1,7 @@
 {
  "surum": 1,
  "gun": "2026-12-23",
- "toplam": 0,
+ "toplam": 40,
  "calismalar": [
   {
    "calisma": "51186130579",
@@ -9,6 +9,14 @@
    "uc": "DateRange",
    "istek": 0,
    "zaman": "2026-12-22T22:28:58.512Z"
+  },
+  {
+   "calisma": "51192158366",
+   "deneme": 1,
+   "uc": "Monthly",
+   "istek": 40,
+   "zaman": "2026-12-22T23:01:14.636Z",
+   "rezerv": true
   }
  ]
 }
