@@ -1,3 +1,4 @@
+import "./yardimci/ag-koruma.mjs";
 // 8. tur G3: sözleşme 2, DateRange yıllık arşiv, Monthly doğrulama, oransal kota. Ağ yok.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -143,7 +144,7 @@ test("systematic-difference rule (proposal): scenarios separate genuine correcti
 });
 
 // ---- Kota (oransal pay) ----
-const kota = (gruplarListe) => ({ date: "x", daily: gruplarListe, weekly: [], monthly: [], yearly: [] });
+const kota = (gruplarListe, tarih = "2026-11-28T09:00:00+03:00") => ({ date: tarih, daily: gruplarListe, weekly: [], monthly: [], yearly: [] });
 test("proportional safety reserve at 5, 10 and 100 per day", () => {
   assert.deepEqual([guvenlikPayi(5), guvenlikPayi(10), guvenlikPayi(100), guvenlikPayi(1000)], [1, 1, 5, 50]);
   for (const [limit, kullanilan, beklenen] of [[5, 0, 4], [5, 4, 0], [10, 0, 9], [10, 8, 1], [100, 0, 95], [100, 89, 6], [100, 97, 0]])
@@ -156,24 +157,29 @@ test("proportional safety reserve at 5, 10 and 100 per day", () => {
 const KURAL = { ucParametreGunluk: 10, dateRangeYerAylik: 10 };
 const ML = "PrayerTime/Monthly", DR = "PrayerTime/DateRange";
 const bosKota = { date: "2026-11-28T09:00:00+03:00", daily: [], weekly: [], monthly: [], yearly: [] };
+const sifirKullanimKota = { date: "2026-11-28T09:00:00+03:00", daily: [
+  { period: "Daily", benefit: 10, totalUsed: 0, totalExceeded: 0, lines: [{ endpoint: "/api/PrayerTime/Monthly" }] },
+  { period: "Daily", benefit: 10, totalUsed: 0, totalExceeded: 0, lines: [{ endpoint: "/api/PrayerTime/DateRange" }] },
+], weekly: [], monthly: [], yearly: [] };
+const SIMDI_28 = "2026-11-28T12:00:00+03:00";
 const defterim = (gun = {}, ay = {}, yil = {}) => ({ sayac: { gun, ay, yil } });
-const durum = (kota, hizmet, kd = defterim(), bugun = "2026-11-28") => hizmetDurumu(kota, { hizmet, kotaDefteri: kd, kural: KURAL, bugun });
-const izin = (o) => parametreIzni({ kural: KURAL, kotaDefteri: defterim(), ...o }).izin;
+const durum = (kota, hizmet, kd = defterim(), bugun = "2026-11-28") => hizmetDurumu(kota, { hizmet, kotaDefteri: kd, kural: KURAL, bugun, simdi: `${bugun}T12:00:00+03:00` });
+const izin = (o) => parametreIzni({ kural: KURAL, kotaDefteri: defterim(), simdi: SIMDI_28, ...o }).izin;
 
 test("Q1 same service, different locations: each location counted separately; service total also bounded", () => {
   const kd = defterim({ [ML]: 3, [`${ML}|9541`]: 3 });
-  const d = durum(kota([{ benefit: 10, totalUsed: 3, lines: [{ e: "/api/PrayerTime/Monthly" }] }]), ML, kd, "2026-12-20");
-  assert.equal(parametreIzni({ durum: d, hizmet: ML, parametre: "9206", kotaDefteri: kd, kural: KURAL }).izin, true); // 9206: 0 + 2 ≤ 9; hizmet 3 + 2 ≤ 9
-  assert.equal(parametreIzni({ durum: d, hizmet: ML, parametre: "9541", kotaDefteri: kd, kural: KURAL }).izin, true); // 9541: 3 + 2 ≤ 9
-  assert.equal(parametreIzni({ durum: d, hizmet: ML, parametre: "9541", kotaDefteri: defterim({ [ML]: 8, [`${ML}|9541`]: 8 }), kural: KURAL }).izin, false); // 9541: 8 + 2 > 9 (parametre)
-  const kd2 = defterim({ [ML]: 8, [`${ML}|9541`]: 8 }); const d2 = durum(bosKota, ML, kd2, "2026-12-20");
-  assert.equal(parametreIzni({ durum: d2, hizmet: ML, parametre: "9206", kotaDefteri: kd2, kural: KURAL }).hizmetDoldu, true); // hizmet toplamı 8 + 2 > 9
+  const d = durum(kota([{ benefit: 10, totalUsed: 3, lines: [{ endpoint: "/api/PrayerTime/Monthly/9541", used: 3, remainingUse: 7, exceededCount: 0 }] }]), ML, kd, "2026-11-28");
+  assert.equal(parametreIzni({ durum: d, hizmet: ML, parametre: "9206", kotaDefteri: kd, kural: KURAL, simdi: SIMDI_28 }).izin, true); // 9206: 0 + 2 ≤ 9; hizmet 3 + 2 ≤ 9
+  assert.equal(parametreIzni({ durum: d, hizmet: ML, parametre: "9541", kotaDefteri: kd, kural: KURAL, simdi: SIMDI_28 }).izin, true); // 9541: 3 + 2 ≤ 9
+  assert.equal(parametreIzni({ durum: d, hizmet: ML, parametre: "9541", kotaDefteri: defterim({ [ML]: 8, [`${ML}|9541`]: 8 }), kural: KURAL, simdi: SIMDI_28 }).izin, false); // 9541: 8 + 2 > 9 (parametre)
+  const kd2 = defterim({ [ML]: 8, [`${ML}|9541`]: 8 }); const d2 = durum(sifirKullanimKota, ML, kd2, "2026-11-28");
+  assert.equal(parametreIzni({ durum: d2, hizmet: ML, parametre: "9206", kotaDefteri: kd2, kural: KURAL, simdi: SIMDI_28 }).hizmetDoldu, true); // hizmet toplamı 8 + 2 > 9
 });
 test("Q2 same location, different services: DateRange and Monthly for 9541 are independent", () => {
   const kd = defterim({ [ML]: 8, [`${ML}|9541`]: 8 });
-  assert.equal(durum(bosKota, DR, kd, "2026-12-20").kalan, 9); // DateRange hizmetinde kullanım yok
-  assert.equal(izin({ durum: durum(bosKota, DR, kd, "2026-12-20"), hizmet: DR, parametre: "9541", kotaDefteri: kd }), true);
-  assert.equal(izin({ durum: durum(bosKota, ML, kd, "2026-12-20"), hizmet: ML, parametre: "9541", kotaDefteri: kd }), false);
+  assert.equal(durum(sifirKullanimKota, DR, kd, "2026-11-28").kalan, 9); // DateRange hizmetinde kullanım yok
+  assert.equal(izin({ durum: durum(sifirKullanimKota, DR, kd, "2026-11-28"), hizmet: DR, parametre: "9541", kotaDefteri: kd }), true);
+  assert.equal(izin({ durum: durum(sifirKullanimKota, ML, kd, "2026-11-28"), hizmet: ML, parametre: "9541", kotaDefteri: kd }), false);
 });
 test("Q3 same service, different parameters: parameter keys are separate (Monthly/9541 vs Monthly/9206; Cities/502 vs Cities/503)", () => {
   assert.deepEqual(hizmetParametre("GET /api/PrayerTime/Monthly/9541"), { hizmet: ML, parametre: "9541" });
@@ -183,36 +189,38 @@ test("Q3 same service, different parameters: parameter keys are separate (Monthl
   const c = calismaSayaci({ "GET /api/PrayerTime/Monthly/9541": 2, "GET /api/PrayerTime/Monthly/9206": 1, "GET /api/Quota/My": 2, "POST /Auth/Login": 1 });
   assert.deepEqual(c, { [ML]: 3, [`${ML}|9541`]: 2, [`${ML}|9206`]: 1 });
   // Bu çalışmada 9541 iki kez istendi: aynı parametre yeniden istenemez (2 + 2 > 3 değil ama günlük sınır 10'da 8 + 2 > 9).
-  const kd = defterim({ [ML]: 6, [`${ML}|9541`]: 6 }), d = durum(bosKota, ML, kd, "2026-12-20");
-  assert.equal(parametreIzni({ durum: d, hizmet: ML, parametre: "9541", kotaDefteri: kd, calisma: { [ML]: 0, [`${ML}|9541`]: 2 }, kural: KURAL }).izin, false);
+  const kd = defterim({ [ML]: 6, [`${ML}|9541`]: 6 }), d = durum(sifirKullanimKota, ML, kd, "2026-11-28");
+  assert.equal(parametreIzni({ durum: d, hizmet: ML, parametre: "9541", kotaDefteri: kd, calisma: { [ML]: 0, [`${ML}|9541`]: 2 }, kural: KURAL, simdi: SIMDI_28 }).izin, false);
 });
 test("Q4 DateRange monthly per-place limit (R1: 10/month): 7 → allowed, 8 → refused; only DateRange", () => {
-  const d = durum(bosKota, DR);
+  const d = durum(sifirKullanimKota, DR);
   assert.equal(izin({ durum: d, hizmet: DR, parametre: "9541", kotaDefteri: defterim({}, { [`${DR}|9541`]: 7 }) }), true);
-  const r = parametreIzni({ durum: d, hizmet: DR, parametre: "9541", kotaDefteri: defterim({}, { [`${DR}|9541`]: 8 }), kural: KURAL });
+  const r = parametreIzni({ durum: d, hizmet: DR, parametre: "9541", kotaDefteri: defterim({}, { [`${DR}|9541`]: 8 }), kural: KURAL, simdi: SIMDI_28 });
   assert.equal(r.izin, false); assert.match(r.sebep, /bu ay: 8\/10/); assert.notEqual(r.hizmetDoldu, true); // yalnız bu yer
   assert.equal(izin({ durum: d, hizmet: DR, parametre: "9206", kotaDefteri: defterim({}, { [`${DR}|9541`]: 8 }) }), true); // başka yer etkilenmez
-  assert.equal(izin({ durum: durum(bosKota, ML), hizmet: ML, parametre: "9541", kotaDefteri: defterim({}, { [`${ML}|9541`]: 50 }) }), true);
+  assert.equal(izin({ durum: durum(sifirKullanimKota, ML), hizmet: ML, parametre: "9541", kotaDefteri: defterim({}, { [`${ML}|9541`]: 50 }) }), true);
 });
 test("Q5/Q6 (D24 revize) planning always uses the normal limit 10 — even while the API shows 100; no boosted-quota mode exists", () => {
   for (const g of ["2026-11-25", "2026-11-28", "2026-12-08", "2026-12-09", "2027-06-01"]) assert.equal(kuralSiniri(KURAL, g), 10, g);
   // Kaldırılmış politika anahtarı yeniden eklenirse sessizce değil, hatayla reddedilir.
   assert.throws(() => kuralSiniri({ ...KURAL, ["artirilmis" + "DonemPlanlamada"]: true }, "2026-12-08"), /kaldırılmış politika/);
-  // Sunucu 100 bildirse de planlama 10; sunucu daha düşük bildirirse (ör. 5) sunucu sınırı.
-  assert.equal(durum(kota([{ benefit: 100, totalUsed: 0, lines: [] }]), ML).donemler.daily.sinir, 10);
-  assert.equal(durum(kota([{ benefit: 5, totalUsed: 0, lines: [] }]), ML).donemler.daily.sinir, 5);
-  assert.equal(durum(bosKota, ML, defterim(), "2026-11-28").kalan, 9);
+  // Sunucu 100 bildirse de planlama 10; sunucu daha düşük bildirirse (ör. 5) sunucu sınırı; hizmet eşlenemeyen grup izin vermez.
+  assert.equal(durum(kota([{ benefit: 100, totalUsed: 0, lines: [{ endpoint: "/api/PrayerTime/Monthly" }] }]), ML).donemler.daily.sinir, 10);
+  assert.equal(durum(kota([{ benefit: 5, totalUsed: 0, lines: [{ endpoint: "/api/PrayerTime/Monthly" }] }]), ML).donemler.daily.sinir, 5);
+  assert.equal(durum(kota([{ benefit: 100, totalUsed: 0, lines: [] }]), ML).izin, false);
+  assert.equal(durum(sifirKullanimKota, ML, defterim(), "2026-11-28").kalan, 9);
 });
 test("Q7 one service exhausted does not stop independent services; unmapped exceeded group stops (cannot tell which)", () => {
-  const k = kota([{ benefit: 100, totalUsed: 100, totalExceeded: 2, lines: [{ endpoint: "/api/PrayerTime/DateRange" }] }]);
+  const k = kota([{ benefit: 100, totalUsed: 100, totalExceeded: 2, lines: [{ endpoint: "/api/PrayerTime/DateRange" }] }, { benefit: 10, totalUsed: 0, totalExceeded: 0, lines: [{ endpoint: "/api/PrayerTime/Monthly" }] }]);
   const kd = defterim({ [DR]: 100 });
   assert.equal(durum(k, DR, kd).izin, false); assert.equal(durum(k, ML, kd).izin, true);
   assert.match(durum(kota([{ benefit: 100, totalUsed: 5, totalExceeded: 1, lines: [] }]), ML, defterim({ [DR]: 5 })).sebep, /hizmet eşlenemedi/);
 });
-test("Q8 empty Quota/My lists: not zero, not unlimited, not exactly 100 — documented rule limit with our ledger usage", () => {
+test("Q8 empty Quota/My lists (D24): fail-closed when service group absent; real zero-usage group allowed", () => {
   assert.deepEqual(gruplar(bosKota), []);
-  assert.deepEqual(durum(bosKota, ML).donemler, { daily: { sinir: 10, pay: 1, kullanim: 0, kalan: 9, bas: null, son: null } });
-  assert.deepEqual(durum(bosKota, ML, defterim({ [ML]: 40 }), "2026-12-20").donemler, { daily: { sinir: 10, pay: 1, kullanim: 40, kalan: -31, bas: null, son: null } });
+  assert.equal(durum(bosKota, ML).izin, false);
+  assert.deepEqual(durum(sifirKullanimKota, ML).donemler, { daily: { sinir: 10, pay: 1, kullanim: 0, kalan: 9, bas: null, son: null } });
+  assert.deepEqual(durum(sifirKullanimKota, ML, defterim({ [ML]: 40 }), "2026-11-28").donemler, { daily: { sinir: 10, pay: 1, kullanim: 40, kalan: -31, bas: null, son: null } });
   assert.equal(izinVerilen(bosKota), 0); assert.equal(izinVerilen(bosKota, { bosSinir: 10 }), 9); assert.equal(enAzKalan(bosKota), null);
 });
 test("Q9 missing or malformed quota groups/fields → nothing allowed (fail-closed)", () => {
@@ -223,17 +231,23 @@ test("Q9 missing or malformed quota groups/fields → nothing allowed (fail-clos
   // Yabancı kullanım: sunucu bugün 5 bildiriyor, kota defteri 0 → istek yok.
   assert.equal(durum(kota([{ benefit: 100, totalUsed: 5, lines: [] }]), ML).yabanci, true);
 });
-test("Q10 several periods at once: daily, weekly, monthly and yearly limits all apply; the tightest decides", () => {
-  const k = { date: "x", daily: [{ benefit: 100, totalUsed: 2, lines: [{ e: "/api/PrayerTime/Monthly" }] }], weekly: [{ benefit: 50, totalUsed: 2, lines: [{ e: "/api/PrayerTime/Monthly" }] }],
-    monthly: [{ benefit: 30, totalUsed: 25, lines: [{ e: "/api/PrayerTime/Monthly" }] }], yearly: [{ benefit: 200, totalUsed: 25, lines: [{ e: "/api/PrayerTime/Monthly" }] }] };
-  const kd = defterim({ [ML]: 2 }, { [ML]: 25 }, { [ML]: 25 });
+test("Q10 several periods at once: daily, monthly and yearly limits all apply (capped at 10); the tightest decides; unproven weekly fails closed only for affected service", () => {
+  const k = { date: "2026-11-28T09:00:00+03:00",
+    daily: [{ benefit: 100, totalUsed: 2, lines: [{ endpoint: "/api/PrayerTime/Monthly/9541", used: 2, remainingUse: 98, exceededCount: 0 }] }], weekly: [],
+    monthly: [{ benefit: 8, totalUsed: 4, lines: [{ endpoint: "/api/PrayerTime/Monthly/9541", used: 4, remainingUse: 4, exceededCount: 0 }] }],
+    yearly: [{ benefit: 200, totalUsed: 4, lines: [{ endpoint: "/api/PrayerTime/Monthly/9541", used: 4, remainingUse: 196, exceededCount: 0 }] }] };
+  const kd = defterim({ [ML]: 2, [`${ML}|9541`]: 2 }, { [ML]: 4, [`${ML}|9541`]: 4 }, { [ML]: 4, [`${ML}|9541`]: 4 });
   const d = durum(k, ML, kd);
-  assert.deepEqual(Object.keys(d.donemler), ["daily", "weekly", "monthly", "yearly"]);
-  assert.equal(d.kalan, 3); assert.match(d.sebep, /en dar dönem monthly/); // 30 − 2 − 25
-  assert.equal(parametreIzni({ durum: d, hizmet: ML, parametre: "1", kotaDefteri: kd, kural: KURAL }).izin, true);
-  assert.equal(parametreIzni({ durum: d, hizmet: ML, parametre: "1", kotaDefteri: kd, calisma: { [ML]: 2 }, kural: KURAL }).hizmetDoldu, true);
+  assert.deepEqual(Object.keys(d.donemler), ["daily", "monthly", "yearly"]);
+  assert.equal(d.donemler.daily.sinir, 10); assert.equal(d.donemler.monthly.sinir, 8); assert.equal(d.donemler.yearly.sinir, 10);
+  assert.equal(d.kalan, 3); assert.match(d.sebep, /en dar dönem monthly/); // 8 − 1 − 4
+  assert.equal(parametreIzni({ durum: d, hizmet: ML, parametre: "1", kotaDefteri: kd, kural: KURAL, simdi: SIMDI_28 }).izin, true);
+  assert.equal(parametreIzni({ durum: d, hizmet: ML, parametre: "1", kotaDefteri: kd, calisma: { [ML]: 2 }, kural: KURAL, simdi: SIMDI_28 }).hizmetDoldu, true);
   // Aylık kullanım defterde sunucudan büyükse defter esas (sunucu henüz göstermiyor olabilir).
-  assert.equal(durum(k, ML, defterim({ [ML]: 2 }, { [ML]: 27 })).donemler.monthly.kullanim, 27);
+  assert.equal(durum(k, ML, defterim({ [ML]: 2 }, { [ML]: 6 }, { [ML]: 6 })).donemler.monthly.kullanim, 6);
+  // Kanıtsız weekly grubu yalnız ilgili hizmeti fail-closed durdurur
+  const kHafta = { ...k, weekly: [{ benefit: 50, totalUsed: 0, lines: [{ endpoint: "/api/PrayerTime/Monthly" }] }] };
+  assert.equal(durum(kHafta, ML, kd).izin, false);
 });
 test("Q11 user's operational HTTP cap (100/day) is separate: counts all HTTP incl. login and Quota/My, independent of Diyanet quota", () => {
   assert.equal(calismaSiniri({ envSinir: 100, tavan: 100, defter: { toplam: 97, bozuk: false } }), 3);
@@ -256,7 +270,7 @@ test("quota ledger: day/month/year periods reset independently; corruption fail-
   assert.equal(await kotaDefteriYaz(f, { bozuk: true }), null);
 });
 test("quota log summary keeps counts, line keys and id/path values; drops secrets", () => {
-  const o = kotaLogOzeti({ date: "d", daily: [{ period: "Daily", benefit: 100, totalUsed: 2, totalExceeded: 0,
+  const o = kotaLogOzeti({ date: "2026-11-28T09:00:00+03:00", daily: [{ period: "Daily", benefit: 100, totalUsed: 2, totalExceeded: 0,
     lines: [{ endpoint: "/api/PrayerTime/Monthly", parameter: "9541", used: 1, email: "a@b.c", token: "x.y.z", note: "uzun metin @ boşluklu" }] }] });
   assert.deepEqual(o.daily[0], { period: "Daily", benefit: 100, totalUsed: 2, totalExceeded: 0, satir: 1,
     satirAnahtarlari: ["endpoint", "parameter", "used", "note"], ornek: [{ endpoint: "/api/PrayerTime/Monthly", parameter: "9541", used: 1 }] });

@@ -1,3 +1,4 @@
+import "./yardimci/ag-koruma.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {isoTarih,gunEkle,listeDogrula,gunlerDogrula,gunlukBirlestir} from "../scripts/v1-dogrulama.mjs";

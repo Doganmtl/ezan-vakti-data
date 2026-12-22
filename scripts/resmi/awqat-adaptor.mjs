@@ -3,8 +3,18 @@
 // Bu modül tek başına ağ isteği başlatmaz; istemci oluşturulup çağrılmadıkça hiçbir şey yapmaz.
 import { isoTarih } from "../v1-dogrulama.mjs";
 import { sirali } from "./sozlesme2.mjs";
+import { kanonikKimlik, SAYISAL_PARAM_ADLARI } from "./kota.mjs";
 
-const SAAT = /^([01]\d|2[0-3]):[0-5]\d$/;
+// ROACH-07: Kesmeden önce tam saat doğrulaması (HH:MM veya HH:MM:SS; 00-23, 00-59, 00-59; yalnız string).
+const SAAT_TAM = /^([01]\d|2[0-3]):([0-5]\d)(?::([0-5]\d))?$/;
+
+export function saatDogrula(ham, tarih) {
+  if (typeof ham !== "string") throw new AwqatHatasi("VERI", `${tarih}: geçersiz saat`);
+  const temiz = ham.trim();
+  const m = SAAT_TAM.exec(temiz);
+  if (!m) throw new AwqatHatasi("VERI", `${tarih}: geçersiz saat`);
+  return `${m[1]}:${m[2]}`;
+}
 
 export class AwqatHatasi extends Error {
   constructor(kod, mesaj, { durum } = {}) { super(mesaj); this.kod = kod; this.durum = durum; }
@@ -61,25 +71,35 @@ export function tokenOzeti({ veri, erisim, yenileme, uc, simdi = Date.now(), yen
 
 /** Resmi API'nin bir gününü v1/v2 {t, v, h?} biçimine çevirir; geçersizse hata. */
 export function vakitDonustur(g, s) {
-  const t = String(g?.[s.vakit.tarih] ?? "").trim();
+  if (!g || typeof g !== "object" || Array.isArray(g)) throw new AwqatHatasi("VERI", "geçersiz gün kaydı");
+  const tHam = g[s.vakit.tarih];
+  if (typeof tHam !== "string") throw new AwqatHatasi("VERI", "geçersiz tarih");
+  const t = tHam.trim();
   isoTarih(t);
-  const v = s.vakit.alanlar.map((k) => String(g?.[k] ?? "").trim().slice(0, 5));
-  if (v.some((x) => !SAAT.test(x))) throw new AwqatHatasi("VERI", `${t}: geçersiz saat`);
+  const v = s.vakit.alanlar.map((k) => saatDogrula(g[k], t));
   if (!sirali(v)) throw new AwqatHatasi("VERI", `${t}: vakitler sıralı değil`);
-  const h = s.vakit.hicri && g[s.vakit.hicri] ? String(g[s.vakit.hicri]).trim() : undefined;
+  const h = s.vakit.hicri && typeof g[s.vakit.hicri] === "string" && g[s.vakit.hicri].trim() ? g[s.vakit.hicri].trim() : undefined;
   return h ? { t, v, h } : { t, v };
 }
 
 export class AwqatIstemci {
-  #s; #email; #sifre; #fetch; #simdi; #bekle; #timeout; #maxBekleMs;
+  #s; #email; #sifre; #fetch; #simdi; #bekle; #timeout; #maxBekleMs; #istekOncesi;
   #erisim = null; #yenileme = null; #bitis = 0; #tokenOzet = null; #sayac = new Map(); #toplam = 0; #toplamSinir; #tekrarYok;
   constructor({ sozlesme, email, sifre, fetchFn = globalThis.fetch, simdi = Date.now,
-    bekle = (ms) => new Promise((r) => setTimeout(r, ms)), timeoutMs = 20_000, maxBekleMs = 120_000, toplamIstekSiniri, tekrarYok = false }) {
+    bekle = (ms) => new Promise((r) => setTimeout(r, ms)), timeoutMs = 20_000, maxBekleMs = 120_000, toplamIstekSiniri, tekrarYok = false, istekOncesi = null, ...fazla } = {}) {
+    const bilinmeyen = Object.keys(fazla);
+    if (bilinmeyen.length) throw new AwqatHatasi("SECENEK", "AwqatIstemci bilinmeyen seçenek: " + bilinmeyen.join(", "));
+    if (typeof fetchFn !== "function") throw new AwqatHatasi("SECENEK", "fetchFn fonksiyon olmalı");
+    if (istekOncesi !== null && typeof istekOncesi !== "function") throw new AwqatHatasi("SECENEK", "istekOncesi fonksiyon olmalı");
     // Toplam kota belgelerde net değil (bkz. sözleşme "belirsizlikler"): çağıran açık bir üst sınır vermek zorunda.
     if (!Number.isSafeInteger(toplamIstekSiniri) || toplamIstekSiniri < 1) throw new AwqatHatasi("KOTA_KORUMA", "toplam istek sınırı verilmedi");
     this.#toplamSinir = toplamIstekSiniri;
     this.#tekrarYok = tekrarYok; // pilot: hiçbir tekrar yok, ilk hata durdurur
+    this.#istekOncesi = istekOncesi;
     this.#s = sozlesmeDogrula(sozlesme);
+    if (process.env.NODE_TEST_CONTEXT && fetchFn === globalThis.fetch && !/^http:\/\/(127\.0\.0\.1|\[::1\]|localhost)(:\d+)?$/.test(this.#s.baseUrl)) {
+      throw new AwqatHatasi("TEST_AG_KORUMA", `test ortamında gerçek fetch yalnız loopback baseUrl ile kullanılabilir (${this.#s.baseUrl})`);
+    }
     if (typeof email !== "string" || !email || typeof sifre !== "string" || !sifre) throw new AwqatHatasi("KIMLIK", "Awqat kimlik bilgisi tanımlı değil");
     this.#email = email; this.#sifre = sifre;
     this.#fetch = fetchFn; this.#simdi = simdi; this.#bekle = bekle; this.#timeout = timeoutMs; this.#maxBekleMs = maxBekleMs;
@@ -108,14 +128,38 @@ export class AwqatIstemci {
   #yol(uc, p = {}) {
     return this.#s.uclar[uc].yol.replace(/\{(\w+)\}/g, (_, k) => {
       if (p[k] === undefined || p[k] === null || p[k] === "") throw new AwqatHatasi("PARAM", "eksik parametre: " + k);
+      if (SAYISAL_PARAM_ADLARI.has(k)) {
+        const id = kanonikKimlik(p[k]);
+        if (!id) throw new AwqatHatasi("PARAM", "geçersiz kimlik parametresi: " + k);
+        return id;
+      }
       return encodeURIComponent(String(p[k]));
     });
   }
   async #istek(uc, params, { govde, yetki = true } = {}) {
     const { yontem } = this.#s.uclar[uc];
     const yol = this.#yol(uc, params);
-    // Kota anahtarı: hassas parametre (yenileme token) sayaca yazılmaz.
-    const anahtar = uc === "yenile" ? "yenile" : uc === "giris" ? `${yontem} ${yol}` : `${yontem} ${yol}${govde ? " " + JSON.stringify(govde) : ""}`;
+    let gonderilecekGovde = govde;
+    // Kota anahtarı: hassas parametre (yenileme token) sayaca yazılmaz; DateRange aynı yer (cityId) için tarih aralığı veya sayı/0-dolgulu/metin biçimi değişse de tek anahtarda sayılır.
+    let govdeAnahtar = "";
+    if (govde) {
+      if (uc === "aralik" && (govde.cityId !== undefined || govde.placeId !== undefined)) {
+        const cId = govde.cityId !== undefined ? kanonikKimlik(govde.cityId) : undefined;
+        const pId = govde.placeId !== undefined ? kanonikKimlik(govde.placeId) : undefined;
+        if ((govde.cityId !== undefined && !cId) || (govde.placeId !== undefined && !pId)) {
+          throw new AwqatHatasi("PARAM", "geçersiz DateRange yer kimliği");
+        }
+        if (cId && pId && cId !== pId) {
+          throw new AwqatHatasi("PARAM", "çelişkili DateRange cityId/placeId");
+        }
+        const id = cId ?? pId;
+        govdeAnahtar = " " + JSON.stringify({ cityId: id });
+        gonderilecekGovde = { ...govde, ...(govde.cityId !== undefined ? { cityId: Number(id) } : {}), ...(govde.placeId !== undefined ? { placeId: Number(id) } : {}) };
+      } else {
+        govdeAnahtar = " " + JSON.stringify(govde);
+      }
+    }
+    const anahtar = uc === "yenile" ? "yenile" : uc === "giris" ? `${yontem} ${yol}` : `${yontem} ${yol}${govdeAnahtar}`;
     const n = this.#sayac.get(anahtar) ?? 0;
     const sinir = uc === "giris" ? (this.#s.kota.calismaBasinaGirisAzami ?? 3) : uc === "yenile" ? (this.#s.kota.calismaBasinaYenilemeAzami ?? 20) : this.#s.kota.calismaBasinaUcParametreAzami;
     if (n >= sinir) throw new AwqatHatasi("KOTA_KORUMA", `kota koruması: ${uc} bu çalışmada ${n} kez çağrıldı`);
@@ -123,10 +167,10 @@ export class AwqatIstemci {
     this.#sayac.set(anahtar, n + 1);
     this.#toplam++;
     const headers = { Accept: "application/json" };
-    if (govde) headers["Content-Type"] = "application/json";
+    if (gonderilecekGovde) headers["Content-Type"] = "application/json";
     if (yetki) headers.Authorization = `Bearer ${this.#erisim}`;
     try {
-      return await this.#fetch(this.#s.baseUrl + yol, { method: yontem, headers, body: govde ? JSON.stringify(govde) : undefined,
+      return await this.#fetch(this.#s.baseUrl + yol, { method: yontem, headers, body: gonderilecekGovde ? JSON.stringify(gonderilecekGovde) : undefined,
         redirect: "error", signal: AbortSignal.timeout(this.#timeout) });
     } catch (e) {
       throw new AwqatHatasi("AG", `${uc}: ağ hatası (${e?.name === "TimeoutError" ? "zaman aşımı" : this.#agKodu(e)})`);
@@ -175,6 +219,9 @@ export class AwqatIstemci {
     await this.#tokenHazirla();
     let yeniKimlik = false;
     for (let deneme = 0; ; deneme++) {
+      if (this.#istekOncesi) {
+        await this.#istekOncesi({ uc, params, govde, deneme, simdi: this.#simdi() });
+      }
       let res;
       try { res = await this.#istek(uc, params, { govde }); }
       catch (e) { if (e.kod === "AG" && deneme === 0 && !this.#tekrarYok) { await this.#bekle(1000); continue; } throw e; }
@@ -193,9 +240,11 @@ export class AwqatIstemci {
   }
   /** Bir ilçenin aylık vakitleri, v1 satırları olarak. */
   async aylik(cityId, kaydet = null) {
-    const veri = await this.getir("aylik", { cityId });
+    const id = kanonikKimlik(cityId);
+    if (!id) throw new AwqatHatasi("PARAM", "geçersiz cityId");
+    const veri = await this.getir("aylik", { cityId: id });
     if (!Array.isArray(veri) || veri.length === 0) throw new AwqatHatasi("VERI", "boş vakit listesi");
-    if (veri.some(g => [g?.cityId, g?.placeId].some(v => v != null && Number(v) !== Number(cityId))))
+    if (veri.some(g => [g?.cityId, g?.placeId].some(v => v != null && kanonikKimlik(v) !== id)))
       throw new AwqatHatasi("VERI", "Monthly yanıtında farklı yer kimliği");
     const gunler = veri.map((g) => vakitDonustur(g, this.#s));
     if (new Set(gunler.map((x) => x.t)).size !== gunler.length) throw new AwqatHatasi("VERI", "tekrarlanan tarih");
@@ -204,10 +253,12 @@ export class AwqatIstemci {
   }
   /** Bir ilçenin günlük vakti (GET /api/PrayerTime/Daily/{cityId}), doğrulanmış v1 satır(lar)ı olarak. */
   async gunlukVakit(cityId, kaydet = null) {
-    const ham = await this.getir("gunlukVakit", { cityId });
+    const id = kanonikKimlik(cityId);
+    if (!id) throw new AwqatHatasi("PARAM", "geçersiz cityId");
+    const ham = await this.getir("gunlukVakit", { cityId: id });
     const veri = Array.isArray(ham) ? ham : (ham && typeof ham === "object" ? [ham] : []);
     if (veri.length === 0) throw new AwqatHatasi("VERI", "Daily yanıtı boş");
-    if (veri.some((g) => [g?.cityId, g?.placeId].some((v) => v != null && Number(v) !== Number(cityId))))
+    if (veri.some((g) => [g?.cityId, g?.placeId].some((v) => v != null && kanonikKimlik(v) !== id)))
       throw new AwqatHatasi("VERI", "Daily yanıtında farklı yer kimliği");
     const gunler = veri.map((g) => vakitDonustur(g, this.#s));
     if (new Set(gunler.map((x) => x.t)).size !== gunler.length) throw new AwqatHatasi("VERI", "Daily yanıtında tekrarlanan tarih");

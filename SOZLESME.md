@@ -7,7 +7,7 @@ Alan silme, yeniden adlandırma veya biçim değiştirme yasaktır; yalnız **ek
 - `guncelleme` alanları **UTC, ISO 8601, `Z` sonekli** yazılır: `2026-11-19T08:49:17.694Z` (milisaniye isteğe bağlı).
 - Ofsetli biçim (`+03:00`) üretilmez; okuyucular yine de kabul etmelidir (Android API 26+ dahil).
 - Bir vakit dosyasının `guncelleme` değeri, **o dosyanın kaynaktan son kez başarıyla alındığı** çalışmanın zamanıdır. Kaynaktan yenilenemeyen dosyaya yeni zaman damgası verilmez (yayın doğrulaması bunu zorlar).
-- Mobil kural: `guncelleme` 14 günden eski veya 5 dakikadan fazla ilerideyse dosya reddedilir, yedek kaynağa düşülür.
+- Mobil kural (v1 okuyucular): `guncelleme` 14 günden eski veya 5 dakikadan fazla ilerideyse yeni dosya reddedilir ve geçerli yerel önbellek korunur (üçüncü taraf yedek sağlayıcı yoktur; v2 okuyucular D13 politikasını uygular).
 
 ## Tarih biçimleri (bilinçli fark)
 | Dosya | Alan | Biçim |
@@ -18,17 +18,17 @@ Alan silme, yeniden adlandırma veya biçim değiştirme yasaktır; yalnız **ek
 Tarihler Türkiye takvim günüdür (Europe/Istanbul); geçersiz takvim günü (31.11) ve tekrar reddedilir.
 
 ## Dosyalar
-- `iller.json`: `[{id, ad}]`, 81 il.
+- `iller.json`: `[{id, ad}]`, 81 il (Türkiye: 973 idari ilçe, mobilde 868 benzersiz `vakitIlceId`, Data'da 869 fiziksel vakit dosyası — `9676` KONYA geriye uyumluluğu dahil).
 - `ilceler/{ilId}.json`: `[{id, ad}]`. **Kimlikler kalıcıdır**: kaynakta kaybolan ilçe listede kalır; yeni kimlik yalnız `eslesme/onayli-gecisler.json` ile eklenir. Ad güncellenebilir.
 - `vakitler/{ilceId}.json`: `{guncelleme, gunler:[{t, v:[imsak, gunes, ogle, ikindi, aksam, yatsi], h?}]}`. `v` 6 adet `HH:MM`, kesin artan. Yeni yazılan dosya bugün..bugün+14 kesintisiz içerir. Dosya hiç olmayabilir (sınıf `eksik`).
-- `meta.json`: `{guncelleme, kaynak, ilSayisi, ilceSayisi, guncellenenIlce, aynayaBirakilanIlce, durum, uyarilar}`.
+- `meta.json`: `{guncelleme, kaynak, ilSayisi, ilceSayisi, guncellenenIlce, aynayaBirakilanIlce, durum, uyarilar}` *(`aynayaBirakilanIlce` v1 geriye uyumluluk anahtarıdır; üretimde 0)*.
   - `durum` (ek alan, 2026-11-27): `{basarili: sayı, yedek, kisaKapsam, tukenmis, eksik, bilinenEksik: [id]}`
     - `basarili`: bu çalışmada kaynaktan alındı, `guncelleme` = meta `guncelleme`.
-    - `yedek`: alınamadı; eski dosya bugün..+7 kapsıyor, dokunulmadı, eski damgası duruyor.
+    - `yedek` *(v1 geriye uyumluluk sınıf anahtarı; üçüncü taraf sağlayıcı değildir)*: bu çalışmada yenilenmedi; eski resmî dosya bugün..+7 kapsıyor, dokunulmadı, eski damgası duruyor.
     - `kisaKapsam`: alınamadı; eski dosya bugün ve yarını kapsıyor ama 7 günden kısa, dokunulmadı.
     - `tukenmis`: alınamadı; eski dosya bugün/yarın için geçersiz, dokunulmadı (uygulama reddeder).
     - `eksik`: alınamadı ve dosya yok.
-    - `bilinenEksik`: bilinçli istisna (ör. 33292); ayrıca yukarıdaki sınıflardan birinde de yer alır, oranlara girmez.
+    - `bilinenEksik`: bilinçli istisna listesi *(tarihsel örnek: 33292 — üretimde çözüldü, güncel liste boştur)*; oranlara girmez.
   - Eşikler (D06 A'+C, onaylı): yalnız bu çalışmada denenen ilçeler üzerinden — kaynak hatası > max(1, %2) veya `tukenmis`+`eksik` > %1 (başka başarı varsa en az 1) ya da başarılı ilçe yoksa hiçbir dosya yazılmaz. `planliBekleyen` yayını engellemez.
   - `kullanilabilirlik` (ek alan): `{kritikUyari, turkiyeKullanilamaz, bekleyenKullanilamaz, sinir}`; Türkiye geneli kullanılamaz > %1 ise uyarı, engel değil.
   - Sınıflar mobil kuralıyla aynıdır: kullanılabilir = bugün+yarın kapsanıyor VE `guncelleme` 14 günden yeni.
@@ -38,7 +38,7 @@ Tarihler Türkiye takvim günüdür (Europe/Istanbul); geçersiz takvim günü (
 
 ## Kaynak ve eşleme
 - `eslesme/ilce-kimlikleri.json`: v1 ilçe kimliği → `v1` ve `resmi` (Awqat cityId). `resmi=null` doğrulanmamış demektir; v1 kimliği asla değişmez. 8. turda 869/869 doğrulandı (resmi = v1 kimliği); kayıt başına `dogrulama.kaynak` (run'lar), `resmiAd` (Türkçe büyük harf), varsa `resmiAdHam`; tablo düzeyinde `tamEslesme {butunluk, kaynaklar, oncekiButunluk, ilRaporButunluk}`. Kanıtlar `eslesme/kanit/` (yalnız public run meta verisi ve rapor satırı).
-- Resmi API sözleşmesi: `config/awqat-sozlesme.json` (belgelerden, canlı doğrulanmadı; belirsizlikler dosyada).
+- Resmi API sözleşmesi: `config/awqat-sozlesme.json` (üretimde Diyanet Awqat Salah API ile aktiftir; D24 kuralları geçerlidir).
 - `meta.kaynak` resmi modda "T.C. Diyanet İşleri Başkanlığı (Awqat Salah resmi API)" olur; dosya biçimi değişmez.
 
 ## Sözleşme 2

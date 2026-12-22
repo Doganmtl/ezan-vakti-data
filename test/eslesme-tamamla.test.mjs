@@ -1,3 +1,4 @@
+import "./yardimci/ag-koruma.mjs";
 // 8. tur: önceki 868 eşlemenin yeniden kurulması, Şuhut tek il doğrulaması, birleştirme ve resmi adlar. Ağ yok (yalnız 127.0.0.1 sahte sunucu).
 import test from "node:test";
 import assert from "node:assert/strict";

@@ -1,7 +1,7 @@
 # Fonksiyon sözleşmesi — iOS ve Android ortak davranış kuralları
 
-**Asıl kaynak:** `ezan-vakti-data/FONKSIYON-SOZLESMESI.md` (sahibi Claude Code). iOS ve Android depolarındaki aynı adlı dosya bunun kopyasıdır.
-**Değişiklik:** yalnız Data deposunda yapılır; `CHANGELOG.md`'ye ve `GOREV-DAGILIMI.md` "Sözleşme değişiklikleri" bölümüne yazılır, Codex'e kullanıcı/ChatGPT aracılığıyla bildirilir.
+**Asıl kaynak:** `ezan-vakti-data/FONKSIYON-SOZLESMESI.md`. iOS ve Android depolarındaki aynı adlı dosya bunun kopyasıdır.
+**Değişiklik:** yalnız Data deposunda ve Doğan onayıyla yapılır; `CHANGELOG.md`'ye ve `GOREV-DAGILIMI.md` "Sözleşme değişiklikleri" bölümüne yazılır.
 **Sürüm:** 1 (27.11.2026). Görsel tasarım bu sözleşmenin kapsamı dışındadır; yalnız davranış tanımlanır.
 
 ## 1. Resmî yıllık veri (sözleşme 2) — iki platformda TAMAMLANDI

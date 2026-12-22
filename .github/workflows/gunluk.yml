@@ -1,13 +1,20 @@
-name: Günlük içerik
+name: Cuma hutbesi
 
 on:
   schedule:
-    # Her gün 03:07 ve 07:37 (Türkiye saati). İkinci çalışma, ilki başarısız olursa diye.
-    - cron: "7 0 * * *"
-    - cron: "37 4 * * *"
-    # Yalnız Cuma 05:00 (Türkiye saati): cuma namazından önce resmî hutbe kontrolü. Günün kaydı zaten
-    # geçerliyse gunluk.mjs DailyContent'i çağırmaz (0 Diyanet API kotası), yalnız hutbeyi yeniler.
+    # Normal hafta (2 planlı koşu): Ayet, hadis ve dua yalnız mobil yerel pakettedir.
+    # Cuma 05:00 TSİ (02:00 UTC): ana hutbe kontrolü.
     - cron: "0 2 * * 5"
+    # Cuma 09:00 TSİ (06:00 UTC): koşullu yeniden deneme (geçerli hutbe varsa 0 dış istek ile erken çıkar).
+    - cron: "0 6 * * 5"
+    # Resmî Bayram 1. Gün hutbeleri (docs/v1/dini-gunler.json, gecerliOlduguSon: 2027-12-31).
+    # 2028 resmî Diyanet takvimi yayımlandığında bu bayram cron satırları güncellenmelidir.
+    # 2027 Ramazan Bayramı 1. Gün (09.03.2027 Salı): 05:00 ve 09:00 TSİ koşullu.
+    - cron: "0 2 9 3 *"
+    - cron: "0 6 9 3 *"
+    # 2027 Kurban Bayramı 1. Gün (16.05.2027 Pazar): 05:00 ve 09:00 TSİ koşullu.
+    - cron: "0 2 16 5 *"
+    - cron: "0 6 16 5 *"
   workflow_dispatch: {}
 
 permissions:
@@ -21,49 +28,35 @@ jobs:
   gunluk:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # URETIM-HAZIRLIK.md gereği yalnız main dal koruma politikası için korunur; gizli anahtar kullanılmaz.
     environment: awqat-uretim
     steps:
       - uses: actions/checkout@v5
 
+      # 09:00 koşullu yeniden deneme ve takvim dışı bayram tetiklemelerinde kurulum, test ve ağ çağrısı yapmadan erken çık.
+      - name: Hutbe çalışma kontrolü (ağ isteği yok)
+        id: kontrol
+        env:
+          GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
+        run: node scripts/hutbe-kontrol.mjs
+
       - uses: actions/setup-node@v5
+        if: ${{ steps.kontrol.outputs.calistir == 'true' }}
         with:
           node-version: 24
 
       # Ağ isteğinden önce: testler başarısızsa içerik çekilmez, yayın yapılmaz.
       - name: Offline testler
+        if: ${{ steps.kontrol.outputs.calistir == 'true' }}
         run: |
           for f in scripts/*.mjs scripts/resmi/*.mjs; do node --check "$f"; done
           node --test test/*.test.mjs
           node scripts/eslesme-dogrula.mjs
 
-      # D23: kalıcı defter dalı (operasyonel HTTP + Diyanet kota). Yoksa resmî istek gönderilmez; sayaç sıfırlanmaz.
-      - name: Defter dalını al
-        run: bash scripts/defter-dali.sh al
+      - name: Yalnız resmî Cuma ve Bayram hutbesini güncelle
+        if: ${{ steps.kontrol.outputs.calistir == 'true' }}
+        run: node scripts/gunluk.mjs --yalniz-hutbe
 
-      - name: Günün ayeti/hadisi/duası ve Cuma hutbesi
-        id: cek
-        env:
-          RESMI_TOPLAM_ISTEK_SINIRI: "3"
-          GUNLUK_ISTEK_TAVANI: "yok"
-          AWQAT_DEFTER: .defter/awqat.json
-          AWQAT_KOTA_DEFTERI: .defter/awqat-kota.json
-          KOTA_DEFTERI_ZORUNLU: evet
-          AWQAT_EMAIL: ${{ secrets.AWQAT_EMAIL }}
-          AWQAT_PASSWORD: ${{ secrets.AWQAT_PASSWORD }}
-        run: node scripts/gunluk.mjs
-        continue-on-error: true
-
-      # Başarısız ya da yarım çalışmanın istekleri de deftere yazılır.
-      - name: Defteri kaydet
-        if: always()
-        run: bash scripts/defter-dali.sh kaydet
-
-      # Kısmi hata olsa da eski kayıtlar korunarak hazırlanan dosya doğrulanıp yayınlanır.
-      - name: Doğrulanmış anlık görüntüyü yayınla
+      - name: Doğrulanmış hutbe arşivini yayınla
+        if: ${{ steps.kontrol.outputs.calistir == 'true' }}
         run: bash scripts/publish-data.sh daily
-
-      - name: Hata varsa bildir
-        if: steps.cek.outcome == 'failure'
-        run: |
-          echo "Günlük içerik alınamadı (ayrıntı yukarıdaki adımda). Eski kayıtlar korundu."
-          exit 1

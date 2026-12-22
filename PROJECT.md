@@ -4,6 +4,6 @@
 
 Mevcut sürüm: v1 JSON sözleşmesi.
 
-Repository'ler: [Android](https://github.com/Doganmtl/ezan-vakti-android), [iOS](https://github.com/Doganmtl/ezan-vakti-ios), [Data](https://github.com/Doganmtl/ezan-vakti-data). Üçü de şu an public. Kullanıcı ürün ve yayın kararlarını verir; ChatGPT planlama, inceleme ve desteklenen GitHub işlemleri; Claude Code uygulama ve yerel test. Fiziksel test kullanıcıda.
+Repository'ler: [Android](https://github.com/Doganmtl/ezan-vakti-android) (private; Ocak 2027'ye kadar yerelde geliştirilir), [iOS](https://github.com/Doganmtl/ezan-vakti-ios) (private; Ocak 2027'ye kadar yerelde geliştirilir), [Data](https://github.com/Doganmtl/ezan-vakti-data) (public). Nihai karar mercii Doğan'dır; aktif uygulayıcı, denetim ve yayın yetkileri görev bazında Doğan tarafından belirlenir (hiçbir ajana otomatik üretim/canlı API yetkisi verilmez). Fiziksel test kullanıcıda.
 
 Belgeler geliştirme başlangıç kaydıdır; kaynak kodu ve güncel mağaza durumu tekrar doğrulanır.

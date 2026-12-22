@@ -32,7 +32,54 @@ export function gunlerDogrula(gunler, bugun, ileri=14) {
   }
   for(let i=0;i<=ileri;i++) if(!tarihler.has(gunEkle(bugun,i))) throw Error("eksik gün: "+gunEkle(bugun,i));
 }
+const gecerliIsoGun = (t) => {
+  if (typeof t !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(t)) return false;
+  const d = new Date(t + "T00:00:00Z");
+  return Number.isFinite(+d) && d.toISOString().slice(0, 10) === t;
+};
+const BOZUK_NESNE_METNI = /\[object [A-Za-z0-9_]+\]/;
+const ARAPCA_HARF = /[\u0621-\u064A]/;
+export const gunlukParcaDogrula = (p, kod, tarih = "", etiket = "günlük kayıt") => {
+  const yer = tarih ? `${etiket} (${tarih}) ${kod}` : `${etiket} ${kod}`;
+  if (!p || typeof p !== "object" || Array.isArray(p)) throw Error(`geçersiz ${yer} parçası`);
+  if (typeof p.m !== "string" || !p.m.trim() || BOZUK_NESNE_METNI.test(p.m)) throw Error(`geçersiz veya bozuk ${yer}.m metni`);
+  if (p.k !== undefined && (typeof p.k !== "string" || BOZUK_NESNE_METNI.test(p.k))) throw Error(`geçersiz veya bozuk ${yer}.k kaynağı`);
+  if (p.ar !== undefined && (typeof p.ar !== "string" || !p.ar.trim() || BOZUK_NESNE_METNI.test(p.ar) || !ARAPCA_HARF.test(p.ar))) {
+    throw Error(`geçersiz veya bozuk ${yer}.ar Arapça metni`);
+  }
+};
+export function gunlukKayitDogrula(kayit, etiket = "günlük kayıt") {
+  if (!kayit || typeof kayit !== "object" || Array.isArray(kayit) || !gecerliIsoGun(kayit.t)) {
+    throw Error(`geçersiz ${etiket} tarihi: ${String(kayit?.t)}`);
+  }
+  if (kayit.g !== undefined && (!Number.isSafeInteger(kayit.g) || kayit.g < 1 || kayit.g > 366)) {
+    throw Error(`geçersiz ${etiket} (${kayit.t}) gün numarası: ${String(kayit.g)}`);
+  }
+  const kodlar = ["ayet", "hadis", "dua"];
+  const mevcutKodlar = kodlar.filter((kod) => Object.hasOwn(kayit, kod));
+  if (!mevcutKodlar.length) {
+    throw Error(`${etiket} (${kayit.t}): zorunlu günlük içerik (ayet/hadis/dua) eksik`);
+  }
+  if (kayit.g !== undefined) {
+    for (const kod of kodlar) {
+      if (!Object.hasOwn(kayit, kod) || kayit[kod] === undefined) {
+        throw Error(`${etiket} (${kayit.t}): zorunlu "${kod}" alanı eksik`);
+      }
+    }
+  }
+  for (const kod of mevcutKodlar) {
+    gunlukParcaDogrula(kayit[kod], kod, kayit.t, etiket);
+  }
+}
 export function gunlukBirlestir(eski, gun) {
-  const liste=gun ? eski.filter(x=>x.t!==gun.t).concat(gun) : [...eski];
-  return liste.sort((a,b)=>a.t.localeCompare(b.t)).slice(-400);
+  if (!Array.isArray(eski)) throw Error("geçersiz günlük arşivi (dizi değil)");
+  // ROACH-09: Eski arşivdeki tüm kayıtlar (400 sınırı nedeniyle düşecekler dahil) birleştirmeden önce tam doğrulanır.
+  for (const x of eski) {
+    gunlukKayitDogrula(x, "eski günlük kayıt");
+  }
+  if (gun !== null && gun !== undefined) {
+    gunlukKayitDogrula(gun, "günlük kayıt");
+  }
+  const liste = gun ? eski.filter((x) => x.t !== gun.t).concat(gun) : [...eski];
+  return liste.sort((a, b) => a.t.localeCompare(b.t)).slice(-400);
 }

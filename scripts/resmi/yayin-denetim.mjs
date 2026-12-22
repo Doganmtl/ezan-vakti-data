@@ -4,6 +4,7 @@
 //   node scripts/resmi/yayin-denetim.mjs [--site] [--cikti dosya.json] [--en-cok N] [--ids ids.json]
 import fs from "node:fs/promises";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { siteKapisiKur } from "./site-sagiama.mjs";
 import { isoTarih } from "../v1-dogrulama.mjs";
 
@@ -30,7 +31,16 @@ async function ana() {
   const a = process.argv.slice(2), al = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
   const cikti = al("--cikti"), enCok = Number(al("--en-cok") ?? Infinity), idDosyasi = al("--ids"), site = a.includes("--site");
   const idSet = idDosyasi ? new Set(JSON.parse(await fs.readFile(idDosyasi, "utf8")).map(Number)) : null;
-  const dizin = "docs/v1/vakitler", kapi = site ? siteKapisiKur({ ayar: { sayfaSiniri: 1000 } }) : null;
+  const dizin = "docs/v1/vakitler";
+  let kapi = null;
+  if (site) {
+    const taban = process.env.SITE_TABAN && /^http:\/\/127\.0\.0\.1:\d+$/.test(process.env.SITE_TABAN) ? process.env.SITE_TABAN : undefined;
+    if (!taban && process.env.ALLOW_LIVE_SITE !== "evet") {
+      console.error("Canlı Diyanet sitesi taraması kapalı: ALLOW_LIVE_SITE=evet veya yerel SITE_TABAN gerekir.");
+      process.exit(2);
+    }
+    kapi = siteKapisiKur({ taban, ayar: { sayfaSiniri: 1000 } });
+  }
   const sonuc = [], sayim = { turkiye: 0 };
   const jsonl = cikti ? `${cikti}.jsonl` : null, yapilan = new Set();
   if (jsonl && a.includes("--devam")) { try { for (const l of (await fs.readFile(jsonl, "utf8")).split("\n").filter(Boolean)) { const k = JSON.parse(l); yapilan.add(k.id); sonuc.push(k); } } catch { /* yeni başla */ } }
@@ -51,4 +61,4 @@ async function ana() {
   if (cikti) await fs.writeFile(cikti, cikis); else console.log(cikis);
   console.log(JSON.stringify(ozet));
 }
-if (import.meta.url === `file://${process.argv[1]}`) await ana();
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) await ana();

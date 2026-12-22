@@ -1,4 +1,6 @@
-# DateRange kontrollü testi (onay bekliyor)
+# DateRange kontrollü testi *(Tarihsel Kayıt — Tamamlandı: run 45996522915, 365/365, D10)*
+
+> **Güncel Durum (21 Aralık 2026):** Doğrulama tamamlanmış ve `awqat-daterange.yml` kapatılmıştır (`disabled_manually`). DateRange yer bazında aylık 10 sınırıyla `guncelle.yml` içinde üretimdedir.
 
 Durum: betik hazır (`scripts/resmi/daterange-test.mjs`), ÇALIŞTIRILMADI. Ayrı kullanıcı onayı gerekir.
 
