@@ -1,42 +1,8 @@
 {
  "surum": 1,
- "gun": "2026-12-22",
+ "gun": "2026-12-23",
  "sayac": {
-  "gun": {
-   "PrayerTime/Monthly": 30,
-   "PrayerTime/Monthly|9610": 1,
-   "PrayerTime/Monthly|9611": 1,
-   "PrayerTime/Monthly|9612": 1,
-   "PrayerTime/Monthly|9613": 1,
-   "PrayerTime/Monthly|9614": 1,
-   "PrayerTime/Monthly|9615": 1,
-   "PrayerTime/Monthly|9616": 1,
-   "PrayerTime/Monthly|9617": 1,
-   "PrayerTime/Monthly|9618": 1,
-   "PrayerTime/Monthly|9619": 1,
-   "PrayerTime/Monthly|9620": 1,
-   "PrayerTime/Monthly|9621": 1,
-   "PrayerTime/Monthly|9622": 1,
-   "PrayerTime/Monthly|9623": 1,
-   "PrayerTime/Monthly|9624": 1,
-   "PrayerTime/Monthly|9625": 1,
-   "PrayerTime/Monthly|9626": 1,
-   "PrayerTime/Monthly|9627": 1,
-   "PrayerTime/Monthly|9628": 1,
-   "PrayerTime/Monthly|9629": 1,
-   "PrayerTime/Monthly|9630": 1,
-   "PrayerTime/Monthly|9631": 1,
-   "PrayerTime/Monthly|9632": 1,
-   "PrayerTime/Monthly|9633": 1,
-   "PrayerTime/Monthly|9634": 1,
-   "PrayerTime/Monthly|9635": 1,
-   "PrayerTime/Monthly|9636": 1,
-   "PrayerTime/Monthly|9637": 1,
-   "PrayerTime/Monthly|9638": 1,
-   "PrayerTime/Monthly|9639": 1,
-   "DailyContent": 1,
-   "DailyContent|": 1
-  },
+  "gun": {},
   "ay": {
    "PrayerTime/DateRange": 3805,
    "PrayerTime/DateRange|9824": 1,
@@ -9363,6 +9329,18 @@
     "51097833424",
     "51097833424:kurtarma",
     "51097833424:daily"
+   ],
+   "kota": {}
+  },
+  "51186130579#1|2026-12-23": {
+   "calisma": "51186130579",
+   "deneme": 1,
+   "gun": "2026-12-23",
+   "zaman": "2026-12-22T22:28:58.513Z",
+   "kapatilan": [
+    "51186130579",
+    "51186130579:kurtarma",
+    "51186130579:daily"
    ],
    "kota": {}
   }
