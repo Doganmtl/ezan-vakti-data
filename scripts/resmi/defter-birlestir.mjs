@@ -6,7 +6,7 @@ import { realpathSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { takvimGunuDogrula } from "./kota.mjs";
-import { defterAnahtariKanonik } from "./kota-defteri.mjs";
+import { defterAnahtariKanonik, katalogArsiviniAyir, katalogArsiviniKat } from "./kota-defteri.mjs";
 
 const sayacGecerli = (x) => x && typeof x === "object" && !Array.isArray(x) && Object.values(x).every((v) => Number.isSafeInteger(v) && v >= 0);
 const denemeGecerli = (v) => v === undefined || (Number.isSafeInteger(v) && v >= 1);
@@ -146,20 +146,28 @@ export function kotaBirlestir(base, ours, remote) {
         throw new Error(`${etiket} kapananCalismalar biçimi`);
       }
     }
-    for (const k of ["gun", "ay", "yil"]) kanonikSayac(d.sayac[k]);
+    const { etkin, arsiv } = katalogArsiviniAyir(d.sayac, d.gun);
+    for (const k of ["gun", "ay", "yil"]) kanonikSayac(etkin[k]);
+    return { ...d, sayac: etkin, katalogArsivi: arsiv };
   };
-  dogrulaDefter(ours, "awqat-kota.json");
-  dogrulaDefter(remote, "awqat-kota.json");
+  ours = dogrulaDefter(ours, "awqat-kota.json");
+  remote = dogrulaDefter(remote, "awqat-kota.json");
   let b = null;
   if (base !== null && base !== undefined) {
-    dogrulaDefter(base, "base awqat-kota.json");
-    b = base;
+    b = dogrulaDefter(base, "base awqat-kota.json");
   }
   if (b && (ours.gun < b.gun || remote.gun < b.gun)) {
     throw new Error(`awqat-kota.json tarihi geriledi (base ${b.gun}, ours ${ours.gun}, remote ${remote.gun})`);
   }
   const donem = { gun: (d) => d.gun, ay: (d) => d.gun.slice(0, 7), yil: (d) => d.gun.slice(0, 4) };
   const hedefGun = ours.gun > remote.gun ? ours.gun : remote.gun;
+  // Arşiv sabittir. Aynı dönemde silinmesini veya iki dalda tekrar toplanmasını önle.
+  for (const [d, ref] of [[ours, remote], [ours, b], [remote, b]]) {
+    if (!ref) continue;
+    if (donem.ay(d) === donem.ay(ref) && JSON.stringify(d.katalogArsivi) !== JSON.stringify(ref.katalogArsivi)) {
+      throw new Error("katalog arşivi değişti");
+    }
+  }
 
   // 1) kapananCalismalar 3-yönlü analizi (ortak kapanışları tekilleştir, çelişkiyi reddet).
   const kapNormalize = (obj) => Object.fromEntries(Object.entries(obj ?? {}).map(([id, v]) => [id, { ...v, kota: kanonikSayac(v.kota) }]));
@@ -337,7 +345,9 @@ export function kotaBirlestir(base, ours, remote) {
     sayac[k] = o;
   }
 
-  const sonuc = { ...remote, ...ours, gun: hedefGun, sayac };
+  const arsiv = (hedefGun === ours.gun ? ours : remote).katalogArsivi;
+  const sonuc = { ...remote, ...ours, gun: hedefGun, sayac: katalogArsiviniKat(sayac, arsiv) };
+  delete sonuc.katalogArsivi;
   if (rezSonuc.length) sonuc.rezervasyonlar = rezSonuc;
   else delete sonuc.rezervasyonlar;
   if (Object.keys(birlesikKap).length) sonuc.kapananCalismalar = birlesikKap;
@@ -372,9 +382,10 @@ export function birlestir(ad, baseMetin, oursMetin, remoteMetin) {
       throw new Error(`awqat-kota.json ${oursMetin === null ? "ours" : "remote"} tarafında kayboldu`);
     }
     const [b, o, r] = [J(baseMetin), J(oursMetin), J(remoteMetin)];
-    if (o === null) return ser(kotaBirlestir(null, r, r));
-    if (r === null) return ser(kotaBirlestir(null, o, o));
-    if (oursMetin === remoteMetin) return ser(b ? kotaBirlestir(b, r, b) : kotaBirlestir(null, r, r));
+    // Ortak taban yoksa tek nüsha iki bağımsız artış değildir.
+    if (o === null) return ser(kotaBirlestir(r, r, r));
+    if (r === null) return ser(kotaBirlestir(o, o, o));
+    if (oursMetin === remoteMetin) return ser(b ? kotaBirlestir(b, r, b) : kotaBirlestir(r, r, r));
     return ser(kotaBirlestir(b, o, r));
   }
   if (oursMetin === remoteMetin) return remoteMetin;

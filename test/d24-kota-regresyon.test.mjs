@@ -58,6 +58,89 @@ const kararAl = (kota, { hizmet = DR, parametre = YER1, kd = kdYap(), bugun = BU
   return { durum, sonuc };
 };
 
+// 22 Aralık DateRange #84: 4 Aralık'taki iki toplu sorgu aylık ve yıllık geçmişte kaldı.
+function katalogDefteri() {
+  const eski = { "Place/States|": 2, "Place/Cities|": 2, "Place/States|2": 1, "Place/Cities|6": 1 };
+  return { surum: 1, gun: BUGUN, sayac: kdYap({ ay: { ...eski, [DR + "|9515"]: 7 }, yil: eski }).sayac };
+}
+
+test("Katalog geçmişi aktif kota hesabından ayrılır, diskte kaybolmaz, yeni kullanım tek sayılır", async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "d24-arsiv-"));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  const f = path.join(dir, "awqat-kota.json"), ham = katalogDefteri();
+  await fs.writeFile(f, JSON.stringify(ham));
+  const oku = gun => kotaDefteriOku(f, gun, { zorunlu: true });
+  const kd = await oku(BUGUN);
+  assert.equal(kd.bozuk, false);
+  for (const donem of ["ay", "yil"]) {
+    const s = kd.sayac[donem];
+    assert.equal(s["Place/States|"], undefined);
+    assert.equal(s["Place/Cities|"], undefined);
+    assert.equal(s["Place/States"], 1);
+    assert.equal(s["Place/Cities"], 1);
+    assert.equal(s["Place/States|2"], 1);
+    assert.equal(s["Place/Cities|6"], 1);
+  }
+  assert.equal(kararAl(kotaYap(), { kd, azami: 2 }).sonuc.izin, true);
+  const yazilan = await kotaDefteriYaz(f, kd);
+  assert.deepEqual(yazilan.sayac, kd.sayac);
+  assert.deepEqual(JSON.parse(await fs.readFile(f, "utf8")), ham);
+  const rez = rezervasyonEkle(kd, { calisma: "r", planlanan: [{ hizmet: DR, parametre: YER1 }] });
+  await kotaDefteriYaz(f, rez);
+  assert.deepEqual(JSON.parse(await fs.readFile(f, "utf8")).sayac, ham.sayac);
+  const biten = kotaDefterineEkle(rez, { 'POST /api/PrayerTime/DateRange {"cityId":9515}': 1 }, { calisma: "r" });
+  await kotaDefteriYaz(f, biten);
+  const ertesi = await oku("2026-12-22");
+  assert.equal(ertesi.sayac.ay[DR + "|9515"], 8);
+  assert.equal(kararAl(kotaYap(), { kd: await oku(BUGUN), azami: 2 }).sonuc.izin, false);
+  await kotaDefteriYaz(f, ertesi);
+  assert.equal(JSON.parse(await fs.readFile(f, "utf8")).sayac.ay["Place/States|"], 2);
+  const yeniYil = await oku("2027-01-01");
+  assert.equal(yeniYil.bozuk, false);
+  assert.deepEqual((await kotaDefteriYaz(f, yeniYil)).sayac, kdYap().sayac);
+});
+
+test("Katalog arşivi eşzamanlı yazımda, tek kopyada ve yıl devrinde çoğalmaz", () => {
+  const b = katalogDefteri(), o = structuredClone(b), r = structuredClone(b);
+  o.sayac.ay[DR]++; o.sayac.ay[DR + "|9515"]++;
+  r.sayac.ay[ML] = 1; r.sayac.ay[ML + "|9515"] = 1;
+  const sonuc = kotaBirlestir(b, o, r);
+  assert.deepEqual(sonuc.sayac.ay, { ...o.sayac.ay, [ML]: 1, [ML + "|9515"]: 1 });
+  assert.deepEqual(sonuc.sayac.yil, b.sayac.yil);
+  const s = JSON.stringify(b);
+  for (const [a, c] of [[s, null], [null, s], [s, s]]) {
+    assert.deepEqual(JSON.parse(birlestir("awqat-kota.json", null, a, c)), b);
+  }
+  const yeni = { surum: 1, gun: "2027-01-01", sayac: kdYap().sayac };
+  assert.deepEqual(kotaBirlestir(b, yeni, r), yeni);
+  delete o.sayac.ay["Place/States|"];
+  assert.throws(() => kotaBirlestir(b, o, r), /katalog|kayboldu/);
+});
+
+test("Eski katalog biçimi aktif istek, rezervasyon, kapanış veya hatalı vakit anahtarına izin vermez", async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "d24-ret-"));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  const f = path.join(dir, "awqat-kota.json");
+  for (const hizmet of ["Place/States", "Place/Cities", DR, ML]) {
+    assert.equal(K.kanonikParametre(hizmet, ""), null);
+    assert.throws(() => rezervasyonEkle(katalogDefteri(), { calisma: "r", planlanan: [{ hizmet, parametre: "" }] }), /geçersiz parametre/);
+  }
+  const kayit = { calisma: "r", gun: BUGUN, kota: { "Place/States|": 1 } };
+  for (const boz of [
+    d => d.rezervasyonlar = [kayit], d => d.kapananCalismalar = { r: kayit },
+    d => d.sayac.ay[DR + "|"] = 1, d => d.sayac.yil[ML + "|"] = 1,
+    d => d.sayac.ay["Place/States| "] = 1, d => d.sayac.gun["Place/Cities|"] = 1,
+    d => d.sayac.yil["Place/States|"] = -1, d => d.sayac.ay["Place/Cities"] = 1,
+    d => d.gun = "2027-01-01",
+  ]) {
+    const d = katalogDefteri();
+    boz(d);
+    await fs.writeFile(f, JSON.stringify(d));
+    assert.equal((await kotaDefteriOku(f, d.gun, { zorunlu: true })).bozuk, true, String(boz));
+    assert.throws(() => kotaBirlestir(d, d, d), undefined, String(boz));
+  }
+});
+
 test("Q01–Q10: normal sınır, kullanım 0/1/7/8/9/10/>10, başka yer ve başka hizmet bağımsızlığı", () => {
   // Q01 & Q02: normal geçerli kota, kullanım 0
   assert.equal(kararAl(kotaYap()).sonuc.izin, true);
