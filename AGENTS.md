@@ -1,5 +1,11 @@
 # Ajan çalışma kuralları — data
 
+## Ortak çalışma alanında oturum başlangıcı
+
+Bu depo `ezan-vakti-workspace` altındaysa her yeni teknik oturumda, izin verilen yerel okumalarla önce `../AGENTS.md` ve `../STATUS.md`, ardından `../CHAT.md` ve `../HANDOVER.md` dosyalarını aç. Görev, sorumlu, beklenen kanıt ve ilk adımı güncel `../CHAT.md` kaydından doğrula. Başkasının sürdürdüğü işi tekrarlama. Görev kaydı yazma, dış erişim veya yayın yetkisi vermez.
+
+Bağımsız klonda veya üst dizine erişemiyorsan başka klasörlerde arama. Eksik koordinasyon kaydını belirt, görev çakışması yaratacak işe başlama. Araçsız soruda dosya açma. Salt okunur görevde hafıza ve belgeler dahil yazma. Aşağıdaki geliştirme adımlarını yalnız yetkili görev kapsamına uygula. Hukuki içerikler ve testleri kapsam dışıdır.
+
 ## Kesin kalıcı kurallar — D24 (Doğan, 21 Aralık 2026)
 
 Bu bölüm eski devir ve karar kayıtlarından önceliklidir.
