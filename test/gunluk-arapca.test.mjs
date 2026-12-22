@@ -1,3 +1,4 @@
+import "./yardimci/ag-koruma.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -70,10 +71,10 @@ test("dogrulanmisArapcaCikar: supports direct fields, Awqat DailyContent fields 
   );
   assert.equal(
     dogrulanmisArapcaCikar(
-      { contentTypeCode: "hadis", title: "Türkçe" },
+      { contentTypeCode: "hadis", title: "Türkçe", source: "(Müslim, İman, 95)" },
       "hadis",
       { dayOfYear: 333 },
-      { dayOfYear: 333, items: [{ contentTypeCode: "hadis", title: "الدِّينُ النَّصِيحَةُ" }] }
+      { dayOfYear: 333, items: [{ contentTypeCode: "hadis", source: "(Müslim, İman, 95)", title: "الدِّينُ النَّصِيحَةُ" }] }
     ),
     "الدِّينُ النَّصِيحَةُ"
   );
@@ -120,8 +121,8 @@ test("gunluk.mjs loopback: fills verified Ayet/Hadis/Dua Arabic and fails safe w
         JSON.stringify({
           dayOfYear: 333,
           items: [
-            { contentTypeCode: "hadis", title: "لَيْسَ مِنَّا مَنْ لَمْ يَرْحَمْ صَغِيرَنَا" },
-            { contentTypeCode: "dua", title: "اللَّهُمَّ إِنِّى أَسْأَلُكَ عِلْمًا نَافِعًا" },
+            { contentTypeCode: "hadis", source: "(Tirmizî, Birr, 15)", title: "لَيْسَ مِنَّا مَنْ لَمْ يَرْحَمْ صَغِيرَنَا" },
+            { contentTypeCode: "dua", source: "(İbn Mâce)", title: "اللَّهُمَّ إِنِّى أَسْأَلُكَ عِلْمًا نَافِعًا" },
           ],
         })
       );
@@ -232,8 +233,12 @@ test("gunluk.mjs official DailyContent loopback: Arabic fields, Turkish-only, se
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), "gunluk-awqat-test-"));
   const hits = [];
   let dailyPayload = {
+    dayOfYear: 333,
+    verseSource: "(Şu'arâ, 42/29)",
     verseArabic: "وَمِنْ آيَاتِهِ خَلْقُ السَّمٰوَاتِ وَالْأَرْضِ",
+    hadithSource: "(Tirmizî, Birr, 15)",
     hadithArabic: "لَيْسَ مِنَّا مَنْ لَمْ يَرْحَمْ صَغِيرَنَا",
+    prayerSource: "(İbn Mâce)",
     prayerArabic: "اللَّهُمَّ إِنِّى أَسْأَلُكَ عِلْمًا نَافِعًا",
   };
   let quotaAsim = false;

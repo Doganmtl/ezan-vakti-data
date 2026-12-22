@@ -1,13 +1,22 @@
 // Gölge veri seti: resmi API'den çekilen vakitleri YAYINA DEĞİL ayrı bir klasöre yazar ve mevcut
 // docs/v1 ile gün gün karşılaştırır. Hiçbir workflow'a bağlı değildir.
-// Canlı istek yalnız ALLOW_LIVE_API=evet ve AWQAT_EMAIL/AWQAT_PASSWORD ortamda tanımlıyken yapılır
-// (kullanıcının ayrı onayı gerekir). Kimlik bilgileri loglanmaz, dosyaya yazılmaz.
-//   ALLOW_LIVE_API=evet node scripts/resmi/golge.mjs [ilceId,...]
+// D24 güvenlik kilidi: bu tek seferlik CLI aracı canlı Diyanet API için kilitlidir; yalnızca
+// doğrulanmış yerel loopback test sunucusu (AWQAT_BASE_URL=http://127.0.0.1:<port>) ile çalıştırılır.
+// Kimlik bilgileri loglanmaz, dosyaya yazılmaz.
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { AwqatIstemci } from "./awqat-adaptor.mjs";
 import { yazToplu } from "../atomik-yaz.mjs";
+
+export function yerelAdresDogrula(raw) {
+  if (typeof raw !== "string") return null;
+  const s = raw.trim();
+  const m = s.match(/^http:\/\/127\.0\.0\.1:([1-9]\d{0,4})$/);
+  if (!m) return null;
+  const port = Number(m[1]);
+  return Number.isSafeInteger(port) && port >= 1 && port <= 65535 ? s : null;
+}
 
 export function karsilastir(bizim, resmi) {
   const b = new Map((bizim ?? []).map((g) => [g.t, g.v.join(" ")]));
@@ -36,14 +45,25 @@ export async function golgeCalistir({ istemci, tablo, ilceler, out, v1 = "docs/v
   return rapor;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  if (process.env.ALLOW_LIVE_API !== "evet") { console.error("Canlı API kapalı: ALLOW_LIVE_API=evet gerekir (kullanıcı onayı)."); process.exit(2); }
-  const sozlesme = JSON.parse(await fs.readFile("config/awqat-sozlesme.json", "utf8"));
-  const tablo = JSON.parse(await fs.readFile("eslesme/ilce-kimlikleri.json", "utf8"));
-  const ilceler = (process.argv[2] ?? "").split(",").filter(Boolean).map(Number);
-  if (!ilceler.length) { console.error("İlçe listesi verin (ör. 9541,9206)."); process.exit(2); }
-  const sinir = Number(process.env.RESMI_TOPLAM_ISTEK_SINIRI);
-  const istemci = new AwqatIstemci({ sozlesme, email: process.env.AWQAT_EMAIL, sifre: process.env.AWQAT_PASSWORD, toplamIstekSiniri: sinir });
-  const rapor = await golgeCalistir({ istemci, tablo, ilceler, out: process.env.GOLGE_DIR ?? "golge" });
+export async function cli(env = process.env, argv = process.argv.slice(2)) {
+  if (env.ALLOW_LIVE_API !== "evet") { console.error("Canlı API kapalı: ALLOW_LIVE_API=evet gerekir (kullanıcı onayı)."); return 2; }
+  const baseUrl = yerelAdresDogrula(env.AWQAT_BASE_URL);
+  if (!baseUrl) { console.error("Eski tek seferlik golge CLI aracı canlı Diyanet API için D24 gereği kilitlidir (yalnız geçerli yerel http://127.0.0.1:<port> testi izinli)."); return 2; }
+  const ilceler = (argv[0] ?? "").split(",").filter(Boolean).map(Number);
+  if (!ilceler.length || ilceler.some((n) => !Number.isSafeInteger(n) || n <= 0)) { console.error("Geçerli ilçe listesi verin (ör. 9541,9206)."); return 2; }
+  const sinir = Number(env.RESMI_TOPLAM_ISTEK_SINIRI);
+  if (!Number.isSafeInteger(sinir) || sinir < 1) { console.error("Geçerli RESMI_TOPLAM_ISTEK_SINIRI gerekir."); return 2; }
+  if (!env.AWQAT_EMAIL || !env.AWQAT_PASSWORD) { console.error("AWQAT_EMAIL ve AWQAT_PASSWORD gerekli; istek gönderilmedi."); return 2; }
+  const sozlesme = JSON.parse(await fs.readFile(env.AWQAT_SOZLESME ?? "config/awqat-sozlesme.json", "utf8"));
+  // EK-01: doğrulanmış yerel adres sözleşmeye zorunlu olarak uygulanır; canlı yapılandırmaya sessiz geri dönüş engellenir.
+  sozlesme.baseUrl = baseUrl;
+  const tablo = JSON.parse(await fs.readFile(env.ESLESME_TABLOSU ?? "eslesme/ilce-kimlikleri.json", "utf8"));
+  const istemci = new AwqatIstemci({ sozlesme, email: env.AWQAT_EMAIL, sifre: env.AWQAT_PASSWORD, toplamIstekSiniri: sinir, tekrarYok: true });
+  const rapor = await golgeCalistir({ istemci, tablo, ilceler, out: env.GOLGE_DIR ?? "golge", v1: env.V1_DIR ?? "docs/v1" });
   console.log(JSON.stringify({ ilce: Object.keys(rapor.ilceler).length, hata: rapor.hatalar, istek: rapor.istekSayilari }, null, 1));
+  return Object.keys(rapor.hatalar).length ? 1 : 0;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  process.exitCode = await cli();
 }

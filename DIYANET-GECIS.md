@@ -1,4 +1,6 @@
-# Resmi API geçişi — hazırlık / Claude Code
+# Resmi API geçişi — hazırlık *(Tarihsel Geçiş Belgesi — Üretimde Tamamlandı)*
+
+> **Güncel Durum (21 Aralık 2026):** Resmî Awqat Salah API geçişi tamamlanmış ve üretimde aktiftir (`VERI_KAYNAGI=resmi`). Aşağıdaki geçiş öncesi sahiplik, ayna ve hazırlık maddeleri yalnızca tarihsel kayıttır; güncel kurallar `AGENTS.md`, `KOTA-ANALIZI.md` ve `DECISIONS.md` (D24, D25, D28, D30, D31, D32) belgelerindedir.
 Durum: izole geliştirme; canlı API, secret, docs/v1 değişikliği ve merge yasak.
 1. Kullanıcıdan resmi sözleşme ve yeniden yayın iznini doğrula; limit, token süresi, endpoint ve kimlik eşleştirme belirsiz. Credential yalnız Actions secrets.
 2. Mobil okuyucuların mevcut v1 kontratını doğrula; id/ad, guncelleme, gunler[{t,v,h?}] ve meta alanlarını koru. Resmi kimlikleri mevcut kimliklerle eşleştir; 33292 dahil kapsamı kontrol et.

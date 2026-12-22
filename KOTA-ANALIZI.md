@@ -23,7 +23,7 @@ Bu belge yeni canlı istek, main birleştirmesi ya da zamanlanmış üretim içi
 - Giriş, yenileme ve Quota/My kotalı hizmetler listesinde yok; veri kotasından düşmüyor. Yenileme için bu, liste üzerinden kanıt; canlı çağrıyla denenmedi.
 
 **Kesinleşmeyen hususlar** (D24: hizmet toplamı sınırı Diyanet kuralı olarak uygulanmaz; planlama 10):
-- Grup düzeyinde ayrı bir tavan var mı? Bir gün içinde 100'ü aşan hizmet toplamı görülmeden kanıtlanamaz; `hizmetToplamSiniri` geçici tedbir olarak açık.
+- Grup düzeyinde ayrı bir tavan var mı? Bir gün içinde 100'ü aşan hizmet toplamı görülmeden kanıtlanamaz (`config/awqat-sozlesme.json` içinde `hizmetToplamSiniri: false` olarak D24 parametre bazlı modele geçilmiştir; üstteki ifade tarihsel ön-tedbir kaydıdır).
 - DateRange'in `lines` parametre biçimi (Monthly'den genellenmez).
 - 15 günlük dönemin kesin bitiş anı (09.12 ya da 10.12).
 - 10'a düşüşün Quota/My'de görünmesi.
@@ -37,7 +37,7 @@ Bu belge yeni canlı istek, main birleştirmesi ya da zamanlanmış üretim içi
 | R3 | (Kaldırıldı — D24 revize 12.12.2026: geçici artırılmış kota kavramı sistemde yoktur.) |
 | R4 | Kotalar **günlük, aylık, yıllık** ve parametre bazında tutulur. Geçerli kota ve kullanım `GET /api/Quota/My`'den okunur. |
 
-Günde 100 HTTP isteği **kullanıcının operasyonel sınırıdır** (D16). Diyanet'in ortak günlük kotası değildir ve ayrı defterde tutulur.
+*(Tarihsel D16 — D24 ile kaldırıldı)* Eski ortak **günde 100 HTTP isteği** operasyonel sınırı aktif üretimde `GUNLUK_ISTEK_TAVANI: "yok"` ile kaldırılmıştır; yerini çalışma grubu bütçeleri (DateRange 110, Monthly 40; `DailyContent` üretim yolu 22 Aralık 2026 kararıyla kapalı) almıştır.
 
 ### Resmî belgeden ek bulgular (28.11.2026 11:05)
 - **`GET /api/Quota/My` sorgu parametresi alıyor: `includeUnused` (boolean, varsayılan `false`).** Varsayılan yanıt yalnız kullanılmış hizmetleri listeliyor; bu, 28.11'deki boş listeleri açıklıyor. `includeUnused=true` kullanılmamış hizmetleri de sınırlarıyla listelemeli. Yanıt şeması belgelenmemiş (`IResult`: success, message). Diyanet kotası harcamadan bütün geçerli sınırları okumanın belgelenmiş yolu bu (§7).
@@ -111,8 +111,8 @@ Günde 100 HTTP isteği **kullanıcının operasyonel sınırıdır** (D16). Diy
   - D23 günleri İstanbul takvimiyle sayıyor.
 
 ## 5. Doğru kota modeli (PR #19)
-- **Diyanet kota defteri** (`scripts/resmi/kota-defteri.mjs`, `.defter/awqat-kota.json`, Actions cache):
-  - Dönemler: `gun` / `ay` / `yil`. Anahtarlar: `hizmet` ve `hizmet|parametre`.
+- **Diyanet kota defteri** (`scripts/resmi/kota-defteri.mjs`, `.defter/awqat-kota.json`, kalıcı `kota-defteri` dalı):
+  - Dönemler: `gun` / `ay` / `yil` (kanıtsız haftalık sayaç oluşturulmaz; sunucu doğrulanmamış `weekly` bildirirse yalnız ilgili hizmet fail-closed durur). Anahtarlar: `hizmet` ve `hizmet|parametre`.
   - Başarısız istekler dahil sayılıyor; giriş, yenileme ve Quota/My sayılmıyor.
   - Dönem değişince yalnız o dönemin sayacı sıfırlanıyor. Bozuk defter → istek yok.
 - **Karar** (`kota.mjs`, her çalışmanın hizmeti için ayrı):
@@ -120,15 +120,15 @@ Günde 100 HTTP isteği **kullanıcının operasyonel sınırıdır** (D16). Diy
   - Aşım: eşlenen hizmeti durduruyor, diğer hizmetleri durdurmuyor. Eşlenemeyen aşım → istek yok ve rapor.
   - Yabancı kullanım (sunucunun bugünkü toplamı > defterin bugünkü toplamı) → istek yok.
   - Her dönem için:
-    - **sınır:** sunucunun benefit değeri (grup varsa). Günlükte ayrıca R2 kural sınırı (10) her zaman üst sınır.
-    - **kullanım:** defter ile sunucudan büyük olanı.
-    - **kalan:** sınır − pay − kullanım.
+    - **sınır:** sunucunun `benefit` değeri ile Doğan'ın kalıcı proje tavanı (`10`) arasından küçük olanı — doğrulanmış **günlük, aylık ve yıllık** bütün dönemlerde (`10` günlük, `1` aylık `DateRange: 10`, `2` yıllık `Eid: 365` / `Ramadan: 300` gerçek sunucu dağılımında dahi etkin proje sınırı `10`'u aşmaz; sunucu daha düşükse düşük olan uygulanır).
+    - **kullanım:** defter ile sunucudan büyük olanı (`used` eksikse özgün sunucu `benefit − remainingUse` ile hesaplanır; parametreli hizmetlerde `totalUsed !== sum(lines)` fail-closed reddedilir).
+    - **kalan:** etkin sınır − D14 pay − kullanım (ve açık rezervasyon).
   - Parametre isteğinden önce en kötü durum (istek + 1 tekrar) şu kontrollerin hepsine sığmalı:
-    - hizmet toplamı (her dönem);
-    - parametre (günlük, R2);
-    - DateRange yer (aylık, R1).
-- **Operasyonel HTTP sınırı** (`defter.mjs`, kullanıcı kuralı D16): günde 100 HTTP. Giriş, yenileme, Quota/My, başarısız ve tekrarlanan istekler dahil. Ayrı dosya, ayrı karar.
-- **Testler** (`node --test test/*.test.mjs` → 161/161):
+    - hizmet toplamı (`hizmetToplamSiniri: true` ise her dönem);
+    - parametre (doğrulanmış tüm dönemler — günlük/aylık/yıllık, R2 ve kanonik sayısal kimlik);
+    - DateRange yer (aylık 10, R1).
+- **Operasyonel HTTP bütçesi** (`defter.mjs`): üretim workflow'larında `GUNLUK_ISTEK_TAVANI: "yok"` ile ortak günlük 100 sınırı kapalıdır; çalışma grubu sınırları (DateRange 110, Monthly 40; `DailyContent` üretim yolu kapalıdır) giriş, yenileme, Quota/My ve tekrarlar dahil her HTTP isteğini sınırlar *(env tanımsızsa güvenli varsayılan 100'dür)*.
+- **Testler** *(tarihsel PR #19 kaydı: 161/161; güncel kapsam için `node --test test/*.test.mjs`)*:
   - Q1 aynı servis, farklı konum
   - Q2 aynı konum, farklı servis
   - Q3 aynı servis, farklı parametre
@@ -145,28 +145,32 @@ Günde 100 HTTP isteği **kullanıcının operasyonel sınırıdır** (D16). Diy
 - **Ek istek yok:** `kota-defteri` dalındaki `kota-durum.md` ve `kota-durum.json`. Her üretim çalışması ve kota aracı, kendi Quota/My okumasını (okuma anıyla) ve çalışma sonrası defteri buraya yazar.
 - **Canlı:** Actions → "Kota durumu (Quota/My; elle)" → `kota`. Giriş + Quota/My?includeUnused=true (2 HTTP; Diyanet kotası 0). Tablo iş özetine yazılır.
 
-## 6. Kalıcı üretim planı (D24 — normal 10 hak; geçici 100 planlamada yok)
-İlke: istekler kota kapasitesine göre değil, gerçek veri ihtiyacına göre gönderilir. Diyanet sınırı hizmet+parametre başına (günlük 10) ve DateRange için yer başına aylık 10'dur. Her ilçe ayrı bir parametre olduğu için hizmet genelinde ortak bir kota yoktur. Ortak günlük HTTP tavanı da yoktur. Çalışmaları kontrollü işlem grupları, istekler arası bekleme ve güvenli durdurma sınırlar.
+## 6. Kalıcı üretim planı (D24 — değişmez kural, Doğan 21 Aralık 2026)
+İlke: istekler kota kapasitesine göre değil, gerçek veri ihtiyacına göre gönderilir.
+- **DateRange** Tarih Aralıklı (Yıllık) Namaz Vakitleri endpointi **(Yer Bazında) Aylık 10 İstekle** sınırlıdır.
+- Awqat Salah Rest Api Servisi her bir hizmete (parametre bazında da ayrı ayrı olmak üzere) **10 (on)** sefer erişim ile sınır konulmuştur.
+- Kotalar günlük, aylık ve yıllık olarak ve parametre bazında ayrı ayrı tutulduğundan geçerli sınırların tamamı `GET /api/Quota/My` yanıtından okunur; tüm hizmetler için genel "günlük 10" veya "ortak günlük 100" varsayılmaz. Sunucu daha düşük sınır bildirirse onu uygula; daha yüksek değer 10 sınırını artırmaz. Kalan hak doğrulanamıyorsa kota tüketen isteğe izin verilmez.
+- Çalışmaları kontrollü işlem grubu HTTP bütçeleri (DateRange 110, Monthly 40; `DailyContent` üretim yolu kapalı), istekler arası bekleme ve güvenli durdurma sınırlar.
 
 | Konu | Karar |
 |---|---|
-| İlk yıllık toplama | DateRange, ilçe başına 1 istek (365 gün). Öncelikli ilçeler (`config/oncelikli-ilceler.json`) önce, sonra yıllık dosyası olmayanlar. |
-| İşlem grubu | DateRange en çok 100 ilçe ve en çok 110 HTTP/çalışma; Monthly en çok 30 ilçe ve en çok 40 HTTP/çalışma. |
-| İstek sıklığı | İstekler arasında 2 sn (`DELAY_MS`); 429 gelirse Retry-After'a uyulur, yoksa ya da uzunsa durulur (tekrar yok). |
-| İlk toplama süresi | 869 ilçe ÷ 100 = 9 grup. Günde 3 DateRange çalışmasıyla **≈ 3 gün**. Grup başına ≈ 4 dk istek süresi. |
-| Yıllık yenileme | Geçerliliğin bitmesine **130 gün** kala yeniden DateRange (`YENILEME_ONCESI_GUN`). Geçerli yıllık verisi olan ilçe istenmez. Yenilenecek ilçe yoksa çalışma hiç istek göndermeden biter. |
-| Monthly doğrulama | Günde 1 çalışma, en uzun süredir doğrulanmayan **30 ilçe** → 869 ilçe ≈ 29 günde bir, yani her ilçe yaklaşık ayda bir. Fark çıkarsa sözleşme 2 ve D12 kurallarına göre düzeltme ya da güvenli durdurma. DateRange ile bağımsız. |
-| DailyContent | Mevcut kaynak (`gunluk.yml`, günde 2 deneme, 1 başarılı alım). Awqat DailyContent gerçek yanıtı doğrulanana kadar entegre edilmez. Eksik dini metin üretilmez. |
-| Place | Doğrulanmış eşleme (`eslesme/ilce-kimlikleri.json`) korunur. Tam ülke taraması tekrarlanmaz; yalnız ihtiyaç hâlinde tek il/ilçe kontrolü. |
-| Quota/My | Her üretim çalışmasının başında 1 okuma (`includeUnused=true`). Sonuç ek istek olmadan `kota-defteri/kota-durum.md`'ye yazılır. Gerektiğinde "Kota durumu" aracı (2 HTTP). Tek seferlik pilot iş akışı yok. |
-| Token | Çalışma başına 1 giriş. Access token 45 dk; istemci 25. dk'da yenileme token'ıyla yeniler (yenileme ve rotasyon test edildi). Yenileme başarısızsa yeniden giriş yapılır. Secret'lar yalnız `awqat-uretim` ortamında. |
-| Hata ve kesinti | **Önceden yazma:** ilk sayılan istekten önce seçilen her ilçe için en kötü durum (2 istek) ve çalışma HTTP tavanı rezervasyon olarak dala push edilir; push edilemezse istek gönderilmez. Runner aniden ölürse (`always()` de çalışmaz) açık rezervasyon sonraki çalışmada tüketilmiş sayılır: fazla sayılır, asla eksik sayılmaz. Normal, iptal ya da hata ile biten çalışmalarda gerçek sayılar `always()` adımıyla yazılır. Dal ya da dosya yoksa istek gönderilmez; sayaç sıfırlanmaz. Alınamayan ilçe sonraki çalışmada önceliklidir. Bütün yazan iş akışları tek bir concurrency grubunda (`veri-guncelleme`), yani eşzamanlı istek yok. |
-| Yayın | Doğrulayıcı (`dogrula.mjs`), D06 eşikleri ve `publish-data.sh`: yalnız main, fast-forward push, rerun yok. Pages yayını sonrası doğrulama kontrol listesi `URETIM-HAZIRLIK.md`'de. |
+| İlk yıllık toplama | DateRange, yer başına 1 istek (365 gün). Türkiye kapsamı: 81 il, 973 idari ilçe, mobilde 868 benzersiz `vakitIlceId`, Data'da 869 fiziksel vakit dosyası (`9676` KONYA dahil). |
+| İşlem grubu | DateRange en çok 100 yer ve en çok 110 HTTP/çalışma; Monthly en çok 30 yer ve en çok 40 HTTP/çalışma (`DailyContent` üretimde kullanılmaz; operasyonel bütçeler Diyanet kotasını artırmaz). |
+| İstek sıklığı | İstekler arasında 2 sn (`DELAY_MS`); 429 gelirse Retry-After'a uyulur, yoksa ya da uzunsa durulur. |
+| İlk toplama süresi | 869 fiziksel dosya ÷ 100 = 9 grup. Günde 3 DateRange çalışmasıyla **≈ 3 gün**. |
+| Yıllık yenileme | Geçerliliğin bitmesine **130 gün** kala yeniden DateRange (`YENILEME_ONCESI_GUN`). Geçerli yıllık verisi olan yer istenmez. Yenilenecek yer yoksa çalışma 0 istekle biter. |
+| Monthly doğrulama | Zamanlanmış koşuda `kontrol` işi (`scripts/resmi/monthly-bugun.mjs`) bugünün İstanbul gününde Monthly kaydı varsa yakalama slotlarını atlar (elle çalıştırmada ve okunamayan defterde engellemez; çalışma içi fail-closed defter kapıları ayrıca geçerlidir). En uzun süredir doğrulanmayan **30 yer** doğrulanır; fark çıkarsa D28/D30/D25 kuralları uygulanır. |
+| Günlük İçerik & Hutbe | 22 Aralık 2026 proje sahibi kararıyla günün ayeti, hadisi ve duası yalnız mobil yerel kütüphanelerden sağlanır. `scripts/gunluk.mjs` ve `gunluk.yml` üretimde Awqat `DailyContent`, web proxy, Arapça tamamlayıcı, `AWQAT_*` secret'ları ve `kota-defteri` kullanmaz (0 Diyanet API kotası); yalnız resmî Cuma ve Bayram hutbesini (`dinhizmetleri.diyanet.gov.tr`, `--yalniz-hutbe`) günceller ve mevcut günlük/hutbe arşivini korur. *(Tarihsel `DailyContent` API sözleşme tanımı genel kota motorunda korunur.)* |
+| Place | Doğrulanmış eşleme (`eslesme/ilce-kimlikleri.json`, 869 eşleşme) korunur. Tam ülke taraması tekrarlanmaz. |
+| Quota/My | Her üretim çalışmasının başında 1 okuma (`includeUnused=true`). Sonuç ek istek olmadan `kota-defteri/kota-durum.md`'ye yazılır. Gerektiğinde "Kota durumu" aracı (2 HTTP, yalnız Doğan onayıyla). Tek seferlik pilot iş akışları kapalıdır (`disabled_manually`). |
+| Token | Çalışma başına 1 giriş. Access token 45 dk; istemci 25. dk'da yenileme token'ıyla yeniler (rotation). Yenileme başarısızsa yeniden giriş yapılır. Secret'lar yalnız `awqat-uretim` ortamında. |
+| Hata ve kesinti | **Önceden yazma:** ilk sayılan istekten önce seçilen her parametre için en kötü durum ve çalışma HTTP tavanı rezervasyon olarak `kota-defteri` dalına push edilir; push edilemezse istek gönderilmez. Ani kesintide açık rezervasyon tüketilmiş sayılır; eşzamanlı yazımda 3-yönlü birleştirme uygulanır. **4 veri/kota YAML'ı** (`guncelle`, `guncelle-aylik`, `gunluk`, `kota-oku`) ortak `veri-guncelleme` concurrency grubundadır (`offline-tests.yml` bu grubun dışındadır). |
+| Yayın ve yeniden çalıştırma | Bağımsız doğrulayıcı (`scripts/yayin-dogrula.mjs`), D06/D31 kapıları, `scripts/resmi/yayin-koruma.mjs` ve `scripts/publish-data.sh`: yalnız `refs/heads/main`, yalnız `schedule`/`workflow_dispatch`, fast-forward push. Güncel commit (`base == remote`) üzerinde tüm korumalar sağlandığında güvenli yeniden çalıştırma (`GITHUB_RUN_ATTEMPT >= 1`) izinlidir; `main` ilerlediyse (`base != remote`) eski commit üzerinden yeniden çalıştırma kapsam dışı değişiklikte dahi kesin reddedilir (`stale checkout`). |
 
-**Önerilen otomatik takvim (İstanbul saati; zamanlama ayrı onayla açılır):**
-- DateRange: 02:13, 10:13, 20:43 (UTC 23:13, 07:13, 17:43).
-- Monthly: 06:23 (UTC 03:23).
-- DailyContent: mevcut 03:07 ve 07:37 (değişmez).
+**Aktif otomatik takvim (İstanbul saati, TSİ = UTC+3):**
+- DateRange (`guncelle.yml`): 02:13, 10:13, 20:43 TSİ (UTC 23:13, 07:13, 17:43) + manuel.
+- Monthly (`guncelle-aylik.yml`): 06:23 TSİ asıl + 09:03 ve 21:08 TSİ yakalama (UTC 03:23, 06:03, 18:08) + manuel.
+- Cuma ve Bayram hutbesi (`gunluk.yml`, yalnız resmî hutbe; günlük metin çekimi kapalı, 0 Awqat kotası): normal haftada Cuma 05:00 TSİ ana kontrol + Cuma 09:00 TSİ koşullu yeniden deneme (UTC 02:00, 06:00; geçerli hutbe varsa erken çıkış) + 2027 resmî Bayram 1. Günleri (`09.03.2027`, `16.05.2027`) + manuel.
 
 İlk toplama bittiğinde DateRange çalışmaları yenilenecek ilçe olmadığı için istek göndermeden kapanır. Yenileme dönemi geldiğinde kendiliğinden devreye girer.
 
@@ -178,8 +182,8 @@ Ortak günlük havuz, 80 DateRange / 10 Monthly / 10 rezerv dağılımı, "en az
 
 **Amaç:** §4'teki "bilinmiyor"ları gidermek: `lines` yapısı, benefit'in toplama mı parametreye mi uygulandığı, aylık/yıllık grupların davranışı, Quota/My'nin kendisinin sayılıp sayılmadığı.
 
-- **İş akışı:** `kota-oku.yml` (PR #20, main'e alınmalı).
-  - Elle tetiklenir, `contents: read`, ortak concurrency.
+- **İş akışı:** `kota-oku.yml` *(PR #20 ile `main` dalına alınmıştır)*.
+  - Elle tetiklenir, `contents: write` (yalnız `kota-defteri` dalı; `main`'e yazmaz), `veri-guncelleme` concurrency grubu.
   - Ham yanıt gizli alanlar atılarak yazdırılır.
   - Data deposu public olduğu için GitHub dakikası harcamaz.
 - **Teşhis için genişletilmiş adımlar:**
@@ -192,7 +196,7 @@ Ortak günlük havuz, 80 DateRange / 10 Monthly / 10 rezerv dağılımı, "en az
   | 4 | `GET /api/Quota/My` | 1 günlük grup, totalUsed 1; `lines[0]` içeriği (yol/parametre) görünür |
   | 5 | `GET /api/PrayerTime/Monthly/9206` | — |
   | 6 | `GET /api/Quota/My` | Aynı grupta totalUsed 2 ise toplam gösterim doğrulanır; `lines` iki parametre gösterirse parametre ayrımı doğrulanır; Quota/My okumaları hiçbir grupta görünmezse sayılmadığı doğrulanır |
-- **Toplam:** 7 HTTP isteği (operasyonel 100'den). Diyanet kotasından: Monthly hizmetinde 2 kullanım (9541 ve 9206 için birer).
+- **Toplam:** Tarihsel taslakta 7 HTTP olarak planlanmıştı; gerçek `run 46126362363` teşhisi **6 HTTP** (`kota-oku.mjs`: giriş + 3×`Quota/My` + 2×`Monthly`) ile tamamlanmıştır. Diyanet kotasından: Monthly hizmetinde 2 kullanım (9541 ve 9206 için birer).
 - **Durma koşulları:** herhangi bir hata, 4xx/5xx, aşım ya da yabancı kullanım → kalan adımlar gönderilmez.
 - **Yazılanlar:** yalnız operasyonel ve kota defterleri. Yayın yok.
 

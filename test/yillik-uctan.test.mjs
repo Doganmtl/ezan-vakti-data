@@ -1,3 +1,4 @@
+import "./yardimci/ag-koruma.mjs";
 // 8. tur uçtan uca: guncelle.mjs (DateRange → Monthly) + bağımsız yayın doğrulayıcısı (yayin-dogrula.mjs). Ağ: yalnız 127.0.0.1.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -25,7 +26,7 @@ async function kur(t) {
     const send = (c, b) => { res.writeHead(c, { "Content-Type": "application/json" }); res.end(JSON.stringify(b)); };
     const u = req.url;
     if (u === "/Auth/Login") { hits.login++; req.resume(); req.on("end", () => send(200, { success: true, data: { accessToken: "A", refreshToken: "R" } })); return; }
-    if (u.startsWith("/api/Quota/My")) { hits.kota++; } if (u.startsWith("/api/Quota/My")) return send(200, { success: true, data: { date: "2026-11-28T09:00:00+03:00", daily: [{ period: "Daily", benefit: 1000, totalUsed: durum.kotaKullanim, totalExceeded: 0, lines: [] }] } });
+    if (u.startsWith("/api/Quota/My")) { hits.kota++; return send(200, { success: true, data: { date: `${today}T09:00:00+03:00`, daily: [{ controllerName: "PrayerTime", resultName: "PrayerTimeMonthly", period: "Daily", benefit: 1000, totalUsed: durum.kotaKullanim, totalExceeded: 0, lines: [] }, { controllerName: "PrayerTime", resultName: "PrayerTimeDateRange", period: "Daily", benefit: 1000, totalUsed: durum.kotaKullanim, totalExceeded: 0, lines: [] }] } }); }
     if (u === "/api/PrayerTime/DateRange") {
       let b = ""; req.on("data", (c) => (b += c)); req.on("end", () => {
         hits.aralik++; if (durum.aralik403) return send(403, {});

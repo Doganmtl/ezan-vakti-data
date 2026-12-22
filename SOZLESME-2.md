@@ -1,4 +1,4 @@
-# Veri sözleşmesi 2 (PR #4, offline geliştirme)
+# Veri sözleşmesi 2 (üretimde etkin · D13)
 
 `docs/v1/vakitler/{ilceId}.json` için **geriye uyumlu** genişleme. v1 alanları (`guncelleme`, `gunler`) aynen kalır. Mevcut okuyucular bilinmeyen alanları yok sayar (Android `ignoreUnknownKeys`, iOS `Decodable`). Bu, `eskiOkuyucuKabul` taklidiyle test edilir.
 
@@ -19,7 +19,7 @@
 | Alan | Anlam |
 |---|---|
 | `sozlesme` | 2. Bu alan yoksa dosya v1 kurallarına tabidir. |
-| `kaynak.tur` | `resmi-yillik` (DateRange temelli) · `resmi-aylik` · `ayna`. |
+| `kaynak.tur` | `resmi-yillik` (DateRange temelli) · `resmi-aylik` · `ayna` *(yalnız yerel loopback test modu)*. |
 | `kaynak.uc` | Temel verinin geldiği uç. `resmi-yillik` için yalnız `DateRange`. |
 | `kaynak.alindi` | Temel verinin resmî API'den **alındığı an** (yanıt zamanı, UTC Z). Diyanet'in kendi yayın zamanı bilinmediği için uydurulmaz. Geriye gidemez: daha eski bir alım yeni veriyi ezemez. |
 | `kaynak.calisma` | Veriyi alan çalışma: `runId` (GitHub Actions run kimliği) ve `commit`. |
@@ -43,7 +43,7 @@ Mevcut v1 okuyucuları `guncelleme` 14 günden eskiyse **yeni indirmeyi** redded
 - yeni yayımlanan ya da düzeltilen yıllık dosya 14 gün boyunca eski okuyucularca indirilebilir,
 - sonra eski okuyucu yeni indirmeyi reddeder.
 
-**Sahte damga üretilmez.** Herkese açık yayından önce mobil v2 politikası gereklidir (D13, D15). Uygulamalar şu an yalnız kapalı testte.
+**Sahte damga üretilmez.** Sunucu tarafı v2 politikası D13 (`SUNUCU_MOBIL_POLITIKA="v2"`) ile üretimde etkindir; v1 okuyucu geriye uyumluluğu korunur.
 
 ## Mobil v2 geçerlilik politikası — teknik taslak (mobil kod değiştirilmedi)
 Yalnız `sozlesme ≥ 2` ve `kaynak.tur == "resmi-yillik"` dosyalar için:

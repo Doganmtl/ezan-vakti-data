@@ -1,3 +1,4 @@
+import "./yardimci/ag-koruma.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { hutbeArsivi, HUTBE_ARSIV, resmiHutbeListesi, resmiHutbeDetayi } from "../scripts/gunluk.mjs";
@@ -38,4 +39,29 @@ test("resmi arşiv: bayram kaydı ve yalnız PDF ile teyitli 1280 tarih düzeltm
   const entries=resmiHutbeListesi('<a href="/Detay/1280/x">'+old+'</a><a href="/Detay/1284/x">'+bayram+'</a><a href="/Detay/999/x">'+old+'</a>',"2026-12-11");
   assert.deepEqual(entries.map(x=>x.date),["2026-05-27","2026-05-15"]);
   assert.equal(resmiHutbeDetayi('<h1>'+old+'</h1><a href="/Documents/Toplumsal%20Sorumluluklar%C4%B1m%C4%B1z.pdf">Toplumsal Sorumluluklarımız</a>',entries[1]).date,"2026-05-15");
+});
+
+test("aynı güne denk gelen Cuma ve Bayram hutbeleri birbirini ezmez (2026-03-20)", () => {
+  const cuma="20.03.2026 Cuma Hutbesi: Hayatı Ramazan Kılmak (Sesli Hutbe, Türkçe)";
+  const bayram="20.03.2026 Ramazan Bayramı Hutbesi: Ramazan Bayramı (Sesli Hutbe, Türkçe)";
+  const html=`<a href="/Detay/1250/cuma">${cuma}</a><a href="/Detay/1251/bayram">${bayram}</a>`;
+  const entries=resmiHutbeListesi(html,"2026-03-20");
+  assert.equal(entries.length,2);
+  assert.deepEqual(entries.map(x=>[x.date,x.tur]),[["2026-03-20","bayram"],["2026-03-20","cuma"]]);
+  const cDet=resmiHutbeDetayi(`<h1>${cuma}</h1><a href="/Documents/Hayati.pdf">Hayatı Ramazan Kılmak</a>`,entries[1]);
+  const bDet=resmiHutbeDetayi(`<h1>${bayram}</h1><a href="/Documents/RamazanBayrami.pdf">Ramazan Bayramı</a>`,entries[0]);
+  const arsiv=hutbeArsivi([], [cDet, bDet], "2026-03-20");
+  assert.equal(arsiv.length,2);
+  assert.deepEqual(arsiv.map(x=>[x.tarih,x.baslik]),[["2026-03-20","Ramazan Bayramı"],["2026-03-20","Hayatı Ramazan Kılmak"]]);
+  // Aynı gün + aynı tür güncellemesi hâlâ üzerine yazar, diğer türe dokunmaz:
+  const arsiv2=hutbeArsivi(arsiv, [{...cDet, title:"Hayatı Ramazan Kılmak (Güncel)"}], "2026-03-20");
+  assert.equal(arsiv2.length,2);
+  assert.ok(arsiv2.some(x=>x.baslik==="Ramazan Bayramı"));
+  assert.ok(arsiv2.some(x=>x.baslik==="Hayatı Ramazan Kılmak (Güncel)"));
+  // Başlığında "Bayram" / "Bayramın" geçen bir Cuma hutbesi eski arşivde olsa da sonraki çalışmada duplike olmaz:
+  const bayramliCumaEski=[{baslik:"Bayram Sevinci",tarih:"2026-05-22",pdf:"https://dinhizmetleri.diyanet.gov.tr/Documents/BayramSevinci.pdf",word:null,ses:null}];
+  const bayramliCumaYeni=[{language:"tr",date:"2026-05-22",title:"Bayram Sevinci",tur:"cuma",pdf_url:"https://dinhizmetleri.diyanet.gov.tr/Documents/BayramSevinci.pdf",doc_url:null,audio_url:null}];
+  const tekil=hutbeArsivi(bayramliCumaEski,bayramliCumaYeni,"2026-05-22");
+  assert.equal(tekil.length,1);
+  assert.equal(tekil[0].baslik,"Bayram Sevinci");
 });

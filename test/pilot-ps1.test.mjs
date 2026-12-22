@@ -1,3 +1,4 @@
+import "./yardimci/ag-koruma.mjs";
 // PowerShell yürütücüsünün güvenlik özellikleri (statik denetim; bu ortamda PowerShell yok).
 import test from "node:test";
 import assert from "node:assert/strict";

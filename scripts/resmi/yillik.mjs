@@ -6,6 +6,7 @@
 import { createHash } from "node:crypto";
 import { gunEkle } from "../v1-dogrulama.mjs";
 import { SOZLESME, surumHesapla, gunlerKesintisiz, zamanDogrula } from "./sozlesme2.mjs";
+import { kanonikKimlik } from "./kota.mjs";
 import { YENILEME_ONCESI_GUN } from "../esik.mjs";
 export { YENILEME_ONCESI_GUN };
 
@@ -25,7 +26,30 @@ export function aralikGovdesi(resmiId, bugun, gun = YIL_GUN) {
 export function aralikDogrula(gunler, { ilk, son, resmiId, yanitKimlikleri = [] }) {
   const k = gunlerKesintisiz(gunler);
   if (k.ilk !== ilk || k.son !== son) throw Error(`aralık farklı: istenen ${ilk}..${son}, dönen ${k.ilk}..${k.son}`);
-  for (const x of yanitKimlikleri) if (x !== undefined && x !== null && Number(x) !== resmiId) throw Error("yanıt başka bir yer kimliği taşıyor");
+  const beklenen = kanonikKimlik(resmiId);
+  if (!beklenen) throw Error(`geçersiz resmi kimlik: ${String(resmiId)}`);
+  for (const x of yanitKimlikleri) {
+    if (x === undefined || x === null) continue;
+    if (typeof x === "object" && !Array.isArray(x)) {
+      // ROACH-06: Aynı satırda mevcut tüm konum kimliği alanları (cityId ve placeId) ayrı ayrı ve birbirleriyle tutarlı doğrulanır.
+      const alanlar = ["cityId", "placeId"];
+      const gorulen = [];
+      for (const alan of alanlar) {
+        if (!Object.hasOwn(x, alan) || x[alan] === undefined || x[alan] === null) continue;
+        const norm = kanonikKimlik(x[alan]);
+        if (!norm || norm !== beklenen) {
+          throw Error(`yanıt başka bir yer veya geçersiz kimlik taşıyor (${alan}=${String(x[alan])} ≠ ${beklenen})`);
+        }
+        gorulen.push(norm);
+      }
+      if (gorulen.length > 1 && new Set(gorulen).size > 1) {
+        throw Error("yanıt aynı satırda çelişkili cityId/placeId taşıyor");
+      }
+    } else {
+      const norm = kanonikKimlik(x);
+      if (!norm || norm !== beklenen) throw Error(`yanıt başka bir yer veya geçersiz kimlik taşıyor (${String(x)} ≠ ${beklenen})`);
+    }
+  }
   return k;
 }
 

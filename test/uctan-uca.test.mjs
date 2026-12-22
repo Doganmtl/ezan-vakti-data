@@ -1,3 +1,4 @@
+import "./yardimci/ag-koruma.mjs";
 // guncelle.mjs çıktısı, publish-data.sh + yayin-dogrula.mjs tarafından gerçek bir git deposunda kabul edilmeli.
 import test from "node:test";
 import assert from "node:assert/strict";
