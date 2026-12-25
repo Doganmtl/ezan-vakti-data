@@ -1,17 +1,24 @@
 {
- "guncelleme": "2026-12-22T06:36:52.703Z",
+ "guncelleme": "2026-12-25T07:48:30.149Z",
  "kaynak": {
   "gunluk": "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
   "hutbe": "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü"
  },
  "hutbe": {
-  "baslik": "Söz Sorumluluğu",
-  "tarih": "2026-12-18",
-  "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/S%C3%B6z%20Sorumlulu%C4%9Fu.pdf",
-  "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/S%C3%B6z%20Sorumlulu%C4%9Fu.doc",
-  "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(S%C3%B6z%20Sorumlulu%C4%9Fu).mp3"
+  "baslik": "Muhasebe",
+  "tarih": "2026-12-25",
+  "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Muhasebe.pdf",
+  "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Muhasebe.doc",
+  "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Muhasebe).mp3"
  },
  "hutbeler": [
+  {
+   "baslik": "Muhasebe",
+   "tarih": "2026-12-25",
+   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Muhasebe.pdf",
+   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Muhasebe.doc",
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Muhasebe).mp3"
+  },
   {
    "baslik": "Söz Sorumluluğu",
    "tarih": "2026-12-18",
@@ -293,6 +300,13 @@
    "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20%28Tevekk%C3%BCl%29.mp3"
   },
   {
+   "baslik": "Ramazan Bayramı",
+   "tarih": "2026-03-20",
+   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Ramazan%20Bayram%C4%B1.pdf",
+   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Ramazan%20Bayram%C4%B1.doc",
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Ramazan%20Bayram%C4%B1).mp3"
+  },
+  {
    "baslik": "Hayatı Ramazan Kılmak",
    "tarih": "2026-03-20",
    "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Hayat%C4%B1%20Ramazan%20K%C4%B1lmak.pdf",
@@ -361,20 +375,6 @@
    "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Din%20%C4%B0stismar%C4%B1---.pdf",
    "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Din%20%C4%B0stismar%C4%B1---.doc",
    "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Din%20%C4%B0stismar%C4%B1).mp3"
-  },
-  {
-   "baslik": "Namaz",
-   "tarih": "2026-01-09",
-   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Namaz.pdf",
-   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Namaz.doc",
-   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Namaz).mp3"
-  },
-  {
-   "baslik": "Her Şey Allah'ı Anlatır",
-   "tarih": "2026-01-02",
-   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Her%20%C5%9Eey%20Allah%27%C4%B1%20Anlat%C4%B1r.pdf",
-   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Her%20%C5%9Eey%20Allah%27%C4%B1%20Anlat%C4%B1r.doc",
-   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20%28Her%20%C5%9Eey%20Allah%27%C4%B1%20Anlat%C4%B1r%29.mp3"
   }
  ],
  "gunler": [
