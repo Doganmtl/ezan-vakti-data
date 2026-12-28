@@ -33,17 +33,22 @@ test("gunluk.yml: yalnız hutbe, erken çıkış kontrolü, günlük kimlik bilg
  assert.doesNotMatch(s,/AWQAT_|secrets\.|GUNLUK_URL|GUNLUK_AR_URL|KURAN_BASE_URL|defter-dali|continue-on-error|actions\/cache|pull_request|pilot\//i);
  assert.equal(s.match(/node scripts\/gunluk\.mjs/g)?.length,1);
 });
-// gunluk.yml: normal haftada 2 Cuma koşusu (05:00 TSİ ana + 09:00 TSİ koşullu) + resmî dini-gunler.json 2027 Bayram 1. Günleri.
-test("gunluk.yml: Cuma 05:00/09:00 + resmî 2027 bayram cronları ve dini-gunler.json eşleşmesi",async()=>{
+// gunluk.yml: Perşembe 18:00 – Cuma 09:00 TSİ saatlik (05:00 ana, diğerleri koşullu) + resmî dini-gunler.json 2027 Bayram 1. Günleri.
+test("gunluk.yml: Perşembe 18:00 – Cuma 09:00 saatlik + resmî 2027 bayram cronları ve dini-gunler.json eşleşmesi",async()=>{
  const s=await wf("gunluk.yml");
  const cronlar=[...s.matchAll(/- cron: "([^"]+)"/g)].map(m=>m[1]);
- assert.deepEqual(cronlar,["0 2 * * 5","0 6 * * 5","0 2 9 3 *","0 6 9 3 *","0 2 16 5 *","0 6 16 5 *"]);
+ assert.deepEqual(cronlar,["0 15-23 * * 4","0 0,1,3-5 * * 5","0 2 * * 5","0 6 * * 5","0 2 9 3 *","0 6 9 3 *","0 2 16 5 *","0 6 16 5 *"]);
  assert.ok(s.includes("workflow_dispatch: {}"));
  // Her Cuma-dışı cron tarihi docs/v1/dini-gunler.json içinde resmî Bayram 1. Gün kaydına ve hutbe-kontrol.mjs setlerine karşılık gelmelidir.
- const { BAYRAM_ANA_CRONLAR, BAYRAM_TEKRAR_CRONLAR } = await import("../scripts/hutbe-kontrol.mjs");
+ const { BAYRAM_ANA_CRONLAR, BAYRAM_TEKRAR_CRONLAR, CUMA_ANA_CRON, CUMA_TEKRAR_CRON, CUMA_SAATLIK_CRONLAR } = await import("../scripts/hutbe-kontrol.mjs");
  const dini=JSON.parse(await fs.readFile("docs/v1/dini-gunler.json","utf8"));
  const bayramIlkGunleri=new Set(dini.gunler.filter(g=>g.tur==="bayram"&&/Bayram[ıi]\s+1\.\s*Gün/i.test(g.ad)).map(g=>g.tarih.slice(5)));
- const bayramCronlar=cronlar.filter(x=>!x.endsWith(" * * 5"));
+ const haftalik=cronlar.filter(x=>/ \* \* [45]$/.test(x));
+ assert.deepEqual(new Set(haftalik),new Set([...CUMA_SAATLIK_CRONLAR,CUMA_ANA_CRON,CUMA_TEKRAR_CRON]));
+ // Haftalık cronlar Perşembe 18:00'den Cuma 09:00 TSİ'ye her saati tam bir kez kapsar (TSİ = UTC+3).
+ const saatler=haftalik.flatMap(c=>{const [,s,,,g]=c.split(" ");return s.split(",").flatMap(p=>{const [a,b=a]=p.split("-").map(Number);return Array.from({length:b-a+1},(_,i)=>(Number(g)-4)*24+a+i+3);});}).sort((a,b)=>a-b);
+ assert.deepEqual(saatler,Array.from({length:16},(_,i)=>18+i));
+ const bayramCronlar=cronlar.filter(x=>!haftalik.includes(x));
  assert.deepEqual(new Set(bayramCronlar),new Set([...BAYRAM_ANA_CRONLAR,...BAYRAM_TEKRAR_CRONLAR]));
  for(const c of bayramCronlar){
   const [dk,saat,gun,ay]=c.split(" ");

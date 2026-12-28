@@ -80,6 +80,7 @@ Kullanıcı talimatıyla: cities500 yalnız Diyanet çapa koordinatı havuzudur,
 ## 11 Aralık 2026 — Cuma hutbesi (kullanıcı kararı)
 - Cuma hutbesi başlık, tarih, Türkçe PDF/Word ve ses bağlantıları yalnız `https://dinhizmetleri.diyanet.gov.tr/` resmî kaynağından alınır. Üçüncü taraf ayna ve yedek kaynak yasaktır; mevcut arşiv ve sözleşme korunur. Diğer içerikler ve D24 değişmez.
 - Cuma ek kontrolünün hedef saati 05:00 TSİ (02:00 UTC), diğer günlük saatler değişmez. Workflow yazma yetkisi ve çevrimdışı testler tamamlanmadan üretime alınmaz.
+- 28 Aralık 2026 (Dogan): hutbe Perşembe akşamı yayımlandığı için denemeler Perşembe 18:00 TSİ'de başlar ve Cuma 09:00 TSİ'ye kadar saatte bir sürer; 05:00 ana kontrolü korunur.
 
 ## 11 Aralık 2026 — Kaynak politikası (güncel, bağlayıcı)
 Namaz vakitlerinde yalnız resmî Awqat Salah verisi kullanılır. Eski üçüncü taraf ayna ve hutbe yardımcı sağlayıcıları hiçbir şekilde tekrar eklenmez. Önceki tarihli aksi yöndeki kararlar yürürlükten kaldırılmıştır. Canlı API ve kota kuralları değişmez.

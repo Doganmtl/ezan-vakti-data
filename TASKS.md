@@ -1,5 +1,10 @@
 # Görev listesi — data
 
+## 28 Aralık 2026 — Cuma hutbesi Perşembe akşamından (Claude, Dogan onaylı)
+- Dal: `claude/hutbe-persembe-20261228`. Kabul: Perşembe 18:00 – Cuma 09:00 TSİ her saat bir deneme; yarınki Cuma'nın hutbesi yoksa çalışır, varsa erken çıkar; Bayram cronları değişmez.
+- Risk: GitHub koşuları saatlerce geciktirebilir. Ortak `veri-guncelleme` grubunda bekleyen tek koşu tutulur; bir vakit koşusu sürerken ikinci vakit koşusu beklerse, o birkaç dakikada gelen hutbe denemesi bekleyeni iptal edebilir (nadir; vakit işleri günde birkaç kez yeniden çalışır).
+- Açık: ilk gerçek Perşembe koşusu (31 Aralık 2026) izlenecek. Geri dönüş: PR için ayrı revert PR; veri dosyalarına dokunulmadı.
+
 ## 18 Aralık 2026 — günün içeriği çift tırnak regresyonu (ChatGPT, taslak)
 - Dal: `codex/gunluk-cift-tirnak-regresyonu`. 18 Aralık koşularında DailyContent başarılı, dua biçim validasyonu reddetti; log yalnız önizleme içeriyor, tam ham veri yok.
 - Kabul: çoklu dış tırnaklar güvenle soyulur, iç alıntılar ve kesmeler korunur, kesin olmayan iç hatalar yayın doğrulamasından geçmez. Mevcut 30 test + 6 yeni vektör (36/36) ve bağımsız günlük yayın testi (1/1) yerelde geçti; main arşivi de 36/36 geçti. Tam paket ve canlı doğrulama yapılmadı.

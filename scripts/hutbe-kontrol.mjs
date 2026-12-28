@@ -1,5 +1,5 @@
-// Hutbe çalışma kontrolü (ağ isteği yok): Cuma 05:00 TSİ ana kontrolünü, Cuma 09:00 TSİ koşullu
-// yeniden denemeyi, resmî dini-gunler.json kaynaklı Bayram 1. Gün tetiklemelerini ve manuel
+// Hutbe çalışma kontrolü (ağ isteği yok): Perşembe 18:00 – Cuma 09:00 TSİ saatlik koşullu denemeleri, Cuma 05:00 TSİ ana kontrolünü,
+// resmî dini-gunler.json kaynaklı Bayram 1. Gün tetiklemelerini ve manuel
 // workflow_dispatch çalışmalarını yönetir. Geçerli hutbe zaten yayımlıysa erken çıkar (0 dış istek).
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -9,11 +9,20 @@ const HUTBE_KAYNAK = "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel 
 
 export const CUMA_ANA_CRON = "0 2 * * 5";      // Her Cuma 05:00 TSİ (02:00 UTC)
 export const CUMA_TEKRAR_CRON = "0 6 * * 5";   // Her Cuma 09:00 TSİ (06:00 UTC — koşullu yeniden deneme)
+// Perşembe 18:00 – Cuma 08:00 TSİ saatlik koşullu denemeler (05:00 ana kontrol ve 09:00 yeniden deneme ayrı satırdadır).
+export const CUMA_SAATLIK_CRONLAR = new Set(["0 15-23 * * 4", "0 0,1,3-5 * * 5"]);
 export const BAYRAM_ANA_CRONLAR = new Set(["0 2 9 3 *", "0 2 16 5 *"]);
 export const BAYRAM_TEKRAR_CRONLAR = new Set(["0 6 9 3 *", "0 6 16 5 *"]);
 
 export const istanbulGunu = (iso) =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(new Date(iso));
+
+/** Aranan hutbe tarihi: koşunun gerçekten başladığı İstanbul günü Perşembe ise yarınki Cuma, değilse o gün (geciken koşu da doğru günü arar). */
+export function arananHutbeGunu(bugun) {
+  const d = new Date(`${bugun}T00:00:00Z`);
+  if (d.getUTCDay() === 4) d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
 
 function resmiHutbeLinkiMi(raw) {
   if (typeof raw !== "string" || !/^https:\/\//i.test(raw)) return false;
@@ -124,6 +133,20 @@ export function hutbeCalismaKarari({
       neden: bayram
         ? `${bugun} Cuma + ${bayram.ad} için 2 geçerli hutbe henüz tamamlanmadı (mevcut: ${bugunun.length}); 09:00 yeniden deneme çalışıyor`
         : `${bugun} Cuma hutbesi henüz yok/geçersiz; 09:00 yeniden deneme çalışıyor`,
+      ...(uyari ? { uyari } : {}),
+    };
+  }
+
+  // 2b) Perşembe 18:00 – Cuma 08:00 TSİ saatlik denemeler: aranan Cuma'nın geçerli hutbesi yayımlanana kadar çalışır, sonra erken çıkar.
+  if (CUMA_SAATLIK_CRONLAR.has(schedule)) {
+    const hedef = arananHutbeGunu(bugun);
+    const hedefBayram = resmiBayramIlkGunu(diniGunler, hedef);
+    const gereken = hedefBayram ? 2 : 1;
+    const mevcut = gecerliYayimliHutbeler(gunlukVeri, hedef).length;
+    const calistir = mevcut < gereken;
+    return {
+      calistir,
+      neden: `${hedef} ${hedefBayram ? `Cuma + ${hedefBayram.ad}` : "Cuma"} hutbesi ${calistir ? "henüz yok/eksik; saatlik deneme çalışıyor" : "zaten geçerli; saatlik deneme atlandı"} (${mevcut}/${gereken})`,
       ...(uyari ? { uyari } : {}),
     };
   }

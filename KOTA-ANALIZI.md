@@ -170,7 +170,7 @@ Bu belge yeni canlı istek, main birleştirmesi ya da zamanlanmış üretim içi
 **Aktif otomatik takvim (İstanbul saati, TSİ = UTC+3):**
 - DateRange (`guncelle.yml`): 02:13, 10:13, 20:43 TSİ (UTC 23:13, 07:13, 17:43) + manuel.
 - Monthly (`guncelle-aylik.yml`): 06:23 TSİ asıl + 09:03 ve 21:08 TSİ yakalama (UTC 03:23, 06:03, 18:08) + manuel.
-- Cuma ve Bayram hutbesi (`gunluk.yml`, yalnız resmî hutbe; günlük metin çekimi kapalı, 0 Awqat kotası): normal haftada Cuma 05:00 TSİ ana kontrol + Cuma 09:00 TSİ koşullu yeniden deneme (UTC 02:00, 06:00; geçerli hutbe varsa erken çıkış) + 2027 resmî Bayram 1. Günleri (`09.03.2027`, `16.05.2027`) + manuel.
+- Cuma ve Bayram hutbesi (`gunluk.yml`, yalnız resmî hutbe; günlük metin çekimi kapalı, 0 Awqat kotası): normal haftada Perşembe 18:00 – Cuma 09:00 TSİ arası saatlik koşullu denemeler + Cuma 05:00 TSİ ana kontrol (UTC Perşembe 15:00 – Cuma 06:00; geçerli hutbe varsa erken çıkış) + 2027 resmî Bayram 1. Günleri (`09.03.2027`, `16.05.2027`) + manuel.
 
 İlk toplama bittiğinde DateRange çalışmaları yenilenecek ilçe olmadığı için istek göndermeden kapanır. Yenileme dönemi geldiğinde kendiliğinden devreye girer.
 
