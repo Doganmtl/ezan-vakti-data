@@ -2,8 +2,13 @@ name: Cuma hutbesi
 
 on:
   schedule:
-    # Normal hafta (2 planlı koşu): Ayet, hadis ve dua yalnız mobil yerel pakettedir.
-    # Cuma 05:00 TSİ (02:00 UTC): ana hutbe kontrolü.
+    # Normal hafta: Perşembe 18:00 – Cuma 09:00 TSİ arası saatte bir (Dogan, 28 Aralık 2026). Diyanet hutbeyi Perşembe akşamı yayımlar;
+    # GitHub zamanlanmış koşuları saatlerce geciktirebildiği için denemeler akşamdan başlar. Ayet, hadis ve dua yalnız mobil yerel pakettedir.
+    # Perşembe 18:00 – Cuma 02:00 TSİ (Perşembe 15:00–23:00 UTC): koşullu deneme (Cuma'nın geçerli hutbesi varsa 0 dış istek ile erken çıkar).
+    - cron: "0 15-23 * * 4"
+    # Cuma 03:00, 04:00, 06:00, 07:00, 08:00 TSİ (00, 01, 03, 04, 05 UTC): koşullu deneme.
+    - cron: "0 0,1,3-5 * * 5"
+    # Cuma 05:00 TSİ (02:00 UTC): ana hutbe kontrolü (hutbe yayımlanmış olsa da resmî kaynağı yeniden denetler).
     - cron: "0 2 * * 5"
     # Cuma 09:00 TSİ (06:00 UTC): koşullu yeniden deneme (geçerli hutbe varsa 0 dış istek ile erken çıkar).
     - cron: "0 6 * * 5"

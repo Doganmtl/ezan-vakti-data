@@ -8,6 +8,8 @@ import {
   resmiBayramIlkGunu,
   CUMA_ANA_CRON,
   CUMA_TEKRAR_CRON,
+  CUMA_SAATLIK_CRONLAR,
+  arananHutbeGunu,
 } from "../scripts/hutbe-kontrol.mjs";
 
 const HUTBE_KAYNAK = "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü";
@@ -100,4 +102,27 @@ test("Türkçe ekli Bayramın/Bayramlaşma sözcükleri ve başlığında Bayram
   assert.equal(gecerliYayimliHutbeVarMi(cumaBayramli, "2026-12-25", "bayram"), false);
   const r09 = hutbeCalismaKarari({ olay: "schedule", schedule: CUMA_TEKRAR_CRON, simdi: "2026-12-25T06:00:00Z", gunlukVeri: cumaBayramli, diniGunler });
   assert.equal(r09.calistir, false);
+});
+
+test("Perşembe akşamı saatlik deneme yarınki Cuma'nın hutbesini arar; yayımlanınca erken çıkar", () => {
+  assert.equal(arananHutbeGunu("2026-12-31"), "2027-01-01"); // Perşembe → Cuma (yıl geçişi)
+  assert.equal(arananHutbeGunu("2027-01-01"), "2027-01-01"); // Cuma → aynı gün
+  const gecenHafta = ornekGunluk([cumaKaydi("2026-12-25")]);
+  const yeni = ornekGunluk([cumaKaydi("2027-01-01"), cumaKaydi("2026-12-25")]);
+  for (const schedule of CUMA_SAATLIK_CRONLAR) {
+    // 18:00 TSİ, gecikmeyle 23:30 TSİ, gece yarısından sonra 00:30 TSİ ve Cuma öğleden sonra başlayan koşular
+    for (const simdi of ["2026-12-31T15:00:00Z", "2026-12-31T20:30:00Z", "2026-12-31T21:30:00Z", "2027-01-01T12:00:00Z"]) {
+      const karar = (gunlukVeri) => hutbeCalismaKarari({ olay: "schedule", schedule, simdi, gunlukVeri, diniGunler });
+      assert.equal(karar(gecenHafta).calistir, true, `${schedule} ${simdi}`);
+      assert.match(karar(gecenHafta).neden, /^2027-01-01 /);
+      assert.equal(karar(yeni).calistir, false, `${schedule} ${simdi}`);
+      assert.equal(karar(null).calistir, true);
+    }
+  }
+});
+
+test("Cuma'ya denk gelen Bayram 1. Gün (2026-03-20) için Perşembe akşamı iki hutbe aranır", () => {
+  const karar = (gunlukVeri) => hutbeCalismaKarari({ olay: "schedule", schedule: "0 15-23 * * 4", simdi: "2026-03-19T16:00:00Z", gunlukVeri, diniGunler });
+  assert.equal(karar(ornekGunluk([cumaKaydi("2026-03-20")])).calistir, true);
+  assert.equal(karar(ornekGunluk([bayramKaydi("2026-03-20"), cumaKaydi("2026-03-20")])).calistir, false);
 });

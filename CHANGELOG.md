@@ -1,5 +1,9 @@
 # Değişiklik günlüğü
 
+## 28 Aralık 2026 — Cuma hutbesi denemeleri Perşembe akşamına alındı
+- `gunluk.yml`: Perşembe 18:00 – Cuma 09:00 TSİ arası saatte bir deneme. Cuma 05:00 ana kontrolü, 09:00 yeniden denemesi ve Bayram cronları aynen korunur.
+- `hutbe-kontrol.mjs`: saatlik denemeler Perşembe günü yarınki Cuma'nın hutbesini arar; geçerli hutbe yayımlandıysa kurulum, test ve dış istek olmadan erken çıkar. Hutbe çekme kodu, JSON şeması ve namaz vakti işleri değişmedi.
+
 ## 22 Aralık 2026 — DateRange #84, kota defterinin geriye uyumluluğu
 - 4 Aralık toplu katalog kullanımını etkin aylık ve yıllık sayaçlardan ayır. Kayıtları diskte koru ve eşzamanlı yazımda tek say. Yeni sorguların parametre denetimi, rezervasyonlar, D24 ve D14 değişmedi.
 
