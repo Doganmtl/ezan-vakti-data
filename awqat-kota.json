@@ -1,40 +1,8 @@
 {
  "surum": 1,
- "gun": "2026-12-29",
+ "gun": "2026-12-30",
  "sayac": {
-  "gun": {
-   "PrayerTime/Monthly": 30,
-   "PrayerTime/Monthly|9837": 1,
-   "PrayerTime/Monthly|9838": 1,
-   "PrayerTime/Monthly|9839": 1,
-   "PrayerTime/Monthly|9840": 1,
-   "PrayerTime/Monthly|9841": 1,
-   "PrayerTime/Monthly|9842": 1,
-   "PrayerTime/Monthly|9843": 1,
-   "PrayerTime/Monthly|9844": 1,
-   "PrayerTime/Monthly|9845": 1,
-   "PrayerTime/Monthly|9846": 1,
-   "PrayerTime/Monthly|9847": 1,
-   "PrayerTime/Monthly|9848": 1,
-   "PrayerTime/Monthly|9849": 1,
-   "PrayerTime/Monthly|9850": 1,
-   "PrayerTime/Monthly|9851": 1,
-   "PrayerTime/Monthly|9852": 1,
-   "PrayerTime/Monthly|9853": 1,
-   "PrayerTime/Monthly|9854": 1,
-   "PrayerTime/Monthly|9855": 1,
-   "PrayerTime/Monthly|9856": 1,
-   "PrayerTime/Monthly|9857": 1,
-   "PrayerTime/Monthly|9858": 1,
-   "PrayerTime/Monthly|9859": 1,
-   "PrayerTime/Monthly|9860": 1,
-   "PrayerTime/Monthly|9861": 1,
-   "PrayerTime/Monthly|9862": 1,
-   "PrayerTime/Monthly|9863": 1,
-   "PrayerTime/Monthly|9864": 1,
-   "PrayerTime/Monthly|9865": 1,
-   "PrayerTime/Monthly|9866": 1
-  },
+  "gun": {},
   "ay": {
    "PrayerTime/DateRange": 3805,
    "PrayerTime/DateRange|9824": 1,
@@ -9763,18 +9731,6 @@
   "zaman": "2026-12-12T18:31:08.636Z"
  },
  "kapananCalismalar": {
-  "51097833424#1|2026-12-22": {
-   "calisma": "51097833424",
-   "deneme": 1,
-   "gun": "2026-12-22",
-   "zaman": "2026-12-22T15:38:24.912Z",
-   "kapatilan": [
-    "51097833424",
-    "51097833424:kurtarma",
-    "51097833424:daily"
-   ],
-   "kota": {}
-  },
   "51186130579#1|2026-12-23": {
    "calisma": "51186130579",
    "deneme": 1,
@@ -10332,6 +10288,18 @@
     "52556190174",
     "52556190174:kurtarma",
     "52556190174:daily"
+   ],
+   "kota": {}
+  },
+  "52631003894#1|2026-12-30": {
+   "calisma": "52631003894",
+   "deneme": 1,
+   "gun": "2026-12-30",
+   "zaman": "2026-12-29T22:52:10.654Z",
+   "kapatilan": [
+    "52631003894",
+    "52631003894:kurtarma",
+    "52631003894:daily"
    ],
    "kota": {}
   }
