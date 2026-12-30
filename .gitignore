@@ -5,3 +5,34 @@ golge/
 # Secret environment files (all directories and case variants)
 *.[eE][nN][vV]
 *.[eE][nN][vV].*
+
+# Kalıcı defter çalışma dizini ve geçici yayın/rapor çıktıları
+.defter/
+.defter-awqat.json
+yayin-manifest.json
+yayin-dogrulama*.json
+yayin-log.txt
+olay.txt
+ozet.txt
+uyusmazlik-ozet.json
+tutulan-ozet.json
+karsilastirma-ozet.json
+
+# Günlükler, geçici dosyalar, anahtarlar ve yerel yedekler
+*.log
+*.bak
+*.orig
+*.tmp
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.zip
+*.tar
+*.gz
+.idea/
+*.iml
+Thumbs.db
