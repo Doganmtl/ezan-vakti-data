@@ -1,21 +1,21 @@
 # Diyanet kota durumu
 
-- Okuma: 2026-12-29T23:31:22.187Z (İstanbul günü 2026-12-30)
-- Kaynak: Vakitleri doğrula (resmi — Monthly) #52636999879 (Monthly)
+- Okuma: 2026-12-30T23:34:34.100Z (İstanbul günü 2026-12-31)
+- Kaynak: Vakitleri doğrula (resmi — Monthly) #52862615926 (Monthly)
 - API = Quota/My'nin okuma anındaki bildirimi · BELGE = resmî dokümantasyon · DEFTER = çalışma sonrası kendi sayımımız
 
 | Kaynak | Dönem | Hizmet | Parametre | Sınır | Kullanılan | Kalan | Aşım | Yenilenme | Not |
 |---|---|---|---|---|---|---|---|---|---|
-| API | daily | DailyContent/Get (DailyContent) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-30T00:00:00","son":"2026-12-30T23:59:59.999"} | sunucu 15, proje tavanı 10, etkin 10, D14 pay 1, açık rez 0, güvenli kalan 9 |
-| API | daily | Place/City (Place/Cities) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-30T00:00:00","son":"2026-12-30T23:59:59.999"} | sunucu 15, proje tavanı 10, etkin 10, D14 pay 1; 0 parametre satırı |
-| API | daily | Place/CityDetail (Place/CityDetail) | (grup toplamı) | 10 | 0 |  | 0 | {"bas":"2026-12-30T00:00:00","son":"2026-12-30T23:59:59.999"} | sunucu 10, proje tavanı 10, etkin 10, D14 pay 1; 0 parametre satırı |
-| API | daily | Place/Country (Place/Countries) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-30T00:00:00","son":"2026-12-30T23:59:59.999"} | sunucu 15, proje tavanı 10, etkin 10, D14 pay 1, açık rez 0, güvenli kalan 9 |
-| API | daily | Place/GetAllCities (Place/Cities (parametresiz)) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-30T00:00:00","son":"2026-12-30T23:59:59.999"} | belirsiz/izin yok (güvenli kalan 0: Place/Cities: geçersiz parametre ()); sunucu 15, proje tavanı 10 |
-| API | daily | Place/GetAllStates (Place/States (parametresiz)) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-30T00:00:00","son":"2026-12-30T23:59:59.999"} | belirsiz/izin yok (güvenli kalan 0: Place/States: geçersiz parametre ()); sunucu 15, proje tavanı 10 |
-| API | daily | Place/State (Place/States) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-30T00:00:00","son":"2026-12-30T23:59:59.999"} | sunucu 15, proje tavanı 10, etkin 10, D14 pay 1; 0 parametre satırı |
-| API | daily | PrayerTime/PrayerTimeDaily (PrayerTime/Daily) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-30T00:00:00","son":"2026-12-30T23:59:59.999"} | sunucu 15, proje tavanı 10, etkin 10, D14 pay 1; 0 parametre satırı |
-| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | (grup toplamı) | 10 | 0 |  | 0 | {"bas":"2026-12-30T00:00:00","son":"2026-12-30T23:59:59.999"} | sunucu 10, proje tavanı 10, etkin 10, D14 pay 1; 0 parametre satırı |
-| API | daily | PrayerTime/PrayerTimeWeekly (PrayerTime/Weekly) | (grup toplamı) | 10 | 0 |  | 0 | {"bas":"2026-12-30T00:00:00","son":"2026-12-30T23:59:59.999"} | sunucu 10, proje tavanı 10, etkin 10, D14 pay 1; 0 parametre satırı |
+| API | daily | DailyContent/Get (DailyContent) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-31T00:00:00","son":"2026-12-31T23:59:59.999"} | sunucu 15, proje tavanı 10, etkin 10, D14 pay 1, açık rez 0, güvenli kalan 9 |
+| API | daily | Place/City (Place/Cities) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-31T00:00:00","son":"2026-12-31T23:59:59.999"} | sunucu 15, proje tavanı 10, etkin 10, D14 pay 1; 0 parametre satırı |
+| API | daily | Place/CityDetail (Place/CityDetail) | (grup toplamı) | 10 | 0 |  | 0 | {"bas":"2026-12-31T00:00:00","son":"2026-12-31T23:59:59.999"} | sunucu 10, proje tavanı 10, etkin 10, D14 pay 1; 0 parametre satırı |
+| API | daily | Place/Country (Place/Countries) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-31T00:00:00","son":"2026-12-31T23:59:59.999"} | sunucu 15, proje tavanı 10, etkin 10, D14 pay 1, açık rez 0, güvenli kalan 9 |
+| API | daily | Place/GetAllCities (Place/Cities (parametresiz)) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-31T00:00:00","son":"2026-12-31T23:59:59.999"} | belirsiz/izin yok (güvenli kalan 0: Place/Cities: geçersiz parametre ()); sunucu 15, proje tavanı 10 |
+| API | daily | Place/GetAllStates (Place/States (parametresiz)) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-31T00:00:00","son":"2026-12-31T23:59:59.999"} | belirsiz/izin yok (güvenli kalan 0: Place/States: geçersiz parametre ()); sunucu 15, proje tavanı 10 |
+| API | daily | Place/State (Place/States) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-31T00:00:00","son":"2026-12-31T23:59:59.999"} | sunucu 15, proje tavanı 10, etkin 10, D14 pay 1; 0 parametre satırı |
+| API | daily | PrayerTime/PrayerTimeDaily (PrayerTime/Daily) | (grup toplamı) | 15 | 0 |  | 0 | {"bas":"2026-12-31T00:00:00","son":"2026-12-31T23:59:59.999"} | sunucu 15, proje tavanı 10, etkin 10, D14 pay 1; 0 parametre satırı |
+| API | daily | PrayerTime/PrayerTimeMonthly (PrayerTime/Monthly) | (grup toplamı) | 10 | 0 |  | 0 | {"bas":"2026-12-31T00:00:00","son":"2026-12-31T23:59:59.999"} | sunucu 10, proje tavanı 10, etkin 10, D14 pay 1; 0 parametre satırı |
+| API | daily | PrayerTime/PrayerTimeWeekly (PrayerTime/Weekly) | (grup toplamı) | 10 | 0 |  | 0 | {"bas":"2026-12-31T00:00:00","son":"2026-12-31T23:59:59.999"} | sunucu 10, proje tavanı 10, etkin 10, D14 pay 1; 0 parametre satırı |
 | API | weekly |  |  |  |  |  |  |  | liste boş (bu dönemde listelenen hizmet yok) |
 | API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | (grup toplamı) | 10 | 1506 |  | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | sunucu 10, proje tavanı 10, etkin 10, D14 pay 1; 1087 parametre satırı |
 | API | monthly | PrayerTime/PrayerTimeDateRange (PrayerTime/DateRange) | cityId:10007 | 10 | 1 | 9 | 0 | {"bas":"2026-12-01T00:00:00","son":"2026-12-31T23:59:59.9999999"} | etkin 10, D14 pay 1, açık rez 0, güvenli kalan 8 |
@@ -1110,36 +1110,36 @@
 | BELGE | her dönem | her hizmet | her parametre | 10 |  |  |  |  | D24: doğrulanmış günlük/aylık/yıllık dönemlerde proje tavanı 10 (sunucu daha düşükse düşük olan; tüm hizmetler günlük varsayılmaz) |
 | BELGE | monthly | PrayerTime/DateRange | her yer | 10 |  |  |  |  | D24 R1: yer bazında aylık 10 (Quota/My + kota defteriyle birlikte uygulanır) |
 | DEFTER | daily | PrayerTime/Monthly | (hizmet toplamı) |  | 30 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9867 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9868 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9869 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9870 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9871 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9872 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9873 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9874 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9875 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9876 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9877 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9878 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9879 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9880 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9881 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9882 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9883 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9884 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9885 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9886 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9887 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9888 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9889 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9890 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9891 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9892 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9893 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9894 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9895 |  | 1 |  |  |  |  |
-| DEFTER | daily | PrayerTime/Monthly | 9896 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9897 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9898 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9899 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9900 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9901 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9902 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9903 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9904 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9905 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9906 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9907 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9908 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9909 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9910 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9911 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9912 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9913 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9914 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9915 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9916 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9917 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9918 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9919 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9920 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9921 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9922 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9923 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9924 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9925 |  | 1 |  |  |  |  |
+| DEFTER | daily | PrayerTime/Monthly | 9926 |  | 1 |  |  |  |  |
 | DEFTER | monthly | DailyContent | (hizmet toplamı) |  | 30 |  |  |  |  |
 | DEFTER | monthly | DailyContent |  |  | 30 |  |  |  |  |
 | DEFTER | monthly | Place/Cities | (hizmet toplamı) |  | 283 |  |  |  |  |
@@ -1157,7 +1157,7 @@
 | DEFTER | monthly | Place/Countries |  |  | 1 |  |  |  |  |
 | DEFTER | monthly | Place/States | (hizmet toplamı) |  | 207 |  |  |  |  |
 | DEFTER | monthly | PrayerTime/DateRange | (hizmet toplamı) |  | 3805 |  |  |  |  |
-| DEFTER | monthly | PrayerTime/Monthly | (hizmet toplamı) |  | 951 |  |  |  |  |
+| DEFTER | monthly | PrayerTime/Monthly | (hizmet toplamı) |  | 981 |  |  |  |  |
 | DEFTER | yearly | DailyContent | (hizmet toplamı) |  | 33 |  |  |  |  |
 | DEFTER | yearly | DailyContent |  |  | 33 |  |  |  |  |
 | DEFTER | yearly | Place/Cities | (hizmet toplamı) |  | 368 |  |  |  |  |
@@ -1165,5 +1165,5 @@
 | DEFTER | yearly | Place/Countries |  |  | 2 |  |  |  |  |
 | DEFTER | yearly | Place/States | (hizmet toplamı) |  | 209 |  |  |  |  |
 | DEFTER | yearly | PrayerTime/DateRange | (hizmet toplamı) |  | 4407 |  |  |  |  |
-| DEFTER | yearly | PrayerTime/Monthly | (hizmet toplamı) |  | 1046 |  |  |  |  |
-| DEFTER | | | +9749 parametre satırı daha | | | | | | özet kısaltıldı |
+| DEFTER | yearly | PrayerTime/Monthly | (hizmet toplamı) |  | 1076 |  |  |  |  |
+| DEFTER | | | +9809 parametre satırı daha | | | | | | özet kısaltıldı |
