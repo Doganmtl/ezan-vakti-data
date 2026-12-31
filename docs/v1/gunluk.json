@@ -1,17 +1,24 @@
 {
- "guncelleme": "2026-12-25T07:48:30.149Z",
+ "guncelleme": "2026-12-31T21:13:02.541Z",
  "kaynak": {
   "gunluk": "T.C. Diyanet İşleri Başkanlığı — diyanet.gov.tr (Günün Ayeti, Hadisi, Duası)",
   "hutbe": "T.C. Diyanet İşleri Başkanlığı Din Hizmetleri Genel Müdürlüğü"
  },
  "hutbe": {
-  "baslik": "Muhasebe",
-  "tarih": "2026-12-25",
-  "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Muhasebe.pdf",
-  "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Muhasebe.doc",
-  "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Muhasebe).mp3"
+  "baslik": "İslam Nimeti",
+  "tarih": "2027-01-01",
+  "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/%C4%B0slam%20Nimeti.pdf",
+  "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/%C4%B0slam%20Nimeti.doc",
+  "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(%C4%B0slam%20Nimeti).mp3"
  },
  "hutbeler": [
+  {
+   "baslik": "İslam Nimeti",
+   "tarih": "2027-01-01",
+   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/%C4%B0slam%20Nimeti.pdf",
+   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/%C4%B0slam%20Nimeti.doc",
+   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(%C4%B0slam%20Nimeti).mp3"
+  },
   {
    "baslik": "Muhasebe",
    "tarih": "2026-12-25",
@@ -368,13 +375,6 @@
    "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Akran%20%C4%B0li%C5%9Fkileri.pdf",
    "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Akran%20%C4%B0li%C5%9Fkileri.doc",
    "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Akran%20%C4%B0li%C5%9Fkileri).mp3"
-  },
-  {
-   "baslik": "Din İstismarı",
-   "tarih": "2026-01-16",
-   "pdf": "https://dinhizmetleri.diyanet.gov.tr/Documents/Din%20%C4%B0stismar%C4%B1---.pdf",
-   "word": "https://dinhizmetleri.diyanet.gov.tr/Documents/Din%20%C4%B0stismar%C4%B1---.doc",
-   "ses": "https://dinhizmetleri.diyanet.gov.tr/Documents/Sesli%20Hutbe%20(Din%20%C4%B0stismar%C4%B1).mp3"
   }
  ],
  "gunler": [
