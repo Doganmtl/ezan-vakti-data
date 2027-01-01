@@ -16,6 +16,13 @@
    "uc": "Monthly",
    "istek": 32,
    "zaman": "2026-12-31T23:32:22.898Z"
+  },
+  {
+   "calisma": "53084014993",
+   "deneme": 1,
+   "uc": "DateRange",
+   "istek": 0,
+   "zaman": "2027-01-01T03:47:31.969Z"
   }
  ]
 }
