@@ -1,40 +1,8 @@
 {
  "surum": 1,
- "gun": "2027-01-01",
+ "gun": "2027-01-02",
  "sayac": {
-  "gun": {
-   "PrayerTime/Monthly": 30,
-   "PrayerTime/Monthly|16706": 1,
-   "PrayerTime/Monthly|16704": 1,
-   "PrayerTime/Monthly|9927": 1,
-   "PrayerTime/Monthly|9928": 1,
-   "PrayerTime/Monthly|9929": 1,
-   "PrayerTime/Monthly|9930": 1,
-   "PrayerTime/Monthly|9931": 1,
-   "PrayerTime/Monthly|9932": 1,
-   "PrayerTime/Monthly|9933": 1,
-   "PrayerTime/Monthly|9934": 1,
-   "PrayerTime/Monthly|9935": 1,
-   "PrayerTime/Monthly|9936": 1,
-   "PrayerTime/Monthly|9937": 1,
-   "PrayerTime/Monthly|9938": 1,
-   "PrayerTime/Monthly|9939": 1,
-   "PrayerTime/Monthly|9940": 1,
-   "PrayerTime/Monthly|9941": 1,
-   "PrayerTime/Monthly|9942": 1,
-   "PrayerTime/Monthly|9943": 1,
-   "PrayerTime/Monthly|9944": 1,
-   "PrayerTime/Monthly|9946": 1,
-   "PrayerTime/Monthly|9947": 1,
-   "PrayerTime/Monthly|9948": 1,
-   "PrayerTime/Monthly|9949": 1,
-   "PrayerTime/Monthly|9950": 1,
-   "PrayerTime/Monthly|9951": 1,
-   "PrayerTime/Monthly|9952": 1,
-   "PrayerTime/Monthly|9953": 1,
-   "PrayerTime/Monthly|9954": 1,
-   "PrayerTime/Monthly|9955": 1
-  },
+  "gun": {},
   "ay": {
    "PrayerTime/Monthly": 30,
    "PrayerTime/Monthly|16706": 1,
@@ -106,86 +74,6 @@
   "zaman": "2026-12-12T18:31:08.636Z"
  },
  "kapananCalismalar": {
-  "51676072088#1|2026-12-25": {
-   "calisma": "51676072088",
-   "deneme": 1,
-   "gun": "2026-12-25",
-   "zaman": "2026-12-24T22:13:35.815Z",
-   "kapatilan": [
-    "51676072088",
-    "51676072088:kurtarma",
-    "51676072088:daily"
-   ],
-   "kota": {}
-  },
-  "51680890349#1|2026-12-25": {
-   "calisma": "51680890349",
-   "deneme": 1,
-   "gun": "2026-12-25",
-   "zaman": "2026-12-24T22:52:06.569Z",
-   "kapatilan": [
-    "51680890349",
-    "51680890349:kurtarma",
-    "51680890349:daily"
-   ],
-   "kota": {
-    "PrayerTime/Monthly": 30,
-    "PrayerTime/Monthly|9726": 1,
-    "PrayerTime/Monthly|9727": 1,
-    "PrayerTime/Monthly|9728": 1,
-    "PrayerTime/Monthly|9729": 1,
-    "PrayerTime/Monthly|9730": 1,
-    "PrayerTime/Monthly|9731": 1,
-    "PrayerTime/Monthly|9732": 1,
-    "PrayerTime/Monthly|9733": 1,
-    "PrayerTime/Monthly|9734": 1,
-    "PrayerTime/Monthly|9735": 1,
-    "PrayerTime/Monthly|9736": 1,
-    "PrayerTime/Monthly|9737": 1,
-    "PrayerTime/Monthly|9738": 1,
-    "PrayerTime/Monthly|9739": 1,
-    "PrayerTime/Monthly|9740": 1,
-    "PrayerTime/Monthly|9741": 1,
-    "PrayerTime/Monthly|9742": 1,
-    "PrayerTime/Monthly|9743": 1,
-    "PrayerTime/Monthly|9744": 1,
-    "PrayerTime/Monthly|9745": 1,
-    "PrayerTime/Monthly|9746": 1,
-    "PrayerTime/Monthly|9747": 1,
-    "PrayerTime/Monthly|9748": 1,
-    "PrayerTime/Monthly|9749": 1,
-    "PrayerTime/Monthly|9750": 1,
-    "PrayerTime/Monthly|9751": 1,
-    "PrayerTime/Monthly|9752": 1,
-    "PrayerTime/Monthly|9753": 1,
-    "PrayerTime/Monthly|9754": 1,
-    "PrayerTime/Monthly|9755": 1
-   }
-  },
-  "51713708216#1|2026-12-25": {
-   "calisma": "51713708216",
-   "deneme": 1,
-   "gun": "2026-12-25",
-   "zaman": "2026-12-25T03:03:34.428Z",
-   "kapatilan": [
-    "51713708216",
-    "51713708216:kurtarma",
-    "51713708216:daily"
-   ],
-   "kota": {}
-  },
-  "51802092496#1|2026-12-25": {
-   "calisma": "51802092496",
-   "deneme": 1,
-   "gun": "2026-12-25",
-   "zaman": "2026-12-25T14:49:31.067Z",
-   "kapatilan": [
-    "51802092496",
-    "51802092496:kurtarma",
-    "51802092496:daily"
-   ],
-   "kota": {}
-  },
   "51855507202#1|2026-12-26": {
    "calisma": "51855507202",
    "deneme": 1,
@@ -743,6 +631,18 @@
     "53161356585",
     "53161356585:kurtarma",
     "53161356585:daily"
+   ],
+   "kota": {}
+  },
+  "53212184534#1|2027-01-02": {
+   "calisma": "53212184534",
+   "deneme": 1,
+   "gun": "2027-01-02",
+   "zaman": "2027-01-01T22:54:28.959Z",
+   "kapatilan": [
+    "53212184534",
+    "53212184534:kurtarma",
+    "53212184534:daily"
    ],
    "kota": {}
   }
