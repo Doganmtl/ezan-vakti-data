@@ -73,6 +73,47 @@
  "uyusmazlikKurulum": {
   "zaman": "2026-12-12T18:31:08.636Z"
  },
+ "rezervasyonlar": [
+  {
+   "calisma": "53216492967",
+   "deneme": 1,
+   "gun": "2027-01-02",
+   "zaman": "2027-01-01T23:32:08.152Z",
+   "kota": {
+    "PrayerTime/Monthly": 60,
+    "PrayerTime/Monthly|16730": 2,
+    "PrayerTime/Monthly|16746": 2,
+    "PrayerTime/Monthly|17810": 2,
+    "PrayerTime/Monthly|17816": 2,
+    "PrayerTime/Monthly|17865": 2,
+    "PrayerTime/Monthly|17866": 2,
+    "PrayerTime/Monthly|17868": 2,
+    "PrayerTime/Monthly|17869": 2,
+    "PrayerTime/Monthly|17870": 2,
+    "PrayerTime/Monthly|17871": 2,
+    "PrayerTime/Monthly|17872": 2,
+    "PrayerTime/Monthly|17873": 2,
+    "PrayerTime/Monthly|17874": 2,
+    "PrayerTime/Monthly|17877": 2,
+    "PrayerTime/Monthly|17878": 2,
+    "PrayerTime/Monthly|17879": 2,
+    "PrayerTime/Monthly|17880": 2,
+    "PrayerTime/Monthly|17881": 2,
+    "PrayerTime/Monthly|17882": 2,
+    "PrayerTime/Monthly|17883": 2,
+    "PrayerTime/Monthly|17884": 2,
+    "PrayerTime/Monthly|17885": 2,
+    "PrayerTime/Monthly|17886": 2,
+    "PrayerTime/Monthly|17887": 2,
+    "PrayerTime/Monthly|17888": 2,
+    "PrayerTime/Monthly|17889": 2,
+    "PrayerTime/Monthly|17890": 2,
+    "PrayerTime/Monthly|17891": 2,
+    "PrayerTime/Monthly|17892": 2,
+    "PrayerTime/Monthly|17893": 2
+   }
+  }
+ ],
  "kapananCalismalar": {
   "51855507202#1|2026-12-26": {
    "calisma": "51855507202",
