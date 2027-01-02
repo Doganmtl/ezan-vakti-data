@@ -27,7 +27,7 @@ test("gunluk.yml: yalnız hutbe, erken çıkış kontrolü, günlük kimlik bilg
  assert.match(s,/\n    environment: awqat-uretim\n/);
  assert.match(s,/run: node scripts\/hutbe-kontrol\.mjs\n/);
  assert.match(s,/run: node scripts\/gunluk\.mjs --yalniz-hutbe\n/);
- assert.ok(pos(s,"node scripts/hutbe-kontrol.mjs")<pos(s,"actions/setup-node@v5"),"early exit check must precede setup-node");
+ assert.ok(pos(s,"node scripts/hutbe-kontrol.mjs")<pos(s,"actions/setup-node@"),"early exit check must precede setup-node");
  assert.ok(pos(s,"node scripts/hutbe-kontrol.mjs")<pos(s,"node --test test/*.test.mjs"),"early exit check must precede offline tests");
  assert.match(s,/if: \$\{\{ steps\.kontrol\.outputs\.calistir == 'true' \}\}/);
  assert.doesNotMatch(s,/AWQAT_|secrets\.|GUNLUK_URL|GUNLUK_AR_URL|KURAN_BASE_URL|defter-dali|continue-on-error|actions\/cache|pull_request|pilot\//i);
@@ -110,7 +110,7 @@ for(const f of ["guncelle.yml","guncelle-aylik.yml"])test(f+": durable ledger br
 // istekten önce alınır ve her durumda kaydedilir; yazma izni yalnız defter dalına push için; yayın yok.
 test("kota-oku.yml: manual only, awqat-uretim, shared concurrency, durable ledger before/after, no publish",async()=>{const s=await wf("kota-oku.yml");
  assert.match(s,/on:\n  workflow_dispatch:/);assert.doesNotMatch(s,/\n  (push|schedule|pull_request):/);assert.match(s,/environment: awqat-uretim/);
- assert.match(s,/group: veri-guncelleme/);assert.match(s,/permissions:\n  contents: write/);
+ assert.match(s,/group: veri-guncelleme/);assert.match(s,/^permissions:\n  contents: read$/m);assert.match(s,/\n    permissions:\n      contents: write\n/);
  const al=s.indexOf("defter-dali.sh al"),oku=s.indexOf("node scripts/resmi/kota-oku.mjs"),kaydet=s.indexOf("defter-dali.sh kaydet");
  assert.ok(al>0&&al<oku&&oku<kaydet);assert.match(s,/name: Defteri kaydet\n        if: always\(\)/);
  assert.doesNotMatch(s,/guncelle\.mjs|publish-data|actions\/cache/);assert.match(s,/KOTA_DEFTERI_ZORUNLU: evet/);assert.match(s,/KOTA_MODU: \$\{\{ inputs\.mod \}\}/);});
@@ -122,3 +122,23 @@ test("D24 schedule: DateRange 3×/day, Monthly 1×/day, manual dispatch kept, sc
  // Monthly günde en çok 1 çalışma: asıl cron 03:23Z; GitHub gecikme/atlamasına karşı iki yakalama cron'u, İstanbul gününde Monthly zaten çalıştıysa `kontrol` işiyle hiç başlamaz (test/monthly-bugun.test.mjs).
  assert.deepEqual([...ml.matchAll(/- cron: "([^"]+)"/g)].map(m=>m[1]),["23 3 * * *","3 6 * * *","8 18 * * *"]);assert.match(ml,/needs: kontrol/);assert.match(ml,/monthly-bugun\.mjs/);
  for(const s of [dr,ml]){assert.match(s,/\n  workflow_dispatch:\n/);assert.match(s,/DILIM_BOYUTU: \$\{\{ inputs\.dilim \|\| '(100|30)' \}\}/);}});
+
+// Güvenlik sertleştirmesi (SEC-03D/SEC-03G): tüm 3. taraf Action referansları 40-hex commit SHA ile sabitlenmeli ve üst düzey izin salt okunur kalmalı.
+test("all workflow actions are pinned to full 40-char commit SHAs",async()=>{
+ for(const f of await fs.readdir(".github/workflows")){
+  const s=await wf(f);
+  const uses=[...s.matchAll(/^\s*-?\s*uses:\s*([^\s#]+)/gm)].map(m=>m[1]);
+  assert.ok(uses.length>0,f+" must declare at least one action");
+  for(const u of uses)assert.match(u,/@[0-9a-f]{40}$/,`${f}: unpinned action ${u}`);
+ }
+});
+test("least-privilege permissions: top-level read-only and kontrol job has no write scope",async()=>{
+ for(const f of await fs.readdir(".github/workflows")){
+  const s=await wf(f);
+  assert.match(s,/^permissions:\n  contents: read$/m,`${f}: top-level permissions must be contents: read`);
+ }
+ const ml=await wf("guncelle-aylik.yml");
+ const kontrolJob=joblar(ml).find(j=>/^\s*kontrol:/m.test(j));
+ assert.ok(kontrolJob,"kontrol job missing in guncelle-aylik.yml");
+ assert.doesNotMatch(kontrolJob,/contents:\s*write/,"read-only kontrol job must not hold contents: write");
+});

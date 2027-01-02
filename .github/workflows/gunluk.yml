@@ -23,7 +23,7 @@ on:
   workflow_dispatch: {}
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: veri-guncelleme
@@ -35,8 +35,10 @@ jobs:
     timeout-minutes: 10
     # URETIM-HAZIRLIK.md gereği yalnız main dal koruma politikası için korunur; gizli anahtar kullanılmaz.
     environment: awqat-uretim
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       # 09:00 koşullu yeniden deneme ve takvim dışı bayram tetiklemelerinde kurulum, test ve ağ çağrısı yapmadan erken çık.
       - name: Hutbe çalışma kontrolü (ağ isteği yok)
@@ -45,7 +47,7 @@ jobs:
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: node scripts/hutbe-kontrol.mjs
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         if: ${{ steps.kontrol.outputs.calistir == 'true' }}
         with:
           node-version: 24
